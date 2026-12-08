@@ -1,0 +1,133 @@
+% ====================================================================
+\section{Testing the model against data}
+\label{sec:sims}
+
+Six simulations compare the healthy and anxiety networks.
+Simulations~1 to~5 examine the fast circuit over seconds, and Simulation~6 the slow stress layer over days.
+All results are means or shares over noisy trials in model units.
+A trial is in the anxious state while BNST activity is above 0.15, and it is persistent when this holds 14 to 18~s after a 20~s threat.
+
+\subsection{Simulation 1: predictable and uncertain threat}
+A predictable threat (a 1~s cue to the BLA) and an uncertain threat (a 20~s input to the AI and HPC) were given to both networks in \SimTrials{} trials each (Fig.~\ref{fig:sim1}).
+The cue produces a phasic CeA response of \SimCueCeaH{} in the healthy and \SimCueCeaA{} in the anxiety network, and it leaves \SimCuePersistH\% and \SimCuePersistA\% of trials in the anxious state.
+During the uncertain threat BNST rises by \SimThreatBnstH{} and \SimThreatBnstA, BLA by \SimThreatBlaH{} and \SimThreatBlaA, and dACC by \SimThreatDaccH{} and \SimThreatDaccA.
+After the threat ends, \SimPersistH\% of healthy and \SimPersistA\% of anxiety trials stay in the anxious state.
+In persistent trials BNST activity is \SimStateBnst, LC \SimStateLc{} and AI \SimStateAi, while vmPFC activity is \SimStateVmpfc, below the healthy resting value of \SimRestVmpfcH.
+The state exists without noise (BNST \SimNfBnst, LC \SimNfLc), so it is a second stable state of the anxiety network.
+The slow BNST, its loop with the LC and the weakened vmPFC brake hold it, and the phasic CeA, which adapts within seconds, does not.
+On the path from the healthy to the anxiety network, the state first appears without noise at $\lambda=\SimLambdaCrit$, and half of the noisy trials persist from $\lambda=\SimLambdaHalf$.
+
+At rest the anxiety network has higher LC (\SimRestLc\%), AI (\SimRestAi\%) and BLA (\SimRestBla\%) activity and lower vmPFC activity (\SimRestVmpfc\%).
+BNST activity at rest is lower (\SimRestBnst\%), because its tonic drive was lowered so that the state needs a trigger.
+Within 2 minutes of rest \SimSpontH\% of healthy and \SimSpontA\% of anxiety trials enter the state.
+This rate depends steeply on noise: it is \SimNoiseEnterLow\%, \SimNoiseEnterMid\% and \SimNoiseEnterHigh\% for 0.75, 1 and 1.25 times the standard noise, whereas persistence after threat stays between \SimNoisePersistLow\% and \SimNoisePersistHigh\%.
+
+Comparison with data: patients with panic disorder show normal startle potentiation to a threat cue but elevated potentiation in the unpredictable condition~\cite{grillon2008increased}, as in the model.
+The BNST tracks sustained threat monitoring in humans~\cite{somerville2010human}, and the division of phasic fear (CeA) and sustained anxiety (BNST) follows animal work~\cite{davis2010phasic,walker2009selective}.
+Amygdala and insula hyperactivity in anxiety disorders~\cite{etkin2007functional} is reproduced at rest, but the model predicts lower BNST activity at rest, which is a result of the chosen drive and not a finding.
+The anxious state lasts seconds to minutes, so the model does not explain worry that lasts hours.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim1_threat.pdf}
+\caption{Simulation 1. (a) Mean CeA and BNST activity after a 1~s cue (grey band) in the healthy and anxiety networks. (b) Mean BNST and AI activity during and after a 20~s uncertain threat (grey band). (c) The path from healthy to anxiety: BNST activity after the threat without noise, and the share of noisy trials that persist; the dashed line marks the critical scale. (d) Change in resting activity of each region in the anxiety network.}
+\label{fig:sim1}
+\end{figure}
+
+\subsection{Simulation 2: virtual lesions}
+Each of the seven changes was removed alone from the anxiety network in \SimLesionTrials{} trials, and pairs and triples of changes were added to the healthy network in \SimLesionSetTrials{} trials per set (Fig.~\ref{fig:sim2}).
+Persistence after uncertain threat is \SimLesionFull\% in the full anxiety network.
+Removing the BNST change lowers it to \SimLesionNoBnst\%, removing the insula change to \SimLesionNoInsula\% and removing the vmPFC change to \SimLesionNoVmpfc\%.
+Removing the LC, HPC, BLA or dACC change leaves \SimLesionNoLc\%, \SimLesionNoHpc\%, \SimLesionNoBla\% and \SimLesionNoDacc\%.
+No single change added to the healthy network produces persistence (maximum \SimLesionAloneMax\%), the best pair reaches \SimLesionPairMax\%, and \SimLesionTriplesHalf{} of the 35 triples, BNST with insula and vmPFC, reaches \SimLesionTripleMax\% (second best \SimLesionTripleSecond\%).
+The CeA cue response hardly depends on the changes (\SimLesionCueHealthy{} healthy, \SimLesionCueFull{} anxiety).
+The anxious state therefore needs a slow BNST integrator, a stronger insular drive to it and a weaker vmPFC brake together.
+
+Comparison with data: no single region explains anxiety disorders, and meta-analyses report overlapping changes in the amygdala, insula and prefrontal regulation~\cite{etkin2007functional,shackman2016contributions}.
+The separation of the cue response from persistence agrees with the distinction between fear and anxiety~\cite{davis2010phasic}.
+No data set tests the lesion pattern itself.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim2_lesions.pdf}
+\caption{Simulation 2. (a) Persistence when one change is removed from the anxiety network; the dashed line is the full network. (b) Persistence for every pair of changes added to the healthy network. (c) The eight triples of changes with the highest persistence when added to the healthy network.}
+\label{fig:sim2}
+\end{figure}
+
+\subsection{Simulation 3: generalisation and safety signals}
+Cue strength and threat strength were varied in both networks, and a 2~s safety signal to the vmPFC was given to trials already in the anxious state (Fig.~\ref{fig:sim3}).
+A weak cue raises CeA by \SimGenCueWeakH{} in the healthy and \SimGenCueWeakA{} in the anxiety network, and a standard cue by \SimGenCueStrongH{} and \SimGenCueStrongA.
+A threat of strength \SimGenThreatMin{} already leaves \SimGenThreatMinPersist\% of anxiety trials in the state, and stronger threats leave \SimGenThreatRangeLo\% to \SimGenThreatRangeHi\%, whereas no healthy trial persists at any strength (\SimGenThreatHealthyMax\%).
+A safety signal of up to \SimSafeMaxInput{} ends \SimSafeMax\% of states within 10~s, against \SimSafeNone\% that end without it.
+With the vmPFC change removed, \SimSafeIntactNone\% of states end without a signal and \SimSafeIntactMax\% with it.
+The signal adds only a few percent in both networks, because it raises vmPFC activity but the weakened projections pass little of it to CeA, BLA and BNST, and the active AI inhibits the vmPFC.
+From the same starting states, the median lifetime of the state is \SimLifeA~s in the anxiety network and \SimLifeIntact~s with an intact brake (\SimLifeStates{} states).
+
+Comparison with data: patients with panic disorder generalise conditioned fear to stimuli that resemble the danger cue~\cite{lissek2010overgeneralization}, and anxiety patients show increased fear responses to conditioned safety cues~\cite{duits2015updated}.
+The model reproduces generalisation to weaker threats and a weak effect of safety.
+Extinction recall depends on the vmPFC~\cite{milad2002neurons,milad2009neurobiological}, but in the model a safety signal to the vmPFC fails, which predicts that the deficit lies in the vmPFC projections rather than in vmPFC activation.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim3_safety.pdf}
+\caption{Simulation 3. (a) CeA response as a function of cue strength. (b) Share of persistent trials as a function of uncertain-threat strength; the dashed line is the standard threat. (c) Share of anxious states ended by a 2~s safety signal to the vmPFC, in the anxiety network and with the vmPFC brake intact. (d) Share of anxious states still present over time after the threat.}
+\label{fig:sim3}
+\end{figure}
+
+\subsection{Simulation 4: functional connectivity}
+BOLD connectivity was computed from 300~s scans: \SimFcTrials{} healthy and \SimFcRestTotal{} anxiety scans at rest, and 60~s scans that started inside the anxious state (Fig.~\ref{fig:sim4}).
+\SimFcRestQuiet{} of the \SimFcRestTotal{} resting anxiety scans stay quiet, and the anxiety network spends \SimFcRestShare\% of resting time in the state.
+\SimFcStateKept{} of the \SimFcStateTotal{} state scans stay in the state for at least 90\% of the time.
+At rest, coupling among the BLA, AI and dACC rises: BLA--dACC from \SimFcBlaDaccH{} to \SimFcBlaDaccR, AI--dACC from \SimFcAiDaccH{} to \SimFcAiDaccR{} and AI--BLA from \SimFcAiBlaH{} to \SimFcAiBlaR.
+Inside the state these values rise to \SimFcBlaDaccS, \SimFcAiDaccS{} and \SimFcAiBlaS, AI--BNST to \SimFcAiBnstS{} (healthy \SimFcAiBnstH) and BNST--LC to \SimFcBnstLcS{} (healthy \SimFcBnstLcH).
+BNST--vmPFC correlation turns negative in the state (\SimFcBnstVmpfcS).
+BLA--vmPFC correlation stays near zero in every condition (\SimFcBlaVmpfcH, \SimFcBlaVmpfcR, \SimFcBlaVmpfcS), although the vmPFC brake is weaker.
+
+Comparison with data: stronger coupling in the cingulo-opercular and salience regions is the pattern proposed for anxiety~\cite{sylvester2012functional}, and the model reproduces it at rest and more strongly in the state.
+Weaker amygdala--vmPFC coupling, reported structurally~\cite{kim2009structural} and in resting-state meta-analysis as hypo-connectivity of the affective network~\cite{xu2019anxious}, is not reproduced, because an inhibitory projection lowers activity without producing a correlation.
+Altered amygdala subregion connectivity in GAD~\cite{etkin2009disrupted} cannot be tested, since the model has one BLA and one CeA pool.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim4_connectivity.pdf}
+\caption{Simulation 4. (a) Simulated BOLD connectivity of the healthy network at rest. (b) Difference between quiet anxiety scans and healthy scans at rest. (c) Difference between scans inside the anxious state and healthy scans.}
+\label{fig:sim4}
+\end{figure}
+
+\subsection{Simulation 5: treatments}
+SSRI-like, benzodiazepine-like, CBT-like and combined SSRI and CBT changes were applied to the anxiety network (Fig.~\ref{fig:sim5}).
+Applied before the threat, they lower persistence from \SimTxNone\% to \SimTxSsri\% (SSRI-like), \SimTxBenzo\% (benzodiazepine-like), \SimTxCbt\% (CBT-like) and \SimTxCombo\% (combined).
+Applied to \SimTxStates{} states that had already formed, they end \SimTxSsriEnd\%, \SimTxBenzoEnd\%, \SimTxCbtEnd\% and \SimTxComboEnd\% of them within 20~s, against \SimTxNoneEnd\% without treatment.
+The CeA cue response falls from \SimTxNoneCue{} to \SimTxSsriCue, \SimTxBenzoCue, \SimTxCbtCue{} and \SimTxComboCue{} (healthy \SimTxHealthyCue).
+The benzodiazepine-like change acts on BNST input directly and ends the state best, the CBT-like change restores the brake, and the SSRI-like change, which spares the BNST, mainly lowers the cue response.
+
+Comparison with data: in a meta-analysis of 234 trials, pre-post effect sizes were 2.15 for benzodiazepines and 2.09 for SSRIs, against 1.22 for psychotherapies~\cite{bandelow2015efficacy}.
+The model ranks the benzodiazepine-like change first but the SSRI-like change last, so it does not reproduce the clinical efficacy of SSRIs, which take weeks and probably act through slower changes~\cite{harmer2006antidepressant}.
+After CBT, patients with panic disorder showed reduced frontal activation to conditioned cues~\cite{kircher2013effect}, and four sessions of exposure-based CBT changed prefrontal and amygdala responses early in treatment~\cite{reinecke2018early}.
+Treatment effects in the model take seconds, so only the direction of effects can be compared.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim5_treatments.pdf}
+\caption{Simulation 5. (a) Share of persistent trials when each treatment is applied before the uncertain threat. (b) Share of formed anxious states ended within 20~s of switching to the treated network. (c) Share of persistent trials as a function of threat strength for each treatment (colours as in a).}
+\label{fig:sim5}
+\end{figure}
+
+\subsection{Simulation 6: chronic stress and the slow layer}
+\SimSubjects{} virtual subjects received one threat per day: an everyday hassle, or on stress days a stressor of strength $a$, with a follow-up of 12 weeks (Fig.~\ref{fig:sim6}).
+The daily BNST load was read from a table of the fast circuit with \SimTableTrials{} trials per cell.
+A hassle gives a load of \SimTableLoadHealthy{} in the healthy circuit and the standard stressor ($a=0.8$) \SimTableLoadStress, on either side of the threshold of 0.15.
+A fully sensitised circuit gives \SimTableLoadFull{} for a hassle, so once sensitised it keeps itself sensitised.
+Twelve weeks after a stressor of strength 0.8, \SimStressSeven\%, \SimStressTwoWeeks\% and \SimStressThreeWeeks\% of subjects are anxiety-prone after 7, 14 and 21 days of stress.
+A weaker stressor (0.6) needs longer (\SimStressWeakThree\%, \SimStressWeakFour\% and \SimStressWeakSix\% after 21, 28 and 42 days), and a stronger one (1.0) gives \SimStressStrongSeven\% after 7 and \SimStressStrongTwo\% after 14 days.
+Without regulatory loss these shares fall to \SimStressNoYTwo\% and \SimStressNoYThree\% after 14 and 21 days.
+Under continuous stress the median onset is \SimOnsetWeak, \SimOnsetMid{} and \SimOnsetStrong{} days for strengths 0.6, 0.8 and 1.0.
+Hassles alone for two years make \SimHassleShare\% of subjects anxiety-prone.
+Regulatory loss reaches \SimYEndStress{} at the end of 56 days of stress and falls to \SimYEight{} eight weeks later, whereas sensitisation persists.
+After 14 days of stress \SimCourseTwoShare\% of subjects are still anxiety-prone at day 365, and after 56 days hassles leave \SimLatePersistAnx\% of late threats persistent in anxiety-prone subjects (load \SimLateLoadAnx).
+
+Comparison with data: chronic stress causes amygdala dendritic hypertrophy in rats~\cite{vyas2002chronic} that, with enhanced anxiety, persists after 21 days of recovery~\cite{vyas2004recovery}, whereas medial prefrontal dendritic retraction reverses within 3 weeks~\cite{radley2005reversibility}.
+The model reproduces this asymmetry by construction, through the slow decay of sensitisation and the fast recovery of regulatory loss.
+In a birth cohort, anxiety began before or together with depression in 37\% of depression cases~\cite{moffitt2007depression}, which the model does not address.
+The thresholds of dose and duration follow from the hand-set threshold and growth rate, and sensitised subjects do not recover within the follow-up without treatment.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim6_stress.pdf}
+\caption{Simulation 6. (a) Daily BNST load read from the fast circuit as a function of threat sensitisation, for a hassle and a stressor without ($y=0$) and with ($y=1$) regulatory loss; the dotted line is the threshold. (b) Share of anxiety-prone subjects 12 weeks after the stress as a function of its duration, for three strengths and without regulatory loss. (c) Mean sensitisation and regulatory loss over one year after 14 days of stress (grey band), for subjects anxiety-prone at day 365 and for those who recovered. (d) The same after 56 days of stress.}
+\label{fig:sim6}
+\end{figure}

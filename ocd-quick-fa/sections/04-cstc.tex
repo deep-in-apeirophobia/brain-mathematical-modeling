@@ -1,0 +1,266 @@
+\section{%
+مدل
+\en{CSTC}}\label{sec:cstc}
+
+این بخش فرضیه‌ی بازخورد مثبت را به یک مدل نرخ شلیک تبدیل می‌کند.
+مدل در خانواده‌ی
+\en{Wilson--Cowan}
+قرار دارد%
+~\cite{wilson1972excitatory}
+و همه‌ی پارامترهای آن نمایشی هستند و به داده برازش نشده‌اند.
+
+\subsection{%
+معادلات}
+
+متغیرها قشر
+($C$)،
+نورون‌های
+\en{D1} ($D$)،
+نورون‌های
+\en{D2} ($I$)
+و تالاموس
+($T$)
+هستند و خروجی پالیدوم
+($G$)
+آنی فرض می‌شود.
+با
+$F(x)=1/(1+e^{-x})$
+و زمان بر حسب دقیقه:
+\begin{align}
+\tau_C\dot C &= -C + F\big(k_C(w_{TC}T + u - \theta_C)\big), \label{eq:cstc-c}\\
+\tau_D\dot D &= -D + F\big(k(\beta w_{CD}C - \theta_D)\big), \label{eq:cstc-d}\\
+\tau_I\dot I &= -I + F\big(k(w_{CI}C - \theta_I)\big), \label{eq:cstc-i}\\
+\tau_T\dot T &= -T + F\big(k(t_0 - w_{GT}G + w_{CT}C)\big), \label{eq:cstc-t}\\
+G &= F\big(k(g_0 - w_{DG}D + w_{IG}I)\big). \label{eq:cstc-g}
+\end{align}
+پارامتر
+$\beta$
+بهره‌ی مسیر مستقیم است و
+$u$
+ورودی بیرونی است: نشانه
+($u>0$)
+یا آیین وسواسی
+($u<0$).
+حالت سالم
+$\beta=1.0$
+و حالت
+\en{OCD} $\beta=1.3$
+است.
+
+\subsection{%
+نقاط ثابت و دوپایداری}
+
+اگر
+$D$، $I$
+و
+$T$
+برای یک
+$C$
+ثابت به تعادل برسند، مدل به نگاشت بازگشت
+$C=R(C)$
+تبدیل می‌شود.
+نقطه‌ی ثابت در این نگاشت در صورتی پایدار است که شیب
+$R$
+در آن کمتر از 1 باشد.
+برای
+$\beta=1.3$
+سه نقطه‌ی ثابت وجود دارد: حالت استراحت
+(\num{C = \SimLoopRest})،
+نقطه‌ی مرزی ناپایدار
+(\num{C = \SimLoopTip})
+با شیب
+\num{\SimLoopSlopeTip}،
+و حالت قفل‌شده
+(\num{C = \SimLoopLock}).
+بیشینه‌ی قسمت حقیقی مقادیر ویژه‌ی مدل چهارمتغیره در این سه نقطه به‌ترتیب
+\num{λ = \SimLoopEigRest}، \num{λ = \SimLoopEigTip}
+و
+\num{λ = \SimLoopEigLock}
+است.
+دوپایداری فقط برای
+$\beta$
+بزرگ‌تر از
+\num{\SimBetaCrit}
+رخ می‌دهد.
+
+\subsection{%
+گسترش دوحلقه‌ای}
+
+مدل
+\en{1b}
+یک حلقه‌ی ارزش
+($V$)
+و یک حلقه‌ی جابجایی
+($S$)
+را در سطح قشر جفت می‌کند:
+\begin{align}
+\tau_C\dot V &= -V + F\big(k_C(w_{TC}T_V + u_V - w_{SV}S - \theta_V)\big), \label{eq:cstc-v}\\
+\tau_C\dot S &= -S + F\big(k_C(w_{TC}T_S + w_{VS}V + u_S - \theta_S)\big). \label{eq:cstc-s}
+\end{align}
+هر حلقه زیرمتغیرهای معادلات
+\eqref{eq:cstc-d}
+تا
+\eqref{eq:cstc-g}
+را دارد و
+$\beta_V$
+بهره‌ی حلقه‌ی ارزش و
+$w_{SV}$
+مهار آن از سوی حلقه‌ی جابجایی است.
+
+\subsection{%
+بررسی مدل روی دیتا}
+
+\subsubsection*{%
+شبیه‌سازی 1: یک حلقه}
+
+در حالت سالم، یک نشانه‌ی 2 دقیقه‌ای قشر را تا
+\num{\SimHealthyPeakC}
+بالا می‌برد و فعالیت در
+\num{\SimHealthyRecovery}
+دقیقه بازمی‌گردد.
+در حالت
+\en{OCD}،
+نشانه‌ای با شدت دست‌کم
+\num{\SimMinCue}
+مدار را قفل می‌کند و فعالیت قشر در حالت قفل‌شده حدود
+\num{\SimContrast}
+برابر حالت استراحت است (شکل%
+~\ref{fig:sim1}).
+یک آیین 3 دقیقه‌ای با شدت دست‌کم
+\num{\SimMinRitual}
+مدار را آزاد می‌کند.
+حساس‌ترین پارامتر برای ورود به دوپایداری
+$w_{DG}$
+است و تغییر نسبی
+\num{\SimLeastChange}
+کافی است.
+
+\textbf{%
+مقایسه با داده:} مدل با بازخورد مثبت پیشنهادی
+\en{Modell}~\cite{modell1989neurophysiologic}
+و با القای رفتار تکراری در موش%
+~\cite{ahmari2013repeated}
+سازگار است، اما پیش‌بینی آن از یک فرضیه‌ی مداری می‌آید و به داده برازش نشده است.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sim/sim1_loop.pdf}
+\caption{%
+شبیه‌سازی 1: سیر زمانی، نگاشت بازگشت، آستانه‌ها و حساسیت مدل تک‌حلقه‌ای.}
+\label{fig:sim1}
+\end{figure}
+
+\subsubsection*{%
+شبیه‌سازی 2: روزها و درمان}
+
+\num{\SimPatients}
+بیمار مجازی در هر بازو به‌مدت
+\num{\SimWeeks}
+هفته با نشانه‌های تصادفی و نویز شبیه‌سازی شدند.
+حالت قفل‌شده
+\num{\SimHoursOcd}
+ساعت در روز طول کشید (در برابر
+\num{\SimHoursHealthy}
+ساعت در حالت سالم) و
+\num{\SimRitualsOcd}
+آیین در روز رخ داد.
+\en{SSRI}
+با افزایش
+$\theta_C$، \en{ERP}
+با کاهش شدت نشانه و
+\en{DBS}
+با کاهش
+$\beta$
+مدل شد.
+اندازه‌ی اثر این سه درمان به یک نرخ پاسخ کالیبره شد%
+~\cite{foa2005randomized,gadot2022efficacy}،
+بنابراین این سه مقدار پیش‌بینی نیستند.
+جدول%
+~\ref{tab:sim2}
+نتایج هفته‌ی 12 را نشان می‌دهد (شکل%
+~\ref{fig:sim2}).
+
+\begin{table}[H]
+\centering
+\caption{%
+نتایج شبیه‌سازی 2. بازوی ترکیبی کالیبره نشده است.}
+\label{tab:sim2}
+\begin{tabular}{lccc}
+\toprule
+بازو & نرخ پاسخ مدل
+(\%) &
+نرخ پاسخ منتشرشده
+(\%) &
+ساعت قفل در روز
+\\
+\midrule
+بدون درمان &
+\SimRespUntreated & 8 & \num{\SimHoursUntreated} \\
+\en{SSRI} & \SimRespSsri & 42 & \num{\SimHoursSsri} \\
+\en{ERP} & \SimRespErp & 62 & \num{\SimHoursErp} \\
+\en{SSRI + ERP} & \SimRespCombined & 70 & \num{\SimHoursCombined} \\
+\en{DBS} & \SimRespDbs & 66 & \num{\SimHoursDbs} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{%
+مقایسه با داده:} بازوی ترکیبی با
+\num{\SimRespCombined\%}
+در برابر
+\num{70\%}
+مقدار واقعی را بیش‌برآورد می‌کند و این یک شکست خارج از نمونه است.
+در هفته‌های خاموشی
+\en{DBS}،
+زمان قفل به
+\num{\SimDbsOffHours}
+ساعت بازمی‌گردد که نزدیک مقدار پایه
+(\num{\SimDbsBase})
+است.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sim/sim2_days.pdf}
+\caption{%
+شبیه‌سازی 2: روزهای پرنویز و دوره‌ی درمان مجازی.}
+\label{fig:sim2}
+\end{figure}
+
+\subsubsection*{%
+شبیه‌سازی 3: دو حلقه}
+
+حلقه‌ی ارزش قوی‌تر یا حلقه‌ی جابجایی ضعیف‌تر به‌تنهایی مدار را قفل نمی‌کند و فعالیت در هر دو مورد به‌ترتیب به
+\num{\SimCaseStrongEndV}
+و
+\num{\SimCaseWeakEndV}
+بازمی‌گردد.
+فقط ترکیب دو تغییر
+($\beta_V=1.3$
+و
+$w_{SV}=\SimTwoWsv$)
+قفل می‌شود
+(\num{V = \SimCaseBothEndV}،
+شکل%
+~\ref{fig:sim3}).
+در این حالت ضعیف‌ترین نشانه‌ی قفل‌کننده
+\num{\SimTwoWeakestCue}
+است و
+\SimTwoCuesLocked{}
+شدت از 15 شدت آزموده‌شده قفل می‌شوند.
+سهم قفل‌شده‌ی صفحه‌ی پارامتر
+\num{\SimTwoLockedShare\%}
+است، در حالی که سند منبع
+\num{32\%}
+را گزارش کرده بود.
+
+\textbf{%
+مقایسه با داده:} این نتیجه با دو نقص جداگانه در ارزش‌گذاری و جابجایی رفتاری
+سازگار است، اما دو حلقه در داده‌ی انسانی به‌طور جداگانه آزموده نشده‌اند.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sim/sim3_two_loops.pdf}
+\caption{%
+شبیه‌سازی 3: مدل دوحلقه‌ای در چهار حالت.}
+\label{fig:sim3}
+\end{figure}

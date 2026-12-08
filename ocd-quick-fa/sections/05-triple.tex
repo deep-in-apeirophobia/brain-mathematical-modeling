@@ -1,0 +1,253 @@
+\section{%
+مدل سه‌شبکه‌ای}%
+\label{sec:triple}
+
+مدل
+\en{CSTC}
+زمان‌بندی چندثانیه‌ای یک فکر مزاحم و جابجایی میان شبکه‌های بزرگ‌مقیاس را توضیح نمی‌دهد.
+همچنین یافته‌های اتصال
+\en{DMN}
+و
+\en{SN}
+بیرون از متغیرهای آن قرار دارند%
+~\cite{gursel2018frontoparietal,stern2012resting}.
+این بخش یک مدل سه‌شبکه‌ای را با تکیه بر چارچوب
+\en{Menon}~\cite{menon2011large}
+معرفی می‌کند که نقص را در واگذاری از
+\en{SN}
+به
+\en{CEN}
+قرار می‌دهد.
+
+\subsection{%
+معادلات}
+
+متغیرها
+$D$ (\en{DMN})، $S$ (\en{SN})، $E$ (\en{CEN})
+و هشدار یک فکر مزاحم
+($A$)
+هستند و زمان بر حسب ثانیه است:
+\begin{align}
+\tau\dot D &= -D + F(b_D + w_{AD}A - w_{ED}E - w_{SD}S), \label{eq:triple-d}\\
+\tau\dot S &= -S + F(b_S + \gamma A), \label{eq:triple-s}\\
+\tau\dot E &= -E + F(b_E + c_{SE}S - w_{DE}D), \label{eq:triple-e}\\
+\tau_A\dot A &= -A + (\eta S + \zeta D)A(1-A) - \kappa EA + iD - rA. \label{eq:triple-a}
+\end{align}
+پارامتر
+$\gamma$
+بهره‌ی
+\en{SN}
+نسبت به هشدار و
+$c_{SE}$
+قدرت واگذاری است.
+ورودی
+$i$
+فکر مزاحم و
+$r$
+آرام‌سازی ناشی از آیین وسواسی است.
+حالت سالم
+$\gamma=8$
+و
+$c_{SE}=10$
+و حالت
+\en{OCD} $\gamma=11$
+و
+$c_{SE}=3$
+است.
+
+\subsection{%
+کاهش به هشدار، پایداری و دوشاخگی
+\en{Hopf}}
+
+با ثابت‌گرفتن
+$A$
+و رساندن شبکه‌ها به تعادل، معادله‌ی
+\eqref{eq:triple-a}
+به دو جمله‌ی افزایش
+$(\eta S^*+\zeta D^*)A(1-A)$
+و حذف
+$(1+\kappa E^*)A$
+تبدیل می‌شود.
+حالت گیرکرده نقطه‌ای با
+$A>0$
+است که این دو جمله در آن برابرند و در مدل کامل چهارمتغیره نیز پایدار است.
+افزایش
+$\gamma$
+این حالت را حذف نمی‌کند: نزدیک
+$\gamma=\SimHopfGamma$
+حالت گیرکرده دوشاخگی
+\en{Hopf}
+می‌دهد و هشدار به‌جای برطرف‌شدن نوسان می‌کند.
+
+\subsection{%
+بررسی مدل روی دیتا}
+
+\subsubsection*{%
+شبیه‌سازی 4: یک فکر مزاحم}
+
+در حالت سالم هشدار در
+\num{\SimResolveHealthy}
+ثانیه برطرف می‌شود و در حالت
+\en{OCD}
+این زمان
+\num{\SimResolveOcd}
+ثانیه است، یعنی
+\num{\SimResolveRatio}
+برابر (شکل%
+~\ref{fig:sim4}).
+کمترین شدت فکر مزاحم برای گیرافتادن
+\num{\SimMinIntrusion}
+است.
+آیین 3 ثانیه‌ای لازم برای خروج از حالت گیرکرده‌ی پایدار
+\num{\SimReliefSettled}
+است، نه مقدار تقریبی
+\num{1.1}
+در سند منبع.
+آن مقدار فقط در گذرا درست است
+(\num{\SimReliefFirst}
+برای آیین نخست).
+با آیین‌های برگرفته از
+\num{N(1.1,
+0.5)} و نویز، آیین نخست در
+\num{\SimFirstRitualEnds\%}
+موارد و آیین‌های بعدی در
+\num{\SimLaterRitualEnds\%}
+موارد هشدار را پایان می‌دهند.
+بدون آیین هیچ اجرایی از
+\SimNoiseRuns{}
+اجرا آرام نمی‌شود
+(\num{\SimNoiseNoRitualSettled\%})
+و با آیین همه آرام می‌شوند
+(\num{\SimNoiseRitualSettled\%}).
+
+\textbf{%
+مقایسه با داده:} وابستگی پایان هشدار به آیین با آرامش کوتاه‌مدت پس از عمل وسواسی سازگار است، اما این زمان‌ها در بیماران اندازه‌گیری نشده‌اند.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sim/sim4_episode.pdf}
+\caption{%
+شبیه‌سازی 4: یک فکر مزاحم در سه شبکه، با آیین و نویز.}
+\label{fig:sim4}
+\end{figure}
+
+\subsubsection*{%
+شبیه‌سازی 5: نقشه‌ی پارامتر}
+
+حالت گیرکرده در
+\num{\SimTrapShare\%}
+از صفحه‌ی
+$(\gamma, c_{SE})$
+وجود دارد و در
+\num{\SimStuckShare\%}
+از آن یک فکر مزاحم واقعاً گیر می‌افتد (شکل%
+~\ref{fig:sim5}).
+این حالت به
+$\gamma$
+دست‌کم
+\num{\SimGammaMin}
+نیاز دارد.
+با واگذاری پایه، افزایش
+$\gamma$
+به‌تنهایی هیچ حالت گیرکرده‌ای ایجاد نمی‌کند
+(\SimGammaOnlyTraps{}
+خانه).
+برعکس، در حالت
+\en{OCD}
+کاهش
+$\gamma$
+تا
+\num{\SimRemoveGamma}،
+افزایش
+$\kappa$
+تا
+\num{\SimRemoveKappa}
+یا افزایش
+$c_{SE}$
+تا
+\num{\SimRemoveCse}
+حالت گیرکرده را حذف می‌کند.
+
+\textbf{%
+مقایسه با داده:} این نقشه نقص اصلی را در واگذاری قرار می‌دهد، نه در بیش‌فعالی
+\en{SN}،
+و با کاهش اتصال
+\en{SN}--\en{CEN}
+سازگار است%
+~\cite{gursel2018frontoparietal}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sim/sim5_map.pdf}
+\caption{%
+شبیه‌سازی 5: محل وجود حالت گیرکرده و اثر پارامترهای منفرد.}
+\label{fig:sim5}
+\end{figure}
+
+\subsubsection*{%
+شبیه‌سازی 6: حالت استراحت}
+
+\SimRestSubjects{}
+آزمودنی مجازی
+\SimRestSeconds{}
+ثانیه با نویز و افکار مزاحم تصادفی شبیه‌سازی شدند و سیگنال
+\en{BOLD}
+با
+\num{TR = \SimRestTr}
+ثانیه محاسبه شد.
+جدول%
+~\ref{tab:sim6}
+نتایج را نشان می‌دهد (شکل%
+~\ref{fig:sim6}).
+بازتولید الگوی استراحت به تغییر سوم
+($w_{SD}=1.5$)
+نیاز دارد.
+
+\begin{table}[H]
+\centering
+\caption{%
+نتایج شبیه‌سازی 6. جفت‌شدگی جهت‌دار از
+\en{SN}
+به
+\en{CEN}
+است.}
+\label{tab:sim6}
+\begin{tabular}{lccc}
+\toprule
+شاخص & سالم & دو تغییر & سه تغییر
+\\
+\midrule
+\en{DMN--SN} & \num{r = \SimRestHealthyDmnSn} & \num{r = \SimRestTwoDmnSn} & \num{r = \SimRestThreeDmnSn} \\
+\en{DMN--CEN} & \num{r = \SimRestHealthyDmnCen} & \num{r = \SimRestTwoDmnCen} & \num{r = \SimRestThreeDmnCen} \\
+\en{SN--CEN} & \num{r = \SimRestHealthySnCen} & \num{r = \SimRestTwoSnCen} & \num{r = \SimRestThreeSnCen} \\
+جفت‌شدگی جهت‌دار
+(\en{BOLD}) & \num{\SimRestHealthyBold} & \num{\SimRestTwoBold} & \num{\SimRestThreeBold} \\
+آیین در هر اجرا &
+\num{\SimRestHealthyRituals} & \num{\SimRestTwoRituals} & \num{\SimRestThreeRituals} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{%
+مقایسه با داده:} تغییر سوم کاهش همبستگی منفی
+\en{DMN}
+را بازتولید می‌کند%
+~\cite{stern2012resting}.
+با این حال همبستگی
+\en{SN--CEN}
+در همه‌ی حالت‌ها بالا می‌ماند، در حالی که داده‌ی بیماران کاهش اتصال را نشان می‌دهد%
+~\cite{gursel2018frontoparietal}.
+جفت‌شدگی جهت‌دار نقص واگذاری را نشان می‌دهد، اما همبستگی نشان نمی‌دهد.
+اثر
+\en{ERP}
+در مدل دیده نمی‌شود، زیرا مدل یادگیری ندارد.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sim/sim6_rest.pdf}
+\caption{%
+شبیه‌سازی 6: اتصال
+\en{BOLD}
+استراحت و جفت‌شدگی جهت‌دار.}
+\label{fig:sim6}
+\end{figure}

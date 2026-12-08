@@ -1,0 +1,11 @@
+% ====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+Decision making is commonly described as noisy evidence accumulated to a bound, and recordings now separate a graded accumulator in parietal cortex and striatum from a discrete commitment in frontal cortex and the superior colliculus.
+This report modelled the two stages as a rank-2 network whose integration mode accumulates clicks, and a collicular latch that closes the input gate and drives an orthogonal commitment mode.
+The re-implemented model reproduces the review's behaviour, ramps on the trial average with steps on single trials, a commitment time that can be recovered from spikes to within about \SimNtcErr~ms, and kernels that end at commitment.
+The model has three clear limits.
+Its gate makes the end of the kernel at commitment a built-in property, not a prediction.
+The latch gives a soft hazard only through noise on two units, and the hazard slope does not equal $\beta$.
+A step-versus-ramp classification of its neurons depends on the analysis window, so single-neuron stepping cannot confirm or reject the model.
+The key test is whether, in simultaneous frontal, striatal and SC recordings, the neurally inferred commitment time coincides with SC bursts, and whether suppressing one SC raises the accumulated evidence at commitment on that side.

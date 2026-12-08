@@ -1,0 +1,79 @@
+% ====================================================================
+\section{%
+پارامترهای شبیه‌سازی}
+\label{app:params}
+
+کد در پوشه‌ی
+\en{\texttt{simulations/}}
+است
+(\en{\texttt{model.py}}
+هسته‌ی مدل است؛ شبیه‌سازی‌های 1 تا 3 در فایل‌های
+\en{\texttt{sim1\_ratchet.py}}، \en{\texttt{sim2\_mood.py}}
+و
+\en{\texttt{sim3\_avoidance.py}}
+هستند).
+کد با
+\en{Python} (\en{NumPy}، \en{SciPy}، \en{Matplotlib})
+نوشته شده است، هر اسکریپت دانه‌ی تصادفی ثابت دارد و نتیجه‌ها با قالب
+\en{JSON}
+ذخیره می‌شوند.
+فرمان زیر، اجراشده در پوشه‌ی
+\en{\texttt{simulations/}}،
+همه‌ی شکل‌ها و فایل
+\en{\texttt{results/macros.tex}}
+را از نو می‌سازد و عددهای بخش%
+~\ref{sec:sims}
+از همان فایل خوانده می‌شوند:
+\begin{center}
+\en{\texttt{nix-shell -{}-run "python run\_all.py"}}
+\end{center}
+تنظیمات برای نمایش انتخاب شده‌اند و روی اندازه‌ی اثرهای منتشرشده برازش نشده‌اند.
+در جمعیت مصنوعی، هزینه‌های اجتناب
+\num{0.6}
+و
+\num{1.2}
+نیز برای بررسی حساسیت اجرا شدند.
+
+\begin{table}[htbp]
+\centering\small
+\caption{%
+تنظیمات هر شبیه‌سازی.}
+\label{tab:sim-parameters}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+تنظیم & مقدار یا قاعده%
+\\
+\midrule
+عملکرد اولیه &
+$\mu=\SimBaseMu$، $\sigma=\SimBaseSigma$\\
+شبیه‌سازی 1 &
+$\SimTasks$
+کار؛ بهره‌ی
+$g=\SimTrajectoryGain$\\
+شبیه‌سازی 2 &
+$g=\SimSweepGain$؛
+اقدام در همه‌ی کارها%
+\\
+شبیه‌سازی 3 &
+$g=\SimAvoidGain$، $\eta=\SimMoodEta$، $c=\SimCost$\\
+باور موفقیت & کسر موفقیت جاری با
+$\SimPriorTasks$
+شبه‌کار اولیه%
+\\
+جاروب اقدام &
+$\SimAvoidSweepTasks$
+کار؛
+$\SimAvoidSweepReps$
+اجرا برای هر نقطه%
+\\
+عدم تقارن در جمعیت &
+$\tau\sim\mathrm{Uniform}(\SimCohortTauLo,\SimCohortTauHi)$\\
+وزن شکست در جمعیت &
+$\lambda\sim\mathrm{Uniform}(\SimCohortLambdaLo,\SimCohortLambdaHi)$\\
+نقطه‌ی شروع جمعیت & معیار یادگرفته‌شده‌ی
+$S^*=e_\tau$
+و باور
+$\hat p=p^*(\tau)$\\
+\bottomrule
+\end{tabularx}
+\end{table}

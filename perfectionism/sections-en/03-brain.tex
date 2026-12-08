@@ -1,0 +1,50 @@
+\section{Brain Activity}
+\label{sec:brain}
+
+This report starts from the following working hypothesis: perfectionism engages the circuits that detect errors and compare outcomes with expectations, and the personal standard is updated by an asymmetric learning rule of the kind found in dopamine neurons.
+No brain region is specific to perfectionism, and the available studies are small, mostly EEG-based and correlational.
+Figure~\ref{fig:brain} shows the circuits involved; the following subsections describe them in turn.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{brain_circuit}
+\caption{Blue: the cortico-striato-thalamo-cortical (CSTC) loop through dACC, OFC, caudate, GPi/SNr and thalamus~\cite{alexander1986parallel,milad2012obsessivecompulsive}. Orange: dopamine from the VTA, which carries the reward prediction error~\cite{schultz1997neural}. The dACC is the likely source of the ERN~\cite{gehring2000actionmonitoring,holroyd2002neural}.}
+\label{fig:brain}
+\end{figure}
+
+\subsection{Error monitoring: dACC and the ERN}
+\label{sec:brain-ern}
+About 100~ms after an error, the EEG shows a frontal negative wave, the error-related negativity (ERN)~\cite{gehring1993neural}, probably generated in the dorsal anterior cingulate cortex (dACC)~\cite{gehring2000actionmonitoring,holroyd2002neural}.
+It signals that an event conflicts with ``an individual's internal standards or goals''~\cite{gehring2000actionmonitoring}.
+The ERN is larger in OCD and scales with symptom severity (9 patients)~\cite{gehring2000actionmonitoring}.
+
+In 66 young adults, a larger ERN was associated with higher Frost personal standards and concern over mistakes~\cite{meyer2020controlling}.
+In 94 participants, the error-minus-correct ERN difference was largest in mixed perfectionists (high strivings and concerns) and smallest in those high only in concerns, possibly because fear of evaluation draws attention away from one's own errors~\cite{stahl2015perfect}.
+The two studies are small (N~=~66 and N~=~94) and disagree.
+
+\subsection{The CSTC loop: OFC, caudate and thalamus}
+\label{sec:brain-cstc}
+Cortex and basal ganglia form parallel loops: a cortical area projects to the striatum, whose output returns to the same area through the pallidum and thalamus~\cite{alexander1986parallel}.
+The loop through the orbitofrontal cortex (OFC) and the caudate is the classic circuit of OCD; later work adds the dACC and other loops~\cite{milad2012obsessivecompulsive}.
+
+Many patients with OCD report ``not just right experiences'', a sense of incompleteness that drives checking or repeating~\cite{coles2003not}.
+In two large student samples, these experiences were associated with OCD features and with perfectionistic concerns~\cite{coles2003not}.
+This link rests on questionnaires; no study has tested the OFC--caudate loop in perfectionism.
+
+\subsection{Reward prediction error: dopamine}
+\label{sec:brain-dopamine}
+Midbrain dopamine neurons signal the difference between received and expected reward: a burst when the outcome is better than expected, no change when it matches, and a dip when it is worse~\cite{schultz1997neural}.
+This reward prediction error is the quantity that drives the delta rule in reinforcement learning~\cite{schultz1997neural}.
+In one theory, the ERN is the dACC response to the dopamine dip that follows an error~\cite{holroyd2002neural}.
+Since the prediction error depends only on the gap between outcome and expectation, a high expectation turns most outcomes, including good ones, into negative errors; this is an inference, not a measurement.
+
+\subsection{Asymmetric learning: distributional reinforcement learning}
+\label{sec:brain-drl}
+In mice, individual dopamine neurons scale positive and negative prediction errors differently~\cite{dabney2020distributional}.
+A neuron that learns faster from positive errors converges to a high \emph{expectile} of the reward distribution, one with the opposite bias to a low expectile, and the population encodes the whole distribution~\cite{dabney2020distributional}.
+Humans show the same bias in behaviour: participants learned more from better-than-expected outcomes, and those with the strongest bias had the strongest prediction-error signals in reward circuitry~\cite{lefebvre2017behavioural}.
+
+The ratchet model (Section~\ref{sec:model}) applies this asymmetry to the personal standard.
+After a success the standard rises with rate \(\alpha_+\); after a failure it falls with a smaller rate \(\alpha_-\).
+It therefore settles at the \(\tau\)-expectile of the person's own performance, with \(\tau = \alpha_+/(\alpha_+ + \alpha_-)\).
+The model does not assume that the standard is stored in dopamine neurons, only that learning rates can be asymmetric.

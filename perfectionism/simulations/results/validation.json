@@ -1,0 +1,4 @@
+{
+  "checks": "quadrature, symmetry, invariance, frozen gate, recovery, Monte Carlo, macro/citation/figure completeness",
+  "passed": true
+}

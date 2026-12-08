@@ -1,0 +1,735 @@
+% ====================================================================
+\section{%
+مدل شبکه‌ای}
+\label{sec:model}
+
+این بخش مدار بخش%
+~\ref{sec:brain}
+را به شکل شبکه‌ای از هشت واحد
+\en{Wilson--Cowan}
+بیان می‌کند%
+~\cite{wilson1972excitatory}.
+گزارش‌های محاسباتی پیشین اضطراب یادگیری ترس را در یک شبکه‌ی زیست‌فیزیکی از نورون‌های آمیگدال جانبی%
+~\cite{li2009biologically}،
+یادگیری در محیط متغیر%
+~\cite{browning2015anxious}،
+ادراک نشانه‌های بدنی در هراس با استنباط فعال%
+~\cite{maisto2021perception}
+یا اختلال هراس را به شکل شبکه‌ای از نشانه‌هایی که یکدیگر را تقویت می‌کنند%
+~\cite{robinaugh2024advancing}
+مدل کردند.
+هیچ‌یک از این گزارش‌ها اضطراب پایدار را به تعامل چند ناحیه‌ی مغز پیوند نمی‌دهد.
+مدل برای این گزارش و به پیروی از گزارش‌های
+\en{MDD}
+و
+\en{BD}
+ساخته شد
+(\lr{\texttt{simulations/wc\_anx.py}}).
+\en{dlPFC}
+و شبکه‌ی اجرایی کنار گذاشته شده‌اند، زیرا در یافته‌های اضطراب در بخش%
+~\ref{sec:brain}
+نقش کوچکی دارند.
+همه‌ی پارامترها دستی تنظیم شده‌اند و روی داده‌ی بیماران برازش نشده‌اند.
+
+\subsection{%
+از مدار تا معادلات}
+مدل هشت ناحیه دارد:
+\en{BLA}، \en{CeA}، \en{BNST}، \en{AI}، \en{dACC}، \en{vmPFC}، \en{HPC}
+و
+\en{LC}.
+هر ناحیه‌ی
+$X$
+یک جمعیت تحریکی
+$E_X$
+و یک جمعیت مهاری
+$I_X$
+دارد که در مجموع 16 متغیر حالت می‌دهد.
+همه‌ی اتصال‌های دوربرد تحریکی هستند.
+اتصال به سلول‌های تحریکی ناحیه‌ی هدف، با وزن
+$w$،
+آن را تحریک می‌کند.
+اتصال به سلول‌های مهاری ناحیه‌ی هدف، با وزن
+$v$،
+آن را مهار می‌کند.
+تهدید پیش‌بینی‌پذیر به شکل یک نشانه وارد
+\en{BLA}
+می‌شود و تهدید نامطمئن به شکل یک ورودی پایدار وارد
+\en{AI}
+و
+\en{HPC}
+می‌شود.
+زمان بر حسب ثانیه است و فعالیت‌ها بدون بعد هستند.
+
+\subsection{%
+معادلات}
+همه‌ی ناحیه‌ها از معادلات نرخ یکسانی پیروی می‌کنند:
+\begin{align}
+\tau^X_E\dot E_X &= -E_X + (1-E_X)\,S_E\big(h^E_X\big) + \sigma\,\xi_X(t), \label{eq:wc-E}\\
+\tau_I\dot I_X &= -I_X + (1-I_X)\,S_I\big(h^I_X\big), \label{eq:wc-I}
+\end{align}
+که در آن
+$S_E(x)=1/(1+e^{-a_E(x-\theta_E)})$
+و
+$S_I(x)=1/(1+e^{-a_I(x-\theta_I)})$
+است و نویز سفید
+$\xi_X$
+فقط بر سلول‌های تحریکی وارد می‌شود.
+ناحیه‌ها فقط در پارامترهای موضعی و ورودی‌هایشان تفاوت دارند:
+\begin{align}
+h^E_X &= c^X_{EE}E_X - c_{EI}I_X + P_X + g_X\Big(\sum_Y w_{Y\to X}E_Y + u_X(t)\Big) - \delta_{X,\mathrm{CeA}}\,\gamma\,a, \label{eq:wc-hE}\\
+h^I_X &= c_{IE}E_X - c_{II}I_X + \sum_Y v_{Y\to X}E_Y + u^I_X(t), \label{eq:wc-hI}\\
+\tau_a\dot a &= -a + E_{\mathrm{CeA}}. \label{eq:wc-a}
+\end{align}
+در اینجا
+$c^X_{EE}$
+تحریک بازگشتی موضعی،
+$P_X$
+ورودی پایه و
+$g_X$
+بهره‌ی ورودی است که در حالت سالم 1 است و داروها آن را کاهش می‌دهند.
+متغیر
+$a$
+یک جریان سازگاری کند در
+\en{CeA}
+با
+$\tau_a=1.5$
+ثانیه و
+$\gamma=1.5$
+است.
+\en{BNST}
+ورودی خود را با
+$\tau^{\mathrm{BNST}}_E=0.3$
+ثانیه به‌کندی انتگرال‌گیری می‌کند؛ همه‌ی ناحیه‌های دیگر
+$\tau_E=10$
+میلی‌ثانیه دارند.
+نویز با ضریب
+$\sqrt{10\,\mathrm{ms}/\tau^X_E}$
+مقیاس می‌شود، به‌طوری که هر ناحیه همان نویز ایستای یک ناحیه‌ی 10 میلی‌ثانیه‌ای را دارد.
+معادلات با روش
+\en{Euler--Maruyama}
+و گام 1 میلی‌ثانیه انتگرال‌گیری می‌شوند و
+$E$
+و
+$I$
+به بازه‌ی $[0,1]$ محدود می‌شوند.
+برای مقایسه با
+\en{fMRI}،
+هر
+$E_X$
+ورودی یک مدل همودینامیک
+\en{Balloon--Windkessel}
+است%
+~\cite{friston2000nonlinear}،
+و اتصال کارکردی میانگین
+\en{Fisher}
+همبستگی سری‌های
+\en{BOLD}
+حاصل است که هر ثانیه یک بار نمونه‌برداری می‌شوند.
+
+\subsection{%
+اتصال‌ها}
+مدار
+\SimEdgeCount{}
+اتصال جهت‌دار دارد (شکل%
+~\ref{fig:connectivity}؛
+جدول%
+~\ref{tab:params-edges}).
+\en{BLA}
+ناحیه‌ی
+\en{CeA}
+(خروجی ترس) و
+\en{BNST}
+را تحریک می‌کند%
+~\cite{tye2011amygdala,kim2013diverging}.
+\en{CeA}
+ناحیه‌ی
+\en{BNST}
+را تحریک می‌کند، که ترس فازی را به اضطراب پایدار تبدیل می‌کند%
+~\cite{walker2009selective,davis2010phasic}.
+\en{AI}
+عدم قطعیت را به
+\en{BNST}
+می‌فرستد
+($w=0.8$)
+و
+\en{vmPFC}
+را مهار می‌کند
+($v=1.0$)،
+یعنی شبکه‌ی برجستگی شبکه‌ی پیش‌فرض را سرکوب می‌کند%
+~\cite{grupe2013uncertainty,seeley2007dissociable}.
+\en{BLA}
+و
+\en{dACC}
+یک حلقه‌ی تحریکی می‌سازند که سیگنال‌های آزارنده را تقویت می‌کند%
+~\cite{robinson2012role,robinson2014neural}.
+\en{vmPFC}
+ناحیه‌ی
+\en{CeA}
+($v=0.9$)
+و
+\en{BLA}
+و
+\en{BNST}
+(هر کدام
+$v=0.4$)
+را مهار می‌کند، که ترمز ایمنی و خاموشی را می‌سازد%
+~\cite{milad2002neurons,etkin2011emotional}.
+\en{HPC}
+بافت را به
+\en{vmPFC}
+($w=0.8$)،
+\en{BLA}
+و
+\en{BNST}
+می‌فرستد%
+~\cite{adhikari2010synchronized}،
+و
+\en{BLA}
+به
+\en{HPC}
+بازمی‌تابد%
+~\cite{felixortiz2013bla}.
+\en{CeA}
+و
+\en{BNST}
+ناحیه‌ی
+\en{LC}
+را تحریک می‌کنند و
+\en{LC}
+نورآدرنالین را به
+\en{BLA}، \en{AI}
+و
+\en{dACC}
+بازمی‌گرداند%
+~\cite{mccall2017locus}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/model_connectivity.pdf}
+\caption{%
+اتصال‌های مدل.
+(\en{a})
+مدار با وزن‌های سالم؛ پیکان‌های خاکستری ناحیه‌ی هدف را تحریک می‌کنند، خط‌های آبی به نورون‌های میانجی آن می‌رسند و آن را مهار می‌کنند، و رنگ گره‌ها شبکه‌ی هر ناحیه را نشان می‌دهد.
+حاشیه‌ی ضخیم ناحیه‌هایی را نشان می‌دهد که پارامترهای موضعی آن‌ها در اضطراب تغییر می‌کند.
+(\en{b})
+تغییر وزن خالص
+$W-V$
+از شبکه‌ی سالم به شبکه‌ی اضطراب؛ مقدار مثبت به معنای تحریک بیشتر یا مهار کمتر است.}
+\label{fig:connectivity}
+\end{figure}
+
+\subsection{%
+مدل‌سازی اضطراب}
+اضطراب با هفت تغییر پارامتر نمایش داده می‌شود که هر کدام به یک یافته از بخش%
+~\ref{sec:brain}
+وابسته است (جدول%
+~\ref{tab:params-anx}):
+\begin{itemize}
+\item \textbf{%
+تحریک‌پذیری
+\en{BLA}:}
+ورودی پایه‌ی
+\en{BLA}
+\num{0.2}
+افزایش می‌یابد%
+~\cite{etkin2007functional}.
+\item \textbf{%
+حساس‌شدگی
+\en{BNST}:}
+بازخورد موضعی
+\en{BNST}
+از 10 به 12 افزایش می‌یابد، ورودی پایه‌ی آن
+\num{0.35}
+کاهش می‌یابد و
+\en{CeA$\to$BNST}
+\num{1.5}
+برابر می‌شود%
+~\cite{somerville2010human,davis2010phasic,grupe2013uncertainty}.
+\item \textbf{%
+بهره‌ی اینسولا:} ورودی پایه‌ی
+\en{AI}
+\num{0.15}
+افزایش می‌یابد و
+\en{AI$\to$BLA}
+و
+\en{AI$\to$BNST}
+\num{1.3}
+برابر می‌شوند%
+~\cite{paulus2006insular,etkin2007functional}.
+\item \textbf{%
+جفت‌شدگی
+\en{dACC}-%
+آمیگدال:}
+\en{BLA$\to$dACC}
+و
+\en{dACC$\to$BLA}
+\num{1.3}
+برابر می‌شوند%
+~\cite{robinson2012role,robinson2014neural}.
+\item \textbf{%
+ترمز ضعیف
+\en{vmPFC}:}
+مهار
+\en{CeA}، \en{BLA}
+و
+\en{BNST}
+از سوی
+\en{vmPFC}
+در ضریب
+\num{0.6}
+ضرب می‌شود و ورودی پایه‌ی
+\en{vmPFC}
+\num{0.15}
+کاهش می‌یابد%
+~\cite{milad2009neurobiological,kim2009structural,etkin2009disrupted}.
+\item \textbf{%
+بافت هیپوکامپی:}
+\en{HPC$\to$vmPFC}
+در ضریب
+\num{0.7}
+ضرب می‌شود%
+~\cite{lissek2010overgeneralization,adhikari2010synchronized}.
+\item \textbf{%
+تون نورآدرنرژیک:} ورودی پایه‌ی
+\en{LC}
+\num{0.3}
+افزایش می‌یابد%
+~\cite{charney1984noradrenergic}.
+\end{itemize}
+یک مقیاس واحد
+$\lambda$
+هر هفت تغییر را با هم از شبکه‌ی سالم
+($\lambda=0$)
+به شبکه‌ی اضطراب
+($\lambda=1$)
+می‌برد؛ ضریب
+$f$
+به
+$1+\lambda(f-1)$
+و جابه‌جایی
+$d$
+به
+$\lambda d$
+تبدیل می‌شود.
+هر تغییر را می‌توان به‌تنهایی نیز خاموش کرد، که ضایعه‌های مجازی شبیه‌سازی 2 را می‌دهد.
+پنج تغییر نخست یک گروه لیمبیک و دو تغییر آخر یک گروه تنظیمی می‌سازند که لایه‌ی کند آن‌ها را جداگانه جابه‌جا می‌کند.
+ورودی پایه‌ی کمتر
+\en{BNST}
+آن را در حالت استراحت آرام نگه می‌دارد
+(\num{\SimRestBnst\%}
+نسبت به حالت سالم)، به‌طوری که حالت مضطرب به یک آغازگر نیاز دارد.
+
+\subsection{%
+ترس فازی و اضطراب پایدار}
+ترس به‌سرعت آغاز می‌شود و با رفع تهدید پایان می‌یابد، در حالی که اضطراب در برابر تهدیدهای کمتر پیش‌بینی‌پذیر طولانی‌تر است و به
+\en{BNST}
+وابسته است%
+~\cite{davis2010phasic}.
+مدل این دو را با دو مقیاس زمانی از هم جدا می‌کند.
+جریان سازگاری
+\en{CeA}
+در طول یک نشانه رشد می‌کند و پاسخ
+\en{CeA}
+را فازی می‌کند.
+\en{BNST}
+کند تهدید نامطمئن پایدار را انتگرال‌گیری می‌کند و می‌تواند پس از پایان تهدید فعال بماند.
+آزمون نشانه یک ورودی
+\num{1.5}
+به
+\en{BLA}
+به مدت 1 ثانیه است.
+آزمون تهدید نامطمئن یک ورودی
+\num{0.8}
+به
+\en{AI}
+همراه با یک ورودی
+\num{0.6}
+به
+\en{HPC}
+به مدت 20 ثانیه است که در ثانیه‌ی 2 آغاز می‌شود.
+یک اجرا تا زمانی در حالت مضطرب است که فعالیت
+\en{BNST}
+بالاتر از
+\num{0.15}
+باشد.
+حالت زمانی پایا نامیده می‌شود که میانگین فعالیت
+\en{BNST}
+میان ثانیه‌های 36 و 40، حدود 18 ثانیه پس از پایان تهدید، بالاتر از
+\num{0.15}
+باشد.
+در مسیر از سالم به اضطراب، حالت پایا نخستین بار در
+$\lambda=\SimLambdaCrit$
+پدیدار می‌شود.
+
+\subsection{%
+درمان‌ها به‌عنوان تغییر پارامتر}
+همه‌ی درمان‌ها پارامترهای شبکه‌ی اضطراب را تغییر می‌دهند (جدول%
+~\ref{tab:params-treat}).
+درمان شبه‌%
+\,\en{SSRI}
+بهره‌ی ورودی
+\en{BLA}
+و
+\en{CeA}
+را به
+\num{0.75}
+و بهره‌ی ورودی
+\en{AI}
+را به
+\num{0.85}
+کاهش می‌دهد%
+~\cite{harmer2006antidepressant,marcinkiewcz2016serotonin}.
+درمان شبه‌بنزودیازپین بهره‌ی ورودی
+\en{BLA}، \en{CeA}، \en{BNST}
+و
+\en{AI}
+را به
+\num{0.7}
+کاهش می‌دهد%
+~\cite{paulus2005dose}.
+درمان شبه‌%
+\,\en{CBT}
+مهار
+\en{CeA}، \en{BLA}
+و
+\en{BNST}
+از سوی
+\en{vmPFC}
+را
+\num{1.8}
+برابر می‌کند،
+\en{AI$\to$BLA}
+را در ضریب
+\num{0.65}
+ضرب می‌کند و ورودی پایه‌ی
+\en{vmPFC}
+را
+\num{0.15}
+افزایش می‌دهد%
+~\cite{kircher2013effect}.
+جمله‌ی
+\en{CBT}
+در سند پژوهشی
+\en{dlPFC$\to$vmPFC}
+را نیز تقویت می‌کند؛ چون
+\en{dlPFC}
+در مدل نیست، به جای آن ورودی پایه‌ی
+\en{vmPFC}
+افزایش می‌یابد.
+درمان ترکیبی تغییرهای شبه‌%
+\,\en{SSRI}
+و شبه‌%
+\,\en{CBT}
+را با هم اعمال می‌کند.
+
+\subsection{%
+لایه‌ی کند استرس}
+استرس مزمن دندریت‌های آمیگدال را در موش صحرایی بزرگ می‌کند و این بزرگ‌شدگی پس از پایان استرس باقی می‌ماند%
+~\cite{vyas2002chronic,vyas2004recovery}.
+در مقابل، جمع‌شدگی دندریتی در قشر پیش‌پیشانی میانی پس از پایان استرس بازمی‌گردد%
+~\cite{radley2005reversibility}.
+به پیروی از لایه‌ی کند گزارش
+\en{BD}،
+دو متغیر کند در مقیاس روز این دو اثر استرس را حمل می‌کنند%
+~\cite{mcewen2007physiology}:
+\begin{align}
+\dot x &= k_x\,\big[L(x,y,a)-L_0\big]_+ - x/\tau_x, \label{eq:slow-x}\\
+\dot y &= k_y\,S(t) - y/\tau_y, \label{eq:slow-y}
+\end{align}
+که در آن
+$x,y\in[0,1]$
+است.
+حساس‌شدگی به تهدید
+$x$
+پنج تغییر لیمبیک را مقیاس می‌کند و افت تنظیمی
+$y$
+تغییرهای
+\en{vmPFC}
+و هیپوکامپ را مقیاس می‌کند.
+بار روزانه‌ی
+\en{BNST}،
+$L(x,y,a)$،
+میانگین فعالیت
+\en{BNST}
+از آغاز یک تهدید 20 ثانیه‌ای با شدت
+$a$
+تا 18 ثانیه پس از پایان آن است.
+این بار با درون‌یابی از جدولی از مدار تند خوانده می‌شود که روی شبکه‌ای از
+$x$
+(0 تا 1 با گام
+\num{0.05})،
+$y$
+(0 تا 1 با گام
+\num{0.25})
+و
+$a\in\{0.3,0.4,0.5,0.6,0.8,1.0\}$
+با
+\SimTableTrials{}
+اجرا در هر خانه ساخته شده است.
+هر روز یک تهدید دارد: یک گرفتاری روزمره با
+$a$
+یکنواخت میان
+\num{0.3}
+و
+\num{0.5}،
+یا در روزهای استرس
+($S=1$)
+یک عامل استرس با شدت
+$s$.
+حساس‌شدگی فقط تا زمانی رشد می‌کند که بار از
+$L_0$
+بیشتر باشد، در حالی که افت تنظیمی در هر روز استرس رشد می‌کند و در چند هفته بازمی‌گردد.
+هر اجرا
+\SimSubjects{}
+آزمودنی مجازی دارد که
+$k_x$
+آن‌ها با یک ضریب لگ‌نرمال با انحراف معیار
+\num{0.25}
+تغییر می‌کند.
+یک آزمودنی زمانی مستعد اضطراب شمرده می‌شود که
+$x\ge0.7$
+باشد.
+
+\subsection{%
+پارامترها}
+مقادیر پارامترها در جدول‌های%
+~\ref{tab:params-base}
+تا%
+~\ref{tab:params-slow}
+آمده است.
+
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{%
+پارامترهای موضعی و مشترک. مقدارهایی که در شبکه‌ی اضطراب تغییر می‌کنند پس از پیکان آمده‌اند.}
+\label{tab:params-base}
+\begin{tabular}{*{9}{>{\resetlatinfont\beginL}c<{\endL}}}
+\toprule
+ & BLA & CeA & BNST & AI & dACC & vmPFC & HPC & LC\\
+\midrule
+$\tau_E$ (s) & 0.010 & 0.010 & 0.300 & 0.010 & 0.010 & 0.010 & 0.010 & 0.010\\
+$c_{EE}$ & 12 & 8 & 10$\to$12 & 10 & 10 & 10 & 10 & 6\\
+$P$ & 0.50$\to$0.70 & 1.30 & 1.00$\to$0.65 & 1.00$\to$1.15 & 1.00 & 1.65$\to$1.50 & 1.00 & 1.60$\to$1.90\\
+\midrule
+\multicolumn{9}{r}{%
+مشترک:
+\lr{$\tau_I=0.020$~s, $a_E=1.3$, $\theta_E=4.0$, $a_I=2.0$, $\theta_I=3.7$}}\\
+\multicolumn{9}{r}{\lr{$c_{EI}=10$, $c_{IE}=8$, $c_{II}=3$, $\sigma=0.012$, $g_X=1$}}\\
+\multicolumn{9}{r}{\lr{$\tau_a=1.5$~s, $\gamma=1.5$}
+(فقط
+\en{CeA})،
+\lr{$\Delta t=1$~ms}}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{%
+\SimEdgeCount{}
+اتصال مدل. وزن
+$w$
+به سلول‌های تحریکی ناحیه‌ی هدف و وزن
+$v$
+به سلول‌های مهاری آن می‌رسد. وزن‌های تغییرکرده پررنگ هستند.}
+\label{tab:params-edges}
+\begin{tabular}{*{3}{>{\resetlatinfont\beginL}r<{\endL}}*{2}{>{\resetlatinfont\beginL}c<{\endL}}|*{3}{>{\resetlatinfont\beginL}r<{\endL}}*{2}{>{\resetlatinfont\beginL}c<{\endL}}}
+\toprule
+\multicolumn{1}{r}{%
+مبدأ} &
+\multicolumn{1}{r}{%
+هدف} &
+\multicolumn{1}{r}{%
+نوع} &
+\multicolumn{1}{c}{%
+سالم} &
+\multicolumn{1}{c|}{%
+اضطراب} &
+\multicolumn{1}{r}{%
+مبدأ} &
+\multicolumn{1}{r}{%
+هدف} &
+\multicolumn{1}{r}{%
+نوع} &
+\multicolumn{1}{c}{%
+سالم} &
+\multicolumn{1}{c}{%
+اضطراب}%
+\\
+\midrule
+\SimEdgeRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{%
+هفت تغییر اضطراب در
+$\lambda=1$.
+ضریب
+$f$
+به شکل
+$1+\lambda(f-1)$
+و جابه‌جایی
+$d$
+به شکل
+$\lambda d$
+اعمال می‌شود.}
+\label{tab:params-anx}
+\begin{tabularx}{\linewidth}{rLLr}
+\toprule
+کلید & تغییر & یافته & منبع%
+\\
+\midrule
+\lr{\texttt{bla}} &
+ورودی پایه‌ی
+\en{BLA}
+$+0.2$ &
+بیش‌فعالی آمیگدال &
+\cite{etkin2007functional}\\
+\lr{\texttt{bnst}} &
+$c_{EE}$
+\en{BNST}
+$+2$،
+ورودی پایه
+$-0.35$؛
+\en{CeA$\to$BNST}
+$\times1.5$ &
+پاسخ
+\en{BNST}
+به تهدید نامطمئن &
+\cite{somerville2010human,grupe2013uncertainty}\\
+\lr{\texttt{insula}} &
+ورودی پایه‌ی
+\en{AI}
+$+0.15$؛
+\en{AI$\to$BLA}،
+\en{AI$\to$BNST}
+$\times1.3$ &
+بیش‌فعالی اینسولا &
+\cite{paulus2006insular,etkin2007functional}\\
+\lr{\texttt{dacc}} &
+\en{BLA$\to$dACC}،
+\en{dACC$\to$BLA}
+$\times1.3$ &
+تقویت آزارنده &
+\cite{robinson2012role,robinson2014neural}\\
+\lr{\texttt{vmpfc}} &
+\en{vmPFC$\to$\{CeA, BLA, BNST\}}
+$\times0.6$؛
+ورودی پایه
+$-0.15$ &
+تنظیم پیش‌پیشانی ضعیف &
+\cite{milad2009neurobiological,etkin2009disrupted}\\
+\lr{\texttt{hpc}} &
+\en{HPC$\to$vmPFC}
+$\times0.7$ &
+تعمیم بیش از حد ترس &
+\cite{lissek2010overgeneralization}\\
+\lr{\texttt{lc}} &
+ورودی پایه‌ی
+\en{LC}
+$+0.3$ &
+بیش‌فعالی نورآدرنرژیک &
+\cite{charney1984noradrenergic}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{%
+سناریوهای درمان که روی شبکه‌ی اضطراب اعمال می‌شوند.}
+\label{tab:params-treat}
+\begin{tabularx}{\linewidth}{rLr}
+\toprule
+درمان & پیاده‌سازی & منبع%
+\\
+\midrule
+شبه‌%
+\,\en{SSRI} &
+بهره‌ی ورودی
+$g$
+در
+\en{BLA}
+و
+\en{CeA}
+$\times0.75$،
+در
+\en{AI}
+$\times0.85$ &
+\cite{harmer2006antidepressant,marcinkiewcz2016serotonin}\\
+شبه‌بنزودیازپین &
+بهره‌ی ورودی
+$g$
+در
+\en{BLA}، \en{CeA}، \en{BNST}
+و
+\en{AI}
+$\times0.7$ &
+\cite{paulus2005dose}\\
+شبه‌%
+\,\en{CBT} &
+\en{vmPFC$\to$\{CeA, BLA, BNST\}}
+$\times1.8$؛
+\en{AI$\to$BLA}
+$\times0.65$؛
+ورودی پایه‌ی
+\en{vmPFC}
+$+0.15$ &
+\cite{kircher2013effect}\\
+\en{SSRI + CBT} &
+هر دو مجموعه‌ی تغییرها &
+\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{%
+پارامترهای لایه‌ی کند استرس. زمان بر حسب روز است.}
+\label{tab:params-slow}
+\begin{tabularx}{\linewidth}{rLr}
+\toprule
+نماد & معنا & مقدار%
+\\
+\midrule
+$L_0$ &
+بار
+\en{BNST}
+که حساس‌شدگی بالاتر از آن رشد می‌کند &
+\num{0.15}\\
+$k_x$ &
+نرخ رشد حساس‌شدگی به ازای هر واحد بار اضافی &
+\lr{1.25/day}\\
+$\tau_x$ &
+زمان زوال حساس‌شدگی &
+90\\
+$k_y$ &
+رشد افت تنظیمی در هر روز استرس &
+\lr{0.1/day}\\
+$\tau_y$ &
+زمان بازگشت افت تنظیمی%
+~\cite{radley2005reversibility} &
+21\\
+-- &
+انحراف معیار
+$\log k_x$
+میان آزمودنی‌ها &
+\num{0.25}\\
+$a$ &
+شدت گرفتاری روزمره &
+\lr{0.3--0.5}\\
+$\Delta t$ &
+گام انتگرال‌گیری &
+\num{0.25}\\
+-- &
+پیگیری پس از پایان استرس &
+84\\
+-- &
+آستانه‌ی آزمودنی مستعد اضطراب &
+$x\ge0.7$\\
+\bottomrule
+\end{tabularx}
+\end{table}

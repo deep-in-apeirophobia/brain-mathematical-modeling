@@ -1,0 +1,4 @@
+{
+  "gate": "p_hat-lambda*(1-p_hat)>-c",
+  "avoidance_outcome": "-c"
+}

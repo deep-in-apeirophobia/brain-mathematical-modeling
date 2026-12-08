@@ -1,0 +1,38 @@
+# key | free-text citation (input to tools/finddois.py). Wrong matches were fixed by hand in tools/dois.txt:
+# bolt2022 (preprint), siegel2024 (Biol Psychiatry abstract), cole2020 (Brain Stimulation abstract), yan2019 (protocol).
+raichle2001default | Raichle ME, MacLeod AM, Snyder AZ, Powers WJ, Gusnard DA, Shulman GL. A default mode of brain function. PNAS 2001
+shulman1997common | Shulman GL, Fiez JA, Corbetta M, Buckner RL, Miezin FM, Raichle ME, Petersen SE. Common blood flow changes across visual tasks: II. Decreases in cerebral cortex. Journal of Cognitive Neuroscience 1997
+greicius2003functional | Greicius MD, Krasnow B, Reiss AL, Menon V. Functional connectivity in the resting brain: a network analysis of the default mode hypothesis. PNAS 2003
+fransson2005spontaneous | Fransson P. Spontaneous low-frequency BOLD signal fluctuations: an fMRI investigation of the resting-state default mode of brain function hypothesis. Human Brain Mapping 2005
+murphy2009impact | Murphy K, Birn RM, Handwerker DA, Jones TB, Bandettini PA. The impact of global signal regression on resting state correlations: are anti-correlated networks introduced? NeuroImage 2009
+fox2009global | Fox MD, Zhang D, Snyder AZ, Raichle ME. The global signal and observed anticorrelated resting state brain networks. Journal of Neurophysiology 2009
+murphy2017towards | Murphy K, Fox MD. Towards a consensus regarding global signal regression for resting state functional connectivity MRI. NeuroImage 2017
+bolt2022parsimonious | Bolt T, Nomi JS, Bzdok D, Salas JA, Chang C, Yeo BTT, Uddin LQ, Keilholz SD. A parsimonious description of global functional brain organization in three spatiotemporal patterns. Nature Neuroscience 2022
+kucyi2020electrophysiological | Kucyi A, Daitch A, Raccah O, Zhao B, Zhang C, Esterman M, Zeineh M, Halpern CH, Zhang K, Zhang J, Parvizi J. Electrophysiological dynamics of antagonistic brain networks reflect attentional fluctuations. Nature Communications 2020
+higgins2021replay | Higgins C, Liu Y, Vidaurre D, Kurth-Nelson Z, Dolan R, Behrens T, Woolrich M. Replay bursts in humans coincide with activation of the default mode and parietal alpha networks. Neuron 2021
+vandenheuvel2011rich | van den Heuvel MP, Sporns O. Rich-club organization of the human connectome. Journal of Neuroscience 2011
+whitesell2021regional | Whitesell JD, Liska A, Coletta L, et al. Regional, layer, and cell-type-specific connectivity of the mouse default mode network. Neuron 2021
+du2024organization | Du J, DiNicola LM, Angeli PA, et al. Organization of the human cerebral cortex estimated within individuals: networks, global topography, and function. Journal of Neurophysiology 2024
+foster2017direct | Foster BL, Parvizi J. Direct cortical stimulation of human posteromedial cortex. Neurology 2017
+parvizi2021altered | Parvizi J, Braga RM, Kucyi A, Veit MJ, Pinheiro-Chagas P, Perry C, Sava-Segal C, Zeineh M, van Staalduinen EK, Henderson JM, Markert M. Altered sense of self during seizures in the posteromedial cortex. PNAS 2021
+daitch2018spatial | Daitch AL, Parvizi J. Spatial and temporal heterogeneity of neural responses in human posteromedial cortex. PNAS 2018
+lozanomontes2020optogenetic | Lozano-Montes L, Dimanico M, Mazloum R, et al. Optogenetic stimulation of basal forebrain parvalbumin neurons activates the default mode network and associated behaviors. Cell Reports 2020
+siegel2024psilocybin | Siegel JS, Subramanian S, Perry D, et al. Psilocybin desynchronizes the human brain. Nature 2024
+huang2020temporal | Huang Z, Zhang J, Wu J, Mashour GA, Hudetz AG. Temporal circuit of macroscale dynamic brain activity supports human consciousness. Science Advances 2020
+edlow2024multimodal | Edlow BL, Olchanyi M, Freeman HJ, et al. Multimodal MRI reveals brainstem connections that sustain wakefulness in human consciousness. Science Translational Medicine 2024
+baldassano2017discovering | Baldassano C, Chen J, Zadbood A, Pillow JW, Hasson U, Norman KA. Discovering event structure in continuous narrative perception and memory. Neuron 2017
+gonzalezgarcia2018content | Gonzalez-Garcia C, Flounders MW, Chang R, Baria AT, He BJ. Content-specific activity in frontoparietal and default-mode networks during prior-guided visual perception. eLife 2018
+rezaei2025transfer | Rezaei, default mode network transfer of motor learning connectivity manifold. PLOS Biology 2025
+# (first match 10.1371/journal.pbio.3003310 is the PLOS Biology primer; replaced by the research article 10.1371/journal.pbio.3003268)
+zhang2026sender | Zhang, sender receiver subdivisions default mode network memory-guided decisions. PNAS 2026
+# nghiem2025 | Nghiem TA, Menon V. Biophysical mechanisms of default mode network function and dysfunction. 2025
+# (rejected: bioRxiv preprint 10.1101/2025.04.16.649208 only, no journal version on Crossref)
+honey2009predicting | Honey CJ, Sporns O, Cammoun L, Gigandet X, Thiran JP, Meuli R, Hagmann P. Predicting human resting-state functional connectivity from structural connectivity. PNAS 2009
+demirtas2019hierarchical | Demirtas M, Burt JB, Helmer M, et al. Hierarchical heterogeneity across human cortex shapes large-scale neural dynamics. Neuron 2019
+cole2020stanford | Cole EJ, Stimpson KH, Bentzley BS, et al. Stanford Accelerated Intelligent Neuromodulation Therapy for treatment-resistant depression. American Journal of Psychiatry 2020
+cole2022stanford | Cole EJ, Phillips AL, Bentzley BS, et al. Stanford Neuromodulation Therapy (SNT): a double-blind randomized controlled trial. American Journal of Psychiatry 2022
+greicius2007resting | Greicius MD, Flores BH, Menon V, et al. Resting-state functional connectivity in major depression: abnormally increased contributions from subgenual cingulate cortex and thalamus. Biological Psychiatry 2007
+kaiser2015large | Kaiser RH, Andrews-Hanna JR, Wager TD, Pizzagalli DA. Large-scale network dysfunction in major depressive disorder: a meta-analysis of resting-state functional connectivity. JAMA Psychiatry 2015
+yan2019reduced | Yan CG, Chen X, Li L, et al. Reduced default mode network functional connectivity in patients with recurrent major depressive disorder. PNAS 2019
+menon2010saliency | Menon V, Uddin LQ. Saliency, switching, attention and control: a network model of insula function. Brain Structure and Function 2010
+sridharan2008critical | Sridharan D, Levitin DJ, Menon V. A critical role for the right fronto-insular cortex in switching between central-executive and default-mode networks. PNAS 2008

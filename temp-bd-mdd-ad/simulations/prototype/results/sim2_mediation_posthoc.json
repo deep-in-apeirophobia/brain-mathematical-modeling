@@ -1,0 +1,73 @@
+{
+ "n_matched": 50,
+ "intervention_day": "AD onset (first day of the qualifying run)",
+ "control (replay)": {
+  "n": 50,
+  "P_MDE_after": 1.0,
+  "CI": [
+   1.0,
+   1.0
+  ],
+  "paired_diff_vs_control": 0.0,
+  "paired_diff_CI": [
+   0.0,
+   0.0
+  ],
+  "median_latency_days": 3.0,
+  "N_mean_after": 0.17990529894828797,
+  "m_mean_after": -0.03172371870838106,
+  "q_mean_after": 0.40721354365348816
+ },
+ "clamp excess threat output": {
+  "n": 50,
+  "P_MDE_after": 0.1,
+  "CI": [
+   0.02,
+   0.2
+  ],
+  "paired_diff_vs_control": -0.9,
+  "paired_diff_CI": [
+   -0.98,
+   -0.8
+  ],
+  "median_latency_days": 25.0,
+  "N_mean_after": 0.10510305598378182,
+  "m_mean_after": 0.001677527054125676,
+  "q_mean_after": 0.34877712845802306
+ },
+ "restore reward exposure": {
+  "n": 50,
+  "P_MDE_after": 1.0,
+  "CI": [
+   1.0,
+   1.0
+  ],
+  "paired_diff_vs_control": 0.0,
+  "paired_diff_CI": [
+   0.0,
+   0.0
+  ],
+  "median_latency_days": 11.0,
+  "N_mean_after": 0.17990529894828797,
+  "m_mean_after": 0.011559306569106411,
+  "q_mean_after": 0.40721354365348816
+ },
+ "both": {
+  "n": 50,
+  "P_MDE_after": 0.1,
+  "CI": [
+   0.02,
+   0.2
+  ],
+  "paired_diff_vs_control": -0.9,
+  "paired_diff_CI": [
+   -0.98,
+   -0.8
+  ],
+  "median_latency_days": 128.0,
+  "N_mean_after": 0.10510305598378182,
+  "m_mean_after": 0.016941833965829572,
+  "q_mean_after": 0.34877712845802306
+ },
+ "control_replay_mismatches": 0
+}

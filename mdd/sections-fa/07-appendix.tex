@@ -1,0 +1,302 @@
+% ====================================================================
+\section{%
+پارامترهای مدل}
+\label{app:params}
+
+پارامترهای
+\lr{\texttt{wc\_mdd.py}}
+و سناریوهای درمان
+\lr{\texttt{sim4\_treatments.py}}
+در جدول‌های%
+~\ref{tab:params-base}
+تا%
+~\ref{tab:params-treat}
+فهرست شده‌اند.
+این مقدارها دستی تنظیم شده‌اند و روی هیچ داده‌ای برازش نشده‌اند.
+مقدارهایی که میان شبکه‌ی سالم و شبکه‌ی
+\en{MDD}
+تفاوت دارند پررنگ هستند.
+
+\begin{table}[htbp]
+\centering\small
+\caption{%
+پارامترهای موضعی و ورودی‌های پایه.}
+\label{tab:params-base}
+\begin{tabular}{rrcc}
+\toprule
+نماد & معنا & سالم &
+\en{MDD}\\
+\midrule
+$\tau_E$ &
+ثابت زمانی تحریکی (ثانیه) &
+\num{0.010} &
+\num{0.010}\\
+$\tau_I$ &
+ثابت زمانی مهاری (ثانیه) &
+\num{0.020} &
+\num{0.020}\\
+$a_E,\ \theta_E$ &
+شیب و آستانه‌ی تحریکی &
+\num{1.3, 4.0} & \num{1.3, 4.0}\\
+$a_I,\ \theta_I$ &
+شیب و آستانه‌ی مهاری &
+\num{2.0, 3.7} & \num{2.0, 3.7}\\
+$c_{EE}$ &
+تحریک بازگشتی موضعی،
+\en{ACC}
+و آمیگدال & 12 &
+\textbf{16}\\
+$c_{EE}$ &
+تحریک بازگشتی موضعی، اینسولا،
+\en{dlPFC}، \en{mPFC}،
+هیپوکامپ & 12 &
+12\\
+$c_{EE}$ &
+تحریک بازگشتی موضعی، تالاموس و جسم مخطط & 6 &
+6\\
+$c_{EI}$ &
+مهار موضعی سلول‌های تحریکی & 10 &
+10\\
+$c_{IE}$ &
+تحریک موضعی سلول‌های مهاری & 8 &
+8\\
+$c_{II}$ &
+مهار موضعی سلول‌های مهاری & 3 &
+3\\
+$P_{ACC}$ &
+ورودی پایه،
+\en{ACC} & \num{0.40} & $\mathbf{-0.05}$\\
+$P_{AMY}$ &
+ورودی پایه، آمیگدال &
+\num{0.40} &
+$\mathbf{-0.05}$\\
+$P_{AI}$ &
+ورودی پایه، اینسولای قدامی &
+\num{0.50} &
+\num{\textbf{0.65}}\\
+$P_{dlPFC}$ &
+ورودی پایه،
+\en{dlPFC} & \num{0.80} & \num{\textbf{0.55}}\\
+$P_{mPFC}$ &
+ورودی پایه،
+\en{mPFC} & \num{0.70} & \num{0.70}\\
+$P_{HPC}$ &
+ورودی پایه، هیپوکامپ &
+\num{0.60} &
+\num{0.60}\\
+$P_{MDT}$ &
+ورودی پایه، تالاموس میانی-پشتی &
+\num{1.60} &
+\num{1.60}\\
+$P_{VS}$ &
+ورودی پایه، جسم مخطط شکمی &
+\num{1.60} &
+\num{\textbf{1.40}}\\
+$g_{DA}$ &
+بهره‌ی دوپامین برای ورودی پاداش &
+\num{1.0} &
+\num{\textbf{0.5}}\\
+$G$ &
+جفت‌شدگی سراسری &
+\num{1.0} &
+\num{1.0}\\
+$\sigma$ &
+دامنه‌ی نویز بر سلول‌های تحریکی &
+\num{0.012} &
+\num{0.012}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+جمله‌ی نویز
+$\sigma\sqrt{\Delta t/1\,\text{ms}}$
+ضرب در یک عدد نرمال استاندارد را به هر
+$E_X$
+در هر گام
+$\Delta t=0.5$
+میلی‌ثانیه می‌افزاید.
+ثابت‌های
+\en{Balloon--Windkessel}
+عبارت‌اند از
+$\kappa=0.65$، $\gamma=0.41$، $\tau=0.98$
+ثانیه،
+$\alpha=0.32$، $\rho=0.34$
+و
+$V_0=0.02$.
+
+\begin{table}[htbp]
+\centering\footnotesize\linespread{1}\selectfont\renewcommand{\arraystretch}{1.05}
+\caption{%
+36 اتصال مدل. وزن
+$w$
+به سلول‌های تحریکی ناحیه‌ی هدف و وزن
+$v$
+به سلول‌های مهاری آن می‌رسد.}
+\label{tab:params-edges}
+\begin{tabular}{*{2}{>{\resetlatinfont\beginL}r<{\endL}}*{3}{>{\resetlatinfont\beginL}c<{\endL}}}
+\toprule
+\multicolumn{1}{r}{%
+مبدأ} &
+\multicolumn{1}{r}{%
+هدف} &
+\multicolumn{1}{c}{%
+نوع} &
+\multicolumn{1}{c}{%
+سالم} &
+\multicolumn{1}{c}{\en{MDD}}\\
+\midrule
+\SimEdgeRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{%
+ده تغییر
+\en{MDD}
+در
+$\lambda=1$.
+ضریب
+$f$
+به شکل
+$1+\lambda(f-1)$
+و جابه‌جایی
+$d$
+به شکل
+$\lambda d$
+اعمال می‌شود.}
+\label{tab:params-mdd}
+\begin{tabularx}{\linewidth}{crLL}
+\toprule
+\# &
+تغییر & پارامترها & یافته‌ی بازنمایی‌شده%
+\\
+\midrule
+1 & تحریک‌پذیری آمیگدال &
+$c_{EE}$
+از 12 به 16؛ ورودی پایه $-0.45$ & آمیگدال بیش‌واکنش‌پذیر با بازیابی کند%
+~\cite{sheline2001increased,siegle2002cant}\\
+2 & تحریک‌پذیری
+\en{ACC} & $c_{EE}$
+از 12 به 16؛ ورودی پایه $-0.45$ & بیش‌فعالی سینگولیت زیرزانویی%
+~\cite{mayberg1999reciprocal,mayberg2005deep}\\
+3 & برجستگی اینسولا & ورودی پایه $+0.15$؛ اینسولا به آمیگدال و به
+\en{ACC} $\times1.3$ & \en{SN}
+بیش‌درگیر و گسترش‌یافته%
+~\cite{hamilton2012functional,lynch2024frontostriatal}\\
+4 & کم‌فعالی
+\en{dlPFC} &
+ورودی پایه $-0.25$ &
+\en{dlPFC}
+کم‌فعال%
+~\cite{mayberg1999reciprocal,kaiser2015large}\\
+5 & کنترل بالا به پایین ضعیف &
+\en{dlPFC}
+به
+\en{ACC} $\times0.5$،
+به
+\en{mPFC} $\times0.6$،
+به آمیگدال
+$\times0.5$،
+به هیپوکامپ
+$\times0.5$ &
+کنترل پیش‌پیشانی ضعیف‌تر%
+~\cite{fox2012efficacy,li2021multiscale}\\
+6 & تنظیم شکمی-میانی ضعیف &
+\en{mPFC}
+به آمیگدال
+$\times0.5$ &
+شکست تنظیم هنگام ارزیابی مجدد%
+~\cite{johnstone2007failure}\\
+7 & جفت‌شدگی
+\en{ACC}
+با
+\en{DMN} & \en{ACC}
+به
+\en{mPFC}
+و
+\en{mPFC}
+به
+\en{ACC} $\times1.5$ &
+پیوستن سینگولیت زیرزانویی به
+\en{DMN}~\cite{greicius2007resting,sheline2010resting}\\
+8 & خروجی هیپوکامپ & همه‌ی خروجی‌های هیپوکامپ
+$\times0.7$ &
+هیپوکامپ کوچک‌تر، مسیر پیش‌پیشانی ضعیف%
+~\cite{schmaal2016subcortical,godsil2013hippocampal}\\
+9 & تضعیف پاسخ پاداش & ورودی پایه‌ی جسم مخطط $-0.2$؛
+$g_{DA}\times0.5$ &
+پاسخ تضعیف‌شده به پاداش%
+~\cite{pizzagalli2009reduced,huys2013mapping}\\
+10 & حلقه‌ی تالاموسی & آمیگدال به تالاموس و تالاموس به
+\en{ACC} $\times1.3$ &
+سهم تالاموس در
+\en{DMN}~\cite{greicius2007resting}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{%
+سناریوهای درمان. هر درمان 10 ثانیه پس از آغاز شبیه‌سازی شروع می‌شود.}
+\label{tab:params-treat}
+\begin{tabularx}{\linewidth}{rLr}
+\toprule
+درمان & پیاده‌سازی & نوع%
+\\
+\midrule
+شبه‌%
+\,\en{SSRI} &
+ورودی ثابت $-0.3$ به آمیگدال و $-0.2$ به سلول‌های تحریکی
+\en{ACC} &
+بازنشاننده‌ی حالت%
+\\
+شبه‌%
+\,\en{DBS} &
+ورودی ثابت $+1.5$ به سلول‌های مهاری
+\en{ACC} &
+بازنشاننده‌ی حالت%
+\\
+شبه‌%
+\,\en{TMS} &
+ده تحریک کوتاه $+2.0$ به
+\en{dlPFC}،
+هر کدام
+\num{0.3}
+ثانیه، یکی در هر ثانیه & بازنشاننده‌ی حالت%
+\\
+شبه‌%
+\,\en{TMS}
+با شکل‌پذیری & همان تحریک‌های کوتاه؛ بازگرداندن ورودی پایه‌ی
+\en{dlPFC}؛
+وزن
+\en{dlPFC}
+به
+\en{ACC}
+در
+\num{2.5}
+برابر مقدار سالم & هر دو%
+\\
+شبه‌کتامین & به مدت 20 ثانیه: برای آمیگدال و
+\en{ACC} $c_{EE}\times0.7$
+و $-1.0$ به سلول‌های مهاری
+\en{dlPFC}؛
+سپس حذف تغییرهای 4، 5 و 8 & هر دو%
+\\
+شبه‌%
+\,\en{CBT} &
+حذف تغییرهای 4، 5 و 6 & تغییردهنده‌ی پارامتر%
+\\
+شبه‌سیلوسایبین & نویز
+$\times3$
+در
+\en{ACC}، \en{mPFC}،
+اینسولا و
+\en{dlPFC}
+در مدت فعال بودن & بازنشاننده‌ی حالت%
+\\
+\bottomrule
+\end{tabularx}
+\end{table}

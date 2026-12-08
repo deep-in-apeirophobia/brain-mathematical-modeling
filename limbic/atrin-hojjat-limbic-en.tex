@@ -1,0 +1,66 @@
+% !TEX program = xelatex
+% English version of atrin-hojjat-limbic.tex (the Persian report). Same figures and
+% bibliography.
+% Build:  latexmk atrin-hojjat-limbic-en.tex   (.latexmkrc selects XeLaTeX; biber runs)
+\documentclass[a4paper,11pt]{article}
+
+% ------------------------------------------------------------------ packages
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Libertinus Serif}
+\setsansfont{Libertinus Sans}
+\setmathfont{Libertinus Math}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[backend=biber,style=numeric-comp,sorting=none,maxbibnames=6,minbibnames=3,
+            giveninits=true,doi=true,url=true,isbn=false,eprint=false]{biblatex}
+\addbibresource{references.bib}
+\appto{\bibsetup}{\sloppy}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,
+            urlcolor=blue!60!black]{hyperref}
+
+% ------------------------------------------------------------------ helpers
+\graphicspath{{figures/}}
+% The Persian version needs \num and \en for direction; here they print their argument.
+\newcommand{\num}[1]{#1}
+\newcommand{\en}[1]{#1}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\emergencystretch}{1.5em}
+
+\title{\textbf{Limbic Networks}\\[4pt]
+  \large From the limbic system to structural and functional networks}
+\author{Atrin Hojjat}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\InputIfFileExists{sections-en/00-abstract.tex}{}{}
+
+\tableofcontents
+\newpage
+
+\InputIfFileExists{sections-en/01-intro.tex}{}{}
+\InputIfFileExists{sections-en/02-structure.tex}{}{}
+\InputIfFileExists{sections-en/03-functional.tex}{}{}
+\InputIfFileExists{sections-en/04-functions.tex}{}{}
+\InputIfFileExists{sections-en/05-dynamics.tex}{}{}
+\InputIfFileExists{sections-en/06-clinical.tex}{}{}
+\InputIfFileExists{sections-en/07-conclusion.tex}{}{}
+
+% ====================================================================
+\newpage
+\printbibliography[heading=bibintoc,title={References}]
+
+
+\end{document}

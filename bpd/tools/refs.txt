@@ -1,0 +1,58 @@
+# key | citation used for the Crossref search
+judd2002long | Judd 2002 The long-term natural history of the weekly symptomatic status of bipolar I disorder Arch Gen Psychiatry
+merikangas2011prevalence | Merikangas 2011 Prevalence and correlates of bipolar spectrum disorder in the World Mental Health Survey Initiative
+chan2022life | Chan 2022 Life expectancy and years of potential life lost in bipolar disorder systematic review and meta-analysis
+oconnell2025genomics | O'Connell 2025 Genomics yields biological and phenotypic insights into bipolar disorder Nature
+mullins2021genome | Mullins 2021 Genome-wide association study of more than 40,000 bipolar disorder cases provides new insights into the underlying biology
+ashok2017dopamine | Ashok 2017 The dopamine hypothesis of bipolar affective disorder: the state of the art and implications for treatment
+urosevic2008dysregulation | Urosevic 2008 Dysregulation of the behavioral approach system (BAS) in bipolar spectrum disorders review of theory and evidence
+eldar2015interaction | Eldar Niv 2015 Interaction between emotional state and learning underlies mood instability Nature Communications
+mason2017mood | Mason Eldar Rutledge 2017 Mood instability and reward dysregulation a neurocomputational model of bipolar disorder JAMA Psychiatry
+wehr1987sleep | Wehr Sack Rosenthal 1987 Sleep reduction as a final common pathway in the genesis of mania
+roybal2007mania | Roybal 2007 Mania-like behavior induced by disruption of CLOCK PNAS
+post1992transduction | Post 1992 Transduction of psychosocial stress into the neurobiology of recurrent affective disorder
+hibar2016subcortical | Hibar 2016 Subcortical volumetric abnormalities in bipolar disorder Molecular Psychiatry
+hibar2018cortical | Hibar 2018 Cortical abnormalities in bipolar disorder: an MRI analysis of 6503 individuals from the ENIGMA Bipolar Disorder Working Group
+favre2019widespread | Favre 2019 Widespread white matter microstructural abnormalities in bipolar disorder evidence from mega- and meta-analyses across 3033 individuals
+phillips2014critical | Phillips Swartz 2014 A critical appraisal of neuroimaging studies of bipolar disorder toward a new conceptualization of underlying neural circuitry
+strakowski2012functional | Strakowski 2012 The functional neuroanatomy of bipolar disorder: a consensus model Bipolar Disorders
+townsend2012emotion | Townsend Altshuler 2012 Emotion processing and regulation in bipolar disorder: a review
+drevets1997subgenual | Drevets 1997 Subgenual prefrontal cortex abnormalities in mood disorders Nature
+martino2016contrasting | Martino 2016 Contrasting variability patterns in the default mode and sensorimotor networks balance in bipolar depression and mania
+cotovio2020mapping | Cotovio 2020 Mapping mania symptoms based on focal brain damage J Clin Invest
+foland2008evidence | Foland 2008 Evidence for deficient modulation of amygdala response by prefrontal cortex in bipolar mania
+vizueta2012regional | Vizueta 2012 Regional fMRI hypoactivation and altered functional connectivity during emotion processing in nonmedicated depressed patients with bipolar II disorder
+nusslock2012elevated | Nusslock 2012 Elevated left mid-frontal cortical activity prospectively predicts conversion to bipolar I disorder OR Elevated striatal and orbitofrontal activity during reward anticipation in euthymic bipolar disorder
+dutra2017disrupted | Dutra 2017 Disrupted cortico-limbic connectivity during reward processing in remitted bipolar I disorder
+schreiter2016neural | Schreiter 2016 Neural alterations of fronto-striatal circuitry during reward anticipation in euthymic bipolar disorder Psychological Medicine
+manelis2016altered | Manelis 2016 Altered functioning of reward circuitry in youth offspring of parents with bipolar disorder
+forster2023how | Förster 2023 How do bipolar disease states affect positive and negative emotion processing? Insights from a meta-analysis on the neural fingerprints of emotional processing
+ellard2018functional | Ellard 2018 Functional connectivity between anterior insula and key nodes of frontoparietal executive control and salience networks distinguish bipolar depression from unipolar depression
+floresco2001glutamatergic | Floresco Todd Grace 2001 Glutamatergic afferents from the hippocampus to the nucleus accumbens regulate activity of ventral tegmental area dopamine neurons
+valenti2011aversive | Valenti Lodge Grace 2011 Aversive stimuli alter ventral tegmental area dopamine neuron activity via a common action in the ventral hippocampus
+perez2018convergent | Perez Lodge 2018 Convergent inputs from the hippocampus and thalamus to the nucleus accumbens regulate dopamine neuron activity
+zeng2023trait | Zeng Liao Pu 2023 Trait and state-related characteristics of thalamo-cortical circuit disruption in bipolar disorder Frontiers in Psychiatry
+alexander2019fractionating | Alexander 2019 Fractionating blunted reward processing characteristic of anhedonia by over-activating primate subgenual anterior cingulate cortex Neuron
+almeida2009abnormally | Almeida 2009 Abnormally increased effective connectivity between parahippocampal gyrus and ventromedial prefrontal regions during emotion labeling in bipolar disorder
+wang2024causal | Wang 2024 Causal mechanisms of quadruple networks in pediatric bipolar disorder Psychological Medicine
+poldrack2016phenome | Poldrack 2016 A phenome-wide examination of neural and cognitive function Scientific Data
+moningka2024misperceiving | Moningka Mason 2024 Misperceiving momentum computational mechanisms of biased striatal reward prediction errors in bipolar disorder
+yatham2018canadian | Yatham 2018 Canadian Network for Mood and Anxiety Treatments (CANMAT) and International Society for Bipolar Disorders (ISBD) 2018 guidelines for the management of patients with bipolar disorder
+cade1949lithium | Cade 1949 Lithium salts in the treatment of psychotic excitement Medical Journal of Australia
+geddes2010balance | Geddes 2010 Lithium plus valproate combination therapy versus monotherapy for relapse prevention in bipolar I disorder (BALANCE)
+goldbeter2011model | Goldbeter 2011 A model for the dynamics of bipolar disorders Progress in Biophysics and Molecular Biology
+daugherty2009mathematical | Daugherty 2009 Mathematical models of bipolar disorder Communications in Nonlinear Science and Numerical Simulation
+bonsall2015bipolar | Bonsall Geddes Goodwin Holmes 2015 Bipolar disorder dynamics: affective instabilities, relaxation oscillations and noise J R Soc Interface
+nunes2022critical | Nunes 2022 A critical evaluation of dynamical systems models of bipolar disorder Translational Psychiatry
+huber1999consequences | Huber Braun Krieg 1999 Consequences of deterministic and random dynamics for the course of affective disorders Biological Psychiatry
+steinacher2013relating | Steinacher Wright 2013 Relating the bipolar spectrum to dysregulation of behavioural activation: a perspective from dynamical modelling PLoS One
+scheffer2009early | Scheffer 2009 Early-warning signals for critical transitions Nature
+bos2022anticipating | Bos 2022 Anticipating manic and depressive transitions in patients with bipolar disorder using early warning signals
+friston2003dynamic | Friston Harrison Penny 2003 Dynamic causal modelling NeuroImage
+wilson1972excitatory | Wilson Cowan 1972 Excitatory and inhibitory interactions in localized populations of model neurons
+glover1999deconvolution | Glover 1999 Deconvolution of impulse response in event-related BOLD fMRI NeuroImage
+vidaurre2017brain | Vidaurre Smith Woolrich 2017 Brain network dynamics are hierarchically organized in time PNAS
+perris1966study | Perris 1966 A study of bipolar (manic-depressive) and unipolar recurrent depressive psychoses Acta Psychiatrica Scandinavica Supplementum
+diazgranados2010randomized | Diazgranados 2010 A randomized add-on trial of an N-methyl-D-aspartate antagonist in treatment-resistant bipolar depression
+pavlidis2024multiple | Pavlidis Campillo Goldbeter Desroches 2024 Multiple-timescale dynamics, mixed mode oscillations and mixed affective states in a model of bipolar disorder
+frontolimbic2023 | 2023 Association between the fronto-limbic network and cognitive and emotional functioning in individuals with bipolar disorder: a systematic review and meta-analysis JAMA Psychiatry

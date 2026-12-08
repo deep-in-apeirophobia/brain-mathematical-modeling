@@ -1,0 +1,120 @@
+% ====================================================================
+\section{The three-network model}
+\label{sec:triple}
+
+The CSTC model describes a single loop and has no term for attention, rumination or executive control.
+It therefore cannot express the resting-state findings in DMN, SN and CEN reported in Section~\ref{sec:brain}~\cite{stern2012resting,gursel2018frontoparietal}.
+The triple-network account places psychopathology in the switching between these three networks~\cite{menon2011large}.
+In this account the SN detects a salient event and hands control from the DMN to the CEN~\cite{sridharan2008critical}.
+A network-level model of one intrusive thought follows from this account.
+
+\subsection{From networks to equations}
+
+The model has four variables: DMN activity $D$, SN activity $S$, CEN activity $E$, and the alarm $A$ attached to one intrusion.
+An intrusion enters through the DMN, and the alarm it raises drives the SN.
+The SN quiets the DMN and hands control to the CEN through the hand-over gain $c_{SE}$.
+The CEN appraises the thought and clears the alarm.
+Attention ($S$) and rumination ($D$) both feed the alarm.
+A ritual is a brief extra removal term $r$; it starts when $S>0.45$ has held for 6~s and lasts 3~s.
+
+\subsection{Equations}
+
+With $F(x)=1/(1+e^{-x})$, the networks follow firing-rate equations:
+\begin{align}
+\tau\dot D &= -D + F\!\left(b_D + w_{AD}A - w_{ED}E - w_{SD}S\right), \label{eq:triple-D}\\
+\tau\dot S &= -S + F\!\left(b_S + \gamma A\right), \label{eq:triple-S}\\
+\tau\dot E &= -E + F\!\left(b_E + c_{SE}S - w_{DE}D\right). \label{eq:triple-E}
+\end{align}
+The alarm follows a logistic equation with appraisal, intrusion input $i(t)$ and ritual relief $r(t)$:
+\begin{equation}
+\tau_A\dot A = (\eta S + \zeta D)\,A(1-A) - \kappa E A + i(t)\,D - r(t)\,A. \label{eq:triple-A}
+\end{equation}
+Every variable is clipped to $[0,1]$ after each step.
+
+\subsection{Collapsing onto the alarm, stability, Hopf bifurcation}
+
+The networks are fast relative to the alarm ($\tau=1$~s, $\tau_A=4$~s).
+Holding $A$ fixed and settling $D$, $S$ and $E$ reduces Eq.~\eqref{eq:triple-A} to one equation in $A$:
+\begin{equation}
+\tau_A\dot A = \underbrace{(\eta S^* + \zeta D^*)A(1-A)}_{\text{build-up}} - \underbrace{(1+\kappa E^*)A}_{\text{removal}}. \label{eq:triple-reduced}
+\end{equation}
+Fixed points with $A>0$ are crossings of the build-up and removal curves.
+A stable crossing at high $A$ is the stuck state, and the crossing below it is the tipping point.
+Stability is checked with the eigenvalues of the full four-variable Jacobian, since the reduction ignores network dynamics.
+Raising $\gamma$ moves a complex pair of eigenvalues of the stuck state across the imaginary axis near $\gamma=\SimHopfGamma$.
+Beyond this Hopf bifurcation the stuck state is replaced by an oscillation, and the alarm stays high on average.
+
+\subsection{Parameters}
+
+The healthy set has $\gamma=8$ and $c_{SE}=10$.
+The OCD set changes only these two: $\gamma=11$ (stronger salience response) and $c_{SE}=3$ (weak hand-over to the CEN).
+The resting-state simulation needs a third change, $w_{SD}=1.5$.
+The full set is in Table~\ref{tab:params-triple}.
+All values are illustrative and none was fitted to data.
+
+\subsection{Testing the model against data}
+
+\subsubsection*{Simulation 4: one intrusion}
+
+A single intrusion is applied at 10~s (Fig.~\ref{fig:sim4}).
+In the healthy set the alarm resolves in \SimResolveHealthy~s; in the OCD set it takes \SimResolveOcd~s, a ratio of \SimResolveRatio.
+The smallest intrusion that traps the OCD set is \SimMinIntrusion, against \SimMinIntrusionHandover{} with the hand-over change alone.
+From the settled stuck state a 3~s ritual needs relief \SimReliefSettled{} to end the alarm, not the value of about 1.1 given in the source document.
+That value holds only during the transient: the first ritual needs \SimReliefFirst.
+With relief drawn from $N(1.1,0.5)$, \SimFirstRitualEnds\% of first rituals end the alarm against \SimLaterRitualEnds\% of later rituals.
+With noise ($\sigma=\SimNoiseSigma$, \SimNoiseRuns{} runs), every healthy run resolves, while in the OCD set the alarm resolves in \SimNoiseRitualSettled\% of runs with rituals and in \SimNoiseNoRitualSettled\% without them.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sim/sim4_episode.pdf}
+\caption{Simulation 4. Response of the three networks and the alarm to one intrusion in the healthy and OCD sets, with and without rituals and noise.}
+\label{fig:sim4}
+\end{figure}
+
+\noindent\textbf{Comparison with data:} rituals that relieve anxiety briefly but fail to end it match the clinical description of compulsions~\cite{stein2019obsessive}.
+The resolution times are model seconds and have no measured counterpart.
+
+\subsubsection*{Simulation 5: where the stuck state exists}
+
+Fig.~\ref{fig:sim5} maps the stuck state over salience gain $\gamma$ and hand-over $c_{SE}$.
+A trap exists in \SimTrapShare\% of the map, and a single intrusion from rest leaves the alarm stuck in \SimStuckShare\%.
+A trap requires $\gamma\geq\SimGammaMin$ and a hand-over below about \SimHandoverLimitLow{} to \SimHandoverLimitHigh.
+At the baseline hand-over, $\gamma$ alone creates no trap (\SimGammaOnlyTraps{} cells).
+From the OCD set, single changes that remove the alarm are $\gamma$ lowered to \SimRemoveGamma, $\kappa$ raised to \SimRemoveKappa, or $c_{SE}$ raised to \SimRemoveCse.
+Raising $\gamma$ does not clear the alarm: past $\gamma=\SimHopfGamma$ the stuck state oscillates and the alarm persists.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sim/sim5_map.pdf}
+\caption{Simulation 5. Existence of the stuck state over salience gain and hand-over, and the single-parameter changes that create or remove it.}
+\label{fig:sim5}
+\end{figure}
+
+\noindent\textbf{Comparison with data:} the model locates the trap in weak SN-to-CEN hand-over, in line with reduced frontoparietal coupling in patients~\cite{gursel2018frontoparietal,gursel2020frontoparietal}.
+No study has measured these two gains in the same patients, so the map is not tested.
+
+\subsubsection*{Simulation 6: resting connectivity}
+
+Simulation 6 generates resting BOLD signals for \SimRestSubjects{} subjects per condition (\SimRestSeconds~s, TR \SimRestTr~s, noise $\sigma=\SimRestSigma$) (Fig.~\ref{fig:sim6}).
+With the two OCD changes, DMN--SN correlation is \num{\SimRestTwoDmnSn} and DMN--CEN \num{\SimRestTwoDmnCen}, close to healthy (\num{\SimRestHealthyDmnSn} and \num{\SimRestHealthyDmnCen}).
+Only the third change, $w_{SD}=1.5$, weakens these anticorrelations to \num{\SimRestThreeDmnSn} and \num{\SimRestThreeDmnCen}.
+SN--CEN correlation stays high in all conditions (\SimRestHealthySnCen, \SimRestTwoSnCen, \SimRestThreeSnCen).
+Directed coupling estimated from BOLD falls from \SimRestHealthyBold{} to \SimRestThreeBold, and from neural signals from \SimRestHealthyNeural{} to \SimRestThreeNeural.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sim/sim6_rest.pdf}
+\caption{Simulation 6. Resting correlations between DMN, SN and CEN in the healthy-like set and with two and three changes.}
+\label{fig:sim6}
+\end{figure}
+
+\noindent\textbf{Comparison with data:} weaker DMN anticorrelation is reported in patients~\cite{stern2012resting,beucke2014default}, but the model reaches it only with a third change chosen for this purpose.
+High SN--CEN correlation in every condition differs from patient data~\cite{gursel2018frontoparietal}.
+
+\subsection{What the model explains and fails to explain}
+
+The model explains why one intrusion can lock in when the hand-over is weak, and why rituals help less once the alarm has settled.
+It shows that salience gain alone cannot create the trap, and that raising it produces an oscillation rather than relief.
+It does not reproduce the resting pattern without an extra parameter change, and it misses the SN--CEN finding.
+It has no learning, so it cannot capture ERP~\cite{foa2005randomized}.
+No parameter was fitted to patient data.

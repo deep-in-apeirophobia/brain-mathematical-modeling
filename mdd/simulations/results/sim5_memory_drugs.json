@@ -1,0 +1,98 @@
+{
+  "settings": {
+    "cue_trials": 200,
+    "drug_trials": 100,
+    "cue_hpc": 0.6,
+    "cue_amy": 0.5,
+    "suppress": 1.0,
+    "drug_on": [
+      10.0,
+      100.0
+    ],
+    "settle": 30.0
+  },
+  "cue": {
+    "Healthy": {
+      "plain": {
+        "triggered": 0.0,
+        "hpc": 0.37764312084228796
+      },
+      "suppress": {
+        "triggered": 0.0,
+        "hpc": 0.2594065130932601
+      }
+    },
+    "MDD": {
+      "plain": {
+        "triggered": 0.565,
+        "hpc": 0.38709806991359597
+      },
+      "suppress": {
+        "triggered": 0.495,
+        "hpc": 0.3413855551406007
+      }
+    },
+    "MDD after CBT-like training": {
+      "plain": {
+        "triggered": 0.415,
+        "hpc": 0.3738537096828493
+      },
+      "suppress": {
+        "triggered": 0.35,
+        "hpc": 0.28258762743575405
+      }
+    }
+  },
+  "drugs": {
+    "Healthy": {
+      "trials": 100,
+      "mean_acc": 0.027886709642767165,
+      "recovered": null,
+      "pairs": {
+        "mPFC-ACC": 0.08477343108567917,
+        "mPFC-HPC": 0.06724914066681818,
+        "mPFC-AI": -0.02119836932747299
+      }
+    },
+    "Healthy + psilocybin-like": {
+      "trials": 100,
+      "mean_acc": 0.12136338854397866,
+      "recovered": null,
+      "pairs": {
+        "mPFC-ACC": 0.27513388793506155,
+        "mPFC-HPC": 0.09757195361269333,
+        "mPFC-AI": -0.040259642811337655
+      }
+    },
+    "MDD": {
+      "trials": 93,
+      "mean_acc": 0.4563279878889664,
+      "recovered": 0.12903225806451613,
+      "pairs": {
+        "mPFC-ACC": 0.6054937643443443,
+        "mPFC-HPC": 0.24354949687815763,
+        "mPFC-AI": 0.13192726502608548
+      }
+    },
+    "MDD + psilocybin-like": {
+      "trials": 93,
+      "mean_acc": 0.3535932524914756,
+      "recovered": 0.3333333333333333,
+      "pairs": {
+        "mPFC-ACC": 0.91334290248235,
+        "mPFC-HPC": 0.7062688413918505,
+        "mPFC-AI": 0.8215780790717654
+      }
+    },
+    "MDD + ketamine-like": {
+      "trials": 93,
+      "mean_acc": 0.02308414308905971,
+      "recovered": 0.9139784946236559,
+      "pairs": {
+        "mPFC-ACC": 0.08343600213202443,
+        "mPFC-HPC": 0.06729123310534292,
+        "mPFC-AI": -0.020810388167622255
+      }
+    }
+  }
+}

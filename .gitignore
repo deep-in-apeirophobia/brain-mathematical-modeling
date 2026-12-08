@@ -1,0 +1,22 @@
+# LaTeX build files (the PDFs are kept)
+*.aux
+*.bbl
+*.bcf
+*.bcf-SAVE-ERROR
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.toc
+*.xdv
+
+# Python
+__pycache__/
+
+# Environment
+.direnv/
+
+# Stray scratch file
+/mdd/pasted file.txt

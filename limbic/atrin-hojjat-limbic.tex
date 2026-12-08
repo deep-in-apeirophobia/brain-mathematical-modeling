@@ -1,0 +1,87 @@
+% !TEX program = xelatex
+% Persian report on limbic networks. English version: atrin-hojjat-limbic-en.tex.
+% Build:  latexmk atrin-hojjat-limbic.tex      (latexmk runs biber for the references)
+\documentclass[a4paper,11pt]{article}
+
+% ------------------------------------------------------------------ packages
+% xepersian must be the last package loaded.
+\usepackage[a4paper,margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[backend=biber,style=numeric-comp,sorting=none,maxbibnames=6,minbibnames=3,
+            giveninits=true,doi=true,url=true,isbn=false,eprint=false]{biblatex}
+\addbibresource{references.bib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,
+            urlcolor=blue!60!black]{hyperref}
+\usepackage{xepersian}
+
+% ------------------------------------------------------------------ fonts
+% Vazirmatn (SIL Open Font License) ships in fonts/. PersianTeXNoNumbers keeps Latin digits.
+\settextfont[Path=fonts/,BoldFont=Vazirmatn-Bold.ttf,Ligatures=PersianTeXNoNumbers,
+             Scale=0.95]{Vazirmatn-Regular.ttf}
+\setlatintextfont{Libertinus Serif}
+\linespread{1.3}
+\setlength{\emergencystretch}{2em}
+
+% ------------------------------------------------------------------ helpers
+\graphicspath{{figures/}}
+% Numbers with a decimal point or a sign must be typeset left-to-right inside Persian text.
+\newcommand{\num}[1]{\lr{#1}}
+% English terms are kept on one line so a short phrase never wraps across a right-to-left break.
+\newcommand{\en}[1]{\lr{\mbox{#1}}}
+\newcolumntype{L}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\setlist{itemsep=2pt,topsep=4pt}
+% Dotted section numbers (e.g. 4.2) would be reversed by the right-to-left layout.
+\renewcommand{\thesubsection}{\lr{\thesection.\arabic{subsection}}}
+\renewcommand{\arraystretch}{1.25}
+% Vazirmatn has no italic, so emphasis is bold.
+\renewcommand{\emph}[1]{\textbf{#1}}
+
+\title{\textbf{%
+شبکه‌های لیمبیک}\\[4pt]
+  \large
+از سیستم لیمبیک تا شبکه‌های ساختاری و عملکردی}
+\author{%
+آترین حجت}
+\date{%
+آذر 1405}
+
+\begin{document}
+\maketitle
+
+\InputIfFileExists{sections-fa/00-abstract.tex}{}{}
+
+\tableofcontents
+\newpage
+
+\InputIfFileExists{sections-fa/01-intro.tex}{}{}
+\InputIfFileExists{sections-fa/02-structure.tex}{}{}
+\InputIfFileExists{sections-fa/03-functional.tex}{}{}
+\InputIfFileExists{sections-fa/04-functions.tex}{}{}
+\InputIfFileExists{sections-fa/05-dynamics.tex}{}{}
+\InputIfFileExists{sections-fa/06-clinical.tex}{}{}
+\InputIfFileExists{sections-fa/07-conclusion.tex}{}{}
+
+% ====================================================================
+\newpage
+\section*{%
+مراجع
+(\en{References})}
+\addcontentsline{toc}{section}{%
+مراجع}
+\begin{latin}
+\printbibliography[heading=none]
+\end{latin}
+
+
+\end{document}

@@ -1,0 +1,19 @@
+{
+  "n_selective": 151,
+  "frac_step": 0.9536423841059603,
+  "frac_step_ramp_type": 0.971830985915493,
+  "frac_step_step_type": 0.9375,
+  "n_ramp_type_sel": 71,
+  "n_step_type_sel": 80,
+  "rise_ramp": 0.7616666666666667,
+  "rise_step": 0.64,
+  "step_jump": 22.378896713256836,
+  "max_rate_ramp": 57.725704193115234,
+  "max_rate_step": 40.710384368896484,
+  "base_rate": 3.282594919204712,
+  "n_trials": 588,
+  "corr_phi_dll": 0.05774418121092459,
+  "frac_step_pre": 0.31788079470198677,
+  "frac_step_pre_ramp_type": 0.5915492957746479,
+  "frac_step_pre_step_type": 0.075
+}

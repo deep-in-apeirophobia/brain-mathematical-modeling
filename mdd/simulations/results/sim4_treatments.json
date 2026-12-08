@@ -1,0 +1,125 @@
+{
+  "settings": {
+    "trials": 100,
+    "on": 10.0,
+    "second_event": 40.0,
+    "sweep_trials": 60
+  },
+  "scenarios": {
+    "none": {
+      "trapped": 95,
+      "left": 4,
+      "left_share": 0.042105263157894736,
+      "exit_median_s": 13.4,
+      "retrapped": 4,
+      "retrapped_share": 1.0,
+      "end_negative_share": 0.9894736842105263,
+      "second_peak": 0.5095281023504755,
+      "name": "No treatment"
+    },
+    "ssri": {
+      "trapped": 95,
+      "left": 93,
+      "left_share": 0.9789473684210527,
+      "exit_median_s": 5.5,
+      "retrapped": 2,
+      "retrapped_share": 0.021505376344086023,
+      "end_negative_share": 0.021052631578947368,
+      "second_peak": 0.2323159984647416,
+      "name": "SSRI-like"
+    },
+    "dbs": {
+      "trapped": 95,
+      "left": 95,
+      "left_share": 1.0,
+      "exit_median_s": 0.3000000000000007,
+      "retrapped": 0,
+      "retrapped_share": 0.0,
+      "end_negative_share": 0.0,
+      "second_peak": 0.08778997336143597,
+      "name": "DBS-like"
+    },
+    "tms": {
+      "trapped": 95,
+      "left": 16,
+      "left_share": 0.16842105263157894,
+      "exit_median_s": 4.930000000000001,
+      "retrapped": 16,
+      "retrapped_share": 1.0,
+      "end_negative_share": 0.9894736842105263,
+      "second_peak": 0.5093543195903006,
+      "name": "TMS-like, no plasticity"
+    },
+    "tms_plasticity": {
+      "trapped": 95,
+      "left": 95,
+      "left_share": 1.0,
+      "exit_median_s": 0.5800000000000001,
+      "retrapped": 4,
+      "retrapped_share": 0.042105263157894736,
+      "end_negative_share": 0.042105263157894736,
+      "second_peak": 0.4832383261978343,
+      "name": "TMS-like with plasticity"
+    },
+    "ketamine": {
+      "trapped": 95,
+      "left": 94,
+      "left_share": 0.9894736842105263,
+      "exit_median_s": 0.2599999999999998,
+      "retrapped": 72,
+      "retrapped_share": 0.7659574468085106,
+      "end_negative_share": 0.7684210526315789,
+      "second_peak": 0.4899603956194747,
+      "name": "Ketamine-like"
+    },
+    "cbt": {
+      "trapped": 95,
+      "left": 80,
+      "left_share": 0.8421052631578947,
+      "exit_median_s": 8.860000000000001,
+      "retrapped": 21,
+      "retrapped_share": 0.2625,
+      "end_negative_share": 0.2736842105263158,
+      "second_peak": 0.4882175119015929,
+      "name": "CBT-like"
+    },
+    "cbt_ssri": {
+      "trapped": 95,
+      "left": 95,
+      "left_share": 1.0,
+      "exit_median_s": 1.200000000000001,
+      "retrapped": 0,
+      "retrapped_share": 0.0,
+      "end_negative_share": 0.0,
+      "second_peak": 0.20869931969548794,
+      "name": "CBT-like + SSRI-like"
+    }
+  },
+  "tms_sweep": {
+    "bursts": [
+      0.1864406779661017,
+      0.3050847457627119,
+      0.3220338983050847,
+      0.711864406779661,
+      0.9830508474576272,
+      1.0
+    ],
+    "no_bursts": [
+      0.06779661016949153,
+      0.06779661016949153,
+      0.0847457627118644,
+      0.11864406779661017,
+      0.2542372881355932,
+      0.5932203389830508
+    ],
+    "factor": [
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0
+    ]
+  },
+  "tms_first_reset": 2.0
+}

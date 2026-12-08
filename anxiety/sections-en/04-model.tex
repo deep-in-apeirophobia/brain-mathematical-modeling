@@ -1,0 +1,199 @@
+% ====================================================================
+\section{The network model}
+\label{sec:model}
+
+This section states the circuit of Section~\ref{sec:brain} as a network of eight Wilson--Cowan units~\cite{wilson1972excitatory}.
+Earlier computational accounts of anxiety modelled fear learning in a biophysical network of lateral amygdala neurons~\cite{li2009biologically}, learning under volatility~\cite{browning2015anxious}, symptom perception in panic by active inference~\cite{maisto2021perception}, or panic disorder as a network of mutually reinforcing symptoms~\cite{robinaugh2024advancing}.
+None of these accounts links sustained anxiety to the interaction of several brain regions.
+The model was built for this report after the MDD and BD reports (\texttt{simulations/wc\_anx.py}).
+The dlPFC and the executive network are left out, since they play a minor role in the anxiety findings of Section~\ref{sec:brain}.
+All parameters are hand-set and were not fitted to patient data.
+
+\subsection{From circuit to equations}
+The model has eight regions: BLA, CeA, BNST, AI, dACC, vmPFC, HPC and LC.
+Each region $X$ has an excitatory population $E_X$ and an inhibitory population $I_X$, which gives 16 state variables.
+All long-range projections are excitatory.
+A projection onto the excitatory cells of a target, with weight $w$, excites it.
+A projection onto the inhibitory cells of a target, with weight $v$, inhibits it.
+Predictable threat enters the BLA as a cue, and uncertain threat enters the AI and HPC as a sustained input.
+Time is in seconds, and activities are dimensionless.
+
+\subsection{Equations}
+Every region obeys the same rate equations:
+\begin{align}
+\tau^X_E\dot E_X &= -E_X + (1-E_X)\,S_E\big(h^E_X\big) + \sigma\,\xi_X(t), \label{eq:wc-E}\\
+\tau_I\dot I_X &= -I_X + (1-I_X)\,S_I\big(h^I_X\big), \label{eq:wc-I}
+\end{align}
+with $S_E(x)=1/(1+e^{-a_E(x-\theta_E)})$, $S_I(x)=1/(1+e^{-a_I(x-\theta_I)})$ and white noise $\xi_X$ on excitatory cells only.
+Regions differ only in their local parameters and inputs:
+\begin{align}
+h^E_X &= c^X_{EE}E_X - c_{EI}I_X + P_X + g_X\Big(\sum_Y w_{Y\to X}E_Y + u_X(t)\Big) - \delta_{X,\mathrm{CeA}}\,\gamma\,a, \label{eq:wc-hE}\\
+h^I_X &= c_{IE}E_X - c_{II}I_X + \sum_Y v_{Y\to X}E_Y + u^I_X(t), \label{eq:wc-hI}\\
+\tau_a\dot a &= -a + E_{\mathrm{CeA}}. \label{eq:wc-a}
+\end{align}
+Here $c^X_{EE}$ is local recurrent excitation, $P_X$ a tonic drive and $g_X$ an input gain, which is 1 in health and is lowered by drugs.
+The variable $a$ is a slow adaptation current of the CeA with $\tau_a=1.5$~s and $\gamma=1.5$.
+The BNST integrates its input slowly with $\tau^{\mathrm{BNST}}_E=0.3$~s; all other regions have $\tau_E=10$~ms.
+Noise is scaled by $\sqrt{10\,\mathrm{ms}/\tau^X_E}$, so that every region has the same stationary noise as a 10~ms region.
+The equations are integrated by the Euler--Maruyama method with a step of 1~ms, and $E$ and $I$ are clipped to $[0,1]$.
+For comparison with fMRI, each $E_X$ drives a Balloon--Windkessel haemodynamic model~\cite{friston2000nonlinear}, and functional connectivity is the Fisher-averaged correlation of the resulting BOLD series sampled every second.
+
+\subsection{Connectivity}
+The circuit has \SimEdgeCount{} directed projections (Fig.~\ref{fig:connectivity}; Table~\ref{tab:params-edges}).
+The BLA drives the CeA (fear output) and the BNST~\cite{tye2011amygdala,kim2013diverging}.
+The CeA drives the BNST, which turns phasic fear into sustained anxiety~\cite{walker2009selective,davis2010phasic}.
+The AI sends uncertainty to the BNST ($w=0.8$) and inhibits the vmPFC ($v=1.0$), the salience network suppressing the default network~\cite{grupe2013uncertainty,seeley2007dissociable}.
+The BLA and dACC form an excitatory loop that amplifies aversive signals~\cite{robinson2012role,robinson2014neural}.
+The vmPFC inhibits the CeA ($v=0.9$), BLA and BNST ($v=0.4$ each), which forms the safety and extinction brake~\cite{milad2002neurons,etkin2011emotional}.
+The HPC sends context to the vmPFC ($w=0.8$), BLA and BNST~\cite{adhikari2010synchronized}, and the BLA projects back to the HPC~\cite{felixortiz2013bla}.
+The CeA and BNST drive the LC, and the LC feeds noradrenaline back to BLA, AI and dACC~\cite{mccall2017locus}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/model_connectivity.pdf}
+\caption{Connectivity of the model. (a) The circuit with healthy weights; grey arrows excite the target, blue bars reach its interneurons and inhibit it, and node colours mark the network of each region. Thick outlines mark the regions whose local parameters change in anxiety. (b) Change of the net weight $W-V$ from the healthy to the anxiety network; a positive value means more excitation or less inhibition.}
+\label{fig:connectivity}
+\end{figure}
+
+\subsection{Modelling anxiety}
+Anxiety is represented by seven parameter changes, each tied to one finding of Section~\ref{sec:brain} (Table~\ref{tab:params-anx}):
+\begin{itemize}
+\item \textbf{BLA excitability:} BLA drive rises by 0.2~\cite{etkin2007functional}.
+\item \textbf{BNST sensitisation:} BNST recurrence rises from 10 to 12, its drive falls by 0.35, and CeA$\to$BNST rises by a factor of 1.5~\cite{somerville2010human,davis2010phasic,grupe2013uncertainty}.
+\item \textbf{Insula gain:} AI drive rises by 0.15, and AI$\to$BLA and AI$\to$BNST rise by a factor of 1.3~\cite{paulus2006insular,etkin2007functional}.
+\item \textbf{dACC--amygdala coupling:} BLA$\to$dACC and dACC$\to$BLA rise by a factor of 1.3~\cite{robinson2012role,robinson2014neural}.
+\item \textbf{Weak vmPFC brake:} vmPFC inhibition of CeA, BLA and BNST falls by a factor of 0.6, and vmPFC drive falls by 0.15~\cite{milad2009neurobiological,kim2009structural,etkin2009disrupted}.
+\item \textbf{Hippocampal context:} HPC$\to$vmPFC falls by a factor of 0.7~\cite{lissek2010overgeneralization,adhikari2010synchronized}.
+\item \textbf{Noradrenergic tone:} LC drive rises by 0.3~\cite{charney1984noradrenergic}.
+\end{itemize}
+A single scale $\lambda$ moves all seven changes together from the healthy network ($\lambda=0$) to the anxiety network ($\lambda=1$); a factor $f$ becomes $1+\lambda(f-1)$ and a shift $d$ becomes $\lambda d$.
+Each change can also be switched off alone, which gives the virtual lesions of Simulation~2.
+The first five changes form a limbic group and the last two a regulatory group, which the slow layer moves separately.
+The lower BNST drive keeps the BNST quiet at rest (\SimRestBnst\% compared with health), so that an anxious state needs a trigger.
+
+\subsection{Phasic fear and sustained anxiety}
+Fear begins quickly and ends once the threat is removed, whereas anxiety to less predictable threats lasts longer and depends on the BNST~\cite{davis2010phasic}.
+The model separates the two by two time scales.
+The CeA adaptation current grows during a cue and makes the CeA response phasic.
+The slow BNST integrates sustained uncertain threat and can stay active after the threat has ended.
+The cue probe is a BLA input of 1.5 for 1~s.
+The uncertain-threat probe is an AI input of 0.8 together with an HPC input of 0.6 for 20~s, starting at 2~s.
+A trial is in the anxious state while BNST activity is above 0.15.
+The state is called persistent when mean BNST activity between 36 and 40~s, about 18~s after the threat has ended, is above 0.15.
+Along the path from healthy to anxiety, a persistent state first appears at $\lambda=\SimLambdaCrit$.
+
+\subsection{Treatments as parameter changes}
+All treatments change parameters of the anxiety network (Table~\ref{tab:params-treat}).
+The SSRI-like treatment lowers the input gain of BLA and CeA to 0.75 and of AI to 0.85~\cite{harmer2006antidepressant,marcinkiewcz2016serotonin}.
+The benzodiazepine-like treatment lowers the input gain of BLA, CeA, BNST and AI to 0.7~\cite{paulus2005dose}.
+The CBT-like treatment strengthens vmPFC inhibition of CeA, BLA and BNST by a factor of 1.8, weakens AI$\to$BLA by a factor of 0.65 and raises vmPFC drive by 0.15~\cite{kircher2013effect}.
+The CBT term of the research document also strengthens dlPFC$\to$vmPFC; since the dlPFC is absent, vmPFC drive is raised instead.
+The combined treatment applies the SSRI-like and CBT-like changes together.
+
+\subsection{The slow stress layer}
+Chronic stress enlarges amygdala dendrites in rats, and this hypertrophy persists after the stress ends~\cite{vyas2002chronic,vyas2004recovery}.
+Dendritic retraction in the medial PFC, in contrast, recovers after the stress ends~\cite{radley2005reversibility}.
+Following the slow layer of the BD report, two slow variables on the scale of days carry these two effects of stress~\cite{mcewen2007physiology}:
+\begin{align}
+\dot x &= k_x\,\big[L(x,y,a)-L_0\big]_+ - x/\tau_x, \label{eq:slow-x}\\
+\dot y &= k_y\,S(t) - y/\tau_y, \label{eq:slow-y}
+\end{align}
+with $x,y\in[0,1]$.
+Threat sensitisation $x$ scales the five limbic changes, and regulatory loss $y$ scales the vmPFC and hippocampal changes.
+The daily BNST load $L(x,y,a)$ is the mean BNST activity from the onset of a 20~s threat of strength $a$ until 18~s after its end.
+It is read by interpolation from a table of the fast circuit on a grid of $x$ (0 to 1, step 0.05), $y$ (0 to 1, step 0.25) and $a\in\{0.3,0.4,0.5,0.6,0.8,1.0\}$, with \SimTableTrials{} trials per cell.
+Every day has one threat: an everyday hassle with $a$ uniform between 0.3 and 0.5, or on stress days ($S=1$) a stressor of strength $s$.
+Sensitisation grows only while the load exceeds $L_0$, whereas regulatory loss grows on every stress day and recovers within weeks.
+Each run has \SimSubjects{} virtual subjects whose $k_x$ varies by a log-normal factor with standard deviation 0.25.
+A subject counts as anxiety-prone when $x\ge0.7$.
+
+\subsection{Parameters}
+Parameter values are listed in Tables~\ref{tab:params-base} to~\ref{tab:params-slow}.
+
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Local and shared parameters. Values that change in the anxiety network are given after the arrow.}
+\label{tab:params-base}
+\begin{tabular}{lcccccccc}
+\toprule
+ & BLA & CeA & BNST & AI & dACC & vmPFC & HPC & LC\\
+\midrule
+$\tau_E$ (s) & 0.010 & 0.010 & 0.300 & 0.010 & 0.010 & 0.010 & 0.010 & 0.010\\
+$c_{EE}$ & 12 & 8 & 10$\to$12 & 10 & 10 & 10 & 10 & 6\\
+$P$ & 0.50$\to$0.70 & 1.30 & 1.00$\to$0.65 & 1.00$\to$1.15 & 1.00 & 1.65$\to$1.50 & 1.00 & 1.60$\to$1.90\\
+\midrule
+\multicolumn{9}{l}{Shared: $\tau_I=0.020$~s, $a_E=1.3$, $\theta_E=4.0$, $a_I=2.0$, $\theta_I=3.7$,}\\
+\multicolumn{9}{l}{$c_{EI}=10$, $c_{IE}=8$, $c_{II}=3$, $\sigma=0.012$, $g_X=1$,}\\
+\multicolumn{9}{l}{$\tau_a=1.5$~s, $\gamma=1.5$ (CeA only), $\Delta t=1$~ms.}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{The \SimEdgeCount{} edges of the model. Weight $w$ reaches the excitatory cells of the target and weight $v$ its inhibitory cells. Changed weights are in bold.}
+\label{tab:params-edges}
+\begin{tabular}{lllcc|lllcc}
+\toprule
+From & To & Type & Healthy & Anxiety & From & To & Type & Healthy & Anxiety\\
+\midrule
+\SimEdgeRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{The seven anxiety changes at $\lambda=1$. A factor $f$ is applied as $1+\lambda(f-1)$ and a shift $d$ as $\lambda d$.}
+\label{tab:params-anx}
+\begin{tabularx}{\linewidth}{lLLl}
+\toprule
+Key & Change & Finding & Source\\
+\midrule
+\texttt{bla} & BLA drive $+0.2$ & Amygdala hyperactivity & \cite{etkin2007functional}\\
+\texttt{bnst} & BNST $c_{EE}$ $+2$, drive $-0.35$; CeA$\to$BNST $\times1.5$ & BNST response to uncertain threat & \cite{somerville2010human,grupe2013uncertainty}\\
+\texttt{insula} & AI drive $+0.15$; AI$\to$BLA, AI$\to$BNST $\times1.3$ & Insula hyperactivity & \cite{paulus2006insular,etkin2007functional}\\
+\texttt{dacc} & BLA$\to$dACC, dACC$\to$BLA $\times1.3$ & Aversive amplification & \cite{robinson2012role,robinson2014neural}\\
+\texttt{vmpfc} & vmPFC$\to$CeA, BLA, BNST $\times0.6$; drive $-0.15$ & Weak prefrontal regulation & \cite{milad2009neurobiological,etkin2009disrupted}\\
+\texttt{hpc} & HPC$\to$vmPFC $\times0.7$ & Fear overgeneralisation & \cite{lissek2010overgeneralization}\\
+\texttt{lc} & LC drive $+0.3$ & Noradrenergic hyperactivity & \cite{charney1984noradrenergic}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Treatment scenarios, applied to the anxiety network.}
+\label{tab:params-treat}
+\begin{tabularx}{\linewidth}{lLl}
+\toprule
+Treatment & Implementation & Source\\
+\midrule
+SSRI-like & Input gain $g$ of BLA and CeA $\times0.75$, of AI $\times0.85$ & \cite{harmer2006antidepressant,marcinkiewcz2016serotonin}\\
+Benzodiazepine-like & Input gain $g$ of BLA, CeA, BNST and AI $\times0.7$ & \cite{paulus2005dose}\\
+CBT-like & vmPFC$\to$CeA, BLA, BNST $\times1.8$; AI$\to$BLA $\times0.65$; vmPFC drive $+0.15$ & \cite{kircher2013effect}\\
+SSRI + CBT & Both sets of changes & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Parameters of the slow stress layer. Time is in days.}
+\label{tab:params-slow}
+\begin{tabularx}{\linewidth}{lLl}
+\toprule
+Symbol & Meaning & Value\\
+\midrule
+$L_0$ & BNST load above which sensitisation grows & 0.15\\
+$k_x$ & Growth rate of sensitisation per unit of excess load & 1.25/day\\
+$\tau_x$ & Decay time of sensitisation & 90\\
+$k_y$ & Growth of regulatory loss per stress day & 0.1/day\\
+$\tau_y$ & Recovery time of regulatory loss~\cite{radley2005reversibility} & 21\\
+-- & Standard deviation of $\log k_x$ across subjects & 0.25\\
+$a$ & Daily hassle strength & 0.3--0.5\\
+$\Delta t$ & Integration step & 0.25\\
+-- & Follow-up after the end of stress & 84\\
+-- & Threshold of an anxiety-prone subject & $x\ge0.7$\\
+\bottomrule
+\end{tabularx}
+\end{table}

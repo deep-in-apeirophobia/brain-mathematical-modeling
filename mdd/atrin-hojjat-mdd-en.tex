@@ -1,0 +1,71 @@
+% !TEX program = xelatex
+% English version of atrin-hojjat-mdd.tex (the Persian report). Same figures,
+% bibliography and simulation numbers.
+% Build:  latexmk atrin-hojjat-mdd-en.tex   (.latexmkrc selects XeLaTeX; biber runs)
+% Numbers marked \Sim... come from simulations/results/macros.tex, written by
+% simulations/run_all.py. Re-run the simulations and the report updates itself.
+\documentclass[a4paper,11pt]{article}
+
+% ------------------------------------------------------------------ packages
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Libertinus Serif}
+\setsansfont{Libertinus Sans}
+\setmathfont{Libertinus Math}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[backend=biber,style=numeric-comp,sorting=none,maxbibnames=6,minbibnames=3,
+            giveninits=true,doi=true,url=true,isbn=false,eprint=false]{biblatex}
+\addbibresource{references.bib}
+\appto{\bibsetup}{\sloppy}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,
+            urlcolor=blue!60!black]{hyperref}
+
+% ------------------------------------------------------------------ helpers
+\graphicspath{{figures/}}
+\InputIfFileExists{simulations/results/macros.tex}{}{}
+% The Persian version needs \num and \en for direction; here they print their argument.
+\newcommand{\num}[1]{#1}
+\newcommand{\en}[1]{#1}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\emergencystretch}{1.5em}
+
+\title{\textbf{A Review of Major Depressive Disorder}\\[4pt]
+  \large Brain circuits and an eight-region Wilson--Cowan network model}
+\author{Atrin Hojjat}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\InputIfFileExists{sections-en/00-abstract.tex}{}{}
+
+\tableofcontents
+\newpage
+
+\InputIfFileExists{sections-en/01-intro.tex}{}{}
+\InputIfFileExists{sections-en/02-history.tex}{}{}
+\InputIfFileExists{sections-en/03-brain.tex}{}{}
+\InputIfFileExists{sections-en/04-model.tex}{}{}
+\InputIfFileExists{sections-en/05-sims.tex}{}{}
+\InputIfFileExists{sections-en/06-conclusion.tex}{}{}
+
+% ====================================================================
+\newpage
+\printbibliography[heading=bibintoc,title={References}]
+
+% ====================================================================
+\appendix
+\InputIfFileExists{sections-en/07-appendix.tex}{}{}
+
+\end{document}

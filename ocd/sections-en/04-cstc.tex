@@ -1,0 +1,102 @@
+% ====================================================================
+\section{The CSTC model}
+\label{sec:cstc}
+
+This section states the CSTC loop hypothesis as a small rate model (Model 1) and extends it to two coupled loops (Model 1b).
+The model follows the Wilson--Cowan form~\cite{wilson1972excitatory} and the direct/indirect pathway scheme~\cite{albin1989functional,alexander1986parallel}.
+All parameters are illustrative and were not fitted to patient data.
+
+\subsection{From circuit to equations}
+Four variables describe one loop: cortical activity $C$, striatal D1 (direct) cells $D$, striatal D2 (indirect) cells $I$ and thalamic activity $T$.
+The pallidal output $G$ follows its inputs instantly.
+Cortex excites both striatal populations.
+D1 cells inhibit the pallidum, and D2 cells raise pallidal output through the indirect route.
+The pallidum inhibits the thalamus, which excites cortex and closes the loop.
+A cue enters cortex as a positive input $u$, and a ritual as a negative input.
+Time is in minutes.
+
+\subsection{Equations}
+With the logistic function $F(x)=1/(1+e^{-x})$, the loop is
+\begin{align}
+\tau_C\dot C &= -C + F\big(k_C(w_{TC}T + u - \theta_C)\big), \label{eq:cstc-C}\\
+\tau_D\dot D &= -D + F\big(k(\beta w_{CD}C - \theta_D)\big), \label{eq:cstc-D}\\
+\tau_I\dot I &= -I + F\big(k(w_{CI}C - \theta_I)\big), \label{eq:cstc-I}\\
+G &= F\big(k(g_0 - w_{DG}D + w_{IG}I)\big), \label{eq:cstc-G}\\
+\tau_T\dot T &= -T + F\big(k(t_0 - w_{GT}G + w_{CT}C)\big). \label{eq:cstc-T}
+\end{align}
+The parameter $\beta$ is the gain of the direct pathway, read as dopaminergic drive on D1 cells.
+The healthy-like model uses $\beta=1.0$ and the OCD-like model $\beta=1.3$; every other parameter is shared.
+
+\subsection{Fixed points and bistability}
+Holding $C$ fixed and letting $D$, $I$, $G$ and $T$ settle gives a return map $C\mapsto R(C)$ from \eqref{eq:cstc-C}.
+Fixed points are the crossings $R(C)=C$.
+A crossing is stable when the slope of $R$ is below 1 and unstable when it is above 1.
+For the OCD-like loop there are three crossings: rest at $C=\SimLoopRest$, a tipping point at $C=\SimLoopTip$ (slope \SimLoopSlopeTip) and a locked state at $C=\SimLoopLock$.
+The model is bistable only for $\beta$ above \SimBetaCrit.
+Below this value one stable state exists, and every cue decays.
+
+\subsection{Parameters}
+Parameter values for the healthy-like and OCD-like loops are listed in Table~\ref{tab:params-cstc} of the appendix.
+The standard cue is $u=0.5$ for 2 minutes and the standard ritual $u=-0.6$ for 3 minutes.
+
+\subsection{Two-loop extension}
+Model 1b splits cortex into a value section $V$ (orbitofrontal cortex) and a switching section $S$ (dorsal anterior cingulate), each with its own copy of the loop.
+Only the two cortical equations change:
+\begin{align}
+\tau_C\dot V &= -V + F\big(k_C(w_{TC}T_V + u_V - w_{SV}S - \theta_V)\big), \label{eq:cstc-V}\\
+\tau_C\dot S &= -S + F\big(k_C(w_{TC}T_S + w_{VS}V + u_S - \theta_S)\big). \label{eq:cstc-S}
+\end{align}
+The weight $w_{VS}=1.0$ sets how strongly value recruits the switch, and $w_{SV}$ sets how strongly the switch pulls attention away.
+The OCD-like version combines a strong value loop ($\beta_V=1.3$) with a weak switch ($w_{SV}=0.2$, healthy 0.8).
+The negative sign of $w_{SV}$ is a modelling choice, since OFC--ACC connections are excitatory.
+
+\subsection{Testing the model against data}
+
+\paragraph{Simulation 1: one loop.}
+A standard cue was given to the healthy-like and OCD-like loops (Fig.~\ref{fig:sim1}).
+The healthy-like loop peaks at $C=\SimHealthyPeakC$ and returns to rest within \SimHealthyRecovery{} minutes.
+The OCD-like loop stays locked, with D1 cells at \SimLockedD, D2 cells at \SimLockedI{} and pallidal output reduced to \SimLockedG.
+The weakest 2-minute cue that locks it is \SimMinCue, and the weakest 3-minute ritual that releases it is \SimMinRitual.
+The parameter that moves the healthy loop into bistability with the smallest relative change is $w_{DG}$, at \SimLeastChange{} of its value.
+Comparison with data: the locked state reproduces raised orbitofrontal and striatal activity in OCD~\cite{baxter1987local,saxena2000functional}, and repeated cortico-striatal stimulation produces lasting grooming in mice~\cite{ahmari2013repeated}.
+The release threshold matches the short-term relief that sustains rituals, but the model has no account of why relief is incomplete.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim1_loop.pdf}
+\caption{Simulation 1. Response of the healthy-like and OCD-like loops to a standard cue, the return map with its fixed points, the dependence of bistability on $\beta$, and the sensitivity of lock-in to single parameters.}
+\label{fig:sim1}
+\end{figure}
+
+\paragraph{Simulation 2: days and treatment.}
+Noisy waking days with two cues per hour were simulated for \SimPatients{} virtual patients per arm over \SimWeeks{} weeks (Fig.~\ref{fig:sim2}).
+The OCD-like loop spends \SimHoursOcd{} hours per day locked with \SimRitualsOcd{} rituals, against \SimHoursHealthy{} hours for the healthy-like loop.
+SSRI, ERP and DBS were modelled as single parameter changes whose sizes were calibrated to one published response rate each~\cite{foa2005randomized,gadot2022efficacy}.
+The calibrated arms reached \SimRespSsri\% (SSRI, target 42\%), \SimRespErp\% (ERP, target 62\%) and \SimRespDbs\% (DBS, target 66\%).
+These three values are therefore fits and not predictions.
+Untreated patients responded at \SimRespUntreated\%.
+Comparison with data: the uncalibrated combined arm gives \SimRespCombined\%, against 70\% for combined treatment in Foa et al.~\cite{foa2005randomized}.
+This is an out-of-sample failure: the model adds the two effects, whereas the trial found no gain of the combination over ERP alone.
+Switching DBS off returns time locked to \SimDbsOffHours{} hours per day, near the pre-treatment \SimDbsBase{} hours, in line with symptom return after stimulation stops~\cite{mallet2008subthalamic}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim2_days.pdf}
+\caption{Simulation 2. Simulated days of the healthy-like and OCD-like loops and the \SimWeeks-week virtual treatment course. SSRI, ERP and DBS effect sizes are calibrated; the combined arm and DBS-off weeks are predictions.}
+\label{fig:sim2}
+\end{figure}
+
+\paragraph{Simulation 3: two loops.}
+The same cue was given to Model 1b in four versions (Fig.~\ref{fig:sim3}).
+The healthy-like version peaks at $V=\SimCaseHealthyPeakV$ and returns to rest.
+A strong value loop alone or a weak switch alone also returns to rest, with peaks of \SimCaseStrongPeakV{} and \SimCaseWeakPeakV.
+Only the version with both changes locks, at $V=\SimCaseBothEndV$ and $S=\SimCaseBothEndS$.
+The weakest cue that locks it is \SimTwoWeakestCue.
+Across the $(\beta_V, w_{SV})$ plane, \SimTwoLockedShare\% of settings end locked; the source notes reported 32\%.
+With no switch, lock-in needs $\beta_V$ of about \SimTwoEdgeLow, and this edge rises with switch strength to \SimTwoEdgeHigh.
+Comparison with data: the locked state has a near-maximal switching section, consistent with dorsal ACC hyperactivity and enlarged error signals in OCD~\cite{gehring2000action,norman2019error}.
+The prediction that dACC-to-OFC influence is weak during provocation has not been tested.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim3_two_loops.pdf}
+\caption{Simulation 3. Value section $V$ and switching section $S$ after one cue in four versions of Model 1b, and the share of the $(\beta_V, w_{SV})$ plane that ends locked.}
+\label{fig:sim3}
+\end{figure}

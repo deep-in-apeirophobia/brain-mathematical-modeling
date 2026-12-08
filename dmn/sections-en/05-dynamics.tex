@@ -1,0 +1,48 @@
+\section{Dynamics and causal evidence}\label{sec:dynamics}
+
+The picture of a task-negative DMN in a seesaw with a task-positive network has been refined by preprocessing studies, fast recordings and perturbation experiments.
+Figure~\ref{fig:interactions} summarises the interactions discussed in this section.
+
+\subsection{Anticorrelation and the global signal}
+
+Resting anticorrelation between the DMN and the dorsal attention network (DAN) is a reproducible result after global signal regression (GSR)~\cite{fox2009global}.
+After GSR, correlations with a seed region must sum to a negative value, and GSR was proposed as the most likely cause of the anticorrelations~\cite{murphy2009impact}.
+Fox and colleagues found anticorrelations already before GSR and argued for a biological basis~\cite{fox2009global}.
+A later consensus paper concluded that there is no single right way to process resting data~\cite{murphy2017towards}.
+Three low-frequency patterns of standing and travelling waves account for connectivity gradients, the task-positive/task-negative anticorrelation, the global signal and lag structure~\cite{bolt2022parsimonious}.
+On this view, DMN--DAN antagonism is one phase of a brain-wide pattern and not only a property of two networks.
+
+\subsection{Salience-network switching}
+
+In Granger analyses, the right fronto-insular cortex drove switching between the central executive network and the DMN~\cite{sridharan2008critical}.
+The triple network model makes the anterior insula the hub of a salience network (SN) that detects salient events and switches between other large-scale networks~\cite{menon2010saliency,menon2011large}.
+In rats, optogenetic stimulation of anterior insula neurons suppressed DMN activity and decreased insula--DMN and within-DMN connectivity~\cite{menon2023optogenetic}.
+In rodents, optogenetic activation of basal forebrain parvalbumin neurons activated the DMN and drove animals towards self-directed behaviours~\cite{lozanomontes2020optogenetic}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{drawn/02_dmn_interactions.pdf}
+\caption{The DMN and the systems it interacts with. (1) Sensory input reaches the DMN rim, and DMN output reaches every level of the hierarchy~\cite{paquola2025architecture}. (2) Optogenetic stimulation of anterior insula suppresses the DMN in rats~\cite{menon2023optogenetic}. (3) The DMN is anticorrelated with task networks in fMRI~\cite{fox2005human} and in intracranial recordings~\cite{kucyi2020electrophysiological}. (4) Basal forebrain parvalbumin neurons activate the DMN in rodents~\cite{lozanomontes2020optogenetic}. (5) Replay bursts coincide with DMN activation~\cite{higgins2021replay}, and psilocybin lowers anterior hippocampus--DMN connectivity for weeks~\cite{siegel2024psilocybin}. (6) Tracts link a subcortical arousal network with DMN nodes, with the ventral tegmental area as a hub~\cite{edlow2024multimodal}.}
+\label{fig:interactions}
+\end{figure}
+
+\subsection{Fast recordings and perturbations}
+
+Intracranial EEG showed that the DMN, DAN and SN have dissociable task-evoked responses, best captured in high-frequency broadband power (70--170~Hz)~\cite{kucyi2020electrophysiological}.
+Responses peaked first in the DAN, then in the SN and last in the DMN~\cite{kucyi2020electrophysiological}.
+Stronger lagged negative coupling between the DAN and DMN went with better sustained attention~\cite{kucyi2020electrophysiological}.
+Within one DMN node, the posteromedial cortex, separate sites were engaged during autobiographical recall, active during rest, or active only at the switch from task to rest~\cite{daitch2018spatial}.
+
+In 25 patients, 885 electrical stimulations inside the posteromedial cortex produced no observable behavioural or subjective effects, even at sites active during autobiographical recall~\cite{foster2017direct}.
+In one patient, seizures starting in right dorsal PCC, and 50~Hz stimulation of the same zone, produced a reproducible sense of self-dissociation~\cite{parvizi2021altered}.
+In healthy adults scanned about 18 times each, psilocybin changed functional connectivity more than three times as much as methylphenidate, most strongly in the DMN, by desynchronising activity~\cite{siegel2024psilocybin}.
+Psilocybin also caused a decrease in connectivity between the anterior hippocampus and the DMN that lasted for weeks~\cite{siegel2024psilocybin}.
+Together, these results suggest that DMN function depends more on distributed synchrony and coupling with other networks than on any single node.
+
+\subsection{Network control and models}
+
+In linear control models of structural connectomes, densely connected DMN regions move the brain easily into many nearby states (average controllability), whereas weakly connected control regions move it into hard-to-reach states~\cite{gu2015controllability}.
+In whole-brain models with structural connectivity as coupling, anatomy constrains the strength and spatial statistics of resting functional connectivity~\cite{honey2009predicting}.
+Scaling local synaptic strength along a T1w/T2w hierarchy substantially improved the fit to resting connectivity~\cite{demirtas2019hierarchical}.
+A whole-brain model of the DMN can be tested against three results: the gradient position of the DMN~\cite{margulies2016situating}, its suppression under salience-network drive~\cite{menon2023optogenetic}, and its coupling with hippocampal and visual cortex during rule-guided tasks~\cite{vatansever2017default}.
+These tests are more reliable when repeated with and without GSR~\cite{murphy2017towards} and with networks defined in individuals~\cite{braga2017parallel}.

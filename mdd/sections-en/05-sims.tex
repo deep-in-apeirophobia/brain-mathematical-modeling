@@ -1,0 +1,160 @@
+% ====================================================================
+\section{Testing the model against data}
+\label{sec:sims}
+
+Six simulations compare the healthy and MDD networks.
+All results are means or shares over noisy trials in model units.
+The original code of the design document was not available, so each number below comes from the re-implementation, and differences from the document are stated.
+
+\subsection{Simulation 1: negative event, reward and task}
+A standard negative event was given to both networks in \SimTrials{} trials each (Fig.~\ref{fig:sim1}).
+In the healthy network the amygdala rises to \SimHealthyAmyPeak{} and returns to rest within \SimHealthyRecovery~s of stimulus offset, and no trial stays active.
+In the MDD network \SimMddPersist\% of trials enter the negative state, with ACC activity at \SimMddAccEnd{} against \SimHealthyAccEnd{} ten seconds after the event.
+The reward response of the ventral striatum falls from \SimRewardHealthy{} to \SimRewardMdd, a drop of \SimRewardDrop\%.
+The task response of the dlPFC falls from \SimTaskHealthy{} to \SimTaskMdd{} (\SimTaskDrop\%).
+This deficit depends on input strength: it is \SimTaskDropWeak\% for a task input of 0.5 and \SimTaskDropStrong\% for 0.8.
+
+Without noise a second stable state appears at $\lambda=\SimLambdaCrit$, and with noise at least half of the trials persist from $\lambda=\SimLambdaHalf$.
+The design document reported 0.76 on a grid of 0.04, which agrees.
+At rest, and in trials that stay quiet, the MDD insula is more active (\SimRestAi\%) and the dlPFC and ventral striatum are less active (\SimRestDlpfc\% and \SimRestVs\%).
+The amygdala and ACC are also less active (\SimRestAmy\% and \SimRestAcc\%), because their tonic drive was lowered.
+Within 30~s of rest, \SimSpontThirty\% of MDD trials and \SimSpontHealthy\% of healthy trials enter the negative state without any event.
+This rate depends steeply on noise: within 2 minutes it is \SimSpontLow\%, \SimSpontMid\% and \SimSpontHigh\% for 0.75, 1 and 1.25 times the standard noise.
+
+Comparison with data: sustained amygdala activity after negative stimuli and a weaker striatal response to reward are both reported in patients~\cite{siegle2002cant,pizzagalli2009reduced}.
+The resting over-activity of the subgenual cingulate~\cite{mayberg2005deep,greicius2007resting} is not reproduced by the quiet state, and appears only when the network has entered the negative state.
+The model runs over seconds and has no slow variable, so it cannot produce episodes that last weeks.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim1_event.pdf}
+\caption{Simulation 1. Mean response of (a) the healthy and (b) the MDD network to a negative event (grey band). (c) Reward and task responses. (d) The path from healthy to MDD: amygdala activity without noise, and the share of noisy trials in which the ACC stays active. (e) Change in resting activity.}
+\label{fig:sim1}
+\end{figure}
+
+\subsection{Simulation 2: virtual lesions}
+Each of the ten changes was removed alone from the MDD network, and added alone to the healthy network, in \SimLesionTrials{} trials per case (Fig.~\ref{fig:sim2}).
+Persistence is the share of trials with an active ACC 8~s after the event, and it is \SimLesionFull\% in the full MDD network.
+Removing amygdala or ACC excitability lowers it to \SimLesionNoAmy\% and \SimLesionNoAcc\%, and removing both lowers it to \SimLesionNoExcit\%.
+Removing any other single change leaves it between \SimLesionOtherLo\% and \SimLesionOtherHi\%.
+Added alone, ACC excitability gives \SimLesionAloneAcc\% persistence and every other change gives \SimLesionAloneRest\%; the design document reported zero for all ten.
+The two excitability changes together give \SimLesionBothExcit\%.
+In \SimLesionSetTrials{} trials per set, no pair of changes exceeds \SimLesionPairMax\%, and \SimLesionTriplesHalf{} of the 120 triples reach 50\% (maximum \SimLesionTripleMax\%).
+Persistent negative states therefore need raised limbic excitability and several further changes together.
+The reward response depends only on the reward change: it is \SimLesionRewardWith{} wherever that change is present and \SimLesionRewardWithout{} wherever it is absent.
+
+Comparison with data: the separation of reward blunting from persistence is consistent with the many distinct symptom profiles among patients~\cite{fried2015depression}, and with the small size of any single case--control difference~\cite{winter2022quantifying}.
+No data set tests the lesion pattern itself.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim2_lesions.pdf}
+\caption{Simulation 2. (a) Persistence when one change is removed from the MDD network; the dashed line is the full network. (b) Reward response when one change is added to the healthy network or removed from the MDD network; the lines mark the full MDD (dashed) and healthy (dotted) networks. (c) Persistence for every pair of changes added to the healthy network.}
+\label{fig:sim2}
+\end{figure}
+
+\subsection{Simulation 3: functional connectivity}
+BOLD connectivity was computed from simulated scans of \SimFcSeconds~s: \SimFcScansHealthy{} healthy scans at rest, \SimFcScansRest{} MDD scans at rest and \SimFcScansState{} MDD scans after a negative event (Fig.~\ref{fig:sim3}).
+No healthy scan and \SimFcEntered\% of resting MDD scans contain a spontaneous entry into the negative state.
+In the \SimFcScansQuiet{} MDD scans that stay quiet, connectivity matches the healthy network: the largest difference is \SimFcRestDiffMax, against a between-scan standard deviation of \SimFcScanSd.
+In the \SimFcScansInside{} scans that stay inside the negative state, limbic, salience and default-mode regions move together.
+ACC--mPFC correlation is \SimFcStateAccMpfc{} (healthy \SimFcHealthyAccMpfc), amygdala--ACC \SimFcStateAmyAcc{} and insula--ACC \SimFcStateAiAcc.
+Across all resting MDD scans, ACC--mPFC correlation is \SimFcAllAccMpfc, which is produced entirely by the scans that contain a negative episode.
+The design document reported the quiet and negative-state values only (0.05 and 0.57 for ACC--mPFC) and no spontaneous entries.
+
+Comparison with data: increased subgenual cingulate connectivity with the DMN at rest~\cite{greicius2007resting} appears in the model only through negative episodes during the scan, so the model predicts that this finding depends on the patient's state.
+Decreased within-DMN connectivity in the largest sample~\cite{yan2019reduced} is not produced in any condition.
+Inside the negative state the dlPFC correlates positively with the ACC (\SimFcStateDlpfcAcc), opposite to the anticorrelation used to select TMS targets~\cite{fox2012efficacy}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim3_connectivity.pdf}
+\caption{Simulation 3. Simulated BOLD connectivity (a) in the healthy network at rest, (b) in MDD scans that stay quiet and (c) in MDD scans inside the negative state. (d) Selected connections, including the mean over all resting MDD scans.}
+\label{fig:sim3}
+\end{figure}
+
+\subsection{Simulation 4: treatments}
+Each scenario was applied to \SimTxTrials{} MDD trials (Fig.~\ref{fig:sim4}).
+A first event at 1~s puts \SimTxTrapped{} of them in the negative state, treatment starts at 10~s, and a second event arrives at 40~s.
+Table~\ref{tab:treatments} lists the share of trials that leave the state before the second event, the median time to leave, the share of those trials that the second event traps again, and the ACC peak after it.
+
+\begin{table}[H]
+\centering\small
+\caption{Simulation 4. Outcome of each treatment scenario in the MDD network.}
+\label{tab:treatments}
+\begin{tabular}{lcccc}
+\toprule
+Scenario & Left the state (\%) & Median time (s) & Trapped again (\%) & Second ACC peak\\
+\midrule
+No treatment & \SimTxNoneLeft & \SimTxNoneExit & \SimTxNoneRetrap & \SimTxNonePeak\\
+SSRI-like & \SimTxSsriLeft & \SimTxSsriExit & \SimTxSsriRetrap & \SimTxSsriPeak\\
+DBS-like & \SimTxDbsLeft & \SimTxDbsExit & \SimTxDbsRetrap & \SimTxDbsPeak\\
+TMS-like, no plasticity & \SimTxTmsLeft & \SimTxTmsExit & \SimTxTmsRetrap & \SimTxTmsPeak\\
+TMS-like with plasticity & \SimTxTmsPlastLeft & \SimTxTmsPlastExit & \SimTxTmsPlastRetrap & \SimTxTmsPlastPeak\\
+Ketamine-like & \SimTxKetLeft & \SimTxKetExit & \SimTxKetRetrap & \SimTxKetPeak\\
+CBT-like & \SimTxCbtLeft & \SimTxCbtExit & \SimTxCbtRetrap & \SimTxCbtPeak\\
+CBT-like + SSRI-like & \SimTxCbtSsriLeft & \SimTxCbtSsriExit & \SimTxCbtSsriRetrap & \SimTxCbtSsriPeak\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The SSRI-like and DBS-like inputs end the state and prevent a second one while they are on, and they reduce the second ACC peak from \SimTxNonePeak{} to \SimTxSsriPeak{} and \SimTxDbsPeak.
+The ketamine-like scenario ends the state fastest, but the second event traps \SimTxKetRetrap\% of trials again.
+The CBT-like changes act slowly and leave \SimTxCbtRetrap\% vulnerable, and with the SSRI-like input added no trial is trapped again.
+TMS-like bursts alone release \SimTxTmsLeft\% of trials, against \SimTxNoneLeft\% that leave without treatment, and the second event traps all of them again.
+In a separate sweep of the dlPFC-to-ACC weight, bursts release \SimTmsMdd\% of trials at the MDD weight, \SimTmsHealthy\% at the healthy weight, \SimTmsTwo\% at twice and \SimTmsTwoHalf\% at 2.5 times the healthy weight.
+The stronger weight without bursts releases \SimTmsNoBurstTwoHalf\% at 2.5 times.
+The document's scenario values (8 trials each) agree in direction; its re-trapping rates were 5 of 8 for ketamine and 1 of 8 for CBT.
+
+Comparison with data: a single ketamine infusion acted within 110 minutes, and 35\% of patients maintained response for a week~\cite{zarate2006randomized}, in line with a fast reset that leaves vulnerability.
+Combined treatment is superior to pharmacotherapy alone~\cite{cuijpers2023cognitive}, as in the combined scenario.
+The dependence of the TMS-like effect on dlPFC--ACC coupling agrees with the targeting rule~\cite{fox2012efficacy,cole2022stanford}, but in the largest sample this coupling explained about 3\% of outcome variance~\cite{elbau2023functional}.
+Treatment effects in the model take seconds, whereas clinical effects of SSRIs and CBT take weeks, so only the order and direction of effects can be compared.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim4_treatments.pdf}
+\caption{Simulation 4. (a--h) Mean ACC, amygdala and dlPFC activity in eight scenarios; grey lines mark the two negative events and the green band the treatment. (i) Share of trials released by TMS-like bursts as a function of the dlPFC-to-ACC weight; dashed lines mark the MDD and healthy weights.}
+\label{fig:sim4}
+\end{figure}
+
+\subsection{Simulation 5: memory control and drug effects}
+A negative memory cue was modelled as a 1~s input to the hippocampus (0.6) and the amygdala (0.5), with or without a simultaneous dlPFC input of 1.0, in \SimCueTrials{} trials per case (Fig.~\ref{fig:sim5}).
+The cue never triggers the negative state in the healthy network.
+It triggers it in \SimCueMdd\% of MDD trials, and in \SimCueMddSup\% when the dlPFC is engaged.
+After the CBT-like changes these shares are \SimCueCbt\% and \SimCueCbtSup\%.
+Engaging the dlPFC lowers hippocampal activity during the cue from \SimCueHpcHealthy{} to \SimCueHpcHealthySup{} in the healthy network, but only from \SimCueHpcMdd{} to \SimCueHpcMddSup{} in the MDD network.
+The benefit of suppression is small in every case, because the amygdala input, not the hippocampal route, decides whether the limbic loop ignites.
+
+The psilocybin-like and ketamine-like perturbations were applied for \SimDrugSeconds~s to \SimDrugTrials{} trials after a negative event.
+The ketamine-like block was applied here without the later restoration of pathways.
+At the end of the run, 20~s after the perturbation ends, \SimDrugMddRec\% of untreated trials, \SimDrugPsiRec\% of psilocybin-like trials and \SimDrugKetRec\% of ketamine-like trials are out of the negative state.
+The ketamine-like perturbation returns mPFC--ACC correlation from \SimDrugMddAcc{} to \SimDrugKetAcc{} (healthy \SimDrugHealthyAcc).
+The psilocybin-like noise makes the network switch in and out of the state, which raises mPFC--ACC correlation to \SimDrugPsiAcc{} and mPFC--hippocampus correlation from \SimDrugMddHpc{} to \SimDrugPsiHpc.
+
+Comparison with data: memory suppression raises dlPFC and lowers hippocampal activity~\cite{anderson2004neural}, and suppression-induced forgetting is weaker in depression~\cite{stramaccia2021memory}.
+The model reproduces the first result and, as a smaller hippocampal reduction in the MDD network, the direction of the second.
+Ketamine decreases DMN connectivity with pregenual ACC and mPFC in healthy volunteers~\cite{scheidegger2012ketamine}, as in the ketamine-like scenario.
+Psilocybin reduces correlations within networks, most strongly in the DMN~\cite{siegel2024psilocybin}; the noise implementation raises them instead and so fails to reproduce this result.
+Its increase of coupling between networks is in the direction of the reduced modularity reported after psilocybin therapy~\cite{daws2022increased}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim5_memory_drugs.pdf}
+\caption{Simulation 5. (a) Share of memory cues that trigger the negative state, with and without dlPFC engagement. (b) BOLD correlation of the mPFC with ACC, hippocampus and insula during each perturbation. (c) Mean ACC activity in trapped MDD trials; the grey band marks the perturbation.}
+\label{fig:sim5}
+\end{figure}
+
+\subsection{Simulation 6: routes of dlPFC control}
+A dlPFC input of 1.0 was applied for 3~s to \SimRouteTrials{} MDD trials in the negative state, and each trial was compared with the same trial without the input (Fig.~\ref{fig:sim6}).
+With MDD coupling the input changes mPFC activity by \SimRouteMddMpfc{} and ACC activity by \SimRouteMddAcc.
+Cutting the direct dlPFC-to-mPFC projection reduces the mPFC effect to \SimRouteCutMpfc.
+With the dlPFC-to-ACC weight at 2.5 times its healthy value, the same input changes ACC by \SimRouteStrongAcc, mPFC by \SimRouteStrongMpfc{} and amygdala by \SimRouteStrongAmy.
+With the direct projection cut, the mPFC still changes by \SimRouteStrongCutMpfc, so \SimRouteViaAcc\% of the effect then passes through the ACC.
+Hippocampal activity changes by at most \SimRouteHpcMax{} in every case.
+
+Comparison with data: stimulation of an executive node induced negative coupling mainly with the medial prefrontal part of the DMN~\cite{chen2013causal}, which matches the direct route.
+Single dlPFC pulses changed subgenual ACC activity in four of nine participants, and more consistently during a task~\cite{vink2018novel,grosshagauer2024chronometric}.
+At MDD coupling the model likewise gives a weak ACC effect.
+The chain from dlPFC through the ACC to the DMN has not been tested in one experiment.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim6_routes.pdf}
+\caption{Simulation 6. Change in ACC, mPFC, hippocampus and amygdala activity caused by dlPFC engagement in the negative state, with and without the direct dlPFC-to-mPFC projection, at the MDD weight and at a strengthened dlPFC-to-ACC weight.}
+\label{fig:sim6}
+\end{figure}

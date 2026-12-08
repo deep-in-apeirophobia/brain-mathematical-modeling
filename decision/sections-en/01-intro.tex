@@ -1,0 +1,30 @@
+% ====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+In this literature a decision is a commitment to one of several options on the basis of noisy information, and its formation has two elements, deliberation and commitment~\cite{gold2007neural}.
+The leading account holds that noisy evidence, or value, is accumulated over time until the total reaches a threshold, and that reaching the threshold is the commitment.
+The account predicts choices and reaction times (RTs) together, and neurons in monkey parietal cortex carry a signal that resembles the accumulated total~\cite{roitman2002response}.
+
+\subsection{Kinds of decision}
+Perceptual decisions identify a property of a stimulus, such as the direction of moving dots or the side that produced more clicks.
+Value-based decisions choose between goods by their subjective value, such as two juices or two foods~\cite{padoa2006neurons,krajbich2010visual}.
+Sequential or foraging decisions choose whether to stay with the current option or leave it.
+The three kinds share the same mathematics: sequential sampling, bounded accumulation, competition by mutual inhibition and attractor dynamics.
+This report deals with perceptual decisions, for which the circuit data are most detailed.
+
+\subsection{Speed and accuracy}
+Decision speed covaries with accuracy in species from insects to primates~\cite{heitz2014speed}.
+Accumulating for longer averages out more noise, so the threshold sets the trade-off: a high threshold gives slow and accurate choices, and a low threshold fast and error-prone ones~\cite{heitz2014speed}.
+One setting of the trade-off maximises the reward rate, and the drift-diffusion model (DDM) gives the highest accuracy for a given speed~\cite{bogacz2006physics}.
+
+\subsection{Levels of explanation}
+The field works at Marr's three levels.
+The computational level asks what an ideal observer should do, as in signal detection theory, the sequential probability ratio test and Bayesian policies with a cost of time.
+The algorithmic level fits process models, such as the DDM, race and leaky competing accumulator models, to choices and RTs.
+The implementation level builds circuit models of spiking or rate neurons, and fits latent dynamical systems to population recordings.
+
+This report tests one implementation-level model against the behavioural and neural data of perceptual decisions.
+Sections~\ref{sec:history} and~\ref{sec:brain} review the history of the field and the brain areas involved.
+Section~\ref{sec:model} presents Model 7 of the source review, a low-rank network of rate neurons with a collicular latch that ends accumulation.
+Section~\ref{sec:sims} tests the model against data.

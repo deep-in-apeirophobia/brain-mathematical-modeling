@@ -1,0 +1,15 @@
+% ====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+MDD is a heterogeneous disorder whose imaging findings converge on limbic, salience, default-mode, executive and reward regions, with small effects in the largest samples.
+This report modelled eight of these regions as a Wilson--Cowan network with ten literature-based changes.
+Past $\lambda = \SimLambdaCrit$ on the path from healthy to MDD the network gains a second stable state, and with noise a brief negative event then leaves ACC, amygdala, insula and mPFC active together.
+Raised amygdala and ACC excitability is necessary for this state, no single change is sufficient, and reward blunting is a separate dimension.
+Treatments divide into those that reset the state and those that change the parameters: the ketamine-like reset is the fastest and leaves \SimTxKetRetrap\% of trials vulnerable to a second event, and the CBT-like changes are slower and leave \SimTxCbtRetrap\%.
+TMS-like bursts work only when dlPFC inhibition of the ACC is well above its healthy strength.
+The model has three clear limits.
+Its resting connectivity matches the healthy network unless a negative episode occurs during the scan.
+The share of resting trials with such an episode within 2 minutes rises from \SimSpontLow\% to \SimSpontHigh\% over a 1.7-fold range of noise, so the model does not fix this result.
+Its negative state lasts seconds and has no mechanism for episodes of weeks.
+Its psilocybin-like perturbation raises default-mode correlations, opposite to the reported desynchronisation~\cite{siegel2024psilocybin}.
+The key question for further work is whether connectivity abnormalities in patients are larger after a negative mood induction than at neutral rest, as the model predicts.

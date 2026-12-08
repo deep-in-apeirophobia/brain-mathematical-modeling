@@ -1,0 +1,89 @@
+\section{Testing the Model Against Data}\label{sec:sims}
+
+This section compares the model with published associations.
+The people and tasks are synthetic, and no parameter was fitted to data.
+Settings and code are listed in Appendix~\ref{app:params}.
+
+\subsection{Simulation 1: the moving standard}
+Two agents with $\tau=\SimBalancedTau$ and $\tau=\SimPerfectionistTau$ received the same performance samples ($\SimTrajectoryPeople$ realizations).
+Their standards approached different expectiles, $\SimBalancedExpectile$ and $\SimPerfectionistExpectile$ standard deviations above mean performance (Figure~\ref{fig:sim1-ratchet}a).
+Their success fractions settled at $\SimBalancedPre$ and $\SimPerfectionistPre$, as Equation~\eqref{eq:fixedpoint} predicts (Figure~\ref{fig:sim1-ratchet}b).
+At task $\SimJumpTask$ skill rose by $\SimSkillJump$ standard deviations.
+Success over the next $\SimBoostWindow$ tasks rose to $\SimBalancedBoost$ and $\SimPerfectionistBoost$, and over the last $\SimLateWindow$ tasks it returned to $\SimBalancedLate$ and $\SimPerfectionistLate$ (Figure~\ref{fig:sim1-ratchet}c).
+
+\textbf{Comparison with data:} the transient gain matches the reappraisal of success in the account of Shafran and colleagues~\cite{shafran2002clinical}.
+That account is qualitative; Gaussian performance, the learning rates and the success fractions are assumptions of the model.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.92\linewidth]{sim/sim1_ratchet.pdf}
+ \caption{Simulation 1. (a) One shared performance series and the two standards; dotted lines mark the expectile targets. (b) Cumulative success fraction in a separate $\SimStationaryTasks$-task run without a skill change. (c) Success fraction over the preceding $\SimBoostWindow$ tasks; the dashed line marks the skill increase.}
+ \label{fig:sim1-ratchet}
+\end{figure}
+
+\subsection{Simulation 2: skill, variability and mood}
+To test the independence of $p^*$ from $\mu$ and $\sigma$, success was simulated for $\SimScaleCombos$ combinations of $\mu$ and $\sigma$ at several values of $\tau$.
+Each point averages $\SimSweepPeople$ realizations over $\SimSweepTasks$ tasks after a burn-in of $\SimSweepBurn$ tasks.
+The largest deviation from the analytic curve was $\SimScaleError$ (Figure~\ref{fig:sim2-mood}a).
+Fixed-point mood falls as either $\tau$ or $\lambda$ rises and is lowest when both are high (Figure~\ref{fig:sim2-mood}b).
+
+\textbf{Comparison with data:} Gaudreau and Thompson's 2$\times$2 model separates pure personal standards, pure evaluative concerns and mixed perfectionism~\cite{gaudreau2010testing}.
+In the model, high concerns lower mood even with balanced standards, and the mixed quadrant is worst.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.86\linewidth]{sim/sim2_mood.pdf}
+ \caption{Simulation 2. (a) Analytic success fraction $p^*(\tau)$ (line) and simulated fractions for three combinations of $\mu$ and $\sigma$ (markers, offset slightly for visibility). (b) Fixed-point mood $M^*$ without avoidance; the solid curve is $M^*=0$, and the quadrant boundaries are illustrative.}
+ \label{fig:sim2-mood}
+\end{figure}
+
+\subsection{Simulation 3: avoidance and a synthetic cohort}
+With avoidance cost $c=\SimCost$, attempts stop once $\lambda$ exceeds $\lambda_c=(\hat p+c)/(1-\hat p)$.
+At $\hat p=p^*$ this threshold is $\SimBalancedAvoidThreshold$ for balanced and $\SimPerfectionistAvoidThreshold$ for perfectionist standards; sampling noise makes the simulated transition gradual (Figure~\ref{fig:sim3-avoidance}a).
+In the example run, attempts stop at task $\SimFreezeTask$, after which $S$ and $\hat p$ stay constant (Figure~\ref{fig:sim3-avoidance}b).
+
+Agents stuck at $\hat p=\SimStuckP$ and $\lambda=\SimStuckLambda$ received one of two parameter changes at task $\SimInterventionTask$: $\tau$ lowered to $\SimFlexibleTau$ (flexible standards) or $\lambda$ lowered to $\SimCompassionLambda$ (self-compassion).
+Lowering $\tau$ left the attempt fraction at $\SimFlexibleAttempt$ and late mood at $\SimFlexibleMood$; lowering $\lambda$ raised them to $\SimCompassionAttempt$ and $\SimCompassionMood$ (Figure~\ref{fig:sim3-avoidance}c).
+This difference follows from the frozen-belief rule and does not compare therapies; CBT for perfectionism is supported by randomized trials~\cite{galloway2022efficacy}.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.90\linewidth]{sim/sim3_avoidance.pdf}
+ \caption{Simulation 3. (a) Attempt fraction as a function of failure weight; dotted lines mark the initial-belief thresholds. (b) An example run in which attempts stop and $S$ and $\hat p$ freeze. (c) Mean mood after each parameter change; the flexible-standards curve coincides with no change.}
+ \label{fig:sim3-avoidance}
+\end{figure}
+
+A cohort of $\SimCohortN$ virtual people was simulated for $\SimCohortTasks$ tasks, with $\tau$ and $\lambda$ drawn independently from uniform distributions (Table~\ref{tab:sim-parameters}).
+Questionnaire proxies add Gaussian noise (SD $\SimQuestionnaireNoise$) to standardized $\tau$ and $\lambda$.
+Low mood is the negative of late mean mood, and procrastination is the fraction of tasks avoided.
+Partial correlations control for the other questionnaire proxy (Table~\ref{tab:cohort-correlations}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Correlations in the synthetic cohort.}
+\label{tab:cohort-correlations}
+\begin{tabular}{llrr}
+\toprule
+Questionnaire proxy & Outcome proxy & Pearson $r$ & Partial $r$\\
+\midrule
+Strivings & Low mood & $\SimStrivingsMoodR$ & $\SimStrivingsMoodPartial$\\
+Concerns & Low mood & $\SimConcernsMoodR$ & $\SimConcernsMoodPartial$\\
+Strivings & Procrastination & $\SimStrivingsAvoidR$ & $\SimStrivingsAvoidPartial$\\
+Concerns & Procrastination & $\SimConcernsAvoidR$ & $\SimConcernsAvoidPartial$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Comparison with data:} the signs of the mood correlations match Limburg and colleagues' meta-analysis of depressive symptoms ($r=\SimPublishedConcernsMood$ for concerns, $r=\SimPublishedStrivingsMood$ for strivings), but the model's correlations are larger, especially for concerns~\cite{limburg2017the}.
+When the two dimensions are adjusted for each other, their strivings coefficient is negative ($\beta=\SimPublishedStrivingsBeta$; concerns $\beta=\SimPublishedConcernsBeta$).
+Smith and colleagues report smaller baseline correlations for personal standards and self-criticism ($r=\SimSmithStandardsR$ and $\SimSmithCriticismR$) and small prospective effects ($\beta=\SimSmithStandardsBeta$ and $\SimSmithSocialBeta$)~\cite{smith2016are}.
+For procrastination, Sirois, Molnar and Hirsch report $r=\SimPublishedConcernsAvoid$ for concerns and $r=\SimPublishedStrivingsAvoid$ for strivings~\cite{sirois2017a}.
+The model reproduces the concerns direction with too large an effect and gives the wrong sign for strivings (Figure~\ref{fig:sim3-cohort}).
+In the model $\tau$ only raises the requirement and supplies no drive or planning, and changing $c$ in sensitivity runs does not reverse this sign.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.87\linewidth]{sim/sim3_cohort.pdf}
+ \caption{Synthetic and published correlations. Diamonds show the pooled estimates with 95\% confidence intervals of Limburg et al.\ for depressive symptoms (a) and of Sirois et al.\ for procrastination (b); circles and open squares show the synthetic Pearson and partial correlations.}
+ \label{fig:sim3-cohort}
+\end{figure}

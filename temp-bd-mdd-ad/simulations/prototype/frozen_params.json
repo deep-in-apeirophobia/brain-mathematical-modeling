@@ -1,0 +1,191 @@
+{
+ "avoid": {
+  "E_safe": 1.0,
+  "v0": 0.05
+ },
+ "calibration_notes": [
+  "Pass 1 (w_DV = 0.25, daily-percentile thresholds, theta_S from Model B fold geometry) failed two healthy checks: 20/20 trait-mean subjects met the manic readout in 15 years, and 38 % of unstressed sampled subjects had the S high branch at rest (p0 trait, via N and P). No outcome simulation had been run.",
+  "Pass 2: w_DV = 0 (Model B has no VS -> VTA edge); H3 rule shifts theta_S; duration-aware thresholds over a 5-year reference window. Check: 1/20 trait-mean healthy subjects met the manic readout in 15 years.",
+  "Pass 3: reference window lengthened to 15 years (the analysis horizon), so the 2.5 % false-positive rate per subject applies to the 15-year runs."
+ ],
+ "calibration_residuals_kinetics": [
+  -2.1455137349286294e-09,
+  3.854324267157002e-13,
+  -2.4424906541753444e-14,
+  -1.7393494052460788e-14
+ ],
+ "derived": {
+  "S_fold_at_rest": {
+   "m_off": null,
+   "m_on": null
+  },
+  "dD_dm": 0.8789647219592521,
+  "g_hopf": 1.3652425063489986,
+  "rest_p": 0.9899671521530936,
+  "rest_q": 0.18670620899407303,
+  "rest_rates": [
+   0.07081369654466546,
+   0.2897252104642537,
+   0.06790388034473546,
+   0.2276263548506486,
+   0.27118707438262685
+  ],
+  "rest_v": null
+ },
+ "fast": {
+  "D_star": 0.24700920684354566,
+  "L_np": 0.13546679482901763,
+  "N_star": 0.057572795226571175,
+  "N_std": 0.5,
+  "P_star": 0.29520494876397396,
+  "P_std": 0.14740614786982423,
+  "S_star": 0.1204118816236161,
+  "V_star": 0.20045852992049776,
+  "beta": 4.0,
+  "fold_m_off": -0.1621116164651462,
+  "fold_m_on": -0.2545550501955274,
+  "k_R": 0.5,
+  "k_u": 0.4167349291053314,
+  "kappa": 1.5,
+  "th_D": 0.293590281414728,
+  "th_N": 0.0,
+  "th_P": 0.31122709851562863,
+  "th_S": 0.013447380286955773,
+  "th_S_modelB_geometry": 0.11118974409749502,
+  "th_S_shift_H3": 0.09774236381053925,
+  "th_V": -0.4366458712910949,
+  "theta": 0.5,
+  "w_DS": 0.6,
+  "w_DV": 0.0,
+  "w_NN": 0.13656258283537986,
+  "w_NP": 1.5,
+  "w_PN": 0.5,
+  "w_SD": 0.6271023333955419,
+  "w_SN": 0.35,
+  "w_SP": 0.315,
+  "w_SS": 0.991725237585916,
+  "w_VS": 0.5
+ },
+ "gr": {
+  "F_scale": 0.15,
+  "K_F": 0.5,
+  "R_ref": 2.7768799926544854,
+  "gamma": 6.0,
+  "k_R0": 0.06,
+  "k_Rd": 0.02,
+  "k_deg": 0.2
+ },
+ "hpa": {
+  "F_std": 2.0,
+  "h0": 2.147602474381987,
+  "k_F": 1.9999018367439185,
+  "rho_F": 1.0,
+  "rho_P": 0.5
+ },
+ "inherited": {
+  "Amy": 0.057572795226571175,
+  "HR": 0.29520494876397396,
+  "L_amy": 0.165105337337219,
+  "SG": 0.1204118816236161,
+  "VS": 0.20045852992049776,
+  "VTA": 0.24700920684354566,
+  "dVTA_dm": 0.7470935600051298,
+  "m_off": -0.16211161646590652,
+  "m_on": -0.2545550502007601,
+  "modelB": {
+   "VS_lambda_inputs": 0.5,
+   "g": 0.5,
+   "k_a": 2.0,
+   "kappa": 1.5,
+   "s_in": 0.8,
+   "sigma_xi": 0.12,
+   "tau_a": 15.0,
+   "tau_m": 3.0,
+   "tau_s": 4.0,
+   "tau_xi": 10.0,
+   "theta_s": 4.0,
+   "w_SA_amy_to_SG": 0.35,
+   "w_SD": 0.6,
+   "w_SS": 0.35,
+   "w_SV": 0.5,
+   "w_ms": 6.0,
+   "w_reg": 1.5,
+   "w_s": 5.5
+  },
+  "s_rest": 0.02004003254664535,
+  "wc_dlpfc_acc_over_amy_acc": 0.9
+ },
+ "inputs": {
+  "R_sd": 0.1,
+  "R_tau": 10.0,
+  "epoch_amp_median": 0.3,
+  "epoch_amp_sdlog": 0.5,
+  "epoch_dur_median": 90.0,
+  "epoch_dur_sdlog": 0.7,
+  "epoch_rate_per_year": 0.2,
+  "hassle_mu": 0.05,
+  "hassle_sd": 0.05,
+  "hassle_tau": 2.0
+ },
+ "readout": {
+  "AD_days": 180,
+  "MAN_days": 7,
+  "MDE_days": 14,
+  "S_branch": 0.5,
+  "pct_hi": 97.5,
+  "pct_lo": 2.5,
+  "theta_D": 0.7117504984140396,
+  "theta_D_daily_pct97.5": 0.5250629186630249,
+  "theta_N": 0.2655770570039749,
+  "theta_N_daily_pct97.5": 0.2992837131023407,
+  "theta_V": 0.03968718647956848,
+  "theta_rule": "theta_N, theta_D: 97.5th percentile across reference subjects of the highest level held for the episode duration (180 d; 7 d with S low) within 15 years; theta_V: 2.5th percentile of daily V"
+ },
+ "refs": {
+  "F0": 1.0,
+  "N0": 0.057572795226571175,
+  "Nstd": 0.5
+ },
+ "rodent": {
+  "eta_q10": 0.3,
+  "p_after_21d": 0.8,
+  "q_retention_21d": 0.7,
+  "q_t90_days": 14.0
+ },
+ "slow": {
+  "alpha_q": 0.062404638906459885,
+  "beta_q": 0.0393842059781687,
+  "chi_p": 0.1973732974979861,
+  "eps_q": 0.011045091882500333,
+  "eps_share": 0.5,
+  "k_a": 2.0,
+  "k_e": 1.0,
+  "lam_q": 0.022090183765000666,
+  "tau_a": 15.0,
+  "tau_m": 3.0,
+  "tau_p": 7.0,
+  "tau_q": 1.0,
+  "xi_sigma": 0.12,
+  "xi_tau": 10.0
+ },
+ "slow_s": {
+  "s_rest": 0.02004003254664535,
+  "tau_s": 4.0,
+  "th_S": 0.17242906140326097,
+  "theta_s": 4.0,
+  "w_SS": 0.35,
+  "w_in": 0.8,
+  "w_ms": 6.0,
+  "w_s": 5.5
+ },
+ "trait_sdlog": 0.2,
+ "traits": {
+  "Hr": 1.0,
+  "eta": 0.4030705526901971,
+  "g": 0.5,
+  "iota": 0.23609300128171506,
+  "kv": 2.9444389791664403,
+  "p0": 1.0
+ },
+ "version": "U1"
+}

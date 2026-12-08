@@ -1,0 +1,156 @@
+% ====================================================================
+\section{Testing the model against data}
+\label{sec:sims}
+
+Six simulations test the re-implemented model.
+Simulation~1 examines the fast circuit, Simulations~2 and~3 the slow layer, and Simulations~4 to~6 the fMRI signals that the model predicts.
+Where a number differs from the design document, the difference is stated.
+Activities are in model units.
+
+\subsection{Simulation 1: the fast circuit}
+The fixed point of the BD circuit was computed as tonic drive $m$ rose from $-0.6$ to 1 (Fig.~\ref{fig:sim1}a).
+From $m = 0$ to $m = 0.6$, the regulatory pool HR falls by \SimHrDrop\%, the valuation pool HV rises by \SimHvRise\%, and the share of hub excitatory activity in HV rises from \SimShareZero\% to \SimShareSix\%.
+The amygdala rate rises by \SimAmyRise\% over the same range, because its brake weakens.
+Hub reallocation therefore follows from the shared inhibitory pool alone.
+
+The VTA fixed point rises steeply with $m$ and falls with sgACC excitability $s$ (Fig.~\ref{fig:sim1}b).
+At $m = s = 0$ the BD circuit has a VTA rate of \SimVtaRestBd, against \SimVtaRestHealthy{} in the healthy circuit, and $s = 1$ lowers it to \SimVtaSOne.
+Steady activity was then computed for one representative day of each state, the day of the reference course closest to the median $(m, s)$ of that state (Fig.~\ref{fig:sim1}c).
+On the manic day ($m = \SimManM$, $s = \SimManS$) VTA activity is \SimManVta{} times the healthy level, VS \SimManVs{} times and the hub \SimManHub{} times.
+On the depressed day ($m = \SimDepM$, $s = \SimDepS$) sgACC activity is \SimDepSg{} times and amygdala activity \SimDepAmy{} times the healthy level, while VS, VTA and hub activity fall by \SimDepVsDrop\%, \SimDepVtaDrop\% and \SimDepHubDrop\%.
+The design document reported 3.4 times for VTA in mania, and 6 and 3.6 times for sgACC and amygdala in depression on its chosen days; the direction of every change agrees.
+The typical euthymic day ($m = \SimEuM$, $s = \SimEuS$) is not a neutral state: sgACC activity is \SimEuSg{} times and VTA activity \SimEuVta{} times the healthy level.
+
+Comparison with data: raised VTA and VS activity in mania agrees with the hyperdopaminergic account of mania~\cite{ashok2017dopamine}, and the reward blunting by an active sgACC agrees with the causal experiment in marmosets~\cite{alexander2019fractionating}.
+The model has sgACC over-active in depression, whereas PET measured reduced activity in this region, partly explained by its smaller volume~\cite{drevets1997subgenual}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim1_circuit.pdf}
+\caption{Simulation 1. (a) Hub pools and amygdala at the fixed point of the BD circuit as tonic reward drive rises ($s = 0$). (b) VTA rate at the fixed point for three levels of sgACC excitability. (c) Steady activity of each region on a representative euthymic, manic and depressed day, relative to the healthy circuit (log scale).}
+\label{fig:sim1}
+\end{figure}
+
+\subsection{Simulation 2: mood cycling in the slow layer}
+Without life events, the euthymic point of the slow layer loses stability at $g = \SimGcrit$, where a pair of complex eigenvalues crosses zero with a period of about \SimPeriod{} days (Fig.~\ref{fig:sim2}a).
+The design document placed this threshold at a gain of about 1.
+Below \SimGcrit, life events alone produce short manic excursions (Simulation~3).
+
+The reference course (BD defaults, seed 4) has \SimNManic{} manic and \SimNDep{} depressive episodes in two years (Fig.~\ref{fig:sim2}b--e).
+It spends \SimRefManic\% of days manic and \SimRefDep\% depressed, with \SimRefEp{} episodes per year.
+Depressive episodes last \SimRefDepLen{} days on average and manic episodes \SimRefManLen{} days, a ratio of \SimLenRatio.
+In each cycle, drive runs up and adaptation follows with a lag; when adaptation overshoots, drive falls below baseline and sgACC switches on.
+sgACC then holds its up-state until drive recovers, which is why depressive episodes outlast manic ones.
+\SimManThenDep\% of manic episodes are followed by a depressive episode as the next episode.
+During mania VTA and VS rise, and during depression sgACC and amygdala rise while VTA, VS and the hub fall (Fig.~\ref{fig:sim2}e).
+
+Comparison with data: in patients with bipolar I, depressive symptoms are present in 31.9\% of weeks and manic or hypomanic symptoms in 8.9\%~\cite{judd2002long}.
+The model reproduces the dominance of depression, but its ratio of depressed to manic days (\SimRefDep\% to \SimRefManic\%) is smaller than the ratio of 3.6 in these patients.
+Its episodes are shorter than real episodes, and \SimRefEp{} episodes per year falls in the rapid-cycling range.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim2_course.pdf}
+\caption{Simulation 2. (a) Largest real part of the eigenvalues of the euthymic point as the reward-loop gain rises; the dashed line marks the loss of stability. (b) Mood index of the reference course; shading marks manic (orange) and depressed (violet) days. (c) Reward drive and adaptation; the dotted line is the manic threshold. (d) sgACC excitability; the dotted line is the depressive threshold. (e) Activity of five regions relative to the healthy circuit (log scale).}
+\label{fig:sim2}
+\end{figure}
+
+\subsection{Simulation 3: what sets the mood clock}
+Each parameter set was run \SimRuns{} times for two years with different life events (Fig.~\ref{fig:sim3}, Table~\ref{tab:sweep}).
+The healthy network ($g = 0.5$) spends \SimHealthyManic\% of days in either episode.
+At $g = 1$ the BD network spends \SwGOneMan\% of days manic, the first depressive days appear at $g = \SimGFirstDep$, and at $g = 2.4$ the share of depressed days reaches \SwGPeakDep\%.
+The share of manic days peaks near $g = 1.7$, because higher gains hold the network in long depressions.
+
+\begin{table}[H]\centering\small
+\caption{Mood course when one parameter moves from the BD default (\SimRuns{} runs of two years each). The design document values (4 runs) are in brackets.}
+\label{tab:sweep}
+\begin{tabular}{lccc}
+\toprule
+Change from BD default & Days manic (\%) & Days depressed (\%) & Episodes per year\\
+\midrule
+None ($g = 1.6$) & \SwNoneMan{} [18] & \SwNoneDep{} [32] & \SwNoneEp{} [11.1]\\
+Reward-loop gain $g = 1.2$ & \SwGlMan{} [7] & \SwGlDep{} [0.3] & \SwGlEp{} [3.8]\\
+Reward-loop gain $g = 2.0$ & \SwGhMan{} [15] & \SwGhDep{} [63] & \SwGhEp{} [8.4]\\
+Slower adaptation ($\tau_a = 30$~d) & \SwTauMan{} [21] & \SwTauDep{} [54] & \SwTauEp{} [9.0]\\
+Stress input to sgACC $+0.4$ & \SwStressMan{} [7] & \SwStressDep{} [69] & \SwStressEp{} [5.4]\\
+Larger life events ($\sigma_\xi = 0.2$) & \SwEventsMan{} [20] & \SwEventsDep{} [40] & \SwEventsEp{} [12.3]\\
+Insula gain $1.3 \to 1.0$ & \SwInsulaMan{} [18] & \SwInsulaDep{} [33] & \SwInsulaEp{} [11.1]\\
+Dopamine gain on VS $\kappa$: $1.5 \to 2.0$ & \SwKappaMan{} [18] & \SwKappaDep{} [31] & \SwKappaEp{} [10.9]\\
+Hippocampal volume $-10\%$ & \SwVhMan{} [17] & \SwVhDep{} [31] & \SwVhEp{} [10.6]\\
+Thalamic volume $-10\%$ & \SwVtMan{} [17] & \SwVtDep{} [31] & \SwVtEp{} [10.6]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Loop gain, adaptation speed and stress on sgACC set the mood clock.
+Slower adaptation lengthens depressive episodes from \SwNoneDepLen{} to \SwTauDepLen{} days, and stress on sgACC lengthens them to \SwStressDepLen{} days.
+Insula gain, dopamine gain on VS and the volumes barely move the course.
+They act on the fast circuit, and $\mathrm{VTA}_0$ in Eq.~\eqref{eq:slow-m} is recomputed for each parameter set, so the slow layer sees only the deviation from each circuit's own baseline.
+Every value agrees with the design document within a few percentage points, except that the default network spends more days depressed here (\SwNoneDep\% against 32\%).
+
+Comparison with data: no data set relates these parameters to the course of individual patients.
+The model predicts that structural volumes are markers of the coupling pattern within a state rather than of episode frequency.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim3_sweep.pdf}
+\caption{Simulation 3. (a) Share of days manic and depressed (left axis) and episodes per year (right axis) as the reward-loop gain varies; the dotted line marks the BD default. (b) Share of days manic and depressed when one parameter moves from the BD default.}
+\label{fig:sim3}
+\end{figure}
+
+\subsection{Simulation 4: resting scans}
+The noisy fast circuit was scanned at rest for 8 minutes, \SimScanSeeds{} times each, on the three representative days and in the healthy circuit (Fig.~\ref{fig:sim4}).
+Hub--VS correlation is \RestHealthyHubVs{} in the healthy circuit, \RestEuHubVs{} on the euthymic day, \RestManHubVs{} on the manic day and \RestDepHubVs{} on the depressed day.
+Insula--hub correlation rises to \RestManAiHub{} on the manic day, against \RestHealthyAiHub{} in the healthy circuit.
+sgACC--amygdala correlation is \RestDepSgAmy{} on the depressed day and \RestManSgAmy{} on the manic day.
+Hub--amygdala correlation stays below \RestHealthyHubAmy{} except on the manic day (\RestManHubAmy), because feedforward drive from the amygdala and feedback braking by the hub cancel at zero lag.
+The design document reported hub--VS correlations of 0.96 and 0.14 on its manic and depressed days, and 0.57 on its euthymic day.
+
+Comparison with data: stronger VS--OFC coupling during reward with higher manic symptoms~\cite{dutra2017disrupted} agrees with the manic day.
+Trend~1 is not visible in zero-lag correlations, so the model predicts that it can be detected only by directed measures such as dynamic causal modelling~\cite{friston2003dynamic}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim4_scans.pdf}
+\caption{Simulation 4. (a--c) The first 3 minutes of one resting scan on each representative day (z-scored BOLD). (d) BOLD correlation of six edges (mean and standard deviation over \SimScanSeeds{} scans).}
+\label{fig:sim4}
+\end{figure}
+
+\subsection{Simulation 5: emotion and reward tasks}
+An emotional-faces task and a reward-cue task were simulated as 8-minute block designs (30~s on, 30~s off), \SimTaskSeeds{} runs each (Fig.~\ref{fig:sim5}).
+A fifth condition, BD at baseline ($m = s = 0$), separates the trait from the state.
+In the faces task the amygdala response, relative to healthy, is \FaceBaseAmy{} at baseline, \FaceEuAmy{} on the euthymic day, \FaceManAmy{} on the manic day and \FaceDepAmy{} on the depressed day.
+The insula response is raised in every condition (\FaceBaseAi{} to \FaceDepAi).
+The hub response is not reduced in any state (\FaceEuHub{} to \FaceDepHub).
+In the reward task the VS response is \RewBaseVs{} at baseline and \RewManVs{} on the manic day, but \RewEuVs{} on the euthymic and \RewDepVs{} on the depressed day.
+Task-state hub--VS correlation during reward, after the task response is removed, is \TaskHealthyHubVs{} in the healthy circuit, \TaskManHubVs{} on the manic day and \TaskDepHubVs{} on the depressed day.
+
+Comparison with data: raised amygdala and insula responses in BD agree with meta-analyses of emotion tasks~\cite{forster2023how,mesbah2023association}, although bipolar II depression has shown amygdala hypoactivation~\cite{vizueta2012regional}.
+The model misses the reduced inferior frontal response found across studies~\cite{forster2023how,mesbah2023association}.
+The raised VS response at baseline agrees with euthymic patients~\cite{nusslock2012elevated}, but the typical euthymic day of the model has a reduced response, which agrees instead with the opposite finding in medicated euthymic patients~\cite{schreiter2016neural}.
+The model therefore predicts that the direction of trend~2 in euthymia depends on the time since the last depressive episode.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim5_tasks.pdf}
+\caption{Simulation 5. Responses (GLM betas) relative to the healthy circuit in (a) the faces task and (b) the reward task, for BD at baseline and on each representative day. (c) Task-state hub--VS correlation during the reward task: healthy (H), BD baseline (B), euthymic (E), manic (M) and depressed (D) day.}
+\label{fig:sim5}
+\end{figure}
+
+\subsection{Simulation 6: tracking circuit states over two years}
+The reference course was scanned at rest for 8 minutes every 3 days (\TrSessions{} sessions: \TrNEu{} euthymic, \TrNMan{} manic and \TrNDep{} depressed), with measurement noise of half the signal standard deviation.
+Correlations of six edges in 60-s windows with a 20-s step gave \TrWindows{} windows.
+A three-state Gaussian hidden Markov model~\cite{vidaurre2017brain} was fitted to the Fisher-z correlations without labels, and its states were named from their centroids (Fig.~\ref{fig:sim6}).
+The reward-captured state has hub--VS $z = \TrRewHubVs$ and insula--hub $z = \TrRewAiHub$; the sgACC-dominant state has sgACC--amygdala $z = \TrSgSgAmy$ and hub--VS $z = \TrSgHubVs$.
+Assigned by the majority state of their windows, \TrAcc\% of sessions match their clinical state (chance \TrChance\%), against 85\% in the design document.
+Manic sessions are recognised in \TrManOk\% and depressed sessions in \TrDepOk\% of cases, but \TrEuAsDep\% of euthymic sessions fall in the sgACC-dominant state.
+
+The circuit reorganises before an episode begins.
+In sessions 0--3 days before manic onset, \TrRewLeadA\% of windows are reward-captured, against \TrRewBase\% in euthymic sessions far from any onset.
+In sessions 0--3 and 3--6 days before depressive onset, \TrSgLeadA\% and \TrSgLeadB\% of windows are sgACC-dominant, against \TrSgBase\% far from any onset.
+The design document reported 21\% and 78\% for the 3 days before manic and depressive onset.
+
+Comparison with data: in ecological momentary assessment of 20 patients, early warning signals raised the probability of an impending transition only modestly~\cite{bos2022anticipating}.
+The simulated scans have no head motion, physiological noise or parcellation error, so the accuracy is an upper bound.
+The high share of sgACC-dominant windows in euthymic sessions is a candidate marker of residual depressive vulnerability.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim6_tracking.pdf}
+\caption{Simulation 6. (a) Share of windows in each HMM state per session; dots mark manic (orange) and depressed (violet) sessions. (b) State centroids (H: hub, A: amygdala, S: sgACC). (c) Sessions by clinical state (rows) and majority HMM state (columns). (d) Share of reward-captured windows before manic onset and of sgACC-dominant windows before depressive onset; dotted lines are euthymic sessions far from any onset.}
+\label{fig:sim6}
+\end{figure}

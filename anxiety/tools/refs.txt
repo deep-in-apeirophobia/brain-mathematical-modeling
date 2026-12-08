@@ -1,0 +1,104 @@
+# key | free-text citation, looked up on Crossref by tools/finddois.py
+craske2016anxiety | Craske Stein 2016 Anxiety Lancet 388 3048
+kessler2005lifetime | Kessler Berglund Demler 2005 Lifetime prevalence and age-of-onset distributions of DSM-IV disorders National Comorbidity Survey Replication Arch Gen Psychiatry
+baxter2013global | Baxter Scott Vos Whiteford 2013 Global prevalence of anxiety disorders: a systematic review and meta-regression Psychological Medicine
+bandelow2015epidemiology | Bandelow Michaelis 2015 Epidemiology of anxiety disorders in the 21st century Dialogues in Clinical Neuroscience
+gbd2022global | GBD 2019 Mental Disorders Collaborators 2022 Global, regional, and national burden of 12 mental disorders Lancet Psychiatry
+hettema2001review | Hettema Neale Kendler 2001 A review and meta-analysis of the genetic epidemiology of anxiety disorders Am J Psychiatry
+kessler2006epidemiology | Kessler Chiu Jin 2006 The epidemiology of panic attacks, panic disorder, and agoraphobia in the National Comorbidity Survey Replication
+spitzer2006brief | Spitzer Kroenke Williams Lowe 2006 A brief measure for assessing generalized anxiety disorder: the GAD-7 Arch Intern Med
+hamilton1959assessment | Hamilton 1959 The assessment of anxiety states by rating British Journal of Medical Psychology
+shear1997multicenter | Shear Brown Barlow 1997 Multicenter collaborative panic disorder severity scale Am J Psychiatry
+klein1964delineation | Klein 1964 Delineation of two drug-responsive anxiety syndromes Psychopharmacologia
+pitts1967lactate | Pitts McClure 1967 Lactate metabolism in anxiety neurosis N Engl J Med
+clark1986cognitive | Clark 1986 A cognitive approach to panic Behav Res Ther
+gorman1989neuroanatomical | Gorman Liebowitz Fyer Stein 1989 A neuroanatomical hypothesis for panic disorder Am J Psychiatry
+gorman2000neuroanatomical | Gorman Kent Sullivan Coplan 2000 Neuroanatomical hypothesis of panic disorder, revised Am J Psychiatry
+milad2002neurons | Milad Quirk 2002 Neurons in medial prefrontal cortex signal memory for fear extinction Nature
+etkin2007functional | Etkin Wager 2007 Functional neuroimaging of anxiety: a meta-analysis of emotional processing in PTSD, social anxiety disorder, and specific phobia
+davis2010phasic | Davis Walker Miles Grillon 2010 Phasic vs sustained fear in rats and humans: role of the extended amygdala in fear vs anxiety Neuropsychopharmacology
+walker2009selective | Walker Miles Davis 2009 Selective participation of the bed nucleus of the stria terminalis and CRF in sustained anxiety-like versus phasic fear-like responses
+shackman2016contributions | Shackman Fox 2016 Contributions of the central extended amygdala to fear and anxiety J Neurosci
+feinstein2013fear | Feinstein Buzza Hurlemann 2013 Fear and panic in humans with bilateral amygdala damage Nat Neurosci
+klein1993false | Klein 1993 False suffocation alarms, spontaneous panics, and related conditions: an integrative hypothesis
+ziemann2009amygdala | Ziemann Allen Dahdaleh 2009 The amygdala is a chemosensor that detects carbon dioxide and acidosis to elicit fear behavior Cell
+craig2009how | Craig 2009 How do you feel now? The anterior insula and human awareness Nat Rev Neurosci
+paulus2006insular | Paulus Stein 2006 An insular view of anxiety Biol Psychiatry
+grupe2013uncertainty | Grupe Nitschke 2013 Uncertainty and anticipation in anxiety: an integrated neurobiological and psychological perspective Nat Rev Neurosci
+etkin2011emotional | Etkin Egner Kalisch 2011 Emotional processing in anterior cingulate and medial prefrontal cortex Trends Cogn Sci
+robinson2012role | Robinson Charney Overstreet Vytal Grillon 2012 The adaptive threat bias in anxiety: amygdala-dorsomedial prefrontal cortex coupling and aversive amplification NeuroImage
+robinson2014neural | Robinson Krimsky Lieberman Allen Vytal Grillon 2014 Towards a mechanistic understanding of pathological anxiety: the dorsal medial prefrontal-amygdala aversive amplification circuit in unmedicated generalized and social anxiety disorders Lancet Psychiatry
+kim2009structural | Kim Whalen 2009 The structural integrity of an amygdala-prefrontal pathway predicts trait anxiety J Neurosci
+mobbs2007when | Mobbs Petrovic Marchant 2007 When fear is near: threat imminence elicits prefrontal-periaqueductal gray shifts in humans Science
+gray2000neuropsychology | Gray McNaughton 2000 The neuropsychology of anxiety Oxford
+adhikari2010synchronized | Adhikari Topiwala Gordon 2010 Synchronized activity between the ventral hippocampus and the medial prefrontal cortex during anxiety Neuron
+felixortiz2013bla | Felix-Ortiz Beyeler Seo Leppla Wildes Tye 2013 BLA to vHPC inputs modulate anxiety-related behaviors Neuron
+tye2011amygdala | Tye Prakash Kim 2011 Amygdala circuitry mediating reversible and bidirectional control of anxiety Nature
+mccall2017locus | McCall Siuda Bhatti 2017 Locus coeruleus to basolateral amygdala noradrenergic projections promote anxiety-like behavior eLife
+kim2013diverging | Kim Adhikari Lee 2013 Diverging neural pathways assemble a behavioural state from separable features in anxiety Nature
+charney1984noradrenergic | Charney Heninger Breier 1984 Noradrenergic function in panic anxiety: effects of yohimbine in healthy subjects and patients with agoraphobia and panic disorder
+vyas2002chronic | Vyas Mitra Shankaranarayana Rao Chattarji 2002 Chronic stress induces contrasting patterns of dendritic remodeling in hippocampal and amygdaloid neurons J Neurosci
+somerville2010human | Somerville Whalen Kelley 2010 Human bed nucleus of the stria terminalis indexes hypervigilant threat monitoring Biol Psychiatry
+sobanski2017functional | Sobanski Wagner 2017 Functional neuroanatomy in panic disorder: status quo of the research World J Psychiatry
+menon2011large | Menon 2011 Large-scale brain networks and psychopathology: a unifying triple network model Trends Cogn Sci
+seeley2007dissociable | Seeley Menon Schatzberg 2007 Dissociable intrinsic connectivity networks for salience processing and executive control J Neurosci
+sylvester2012functional | Sylvester Corbetta Raichle 2012 Functional network dysfunction in anxiety and anxiety disorders Trends Neurosci
+xu2019anxious | Xu Van Dam Feng Luo Ai 2019 Anxious brain networks: a coordinate-based activation likelihood estimation meta-analysis of resting-state functional connectivity studies in anxiety
+etkin2009disrupted | Etkin Prater Schatzberg Menon Greicius 2009 Disrupted amygdalar subregion functional connectivity and evidence of a compensatory network in generalized anxiety disorder Arch Gen Psychiatry
+bandelow2015efficacy | Bandelow Reitt Rover Michaelis Gorlich Wedekind 2015 Efficacy of treatments for anxiety disorders: a meta-analysis Int Clin Psychopharmacol
+bandelow2017treatment | Bandelow Michaelis Wedekind 2017 Treatment of anxiety disorders Dialogues Clin Neurosci
+harmer2006antidepressant | Harmer Mackay Reid Cowen Goodwin 2006 Antidepressant drug treatment modifies the neural processing of nonconscious threat cues Biol Psychiatry
+paulus2005dose | Paulus Feinstein Castillo Simmons Stein 2005 Dose-dependent decrease of activation in bilateral amygdala and insula by lorazepam during emotion processing
+kircher2013effect | Kircher Arolt Jansen 2013 Effect of cognitive-behavioral therapy on neural correlates of fear conditioning in panic disorder Biol Psychiatry
+reinecke2018early | Reinecke Thilo Croft Harmer 2018 Early effects of exposure-based cognitive behaviour therapy on the neural correlates of anxiety Transl Psychiatry
+marwood2018meta | Marwood Wise Perkins Cleare 2018 Meta-analyses of the neural mechanisms and predictors of response to psychotherapy in depression and anxiety
+paul2014deakin | Paul Johnson Shekhar Lowry 2014 The Deakin/Graeff hypothesis: focus on serotonergic inhibition of panic Neurosci Biobehav Rev
+marcinkiewcz2016serotonin | Marcinkiewcz Mazzone D'Agostino 2016 Serotonin engages an anxiety and fear-promoting circuit in the extended amygdala Nature
+wilson1972excitatory | Wilson Cowan 1972 Excitatory and inhibitory interactions in localized populations of model neurons Biophys J
+friston2000nonlinear | Friston Mechelli Turner Price 2000 Nonlinear responses in fMRI: the Balloon model, Volterra kernels, and other hemodynamics NeuroImage
+robinaugh2024advancing | Robinaugh Haslbeck Waldorp 2024 Advancing the network theory of mental disorders: a computational model of panic disorder Psychol Rev
+li2009biologically | Li Nair Quirk 2009 A biologically realistic network model of acquisition and extinction of conditioned fear associations in lateral amygdala neurons
+browning2015anxious | Browning Behrens Jocham O'Reilly Bishop 2015 Anxious individuals have difficulty learning the causal statistics of aversive environments Nat Neurosci
+maisto2021perception | Maisto Barca Van den Bergh Pezzulo 2021 Perception and misperception of bodily symptoms from an active inference perspective: modelling the case of panic disorder
+sladky2015disrupted | Sladky Hoflich Kublbock 2015 Disrupted effective connectivity between the amygdala and orbitofrontal cortex in social anxiety disorder dynamic causal modeling Cereb Cortex
+grillon2008increased | Grillon Lissek Rabin McDowell Dvir Pine 2008 Increased anxiety during anticipation of unpredictable but not predictable aversive stimuli as a psychophysiologic marker of panic disorder Am J Psychiatry
+lissek2010overgeneralization | Lissek Rabin Heller 2010 Overgeneralization of conditioned fear as a pathogenic marker of panic disorder Am J Psychiatry
+duits2015updated | Duits Cath Lissek 2015 Updated meta-analysis of classical fear conditioning in the anxiety disorders Depress Anxiety
+milad2009neurobiological | Milad Pitman Ellis 2009 Neurobiological basis of failure to recall extinction memory in posttraumatic stress disorder Biol Psychiatry
+vyas2004recovery | Vyas Pillai Chattarji 2004 Recovery after chronic stress fails to reverse amygdaloid neuronal hypertrophy and enhanced anxiety-like behavior Neuroscience
+radley2005reversibility | Radley Rocher Janssen Hof McEwen Morrison 2005 Reversibility of apical dendritic retraction in the rat medial prefrontal cortex following repeated stress Exp Neurol
+stalder2017stress | Stalder Steudte-Schmiedgen Alexander 2017 Stress-related and basic determinants of hair cortisol in humans: a meta-analysis Psychoneuroendocrinology
+jacobson2017anxiety | Jacobson Newman 2017 Anxiety and depression as bidirectional risk factors for one another: a meta-analysis of longitudinal studies Psychol Bull
+moffitt2007depression | Moffitt Harrington Caspi 2007 Depression and generalized anxiety disorder: cumulative and sequential comorbidity in a birth cohort followed prospectively to age 32 years
+mcewen2007physiology | McEwen 2007 Physiology and neurobiology of stress and adaptation: central role of the brain Physiol Rev
+buckner2019brain | Buckner DiNicola 2019 The brain's default network: updated anatomy, physiology and evolving insights Nat Rev Neurosci
+andrewshanna2010functional | Andrews-Hanna Reidler Sepulcre Poulin Buckner 2010 Functional-anatomic fractionation of the brain's default network Neuron
+braga2017parallel | Braga Buckner 2017 Parallel interdigitated distributed networks within the individual estimated by intrinsic functional connectivity Neuron
+dinicola2023functional | DiNicola Ariyo Buckner 2023 Functional specialization of parallel distributed networks revealed by analysis of trial-to-trial variation in processing demands J Neurophysiol
+margulies2016situating | Margulies Ghosh Goulas 2016 Situating the default-mode network along a principal gradient of macroscale cortical organization PNAS
+smallwood2021default | Smallwood Bernhardt Leech 2021 The default mode network in cognition: a topographical perspective Nat Rev Neurosci
+paquola2025architecture | Paquola Garber Frassle 2025 The architecture of the human default mode network explored through cytoarchitecture, wiring and signal flow Nat Neurosci
+menon2023twenty | Menon 2023 20 years of the default mode network: a review and synthesis Neuron
+menon2023optogenetic | Menon Cerri Lee 2023 Optogenetic stimulation of anterior insular cortex neurons in male rats reveals causal mechanisms underlying suppression of the default mode network by the salience network Nat Commun
+kleckner2017evidence | Kleckner Zhang Touroutoglou 2017 Evidence for a large-scale brain system supporting allostasis and interoception in humans Nat Hum Behav
+vatansever2017default | Vatansever Menon Stamatakis 2017 Default mode contributions to automated information processing PNAS
+yeshurun2021default | Yeshurun Nguyen Hasson 2021 The default mode network: where the idiosyncratic self meets the shared social world Nat Rev Neurosci
+bartoli2024default | Bartoli Devara Dang 2024 Default mode network electrophysiological dynamics and causal role in creative thinking Brain
+fox2005human | Fox Snyder Vincent Corbetta Van Essen Raichle 2005 The human brain is intrinsically organized into dynamic, anticorrelated functional networks PNAS
+gu2015controllability | Gu Pasqualetti Cieslak 2015 Controllability of structural brain networks Nat Commun
+papez1937proposed | Papez 1937 A proposed mechanism of emotion Arch Neurol Psychiatry
+maclean1952some | MacLean 1952 Some psychiatric implications of physiological studies on frontotemporal portion of limbic system Electroencephalogr Clin Neurophysiol
+catani2013revised | Catani Dell'Acqua Thiebaut de Schotten 2013 A revised limbic system model for memory, emotion and behaviour Neurosci Biobehav Rev
+rolls2015limbic | Rolls 2015 Limbic systems for emotion and for memory, but no single limbic system Cortex
+pessoa2017network | Pessoa 2017 A network model of the emotional brain Trends Cogn Sci
+kamali2023cortico | Kamali Milosavljevic Gandhi 2023 The cortico-limbo-thalamo-cortical circuits: an update to the original Papez circuit of the human limbic system Brain Topogr
+ledoux2003emotional | LeDoux 2003 The emotional brain, fear, and the amygdala Cell Mol Neurobiol
+bubb2017hippocampal | Bubb Kinnavane Aggleton 2017 Hippocampal-diencephalic-cingulate networks for memory and emotion: an anatomical guide Brain Neurosci Adv
+paquola2019microstructural | Paquola Vos De Wael Wagstyl 2019 Microstructural and functional gradients are increasingly dissociated in transmodal cortices PLoS Biol
+sylvester2020individual | Sylvester Yu Metcalf 2020 Individual-specific functional connectivity of the amygdala: a substrate for precision psychiatry PNAS
+zheng2021parallel | Zheng Gratton Wig 2021 Parallel hippocampal-parietal circuits for self- and goal-oriented processing PNAS
+wager2015bayesian | Wager Kang Johnson Nichols Satpute Barrett 2015 A Bayesian model of category-specific emotional brain responses PLoS Comput Biol
+girn2024limbic | Girn Setton Turner 2024 The limbic network is part of an extended default network: evidence from multi-echo fMRI Netw Neurosci
+zhang2025cortical | Zhang Kleckner Touroutoglou 2025 Cortical and subcortical mapping of the human allostatic-interoceptive system using 7 Tesla fMRI
+ritchey2015cortico | Ritchey Libby Ranganath 2015 Cortico-hippocampal systems involved in memory and cognition: the PMAT framework Prog Brain Res
+lynch2024frontostriatal | Lynch Elbau Ng 2024 Frontostriatal salience network expansion in individuals in depression Nature

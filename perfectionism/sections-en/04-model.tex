@@ -1,0 +1,73 @@
+\section{The Model}\label{sec:model}
+
+Shafran, Cooper and Fairburn describe two processes that maintain clinical perfectionism: a success is reappraised as a sign that the standard was too low, and a failure is followed by harsh self-evaluation~\cite{shafran2002clinical}.
+This section formalizes both processes as a learning rule for the personal standard, referred to below as the ratchet model.
+The model is a proposed mechanism and is not fitted to clinical data.
+
+\subsection{Equations}
+On task $t$, performance is $r_t$ and the standard set before the task is $S_t$.
+Skill is $\mu$ and task-to-task variability is $\sigma>0$.
+Success ($y_t=1$) means reaching the personal standard:
+\begin{align}
+ r_t &= \mu+\sigma\varepsilon_t,
+ &\varepsilon_t&\overset{\mathrm{iid}}{\sim}\mathcal N(0,1),\\
+ y_t &= \mathbf 1\{r_t\ge S_t\},\\
+ S_{t+1} &= S_t+
+ \begin{cases}
+  \alpha_+(r_t-S_t),& y_t=1,\\
+  \alpha_-(r_t-S_t),& y_t=0,
+ \end{cases}\\
+ \tau&=\frac{\alpha_+}{\alpha_++\alpha_-},
+ &\alpha_+&=g\tau,\qquad \alpha_-=g(1-\tau).
+ \label{eq:ratchet}
+\end{align}
+The gain $g$ sets how fast the standard moves, and the asymmetry $\tau$ sets where it settles.
+At $\tau=\SimBalancedTau$ the two learning rates are equal; at $\tau=\SimPerfectionistTau$ a success raises the standard much more than a failure lowers it.
+A success contributes $+1$ to mood and a failure contributes $-\lambda$, and mood $M$ is a running average of these outcomes:
+\begin{align}
+ o_t &= y_t-\lambda(1-y_t),\qquad \lambda\ge0,\\
+ M_{t+1} &= M_t+\eta(o_t-M_t),\qquad 0<\eta<1.
+ \label{eq:mood}
+\end{align}
+
+\subsection{Fixed point: the expectile}
+The standard stops drifting when the expected upward and downward steps balance.
+With $(x)_+=\max(x,0)$, and $\phi$ and $\Phi$ the standard normal density and distribution function, the fixed point $S^*=\mu+\sigma e_\tau$ satisfies
+\begin{align}
+ \tau\,\mathbb E[(r-S^*)_+]&=(1-\tau)\,\mathbb E[(S^*-r)_+],
+ \label{eq:expectilebalance}\\
+ \tau\{\phi(e_\tau)-e_\tau[1-\Phi(e_\tau)]\}&=(1-\tau)\{\phi(e_\tau)+e_\tau\Phi(e_\tau)\},\\
+ p^*(\tau)=1-\Phi(e_\tau),&\qquad M^*=p^*-\lambda(1-p^*).
+ \label{eq:fixedpoint}
+\end{align}
+Equation~\eqref{eq:expectilebalance} is the defining equation of the $\tau$-expectile of the performance distribution.
+Skill and variability move performance and standard together, so the success fraction $p^*$ depends on $\tau$ alone and not on $\mu$ or $\sigma$.
+It equals $\SimBalancedP$ at $\tau=\SimBalancedTau$ and $\SimPerfectionistP$ at $\tau=\SimPerfectionistTau$.
+Mood at the fixed point is negative when $\lambda>p^*/(1-p^*)$.
+With fixed learning rates $S_t$ fluctuates around $S^*$, so these expressions hold in the small-gain limit.
+The same asymmetric update is the expectile-learning rule of distributional reinforcement learning~\cite{dabney2020distributional}; this shared form does not show that dopamine encodes personal standards.
+
+\subsection{Avoidance}
+Before each task the agent estimates its chance of success, $\hat p_t$, and attempts the task only if the expected outcome exceeds $-c$, where $c\ge0$ is the cost of avoidance:
+\begin{align}
+ A_t&=\mathbf 1\{\hat p_t-\lambda(1-\hat p_t)>-c\},\\
+ n_{t+1}&=n_t+A_t,\\
+ \hat p_{t+1}&=\hat p_t+\frac{A_t}{n_{t+1}}(y_t-\hat p_t).
+ \label{eq:avoidance}
+\end{align}
+Here $n_1>0$ is the weight of the initial belief.
+An avoided task leaves $S_t$ and $\hat p_t$ unchanged and enters the mood average with outcome $-c$, which is an assumption of the simulations.
+Once attempts stop, the belief can no longer change.
+Lowering $\lambda$ can therefore reopen the gate, whereas lowering $\tau$ alone cannot, because $\tau$ acts only after an attempted task.
+
+\subsection{Parameters}
+This report reads $\tau$ as perfectionistic strivings and $\lambda$ as perfectionistic concerns.
+These are interpretations of parameters, not questionnaire scores; strivings also include motives and habits that the model omits.
+Figure~\ref{fig:model-schematic} summarizes the loop, and the values used in the simulations are listed in Appendix~\ref{app:params}.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\linewidth]{sim/model_schematic.pdf}
+ \caption{The ratchet model. Success and failure change the standard at different rates and enter the mood average. The attempt rule uses the estimated chance of success and the failure weight; an avoided task provides no new performance outcome.}
+ \label{fig:model-schematic}
+\end{figure}

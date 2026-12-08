@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/atrin/Documents/University/Research/decision/simulations/sim2_behaviour.py", line 108, in <module>
+    main()
+    ~~~~^^
+  File "/home/atrin/Documents/University/Research/decision/simulations/sim2_behaviour.py", line 20, in main
+    r = C.rt_task()
+  File "/home/atrin/Documents/University/Research/decision/simulations/common.py", line 21, in rt_task
+    if key not in _CACHE:
+       ^^^^^^^^^^^^^^^^^
+TypeError: cannot use 'tuple' as a dict key (unhashable type: 'Params')

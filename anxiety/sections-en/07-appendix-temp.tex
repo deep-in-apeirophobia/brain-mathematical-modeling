@@ -1,0 +1,18 @@
+\section{Trying to model BD, anxiety and MDD via one universal model}\label{sec:app-temp}
+
+The TEMP study asked whether one model can cover anxiety disorder, major depression (MDD) and bipolar disorder (BD).
+The model had to predict three transitions without being fitted to them: chronic stress to anxiety disorder, anxiety disorder to MDD, and depressive and manic periods in BD.
+The study had two parts.
+First, four probes pushed the existing BD slow-fast model (Model B) and the MDD Wilson--Cowan model toward these targets, with nothing fitted.
+Model B has no depressed attractor at zero stress, so a stress-induced depression always ended about 10 days after the stress.
+The Wilson--Cowan network had an amygdala-only, anxiety-like attractor, but noise of $\sigma=0.012$ removed it within seconds.
+Second, a prototype (U1) joined five fast populations (threat, regulation, sgACC negative affect, ventral striatum, dopamine) to a slow layer in days with threat sensitisation, a prefrontal--hippocampal regulatory reserve, cortisol, avoidance and Model B's reward drive.
+All its parameters were set from non-target constraints and frozen before the outcome runs, and the success criteria were pre-registered.
+U1 failed all three targets.
+The threat loop had a gain of 0.21 at rest, while a persistent anxious state needed about 3.4 times more, so anxiety ended with the stress.
+Depression usually came before anxiety (anxiety first in 29\% of comorbid cases), as a cascade within days.
+One fast sgACC fold could not keep the healthy population well and still be reachable in BD, so bipolar subjects had mania only.
+With a three times stronger threat loop (U1.1), everyday hassles alone kept 30--38\% of unstressed subjects in the anxious state.
+The study named the missing mechanisms: threat maintenance whose gain does not vanish at the healthy operating point, a dose nonlinearity that separates everyday hassles from chronic stress, and a slow depressive variable.
+The slow layer of Simulation~6 (Section~\ref{sec:sims}) takes up the first two in reduced form: the threshold $L_0$ on the daily BNST load separates hassles from stressors, and the load of the sensitised circuit can keep sensitisation high after the stress ends.
+It does not model depression or BD.

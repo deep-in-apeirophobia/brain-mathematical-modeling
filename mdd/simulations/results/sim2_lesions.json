@@ -1,0 +1,197 @@
+{
+  "settings": {
+    "trials": 200,
+    "trials_sets": 40,
+    "wait": 8.0
+  },
+  "full": {
+    "persist": 0.97,
+    "reward": 0.05750476441959278
+  },
+  "healthy": {
+    "persist": 0.0,
+    "reward": 0.215667546585275
+  },
+  "removed": {
+    "amy_excitability": {
+      "persist": 0.745,
+      "reward": 0.05787922393528716
+    },
+    "acc_excitability": {
+      "persist": 0.73,
+      "reward": 0.05782559371339003
+    },
+    "insula_salience": {
+      "persist": 0.915,
+      "reward": 0.05749829799565848
+    },
+    "dlpfc_hypo": {
+      "persist": 0.965,
+      "reward": 0.05788541316173152
+    },
+    "weak_topdown": {
+      "persist": 0.96,
+      "reward": 0.05751798919640236
+    },
+    "weak_vmpfc": {
+      "persist": 0.94,
+      "reward": 0.05750449131022124
+    },
+    "acc_dmn": {
+      "persist": 0.92,
+      "reward": 0.057490124172654485
+    },
+    "hpc_output": {
+      "persist": 0.975,
+      "reward": 0.05868412204858735
+    },
+    "reward": {
+      "persist": 0.97,
+      "reward": 0.21514986234353667
+    },
+    "thalamic": {
+      "persist": 0.92,
+      "reward": 0.05749710139286649
+    }
+  },
+  "alone": {
+    "amy_excitability": {
+      "persist": 0.0,
+      "reward": 0.21560213419384383
+    },
+    "acc_excitability": {
+      "persist": 0.1,
+      "reward": 0.2156201300319725
+    },
+    "insula_salience": {
+      "persist": 0.0,
+      "reward": 0.21567643704432482
+    },
+    "dlpfc_hypo": {
+      "persist": 0.0,
+      "reward": 0.21555886878635394
+    },
+    "weak_topdown": {
+      "persist": 0.0,
+      "reward": 0.21564879008366236
+    },
+    "weak_vmpfc": {
+      "persist": 0.0,
+      "reward": 0.21566767088407854
+    },
+    "acc_dmn": {
+      "persist": 0.0,
+      "reward": 0.21567167788482852
+    },
+    "hpc_output": {
+      "persist": 0.0,
+      "reward": 0.21544847417876586
+    },
+    "reward": {
+      "persist": 0.0,
+      "reward": 0.0596495693410052
+    },
+    "thalamic": {
+      "persist": 0.0,
+      "reward": 0.21571488726430094
+    }
+  },
+  "alone_max_persist": 0.1,
+  "removed_min_persist": 0.73,
+  "removed_min_key": "acc_excitability",
+  "pairs": {
+    "amy_excitability+acc_excitability": 0.2,
+    "amy_excitability+insula_salience": 0.0,
+    "amy_excitability+dlpfc_hypo": 0.0,
+    "amy_excitability+weak_topdown": 0.0,
+    "amy_excitability+weak_vmpfc": 0.0,
+    "amy_excitability+acc_dmn": 0.0,
+    "amy_excitability+hpc_output": 0.0,
+    "amy_excitability+reward": 0.0,
+    "amy_excitability+thalamic": 0.0,
+    "acc_excitability+insula_salience": 0.125,
+    "acc_excitability+dlpfc_hypo": 0.2,
+    "acc_excitability+weak_topdown": 0.225,
+    "acc_excitability+weak_vmpfc": 0.075,
+    "acc_excitability+acc_dmn": 0.2,
+    "acc_excitability+hpc_output": 0.1,
+    "acc_excitability+reward": 0.125,
+    "acc_excitability+thalamic": 0.15,
+    "insula_salience+dlpfc_hypo": 0.0,
+    "insula_salience+weak_topdown": 0.0,
+    "insula_salience+weak_vmpfc": 0.0,
+    "insula_salience+acc_dmn": 0.0,
+    "insula_salience+hpc_output": 0.0,
+    "insula_salience+reward": 0.0,
+    "insula_salience+thalamic": 0.0,
+    "dlpfc_hypo+weak_topdown": 0.0,
+    "dlpfc_hypo+weak_vmpfc": 0.0,
+    "dlpfc_hypo+acc_dmn": 0.0,
+    "dlpfc_hypo+hpc_output": 0.0,
+    "dlpfc_hypo+reward": 0.0,
+    "dlpfc_hypo+thalamic": 0.0,
+    "weak_topdown+weak_vmpfc": 0.0,
+    "weak_topdown+acc_dmn": 0.0,
+    "weak_topdown+hpc_output": 0.0,
+    "weak_topdown+reward": 0.0,
+    "weak_topdown+thalamic": 0.0,
+    "weak_vmpfc+acc_dmn": 0.0,
+    "weak_vmpfc+hpc_output": 0.0,
+    "weak_vmpfc+reward": 0.0,
+    "weak_vmpfc+thalamic": 0.0,
+    "acc_dmn+hpc_output": 0.0,
+    "acc_dmn+reward": 0.0,
+    "acc_dmn+thalamic": 0.0,
+    "hpc_output+reward": 0.0,
+    "hpc_output+thalamic": 0.0,
+    "reward+thalamic": 0.0
+  },
+  "pairs_max": 0.225,
+  "pairs_over_half": 0,
+  "triples_max": 0.575,
+  "triples_over_half": 3,
+  "triples_best": [
+    {
+      "set": [
+        "amy_excitability",
+        "acc_excitability",
+        "weak_vmpfc"
+      ],
+      "persist": 0.575
+    },
+    {
+      "set": [
+        "amy_excitability",
+        "acc_excitability",
+        "weak_topdown"
+      ],
+      "persist": 0.525
+    },
+    {
+      "set": [
+        "amy_excitability",
+        "acc_excitability",
+        "dlpfc_hypo"
+      ],
+      "persist": 0.5
+    },
+    {
+      "set": [
+        "amy_excitability",
+        "acc_excitability",
+        "insula_salience"
+      ],
+      "persist": 0.475
+    },
+    {
+      "set": [
+        "acc_excitability",
+        "dlpfc_hypo",
+        "acc_dmn"
+      ],
+      "persist": 0.475
+    }
+  ],
+  "both_excitability": 0.215,
+  "without_both_excitability": 0.0
+}

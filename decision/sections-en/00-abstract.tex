@@ -1,0 +1,16 @@
+\begin{abstract}
+Decision making in the brain is commonly described as the accumulation of noisy evidence until a threshold is reached.
+This report has two parts.
+The first reviews the history of the field and the brain circuits involved, focusing on the distinction between a graded accumulator in parietal cortex and striatum and a discrete commitment in frontal cortex and the superior colliculus (SC).
+The second presents Model 7 of a recent review: a 200-unit network with rank-2 connectivity whose integration mode accumulates Poisson clicks, and two SC trigger units that form a noisy bistable latch.
+When the latch turns on, it blocks further input and drives the population along an orthogonal commitment mode.
+Six Python simulations test the model.
+The latch turns a deterministic threshold into a soft hazard, and the model reproduces the review's choice probabilities to within 0.05 and its reaction times to within 0.02~s.
+Both neuron types ramp on the trial average, whereas step-type neurons jump on single trials; whether a single-neuron analysis classes them as steps depends on its time window.
+A commitment time inferred from simulated spikes matches the true latch to within \SimNtcErr~ms, and clicks after it carry almost no weight.
+Suppressing one trigger unit biases choices away from that side and raises the accumulated evidence at commitment.
+The model was re-implemented from the equations of the review, all parameters are hand-set, and no data were fitted.
+\end{abstract}
+
+\noindent\textbf{Keywords:}
+decision making; evidence accumulation; superior colliculus; low-rank network; commitment; dynamical systems

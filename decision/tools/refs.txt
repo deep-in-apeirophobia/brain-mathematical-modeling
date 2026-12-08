@@ -1,0 +1,48 @@
+# key | citation used for the Crossref search
+wald1945sequential | Wald 1945 Sequential tests of statistical hypotheses Annals of Mathematical Statistics
+tanner1954decision | Tanner Swets 1954 A decision-making theory of visual detection Psychological Review
+ratcliff1978theory | Ratcliff 1978 A theory of memory retrieval Psychological Review
+newsome1989neuronal | Newsome Britten Movshon 1989 Neuronal correlates of a perceptual decision Nature
+shadlen2001neural | Shadlen Newsome 2001 Neural basis of a perceptual decision in the parietal cortex (area LIP) of the rhesus monkey J Neurophysiol
+hanes1996neural | Hanes Schall 1996 Neural control of voluntary movement initiation Science
+roitman2002response | Roitman Shadlen 2002 Response of neurons in the lateral intraparietal area during a combined visual discrimination reaction time task J Neurosci
+usher2001time | Usher McClelland 2001 The time course of perceptual choice: the leaky, competing accumulator model Psychological Review
+wang2002probabilistic | Wang 2002 Probabilistic decision making by slow reverberation in cortical circuits Neuron
+wong2006recurrent | Wong Wang 2006 A recurrent network mechanism of time integration in perceptual decisions J Neurosci
+lo2006cortico | Lo Wang 2006 Cortico-basal ganglia circuit mechanism for a decision threshold in reaction time tasks Nature Neuroscience
+bogacz2006physics | Bogacz Brown Moehlis Holmes Cohen 2006 The physics of optimal decision making Psychological Review
+gold2007neural | Gold Shadlen 2007 The neural basis of decision making Annual Review of Neuroscience
+kiani2008bounded | Kiani Hanks Shadlen 2008 Bounded integration in parietal cortex underlies decisions even when viewing duration is dictated by the environment J Neurosci
+kiani2009representation | Kiani Shadlen 2009 Representation of confidence associated with a decision by neurons in the parietal cortex Science
+drugowitsch2012cost | Drugowitsch Moreno-Bote Churchland Shadlen Pouget 2012 The cost of accumulating evidence in perceptual decision making J Neurosci
+brunton2013rats | Brunton Botvinick Brody 2013 Rats and humans can optimally accumulate evidence for decision-making Science
+mante2013context | Mante Sussillo Shenoy Newsome 2013 Context-dependent computation by recurrent dynamics in prefrontal cortex Nature
+latimer2015single | Latimer Yates Meister Huk Pillow 2015 Single-trial spike trains in parietal cortex reveal discrete steps during decision-making Science
+shadlen2016comment | Shadlen Kiani Newsome 2016 Comment on Single-trial spike trains in parietal cortex reveal discrete steps during decision-making Science
+hanks2015distinct | Hanks Kopec Brunton Duan Erlich Brody 2015 Distinct relationships of parietal and prefrontal cortices to evidence accumulation Nature
+erlich2015distinct | Erlich Brunton Duan Hanks Brody 2015 Distinct effects of prefrontal and parietal cortex inactivations on an accumulation of evidence task in the rat eLife
+kopec2015cortical | Kopec Erlich Brunton Deisseroth Brody 2015 Cortical and subcortical contributions to short-term memory for orienting movements Neuron
+piet2017rat | Piet Erlich Kopec Brody 2017 Rat prefrontal cortex inactivations during decision making are explained by bistable attractor dynamics Neural Computation
+katz2016dissociated | Katz Yates Pillow Huk 2016 Dissociated functional significance of decision-related activity in the primate dorsal stream Nature
+jeurissen2022deficits | Jeurissen Shushruth El-Shamayleh Horwitz Shadlen 2022 Deficits in decision-making induced by parietal cortex inactivation are compensated at two timescales Neuron
+yartsev2018causal | Yartsev Hanks Yoon Brody 2018 Causal contribution and dynamical encoding in the striatum during evidence accumulation eLife
+stine2023neural | Stine Trautmann Jeurissen Shadlen 2023 A neural mechanism for terminating decisions Neuron
+jun2021causal | Jun Bautista Nguyen Lisberger Shadlen 2021 Causal role for the primate superior colliculus in the computation of evidence for perceptual decisions Nature Neuroscience
+steinemann2024direct | Steinemann Stine Trautmann Zylberberg Wolpert Shadlen 2024 Direct observation of the neural computations underlying a single decision eLife
+luo2025transitions | Luo Kim Gupta Bondy Kopec Elliott DePasquale Brody 2025 Transitions in dynamical regime and neural mode during perceptual decisions Nature
+ibl2025brainwide | International Brain Laboratory 2025 A brain-wide map of neural activity during complex behaviour Nature
+findling2025brainwide | Findling Hubert 2025 Brain-wide representations of prior information in mouse decision-making Nature
+mastrogiuseppe2018linking | Mastrogiuseppe Ostojic 2018 Linking connectivity, dynamics, and computations in low-rank recurrent neural networks Neuron
+dubreuil2022role | Dubreuil Valente Beiran Mastrogiuseppe Ostojic 2022 The role of population structure in computations through neural dynamics Nature Neuroscience
+padoa2006neurons | Padoa-Schioppa Assad 2006 Neurons in the orbitofrontal cortex encode economic value Nature
+bartra2013valuation | Bartra McGuire Kable 2013 The valuation system: a coordinate-based meta-analysis of BOLD fMRI experiments examining neural correlates of subjective value NeuroImage
+cavanagh2011subthalamic | Cavanagh Wiecki Cohen Figueroa Samanta Sherman Frank 2011 Subthalamic nucleus stimulation reverses mediofrontal influence over decision threshold Nature Neuroscience
+oconnell2012supramodal | O'Connell Dockree Kelly 2012 A supramodal accumulation-to-bound signal that determines perceptual decisions in humans Nature Neuroscience
+degee2017dynamic | de Gee Colizoli Kloosterman Knapen Nieuwenhuis Donner 2017 Dynamic modulation of decision biases by brainstem arousal systems eLife
+thura2014context | Thura Cos Trung Cisek 2014 Context-dependent urgency influences speed-accuracy trade-offs in decision-making and movement execution J Neurosci
+krajbich2010visual | Krajbich Armel Rangel 2010 Visual fixations and the computation and comparison of value in simple choice Nature Neuroscience
+schultz1997neural | Schultz Dayan Montague 1997 A neural substrate of prediction and reward Science
+pinto2022multiple | Pinto Tank Brody 2022 Multiple timescales of sensory-evidence accumulation across the dorsal cortex eLife
+brody2016neural | Brody Hanks 2016 Neural underpinnings of the evidence accumulator Current Opinion in Neurobiology
+ding2013basal | Ding Gold 2013 The basal ganglia's contributions to perceptual decision making Neuron
+heitz2014speed | Heitz 2014 The speed-accuracy tradeoff: history, physiology, methodology, and behavior Frontiers in Neuroscience

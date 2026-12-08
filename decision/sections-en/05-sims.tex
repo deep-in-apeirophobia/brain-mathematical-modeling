@@ -1,0 +1,138 @@
+% ====================================================================
+\section{Testing the model against data}
+\label{sec:sims}
+
+Six simulations test the re-implemented model.
+Simulation~1 examines the latch, Simulation~2 the behaviour, Simulations~3 and~4 the activity of single neurons and of the population, Simulation~5 the weight of evidence over time, and Simulation~6 changes to the latch.
+Where a number differs from the source review, the difference is stated.
+Rates are in Hz, and $\kappa_1$ and $\kappa_2$ are in model units.
+
+\subsection{Simulation 1: the latch}
+The fixed points of a trigger unit were computed as $\kappa_1$ was held at fixed values (Fig.~\ref{fig:sim1}a).
+For $\beta = 12$ the unit is bistable over a narrow band of $\kappa_1$ near $\theta$, and the low state disappears at $\kappa_1 = \SimIgnSharp$.
+For $\beta = 2.5$ the band is wider and the low state disappears only at $\kappa_1 = \SimIgnSoft$.
+A softer latch therefore also raises the effective threshold unless $\theta$ is lowered with it.
+
+With $\kappa_1$ clamped and noise on the trigger units, the latch turns on at a rate that rises exponentially with $\kappa_1$ (Fig.~\ref{fig:sim1}b).
+The fitted slope of the log hazard is \SimHzSlopeSharp{} per unit of $\kappa_1$ for $\beta = 12$ and \SimHzSlopeSoft{} for $\beta = 2.5$, and the hazard at $\kappa_1 = \theta$ is about \SimHzThetaSharp{} per second in both cases.
+The circuit thus produces the soft hazard of Eq.~\eqref{eq:hazard}, but with a slope steeper than $\beta$, a floor of about \SimHzFloor{} per second far below threshold, and a ceiling near \SimHzMax{} per second set by $\tau_g$.
+In a single trial, $\kappa_1$ moves in steps at each click, the latch turns on, $\kappa_1$ stops changing and $\kappa_2$ moves to its committed value (Fig.~\ref{fig:sim1}c).
+
+With the default parameters the clicks contribute a variance of \SimVarClick{} per second to $\kappa_1$, and the network noise contributes \SimVarNet.
+Comparison with data: in rats and humans doing the clicks task, the memory of the accumulator was noiseless and new sensory evidence was the main source of variability~\cite{brunton2013rats}; in the model \SimFracClick\% of the variance of the decision variable comes from the clicks.
+The latch reproduces the threshold-like bursts of SC neurons that terminate decisions~\cite{stine2023neural}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim1_latch.pdf}
+\caption{Simulation 1. (a) Fixed points of the right trigger unit against a clamped $\kappa_1$ for a sharp ($\beta = 12$) and a soft ($\beta = 2.5$) latch; faint points are unstable. The dotted line marks $\theta$. (b) Rate at which the latch turns on with $\kappa_1$ clamped, with exponential fits. (c) One trial with $\gamma = 0.5$: clicks, the two modes and the two trigger units; the dashed line marks the latch.}
+\label{fig:sim1}
+\end{figure}
+
+\subsection{Simulation 2: behaviour}
+\SimNTrials{} trials of the reaction-time task were simulated at six click-rate ratios (Fig.~\ref{fig:sim2}a,b).
+The probability of a right choice was \SimPMOne, \SimPMHalf, \SimPHalf{} and \SimPOne{} at $\gamma = -1.5$, $-0.5$, $0.5$ and $1.5$, against 0.04, 0.22, 0.77 and 0.96 in the review.
+Mean RT fell from \SimRtMax~s at $|\gamma| = 0.5$ to \SimRtMin~s at $|\gamma| = 3$, against 0.74 to 0.43~s in the review.
+At $|\gamma| = 0.5$, errors were slightly faster than correct choices (\SimRtErrWeak{} against \SimRtCorrWeak~s), and \SimNoResp\% of all trials ended without a latch within 2~s.
+
+The decision variable at commitment had a mean $|\kappa_1|$ of \SimKOneMean{} and a standard deviation of \SimKOneSd{} (Fig.~\ref{fig:sim2}c); the review reported 0.21.
+Only \SimFracPrem\% of commitments occurred below $\theta$.
+These premature commitments were correct in \SimAccPrem\% of trials, against \SimAccRest\% for the others, and they were more common among the slowest third of trials (\SimPremLate\%) than among the fastest third (\SimPremEarly\%).
+Accuracy depended little on the value of $|\kappa_1|$ at commitment above $\theta$ (Fig.~\ref{fig:sim2}d).
+
+Comparison with data: the re-implementation reproduces the review's choice probabilities to within 0.05 and its range of mean RTs to within 0.02~s.
+The source review predicts that premature commitments are most common in long trials and least accurate; the model agrees in direction, but at the default trigger noise they are too rare to be measured in real data.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim2_behaviour.pdf}
+\caption{Simulation 2. (a) Probability of a right choice against the log ratio of click rates, with a logistic fit; squares are the review's values. (b) Mean RT of correct and error trials. (c) $|\kappa_1|$ at commitment; red marks premature commitments below $\theta$ (dotted line). (d) Accuracy against $|\kappa_1|$ at commitment.}
+\label{fig:sim2}
+\end{figure}
+
+\subsection{Simulation 3: ramping and stepping neurons}
+The full population was recorded in \SimNeurTrials{} trials, and spikes were drawn from the rates (Fig.~\ref{fig:sim3}).
+On the trial average, both ramp-type and step-type neurons rise gradually from about \SimBaseRate~Hz after stimulus onset (Fig.~\ref{fig:sim3}a).
+On single trials, a step-type neuron stays at baseline until the latch and then jumps by about \SimStepJump~Hz within 40~ms (Fig.~\ref{fig:sim3}b).
+Its trial-average ramp is the average of steps at different times.
+Aligned to the latch, ramp-type neurons rise until the latch, whereas step-type neurons change only after it (Fig.~\ref{fig:sim3}c).
+
+Each of the \SimNSel{} choice-selective neurons was then fitted on single trials with a step model and a ramp model, each with one free parameter per trial (a step time or a slope).
+With a window from stimulus onset to the response, the step model fitted better for \SimStepFracRamp\% of ramp-type and \SimStepFracStep\% of step-type neurons (Fig.~\ref{fig:sim3}d).
+With a window that ends 20~ms before the latch, the step model fitted better for \SimStepPreRamp\% of ramp-type and \SimStepPreStep\% of step-type neurons.
+Over the full window both types look like steppers: the latch ends every change of $\kappa_1$, and the jump of $\kappa_2$ adds a step.
+Within the deliberation window, ramp-type neurons are still often fitted by a step, because each click moves $\kappa_1$ in a discrete jump.
+
+Comparison with data: roughly three-quarters of choice-selective LIP neurons were better described by stepping~\cite{latimer2015single}, and a reply argued that this result depends on the assumed window of accumulation~\cite{shadlen2016comment}.
+In the model, the fraction of steppers depends strongly on the window, so a step-versus-ramp classification alone does not show which mode a neuron carries.
+The two types match the graded PPC and categorical FOF codes of the rat~\cite{hanks2015distinct}, and the simplified model of Luo et al.\ also produced ramping and stepping neurons~\cite{luo2025transitions}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim3_neurons.pdf}
+\caption{Simulation 3. (a) Trial-averaged rates of three ramp-type (solid) and three step-type (dashed) neurons, preferred-choice trials. (b) Single trials of one step-type neuron sorted by latch time (red ticks). (c) The same neurons aligned to the latch. (d) Share of choice-selective neurons better fitted by a step than by a ramp, for two analysis windows.}
+\label{fig:sim3}
+\end{figure}
+
+\subsection{Simulation 4: two regimes and the time of commitment}
+The fixed-duration task (1~s of clicks) was simulated with the population recorded (Fig.~\ref{fig:sim4}).
+The latch turned on before the end of the stimulus in \SimFracLatched\% of trials, at a median of \SimLatchMed~s (10th to 90th percentile \SimLatchQTen{} to \SimLatchQNinety~s).
+Trials with a latch were correct in \SimAccLatched\% of cases, and trials without one, which take the sign of $\kappa_1$ at the end, in \SimAccUnlatched\%.
+Trajectories move along $\kappa_1$ while clicks arrive and then turn into $\kappa_2$ (Fig.~\ref{fig:sim4}a).
+
+The two directions were then estimated from simulated spikes alone.
+The input direction is the average change of population activity after a click, and the commitment direction is the average change across the latch.
+They were \SimAngleSpk$^\circ$ apart (\SimAngleRate$^\circ$ from the noise-free rates), not $90^\circ$, because the change across the latch also contains the last clicks before it and the softplus read-out mixes the two modes (Fig.~\ref{fig:sim4}b).
+A commitment time was inferred on each trial as the first lasting change of activity along the commitment direction, with the direction estimated on the other half of the trials.
+It detected \SimNtcHit\% of latches, with a median error of \SimNtcErr~ms and a correlation of \SimNtcCorr{} with the true latch time, and it gave a false detection in \SimNtcFalse\% of trials without a latch (Fig.~\ref{fig:sim4}c).
+The inferred times spread across the whole stimulus (Fig.~\ref{fig:sim4}d).
+
+Comparison with data: in rat frontal cortex and striatum, an input-dominated regime was followed by an autonomous regime along a largely orthogonal mode, and the inferred commitment time varied broadly across trials and was not locked to stimulus or response~\cite{luo2025transitions}.
+The model reproduces all three observations.
+It also reproduces commitment long before the end of a fixed stimulus, which was shown for monkeys~\cite{kiani2008bounded}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim4_latent.pdf}
+\caption{Simulation 4 (fixed-duration task). (a) Trajectories of 40 trials in the plane of the two modes, coloured by choice (blue right, orange left); dots mark the latch. (b) Angle between the input and commitment directions estimated from spikes and from rates. (c) Commitment time inferred from spikes against the true latch time (cross-validated). (d) Inferred commitment times.}
+\label{fig:sim4}
+\end{figure}
+
+\subsection{Simulation 5: the weight of evidence over time}
+The psychophysical kernel is the average residual click difference on each time step, signed by the choice; it measures how much clicks at that time moved the choice.
+In the reaction-time task, the kernel aligned to the latch peaks \SimPeakLatch~ms before it and falls to near zero after it: \SimPreLatch~Hz in the 200~ms before against \SimPostLatch~Hz after (Fig.~\ref{fig:sim5}a).
+Aligned to the response, it peaks \SimPeakResp~ms earlier, close to the 150~ms of the review.
+
+In the fixed-duration task with weak evidence, the latch made the kernel fall over the stimulus: the kernel in the last 200~ms was \SimLateRatio\% of that in the first 200~ms, against \SimLateRatioCtrl\% without a latch (Fig.~\ref{fig:sim5}b).
+The latch turned on before the end of the stimulus in \SimFracLatchedWeak\% of these trials, and accuracy was \SimAccFixedWeak\% with the latch against \SimAccCtrlWeak\% without it, so committing early cost little accuracy.
+Aligned to the commitment time inferred from spikes in Simulation~4, the kernel was \SimPreNtc~Hz before and \SimPostNtc~Hz after (Fig.~\ref{fig:sim5}c).
+
+Comparison with data: in rats, evidence before the neurally inferred commitment affected the choice and evidence after it did not~\cite{luo2025transitions}, and monkeys stopped using motion evidence once a bound was reached~\cite{kiani2008bounded}.
+The model reproduces both, but by construction: the gate blocks every click after the latch.
+What can be tested is therefore the inference of the commitment time, which in the model recovers the latch from spikes alone.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim5_kernels.pdf}
+\caption{Simulation 5. (a) Reaction-time task: kernel aligned to the latch and to the response. (b) Fixed-duration task, $|\gamma| = 0.5$: kernel from stimulus onset in 100-ms bins with and without the latch (mean $\pm$ SE over 8 runs of 4,000 trials). (c) Fixed-duration task: kernel aligned to the commitment time inferred from spikes and to the true latch.}
+\label{fig:sim5}
+\end{figure}
+
+\subsection{Simulation 6: latch sharpness and one-sided perturbation}
+The spread of the decision variable at commitment was measured for eight values of $\beta$, first with $\theta$ as given and then with $\theta$ lowered so that the ignition point stayed at \SimIgnSharp{} (Fig.~\ref{fig:sim6}a).
+The standard deviation of $|\kappa_1|$ at commitment fell from \SimSdMatchedOneHalf{} at $\beta = 1.5$ to \SimSdMatchedTwelve{} at $\beta = 12$ and \SimSdMatchedTwentyFour{} at $\beta = 24$, and the two versions gave almost the same values.
+At $\beta = 2.5$ it was \SimSdMatchedTwoHalf, close to the 0.32 of the review.
+The law $c/\beta + f$ fitted these values with $c = \SimInvC$ and a floor $f = \SimFloor$, within \SimInvDev\% at every $\beta$.
+With the ignition point fixed, a sharper latch shortened mean RT from \SimRtMatchedOneHalf{} to \SimRtMatchedTwentyFour~s between $\beta = 1.5$ and $\beta = 24$, while accuracy at $|\gamma| = 0.5$ stayed between 82\% and 85\% (Fig.~\ref{fig:sim6}b).
+
+A constant input was then added to the left trigger unit only, to mimic suppression (negative) or excitation (positive) of one SC (Fig.~\ref{fig:sim6}c,d).
+With an input of $-3$, left choices committed at a mean $|\kappa_1|$ of \SimPertInhKL{} against \SimPertCtlKL{} without it, while right choices stayed at \SimPertInhKR.
+The accumulator therefore built up for longer before a left choice.
+At $\gamma = -0.5$, where left is correct, mean RT rose from \SimPertCtlRtL{} to \SimPertInhRtL~s, and at $\gamma = 0.5$ it changed from \SimPertCtlRtR{} to \SimPertInhRtR~s.
+The point of indifference moved only from $\gamma = \SimPertCtlXz$ to \SimPertInhXz, away from the suppressed side, because an input of $-3$ raises the left threshold by only $3/\beta = 0.25$, about a sixth of its value.
+An input of $+1.5$ had the opposite effects.
+
+Comparison with data: SC inactivation produced the behavioural signs of an impaired threshold sensor and prolonged the build-up of LIP activity~\cite{stine2023neural}, as the suppressed trigger unit does in the model.
+Unilateral SC inactivation in another task produced clear choice biases and changes in RT, and model fits described them as an offset in the evidence~\cite{jun2021causal}.
+The model produces the RT change and the longer build-up from a raised threshold on one side, but only a small bias; a bias of the measured size would need an offset in the evidence as well.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/sim6_latch.pdf}
+\caption{Simulation 6. (a) Standard deviation of $|\kappa_1|$ at commitment against latch sharpness, with $\theta$ as given and with the ignition point fixed; dotted line, fit of $c/\beta + f$. (b) Accuracy at $|\gamma| = 0.5$ and mean RT against $\beta$ with the ignition point fixed. (c) Mean $|\kappa_1|$ at commitment for left and right choices against a constant input to the left trigger unit. (d) Mean RT at $\gamma = \pm 0.5$ against that input.}
+\label{fig:sim6}
+\end{figure}

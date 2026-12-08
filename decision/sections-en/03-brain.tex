@@ -1,0 +1,63 @@
+% ====================================================================
+\section{Brain activity}
+\label{sec:brain}
+
+No single area makes the decision.
+Sensory areas supply momentary evidence, parietal, frontal and striatal circuits hold the accumulated total, and the superior colliculus (SC) and basal ganglia apply the stopping rule, while value, control and arousal systems tune each stage (Fig.~\ref{fig:circuit}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{artifact/decision_circuit.png}
+\caption{Main nodes of the primate and rodent decision circuit, from the source review.}
+\label{fig:circuit}
+\end{figure}
+
+\subsection{Sensory evidence}
+Most neurons of the middle temporal area (MT) discriminate motion direction as well as the monkey or better~\cite{newsome1989neuronal}.
+Their activity correlates only weakly with choice, yet inactivating MT profoundly impairs motion discrimination~\cite{katz2016dissociated}.
+MT therefore supplies the evidence but does not integrate it.
+
+\subsection{Accumulation}
+LIP rates ramp more steeply for stronger motion and shorter RTs, and reach a common level near the saccade~\cite{roitman2002response}.
+A weighted sum of hundreds of LIP neurons follows drift plus diffusion on single trials and accounts for the variability of choice and RT~\cite{steinemann2024direct}.
+Yet LIP inactivation had no measurable effect on motion decisions~\cite{katz2016dissociated}, or caused biases that faded despite persistent inactivation, implying compensation~\cite{jeurissen2022deficits}.
+
+In rats accumulating auditory clicks, inactivating the frontal orienting fields (FOF) impaired the output of the accumulator, whereas inactivating the posterior parietal cortex (PPC) had a minimal effect~\cite{erlich2015distinct,brody2016neural}.
+The anterior dorsal striatum met three criteria for an accumulator: its inactivation affects choices, it encodes accumulated evidence in a graded way, and it contributes throughout accumulation~\cite{yartsev2018causal}.
+In mice, silencing any of many cortical areas affected accumulation, frontal areas over longer timescales~\cite{pinto2022multiple}.
+Recording and inactivation disagree for several areas, so the accumulated total is probably held redundantly.
+
+\subsection{Commitment}
+Frontal eye field (FEF) neurons triggered a saccade when their activity reached a fixed threshold~\cite{hanes1996neural}.
+In a spiking model, local SC dynamics turn threshold crossing in cortex into an all-or-none burst, and cortico-striatal synapses tune the threshold~\cite{lo2006cortico,ding2013basal}.
+With similar trial averages, simultaneously recorded LIP showed drift-diffusion on single trials and the SC showed bursts~\cite{stine2023neural}.
+SC inactivation produced the behavioural signs of an impaired threshold sensor and prolonged the build-up of LIP activity~\cite{stine2023neural}.
+In another task, SC inactivation also reduced the relative evidence for contralateral choices~\cite{jun2021causal}.
+
+\subsection{Value, control and arousal}
+Orbitofrontal neurons encode the value of offered and chosen goods, independently of spatial layout and motor response~\cite{padoa2006neurons}.
+A meta-analysis of 206 fMRI studies found a domain-general value signal in ventromedial prefrontal cortex and anterior ventral striatum~\cite{bartra2013valuation}.
+Medial prefrontal theta power (4--8~Hz) predicted a higher threshold under conflict, and stimulation of the subthalamic nucleus (STN) reversed this relationship and caused impulsive choices~\cite{cavanagh2011subthalamic}.
+Monkeys decided earlier and less accurately in blocks that favoured speed, as if a linearly growing urgency signal were added to the evidence~\cite{thura2014context}.
+In humans, large pupil responses, a proxy of phasic arousal linked to the locus coeruleus, predicted a smaller choice bias~\cite{degee2017dynamic}.
+Dopamine neurons signal reward prediction errors, which train value estimates across trials~\cite{schultz1997neural}.
+
+\subsection{The brain-wide view}
+The International Brain Laboratory recorded 621,733 neurons in 279 brain areas of 139 mice~\cite{ibl2025brainwide}.
+Stimulus signals spread from visual areas as ramps to midbrain and hindbrain regions that also encoded choice, and movement-related activity appeared almost everywhere~\cite{ibl2025brainwide}.
+The subjective prior was encoded in at least 20\% to 30\% of regions, from the lateral geniculate nucleus to motor and frontal cortex, which fits Bayesian inference through loops between areas~\cite{findling2025brainwide}.
+The human centro-parietal positivity (CPP) in the EEG tracks cumulative evidence regardless of sensory modality~\cite{oconnell2012supramodal}.
+
+\subsection{Ramping or stepping}
+Trial-averaged LIP activity ramps, but steps at different times on different trials also average to a ramp.
+In latent models fitted to single LIP trials, roughly three-quarters of choice-selective neurons were better described by a discrete step than by diffusion, and the inferred steps carried more information about the choice than spike counts~\cite{latimer2015single}.
+A reply argued that this conclusion rests on unsupported assumptions about the time window of accumulation, and that the stepping model explains existing data less well~\cite{shadlen2016comment}.
+Population recordings later found drift-diffusion in LIP and bursts in the SC, so both dynamics exist, in different areas~\cite{steinemann2024direct,stine2023neural}.
+
+In rats, the PPC encodes a graded value of the accumulated evidence, whereas the FOF encodes, throughout the trial, the choice that the evidence so far favours; silencing the FOF affected behaviour only at the end of the stimulus~\cite{hanks2015distinct}.
+An attractor model reproduced the bias after FOF silencing only if the FOF stored the choice after categorisation~\cite{piet2017rat}.
+In rat frontal cortex and striatum, population trajectories passed through two regimes: an early phase driven by the clicks, then autonomous dynamics along a neural mode largely orthogonal to the first~\cite{luo2025transitions}.
+The transition, taken as the neurally inferred commitment time, varied widely across trials and was not locked to stimulus or response; clicks before it affected the choice and clicks after it did not~\cite{luo2025transitions}.
+A simplified model of these dynamics reproduced both ramping and stepping neurons~\cite{luo2025transitions}.
+
+These studies separate a graded accumulator from a discrete commitment event that ends the influence of evidence.
+Model 7 implements this separation: an integration mode accumulates clicks until a collicular latch switches on, gates the input off and drives the population along an orthogonal commitment mode (Section~\ref{sec:model}).

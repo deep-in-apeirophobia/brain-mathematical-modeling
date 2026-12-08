@@ -1,0 +1,338 @@
+% ====================================================================
+\section{%
+بررسی مدل روی دیتا}
+\label{sec:sims}
+
+در این بخش، مدل با رابطه‌های منتشرشده مقایسه می‌شود.
+افراد و کارها مصنوعی‌اند و هیچ پارامتری روی داده برازش نشده است.
+تنظیمات و کد در پیوست%
+~\ref{app:params}
+آمده‌اند.
+
+\subsection{%
+شبیه‌سازی 1: معیار متحرک}
+دو عامل با
+$\tau=\SimBalancedTau$
+و
+$\tau=\SimPerfectionistTau$
+نمونه‌های عملکرد یکسانی دریافت کردند
+(\num{\SimTrajectoryPeople}
+اجرا).
+معیار آن‌ها به دو
+\en{expectile}
+متفاوت نزدیک شد، به ترتیب
+\num{\SimBalancedExpectile}
+و
+\num{\SimPerfectionistExpectile}
+انحراف معیار بالاتر از میانگین عملکرد (شکل%
+~\lr{\ref{fig:sim1-ratchet}a}).
+کسر موفقیت آن‌ها، همان‌طور که معادله‌ی%
+~\eqref{eq:fixedpoint}
+پیش‌بینی می‌کند، روی
+\num{\SimBalancedPre}
+و
+\num{\SimPerfectionistPre}
+ثابت شد (شکل%
+~\lr{\ref{fig:sim1-ratchet}b}).
+در کار
+\num{\SimJumpTask}
+مهارت به اندازه‌ی
+\num{\SimSkillJump}
+انحراف معیار افزایش یافت.
+موفقیت در
+\num{\SimBoostWindow}
+کار بعدی به
+\num{\SimBalancedBoost}
+و
+\num{\SimPerfectionistBoost}
+رسید و در
+\num{\SimLateWindow}
+کار پایانی به
+\num{\SimBalancedLate}
+و
+\num{\SimPerfectionistLate}
+بازگشت (شکل%
+~\lr{\ref{fig:sim1-ratchet}c}).
+
+\textbf{%
+مقایسه با دیتا:} این افزایش گذرا با بازتفسیر موفقیت در توصیف
+\en{Shafran}
+و همکاران سازگار است%
+~\cite{shafran2002clinical}.
+آن توصیف کیفی است؛ گاوسی بودن عملکرد، نرخ‌های یادگیری و کسرهای موفقیت فرض‌های مدل‌اند.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.92\linewidth]{sim/sim1_ratchet.pdf}
+ \caption{%
+شبیه‌سازی 1.
+\en{(a)}
+یک سری عملکرد مشترک و دو معیار؛ خط‌های نقطه‌چین هدف‌های
+\en{expectile}
+را نشان می‌دهند.
+\en{(b)}
+کسر موفقیت تجمعی در یک اجرای جداگانه‌ی
+\num{\SimStationaryTasks}
+کاری بدون تغییر مهارت.
+\en{(c)}
+کسر موفقیت در
+\num{\SimBoostWindow}
+کار پیشین؛ خط‌چین زمان افزایش مهارت را نشان می‌دهد.}
+ \label{fig:sim1-ratchet}
+\end{figure}
+
+\subsection{%
+شبیه‌سازی 2: مهارت، تغییرپذیری و خلق}
+برای آزمودن استقلال
+$p^*$
+از
+$\mu$
+و
+$\sigma$،
+موفقیت برای
+\num{\SimScaleCombos}
+ترکیب
+$\mu$
+و
+$\sigma$
+در چند مقدار
+$\tau$
+شبیه‌سازی شد.
+هر نقطه میانگین
+\num{\SimSweepPeople}
+اجرا روی
+\num{\SimSweepTasks}
+کار، پس از کنار گذاشتن
+\num{\SimSweepBurn}
+کار اول
+(\en{burn-in})،
+است.
+بیشترین انحراف از منحنی تحلیلی
+\num{\SimScaleError}
+بود (شکل%
+~\lr{\ref{fig:sim2-mood}a}).
+خلق در نقطه‌ی تعادل با افزایش
+$\tau$
+یا
+$\lambda$
+کاهش می‌یابد و وقتی هر دو بالا باشند کمترین مقدار را دارد (شکل%
+~\lr{\ref{fig:sim2-mood}b}).
+
+\textbf{%
+مقایسه با دیتا:} مدل
+$2\times2$
+\en{Gaudreau}
+و
+\en{Thompson}
+معیارهای شخصی خالص، نگرانی‌های ارزیابانه‌ی خالص و کمال‌گرایی ترکیبی را از هم جدا می‌کند%
+~\cite{gaudreau2010testing}.
+در مدل، نگرانی‌های بالا حتی با معیارهای متعادل خلق را پایین می‌آورند و ربع ترکیبی بدترین وضعیت را دارد.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.86\linewidth]{sim/sim2_mood.pdf}
+ \caption{%
+شبیه‌سازی 2.
+\en{(a)}
+کسر موفقیت تحلیلی
+$p^*(\tau)$
+(خط) و کسرهای شبیه‌سازی‌شده برای سه ترکیب
+$\mu$
+و
+$\sigma$
+(نشانگرها، با جابه‌جایی اندک برای دیده شدن).
+\en{(b)}
+خلق در نقطه‌ی تعادل،
+$M^*$،
+بدون اجتناب؛ منحنی پررنگ
+$M^*=0$
+است و مرز ربع‌ها نمایشی است.}
+ \label{fig:sim2-mood}
+\end{figure}
+
+\subsection{%
+شبیه‌سازی 3: اجتناب و یک جمعیت مصنوعی}
+با هزینه‌ی اجتناب
+$c=\SimCost$،
+اقدام وقتی متوقف می‌شود که
+$\lambda$
+از
+$\lambda_c=(\hat p+c)/(1-\hat p)$
+بیشتر شود.
+در
+$\hat p=p^*$
+این آستانه برای معیارهای متعادل
+\num{\SimBalancedAvoidThreshold}
+و برای معیارهای کمال‌گرایانه
+\num{\SimPerfectionistAvoidThreshold}
+است؛ نویز نمونه‌گیری گذار شبیه‌سازی‌شده را تدریجی می‌کند (شکل%
+~\lr{\ref{fig:sim3-avoidance}a}).
+در اجرای نمونه، اقدام در کار
+\num{\SimFreezeTask}
+متوقف می‌شود و پس از آن
+$S$
+و
+$\hat p$
+ثابت می‌مانند (شکل%
+~\lr{\ref{fig:sim3-avoidance}b}).
+
+عامل‌هایی که در
+$\hat p=\SimStuckP$
+و
+$\lambda=\SimStuckLambda$
+گیر افتاده بودند، در کار
+\num{\SimInterventionTask}
+یکی از دو تغییر پارامتر را دریافت کردند: کاهش
+$\tau$
+به
+\num{\SimFlexibleTau}
+(معیارهای منعطف) یا کاهش
+$\lambda$
+به
+\num{\SimCompassionLambda}
+(شفقت به خود).
+کاهش
+$\tau$
+کسر اقدام را در
+\num{\SimFlexibleAttempt}
+و خلق پایانی را در
+\num{M~=~\SimFlexibleMood}
+نگه داشت؛ کاهش
+$\lambda$
+آن‌ها را به
+\num{\SimCompassionAttempt}
+و
+\num{\SimCompassionMood}
+رساند (شکل%
+~\lr{\ref{fig:sim3-avoidance}c}).
+این تفاوت از قاعده‌ی باور یخ‌زده ناشی می‌شود و درمان‌ها را با هم مقایسه نمی‌کند؛ اثربخشی
+\en{CBT}
+برای کمال‌گرایی در کارآزمایی‌های تصادفی‌شده تأیید شده است%
+~\cite{galloway2022efficacy}.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.90\linewidth]{sim/sim3_avoidance.pdf}
+ \caption{%
+شبیه‌سازی 3.
+\en{(a)}
+کسر اقدام بر حسب وزن شکست؛ خط‌های نقطه‌چین آستانه‌های باور اولیه را نشان می‌دهند.
+\en{(b)}
+یک اجرای نمونه که در آن اقدام متوقف می‌شود و
+$S$
+و
+$\hat p$
+ثابت می‌مانند.
+\en{(c)}
+میانگین خلق پس از هر تغییر پارامتر؛ منحنی معیارهای منعطف بر منحنی بدون تغییر منطبق است.}
+ \label{fig:sim3-avoidance}
+\end{figure}
+
+یک جمعیت
+\num{\SimCohortN}
+نفره از افراد مجازی برای
+\num{\SimCohortTasks}
+کار شبیه‌سازی شد و
+$\tau$
+و
+$\lambda$
+هر فرد به‌طور مستقل از توزیع‌های یکنواخت کشیده شدند (جدول%
+~\ref{tab:sim-parameters}).
+جانشین‌های پرسش‌نامه از افزودن نویز گاوسی (انحراف معیار
+\num{\SimQuestionnaireNoise})
+به
+$\tau$
+و
+$\lambda$
+استانداردشده به دست می‌آیند.
+خلق پایین منفیِ میانگین خلق در پایان اجراست و اهمال‌کاری کسر کارهایی است که از آن‌ها اجتناب شده است.
+همبستگی‌های جزئی جانشین پرسش‌نامه‌ی دیگر را کنترل می‌کنند (جدول%
+~\ref{tab:cohort-correlations}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{%
+همبستگی‌ها در جمعیت مصنوعی.}
+\label{tab:cohort-correlations}
+\begin{tabular}{llrr}
+\toprule
+جانشین پرسش‌نامه & جانشین پیامد &
+$r$ \en{Pearson} & $r$
+جزئی%
+\\
+\midrule
+تلاش‌ها & خلق پایین &
+$\SimStrivingsMoodR$ & $\SimStrivingsMoodPartial$\\
+نگرانی‌ها & خلق پایین &
+$\SimConcernsMoodR$ & $\SimConcernsMoodPartial$\\
+تلاش‌ها & اهمال‌کاری &
+$\SimStrivingsAvoidR$ & $\SimStrivingsAvoidPartial$\\
+نگرانی‌ها & اهمال‌کاری &
+$\SimConcernsAvoidR$ & $\SimConcernsAvoidPartial$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{%
+مقایسه با دیتا:} علامت همبستگی‌های خلق با فراتحلیل
+\en{Limburg}
+و همکاران درباره‌ی علائم افسردگی سازگار است
+(\num{r~=~\SimPublishedConcernsMood}
+برای نگرانی‌ها و
+\num{r~=~\SimPublishedStrivingsMood}
+برای تلاش‌ها)،
+اما همبستگی‌های مدل بزرگ‌ترند، به‌ویژه برای نگرانی‌ها%
+~\cite{limburg2017the}.
+وقتی دو بعد نسبت به یکدیگر تعدیل شوند، ضریب تلاش‌ها در آن مطالعه منفی است
+(\num{$\beta$~=~\SimPublishedStrivingsBeta}؛
+برای نگرانی‌ها
+\num{$\beta$~=~\SimPublishedConcernsBeta}).
+\en{Smith}
+و همکاران نیز همبستگی‌های پایه‌ی کوچک‌تری برای معیارهای شخصی و خودانتقادی
+(\num{r~=~\SimSmithStandardsR}
+و
+\num{\SimSmithCriticismR})
+و اثرهای آینده‌نگر کوچکی
+(\num{$\beta$~=~\SimSmithStandardsBeta}
+و
+\num{\SimSmithSocialBeta})
+گزارش کرده‌اند%
+~\cite{smith2016are}.
+در مورد اهمال‌کاری،
+\en{Sirois}، \en{Molnar}
+و
+\en{Hirsch}
+برای نگرانی‌ها
+\num{r~=~\SimPublishedConcernsAvoid}
+و برای تلاش‌ها
+\num{r~=~\SimPublishedStrivingsAvoid}
+گزارش کرده‌اند%
+~\cite{sirois2017a}.
+مدل جهت نگرانی‌ها را با اثری بیش از حد بزرگ بازتولید می‌کند و علامت تلاش‌ها را نادرست پیش‌بینی می‌کند (شکل%
+~\ref{fig:sim3-cohort}).
+در مدل،
+$\tau$
+فقط معیار را بالا می‌برد و انگیزه یا برنامه‌ریزی فراهم نمی‌کند، و تغییر
+$c$
+در اجراهای حساسیت این علامت را برنمی‌گرداند.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.87\linewidth]{sim/sim3_cohort.pdf}
+ \caption{%
+همبستگی‌های مصنوعی و منتشرشده.
+لوزی‌ها برآوردهای تجمیعی با فاصله‌ی اطمینان
+\num{95}
+درصد را نشان می‌دهند:
+\en{Limburg et al.}
+برای علائم افسردگی
+\en{(a)}
+و
+\en{Sirois et al.}
+برای اهمال‌کاری
+\en{(b)}؛
+دایره‌ها و مربع‌های توخالی همبستگی‌های
+\en{Pearson}
+و جزئی مصنوعی‌اند.}
+ \label{fig:sim3-cohort}
+\end{figure}

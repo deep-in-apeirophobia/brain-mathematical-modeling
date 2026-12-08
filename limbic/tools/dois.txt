@@ -1,0 +1,26 @@
+# key doi  (reviewed matches from tools/finddois.py; preprint and commentary hits replaced by hand)
+maclean1949psychosomatic 10.1097/00006842-194911000-00003
+pessoa2023entangled 10.1162/jocn_a_01908
+tucker2023adaptive 10.1093/cercor/bhad085
+paquola2020convergence 10.7554/elife.60673
+parkes2022asymmetric 10.1126/sciadv.add2185
+tian2020topographic 10.1038/s41593-020-00711-6
+edmonds2024human 10.1126/sciadv.adp0453
+lindquist2012brain 10.1017/s0140525x11000446
+bartra2013valuation 10.1016/j.neuroimage.2013.02.063
+barrett2015interoceptive 10.1038/nrn3950
+vosdewael2018anatomical 10.1073/pnas.1803667115
+nitzan2022brain 10.1073/pnas.2200931119
+norman2021hippocampal 10.1016/j.neuron.2021.06.020
+skelin2021coupling 10.1073/pnas.2012075118
+whittington2020tolman 10.1016/j.cell.2020.10.024
+wang2023delineating 10.1126/scitranslmed.abp8982
+hansen2022mapping 10.1038/s41593-022-01186-3
+jeganathan2018fronto 10.1016/j.nicl.2018.03.032
+underwood2021networks 10.1016/j.neuroimage.2021.118486
+fox2012efficacy 10.1016/j.biopsych.2012.04.028
+cole2022stanford 10.1176/appi.ajp.2021.20101429
+alagapan2023cingulate 10.1038/s41586-023-06541-3
+siddiqi2024potential 10.1038/s41593-024-01772-7
+padmanabhan2019human 10.1016/j.biopsych.2019.07.023
+vogel2020spread 10.1038/s41467-020-15701-2

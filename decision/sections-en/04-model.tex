@@ -1,0 +1,84 @@
+% ====================================================================
+\section{The circuit model}
+\label{sec:model}
+
+Most established models of decision making are special cases of one noisy dynamical system with a stopping rule:
+\begin{equation}
+d\mathbf{x} = f(\mathbf{x}, \mathbf{u}, t)\,dt + \Sigma\,d\mathbf{W}_t, \qquad T = \inf\{t : g(\mathbf{x}_t, t) \ge 0\}.
+\label{eq:general}
+\end{equation}
+They differ in what the state $\mathbf{x}$ stands for, in the flow $f$ and in the stopping rule $g$~\cite{bogacz2006physics}.
+This section reviews the main members of this family, then presents the model of this report, called Model 7 in its source review.
+The model was re-implemented from the equations of the review (\texttt{simulations/model7.py}), since its code was not available.
+All parameters are hand-set and were not fitted to data.
+
+\subsection{Existing models}
+In the DDM a single decision variable drifts at a rate $A$ set by the evidence and diffuses with noise $c$ until it reaches $\pm z$~\cite{ratcliff1978theory}:
+\begin{equation}
+dx = A\,dt + c\,dW_t, \qquad P(\text{error}) = \frac{1}{1 + e^{2Az/c^2}}, \qquad \langle T_D \rangle = \frac{z}{A}\tanh\frac{Az}{c^2}.
+\label{eq:ddm}
+\end{equation}
+The DDM is the continuous limit of the sequential probability ratio test, which reaches a given accuracy with the fewest samples~\cite{wald1945sequential,bogacz2006physics}.
+The leaky competing accumulator gives each option a leaky accumulator that inhibits the others~\cite{usher2001time}.
+Attractor networks build the same competition from recurrent excitation and shared inhibition, and integrate slowly while the state lies near the saddle between two choice attractors~\cite{wang2002probabilistic,wong2006recurrent}.
+When difficulty varies or time is costly, the optimal bound falls over time, which is equivalent to an urgency signal that grows with time~\cite{drugowitsch2012cost,thura2014context}.
+Recurrent networks and latent dynamical models fitted to population data describe the decision as a trajectory in a low-dimensional state space~\cite{mante2013context,luo2025transitions}.
+
+In all of these models, except the latent fits, commitment is a hard bound on the decision variable.
+A hard bound does not separate deliberation from commitment in the neural state, and it does not explain why some neurons step while others ramp (Section~\ref{sec:brain}).
+
+\subsection{Soft-hazard commitment}
+The source review proposes that commitment is a random event whose hazard rises steeply with the accumulated evidence:
+\begin{equation}
+\lambda(x, t) = \lambda_0 \exp\big[\beta\,(|x| - \theta)\big], \qquad P(T_c > t \mid x_{0:t}) = \exp\Big(-\int_0^t \lambda(x_s)\,ds\Big).
+\label{eq:hazard}
+\end{equation}
+At the commitment time $T_c$ the state jumps into a separate dynamical mode that ignores further input, and the response follows after a motor delay.
+As $\beta \to \infty$ the hazard becomes a hard bound at $\theta$ and the model reduces to the DDM.
+Model 7 builds this process from rate neurons: a population integrates the evidence, and two trigger units of the superior colliculus implement the hazard.
+
+\subsection{The low-rank network}
+The population has $N = 200$ rate units with rank-2 connectivity~\cite{mastrogiuseppe2018linking,dubreuil2022role}:
+\begin{equation}
+\tau \dot{\mathbf{x}} = -\mathbf{x} + \mathbf{m}_1 \kappa_1 + K \mathbf{m}_2 (g_R - g_L) + (1 - g_R - g_L)\,\mathbf{m}_1 \sum_k \epsilon_k\, \delta(t - t_k) + \sigma \boldsymbol{\xi}(t), \qquad \kappa_1 = \tfrac{1}{N}\mathbf{n}_1^{\top}\mathbf{x}.
+\label{eq:net}
+\end{equation}
+Here $\mathbf{x}$ is the input current of each unit, $\mathbf{m}_1$ and $\mathbf{m}_2$ are orthogonal loading vectors with Gaussian entries, and $\mathbf{n}_1 = \mathbf{m}_1$.
+Because $\mathbf{n}_1^{\top}\mathbf{m}_1 / N = 1$, the recurrent input along $\mathbf{m}_1$ cancels the leak, and $\kappa_1$ is a line attractor that integrates the clicks.
+This integration mode is the decision variable.
+The commitment mode $\kappa_2 = \mathbf{m}_2^{\top}\mathbf{x} / N$ receives no clicks and relaxes to $K(g_R - g_L)$.
+Each right click adds $\epsilon_k = a(1 + \sigma_s \eta_k)$ to $\kappa_1$ and each left click subtracts it, where $\eta_k$ is Gaussian; this multiplicative sensory noise follows the click-based model of~\cite{brunton2013rats}.
+The term $(1 - g_R - g_L)$ is the gate: while the latch is open the clicks enter, and once a trigger unit is on they are blocked.
+
+\subsection{The collicular latch}
+Two trigger units, one for each choice, read the integration mode:
+\begin{equation}
+\tau_g \dot g_R = -g_R + S\big(\beta(\kappa_1 - \theta) + 8 g_R - 6 g_L - 4\big) + \sigma_g \xi_R(t), \qquad S(u) = \frac{1}{1 + e^{-u}},
+\label{eq:latch}
+\end{equation}
+and $g_L$ obeys the same equation with $-\kappa_1$.
+Self-excitation makes each unit bistable, and mutual inhibition lets only one unit turn on.
+Without noise and with $g_L$ at rest, the low state of $g_R$ disappears in a saddle-node bifurcation at $\kappa_1 = \theta + \SimIgnOffSharp$ for $\beta = 12$, and at $\theta + \SimIgnOffSoft$ for $\beta = 2.5$.
+Noise $\sigma_g$ lets the unit turn on below this point, so the deterministic threshold becomes a soft hazard (Simulation~1).
+Once a unit is on, its self-excitation holds it on even if $\kappa_1$ falls, and the gate stays closed.
+The latch time $T_c$ is the first time $g_R$ or $g_L$ exceeds 0.5, the choice is the side of that unit, and the response follows at $T_c + t_{\mathrm{motor}}$.
+The two units stand for the bursting SC neurons that terminate the decision~\cite{stine2023neural}.
+
+\subsection{Read-out}
+Unit $i$ fires at the rate
+\begin{equation}
+r_i = 8 \log\big(1 + e^{\,b_i + x_i}\big)~\text{Hz},
+\label{eq:rate}
+\end{equation}
+and spikes are drawn from a Poisson process at this rate.
+A unit's response is set by its loadings $m_{1,i}$ and $m_{2,i}$.
+Units with a large $|m_{1,i}|$ follow $\kappa_1$ and are called ramp-type, and units with a large $|m_{2,i}|$ follow $\kappa_2$ and are called step-type.
+Their loading angle $\varphi_i = \arctan(|m_{2,i}| / |m_{1,i}|)$ runs from $0^\circ$ (pure integration) to $90^\circ$ (pure commitment).
+
+\subsection{Tasks and implementation}
+The stimulus is the Poisson clicks task: left and right clicks arrive at a total rate of 40~Hz, and the log ratio of the two rates, $\gamma = \log(r_R / r_L)$, sets the difficulty~\cite{brunton2013rats}.
+In the reaction-time version, used unless stated otherwise, clicks continue until the latch or for at most 2~s.
+In the fixed-duration version, the stimulus lasts 1~s, and a trial without a latch takes the sign of $\kappa_1$ at the end of the stimulus as its choice.
+Equations~\eqref{eq:net}--\eqref{eq:latch} are integrated by the Euler--Maruyama method with a step of 1~ms.
+The review gives the equations and the latch weights but not the time constants, noise levels, click size, threshold or motor delay.
+These were chosen so that the model reproduces the behaviour reported in the review, and they are listed in Table~\ref{tab:params} of the appendix.

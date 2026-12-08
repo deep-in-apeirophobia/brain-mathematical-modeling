@@ -1,0 +1,95 @@
+\section{Model parameters}\label{app:params}
+
+Tables~\ref{tab:params-base} to~\ref{tab:params-treat} list the parameters of \texttt{simulations/wc\_mdd.py} and the treatment scenarios of \texttt{simulations/sim4\_treatments.py}.
+The values are hand-set and were not fitted to any data.
+Values that differ between the healthy and MDD networks are in bold.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Local parameters and tonic drives.}
+\label{tab:params-base}
+\begin{tabular}{llcc}
+\toprule
+Symbol & Meaning & Healthy & MDD\\
+\midrule
+$\tau_E$ & Excitatory time constant (s) & 0.010 & 0.010\\
+$\tau_I$ & Inhibitory time constant (s) & 0.020 & 0.020\\
+$a_E,\ \theta_E$ & Excitatory slope and threshold & 1.3, 4.0 & 1.3, 4.0\\
+$a_I,\ \theta_I$ & Inhibitory slope and threshold & 2.0, 3.7 & 2.0, 3.7\\
+$c_{EE}$ & Recurrent excitation, ACC and amygdala & 12 & \textbf{16}\\
+$c_{EE}$ & Recurrent excitation, insula, dlPFC, mPFC, hippocampus & 12 & 12\\
+$c_{EE}$ & Recurrent excitation, thalamus and striatum & 6 & 6\\
+$c_{EI}$ & Local inhibition of excitatory cells & 10 & 10\\
+$c_{IE}$ & Local excitation of inhibitory cells & 8 & 8\\
+$c_{II}$ & Local inhibition of inhibitory cells & 3 & 3\\
+$P_{ACC}$ & Tonic drive, ACC & 0.40 & $\mathbf{-0.05}$\\
+$P_{AMY}$ & Tonic drive, amygdala & 0.40 & $\mathbf{-0.05}$\\
+$P_{AI}$ & Tonic drive, anterior insula & 0.50 & \textbf{0.65}\\
+$P_{dlPFC}$ & Tonic drive, dlPFC & 0.80 & \textbf{0.55}\\
+$P_{mPFC}$ & Tonic drive, mPFC & 0.70 & 0.70\\
+$P_{HPC}$ & Tonic drive, hippocampus & 0.60 & 0.60\\
+$P_{MDT}$ & Tonic drive, mediodorsal thalamus & 1.60 & 1.60\\
+$P_{VS}$ & Tonic drive, ventral striatum & 1.60 & \textbf{1.40}\\
+$g_{DA}$ & Dopamine gain of the reward input & 1.0 & \textbf{0.5}\\
+$G$ & Global coupling & 1.0 & 1.0\\
+$\sigma$ & Noise amplitude on excitatory cells & 0.012 & 0.012\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The noise term adds $\sigma\sqrt{\Delta t/1\,\text{ms}}$ times a standard normal number to each $E_X$ at every step of $\Delta t=0.5$~ms.
+The Balloon--Windkessel constants are $\kappa=0.65$, $\gamma=0.41$, $\tau=0.98$~s, $\alpha=0.32$, $\rho=0.34$ and $V_0=0.02$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The 36 projections. A weight $w$ reaches the excitatory cells of the target and a weight $v$ its inhibitory cells.}
+\label{tab:params-edges}
+\begin{tabular}{llccc}
+\toprule
+Source & Target & Kind & Healthy & MDD\\
+\midrule
+\SimEdgeRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{The ten MDD changes at $\lambda=1$. A factor $f$ is applied as $1+\lambda(f-1)$ and a shift $d$ as $\lambda d$.}
+\label{tab:params-mdd}
+\begin{tabularx}{\linewidth}{clLL}
+\toprule
+\# & Change & Parameters & Finding represented\\
+\midrule
+1 & Amygdala excitability & $c_{EE}$ 12 to 16; drive $-0.45$ & Over-reactive, slowly recovering amygdala~\cite{sheline2001increased,siegle2002cant}\\
+2 & ACC excitability & $c_{EE}$ 12 to 16; drive $-0.45$ & Over-active subgenual cingulate~\cite{mayberg1999reciprocal,mayberg2005deep}\\
+3 & Insula salience & Drive $+0.15$; insula to amygdala and to ACC $\times1.3$ & Over-engaged, expanded salience network~\cite{hamilton2012functional,lynch2024frontostriatal}\\
+4 & dlPFC hypoactivity & Drive $-0.25$ & Under-active dlPFC~\cite{mayberg1999reciprocal,kaiser2015large}\\
+5 & Weak top-down control & dlPFC to ACC $\times0.5$, to mPFC $\times0.6$, to amygdala $\times0.5$, to hippocampus $\times0.5$ & Weaker prefrontal control~\cite{fox2012efficacy,li2021multiscale}\\
+6 & Weak ventromedial regulation & mPFC to amygdala $\times0.5$ & Failed regulation during reappraisal~\cite{johnstone2007failure}\\
+7 & ACC--default mode coupling & ACC to mPFC and mPFC to ACC $\times1.5$ & Subgenual cingulate joins the DMN~\cite{greicius2007resting,sheline2010resting}\\
+8 & Hippocampal output & All hippocampal outputs $\times0.7$ & Smaller hippocampus, weak prefrontal pathway~\cite{schmaal2016subcortical,godsil2013hippocampal}\\
+9 & Reward blunting & Striatal drive $-0.2$; $g_{DA}\times0.5$ & Blunted reward response~\cite{pizzagalli2009reduced,huys2013mapping}\\
+10 & Thalamic loop & Amygdala to thalamus and thalamus to ACC $\times1.3$ & Thalamic contribution to the DMN~\cite{greicius2007resting}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Treatment scenarios. Every treatment starts 10~s into the simulation.}
+\label{tab:params-treat}
+\begin{tabularx}{\linewidth}{lLl}
+\toprule
+Treatment & Implementation & Kind\\
+\midrule
+SSRI-like & Constant input of $-0.3$ to amygdala and $-0.2$ to ACC excitatory cells & State-resetting\\
+DBS-like & Constant input of $+1.5$ to ACC inhibitory cells & State-resetting\\
+TMS-like & Ten bursts of $+2.0$ to the dlPFC, 0.3~s each, one per second & State-resetting\\
+TMS-like with plasticity & The same bursts; dlPFC drive restored; dlPFC to ACC weight at 2.5 times healthy & Both\\
+Ketamine-like & For 20~s: amygdala and ACC $c_{EE}\times0.7$ and $-1.0$ to dlPFC inhibitory cells; then changes 4, 5 and 8 removed & Both\\
+CBT-like & Changes 4, 5 and 6 removed & Parameter-changing\\
+Psilocybin-like & Noise $\times3$ in ACC, mPFC, insula and dlPFC while on & State-resetting\\
+\bottomrule
+\end{tabularx}
+\end{table}

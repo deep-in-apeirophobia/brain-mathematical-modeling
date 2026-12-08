@@ -1,0 +1,31 @@
+\section{Simulation parameters}\label{app:params}
+
+The code is in the \texttt{simulations/} folder (\texttt{model.py} is the model core; Simulations 1--3 are in \texttt{sim1\_ratchet.py}, \texttt{sim2\_mood.py} and \texttt{sim3\_avoidance.py}).
+It is written in Python (NumPy, SciPy, Matplotlib), every script uses a fixed random seed, and the results are saved as JSON.
+The command below, run in \texttt{simulations/}, regenerates every figure and the file \texttt{results/macros.tex}, from which the numbers in Section~\ref{sec:sims} are read:
+\begin{center}
+\texttt{nix-shell -{}-run "python run\_all.py"}
+\end{center}
+The settings were chosen for illustration and were not fitted to the published effect sizes.
+In the cohort, avoidance costs of 0.6 and 1.2 were also run as a sensitivity check.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Settings of each simulation.}
+\label{tab:sim-parameters}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Setting & Value or rule\\
+\midrule
+Initial performance & $\mu=\SimBaseMu$, $\sigma=\SimBaseSigma$\\
+Simulation 1 & $\SimTasks$ tasks; gain $g=\SimTrajectoryGain$\\
+Simulation 2 & $g=\SimSweepGain$; every task attempted\\
+Simulation 3 & $g=\SimAvoidGain$, $\eta=\SimMoodEta$, $c=\SimCost$\\
+Success belief & Running success fraction with $\SimPriorTasks$ initial pseudo-tasks\\
+Attempt sweep & $\SimAvoidSweepTasks$ tasks; $\SimAvoidSweepReps$ realizations per point\\
+Cohort asymmetry & $\tau\sim\mathrm{Uniform}(\SimCohortTauLo,\SimCohortTauHi)$\\
+Cohort failure weight & $\lambda\sim\mathrm{Uniform}(\SimCohortLambdaLo,\SimCohortLambdaHi)$\\
+Cohort starting point & Learned standard $S^*=e_\tau$ and belief $\hat p=p^*(\tau)$\\
+\bottomrule
+\end{tabularx}
+\end{table}

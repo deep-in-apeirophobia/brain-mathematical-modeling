@@ -1,0 +1,546 @@
+% !TEX program = xelatex
+% English version of atrin-hojjat-adhd.tex (the Persian report). Same figures, bibliography
+% and simulation numbers.
+% Build:  latexmk atrin-hojjat-adhd-en.tex      (.latexmkrc selects XeLaTeX; biber runs automatically)
+% Numbers marked \Sim... come from simulations/results/macros.tex, written by
+% simulations/run_all.py. Re-run the simulations and the report updates itself.
+\documentclass[a4paper,11pt]{article}
+
+% ------------------------------------------------------------------ packages
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Libertinus Serif}
+\setsansfont{Libertinus Sans}
+\setmathfont{Libertinus Math}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[backend=biber,style=numeric-comp,sorting=none,maxbibnames=6,minbibnames=3,
+            giveninits=true,doi=true,url=true,isbn=false,eprint=false]{biblatex}
+\addbibresource{references.bib}
+\appto{\bibsetup}{\sloppy}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,
+            urlcolor=blue!60!black]{hyperref}
+
+% ------------------------------------------------------------------ helpers
+\graphicspath{{figures/}}
+\input{simulations/results/macros.tex}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\emergencystretch}{1.5em}
+
+\title{\textbf{A Review of ADHD}\\[4pt]
+  \large Brain circuits, treatment, and simulations with the Wilson--Cowan model}
+\author{Atrin Hojjat}
+\date{October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Attention-deficit/hyperactivity disorder (ADHD) is one of the most common neurodevelopmental disorders, affecting about 5--7\% of children and 2.5--7\% of adults.
+This report has three parts.
+The first reviews the definition, history and evidence on brain activity in ADHD: differences appear as small, distributed changes in the CEN, SN and DMN networks and in the ventral-striatal reward loop, all of which are tuned by the catecholamine nuclei of the brainstem.
+The second introduces the Wilson--Cowan population model and shows how ``neural gain'', the slope of the input--output curve that catecholamines regulate, enters its equations.
+The third reports three Python simulations and compares their output with published findings.
+Changing gain produces an inverted U: low gain makes the working-memory attractor shallow, and high gain stops the memory from being cleared; this matches the dose--response pattern of stimulant drugs.
+The predicted benefit of noise appears only when gain multiplies the input, not when it scales the slope of the sigmoid.
+\end{abstract}
+
+\noindent\textbf{Keywords:}
+ADHD; Wilson--Cowan model; neural gain; dopamine and noradrenaline; stochastic resonance
+
+\tableofcontents
+\newpage
+
+% ====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Attention-deficit/hyperactivity disorder (ADHD) is a highly heritable neurodevelopmental disorder defined by two groups of symptoms: inattention, and hyperactivity--impulsivity~\cite{faraone2021consensus,faraone2024primer}.
+The symptoms begin in childhood, appear in more than one setting, and impair school, work and relationships.
+There is no diagnostic biomarker; diagnosis is clinical.
+
+\subsection{Symptoms}
+\label{sec:symptoms}
+ADHD symptoms fall into three groups: inattention, hyperactivity and impulsivity.
+DSM-5-TR places hyperactivity and impulsivity in one domain (A2), but the last three symptoms of that domain describe impulsivity~\cite{dsm5tr}.
+Each symptom must occur ``often''; the list below summarises the symptoms rather than quoting the criteria.
+
+\paragraph{Inattention (A1).}
+\begin{enumerate}
+\item Misses details or makes careless mistakes.
+\item Has difficulty sustaining attention in tasks or play.
+\item Seems not to listen when spoken to directly.
+\item Does not follow through on instructions or finish tasks.
+\item Has difficulty organising tasks and activities.
+\item Avoids tasks that need sustained mental effort.
+\item Loses things needed for tasks.
+\item Is easily distracted; in adults, also by unrelated thoughts.
+\item Is forgetful in daily activities.
+\end{enumerate}
+
+\paragraph{Hyperactivity (A2, symptoms 1--6).}
+\begin{enumerate}
+\item Fidgets, taps or squirms.
+\item Leaves their seat when expected to stay seated.
+\item Runs or climbs inappropriately; in adults, feels restless.
+\item Cannot play or do leisure activities quietly.
+\item Is ``on the go'', as if driven by a motor.
+\item Talks excessively.
+\end{enumerate}
+
+\paragraph{Impulsivity (A2, symptoms 7--9).}
+\begin{enumerate}
+\item Answers before questions are finished.
+\item Has difficulty waiting their turn.
+\item Interrupts or intrudes on others.
+\end{enumerate}
+
+\paragraph{Associated features.}
+These are not diagnostic criteria, but meta-analyses and national registries support them~\cite{faraone2021consensus}:
+\begin{itemize}
+\item \textbf{Emotional:} poor emotional regulation, in both children and adults.
+\item \textbf{Cognitive:} moderate deficits in reaction-time variability, working memory, response inhibition and planning, and a preference for small immediate over larger delayed rewards.
+\item \textbf{Sleep:} more sleep problems and sleep-disordered breathing.
+\item \textbf{Comorbidity:} oppositional and conduct disorders, anxiety, depression, autism, learning disorders and tics are common.
+\end{itemize}
+
+\subsection{Diagnostic criteria}
+In DSM-5-TR the criteria are the same as in DSM-5; only the explanatory text was revised~\cite{dsm5tr}.
+Each domain has 9 symptoms, and each symptom must occur ``often''.
+Table~\ref{tab:dsm} summarises the thresholds.
+ICD-11 (code 6A05) gives a narrative description instead of symptom counts, but keeps the rules on duration, age of onset and cross-setting presence~\cite{icd11}.
+For modelling, the diagnosis is a threshold rule on two correlated continuous dimensions, and the cut-offs are conventions, not empirical boundaries.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the DSM-5-TR criteria for ADHD~\cite{dsm5tr}.}
+\label{tab:dsm}
+\begin{tabularx}{\textwidth}{>{\bfseries}P{3.6cm}L}
+\toprule
+Criterion & Condition \\
+\midrule
+Inattention (A1) & At least 6 of 9 symptoms, such as careless mistakes, difficulty sustaining attention, losing things, distractibility and forgetfulness. \\
+Hyperactivity--impulsivity (A2) & At least 6 of 9 symptoms, such as fidgeting, leaving one's seat, talking excessively, answering before questions are finished, difficulty waiting one's turn, and interrupting or intruding on others. \\
+Adult threshold & From age 17, 5 symptoms per domain suffice. \\
+Duration and onset & At least 6 months; several symptoms before age 12. \\
+Settings and impairment & Several symptoms in two or more settings (e.g.\ home and school), with clear impairment in functioning. \\
+Exclusion & Not better explained by another mental disorder; autism is no longer an exclusion. \\
+Presentations & Combined, predominantly inattentive, predominantly hyperactive--impulsive; the presentation can change over time. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ====================================================================
+\section{History}
+\label{sec:history}
+
+ADHD-like behaviour has been described since 1775~\cite{barkley2012weikard}, and the modern concept took shape between 1902 and 1994~\cite{lange2010history}.
+Along the way the dominant explanation moved from a defect of ``moral control'' to brain damage, then to ``hyperkinesis'', and finally to a two-dimensional disorder of attention and impulse control.
+Five key milestones:
+\begin{enumerate}
+\item \textbf{1902:} George Still published the first clinical case series in \emph{The Lancet}: children with an ``abnormal defect of moral control'' and poor sustained attention~\cite{still1902}.
+\item \textbf{1937:} Charles Bradley gave Benzedrine to 30 children and saw better behaviour and school performance; this was the first stimulant treatment~\cite{bradley1937}.
+\item \textbf{1917--1968:} after the encephalitis epidemic, brain damage became the dominant explanation and ended up as ``minimal brain dysfunction''~\cite{lange2010history}; DSM-II called it ``hyperkinetic reaction of childhood''.
+\item \textbf{1980--1994:} after Virginia Douglas moved the focus from overactivity to sustained attention and impulse control~\cite{douglas1972}, DSM-III chose the name ``attention deficit disorder'', DSM-III-R the name ADHD~\cite{lange2010history}, and DSM-IV fixed today's two-dimensional model with 9 inattention and 9 hyperactive--impulsive symptoms~\cite{dsm4}.
+\item \textbf{2013--2022:} DSM-5 raised the age of onset to before 12 and set the adult threshold at 5 symptoms~\cite{dsm5}; DSM-5-TR and ICD-11 aligned these criteria~\cite{dsm5tr,icd11}.
+\end{enumerate}
+In short, each redefinition moved the boundary of a ``case'', so prevalence and effect sizes are not directly comparable across DSM editions.
+
+% ====================================================================
+\section{Brain Activity}
+\label{sec:brain}
+
+To study ADHD, we start from the following definition: because of an imbalance in the catecholamine nuclei of the brainstem, the part responsible for learning risk/reward in different tasks does not evaluate the reward of tasks correctly~\cite{volkow2009reward,plichta2014}.
+This is one of the oldest hypotheses for explaining ADHD, and it was inferred from studying how ADHD medications work~\cite{faraone2018pharm,bradley1937}.
+In this report, the focus of the modelling is the inability of people with ADHD to carry out multi-step, long tasks.
+
+Figure~\ref{fig:circuit} shows the circuits behind this hypothesis: three large-scale brain networks at the top and the reward loop at the bottom.
+The following subsections describe the parts of the figure.
+In large samples, every structural and connectivity difference is small (\(d \approx 0.1\text{--}0.2\))~\cite{hoogman2017subcortical,norman2023dmn}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{brain_circuit.png}
+\caption{The main circuits of this report. Top: three large-scale networks, the CEN, the SN (with AI and dACC) and the DMN (with vmPFC and medial OFC)~\cite{menon2011triple}; the anticorrelation between the DMN and the dACC is weaker in ADHD~\cite{castellanos2008,norman2023dmn}. Bottom: the reward loop; the VTA sends dopamine to the ventral striatum~\cite{schultz1997}, the ventral striatum receives input from vmPFC, medial OFC and dACC, and its output returns to dACC and medial OFC through the ventral pallidum and thalamus~\cite{alexander1986loops,haber2010reward}.}
+\label{fig:circuit}
+\end{figure}
+
+\subsection{Large-scale networks: CEN, SN and DMN}
+\label{sec:brain-networks}
+Three large-scale networks share the control of attention~\cite{menon2011triple} (Figures~\ref{fig:triple} and~\ref{fig:networks}).
+The central executive network (CEN), built around the dorsolateral prefrontal cortex (dlPFC) and posterior parietal cortex, holds information over delays (working memory) and applies task rules.
+The discovery of ``delay cells'' in the dlPFC that fire throughout a memory delay~\cite{fuster1971} is the empirical root of attractor models of working memory, the models Section~\ref{sec:wc} uses.
+The default mode network (DMN), which includes vmPFC, medial OFC, posterior cingulate cortex/precuneus and lateral parietal cortex, is most active at rest and quiets during external tasks~\cite{raichle2001}.
+The salience network (SN), made of the anterior insula (AI) and the dorsal anterior cingulate cortex (dACC), flags important events~\cite{seeley2007}.
+The AI controls switching between the DMN and the CEN~\cite{sridharan2008}, and the dACC detects conflict and errors and signals when more control is needed~\cite{bush2000acc} (Figure~\ref{fig:acc}).
+
+In ADHD, the strongest evidence at this level is a weaker anticorrelation between the DMN and task networks.
+In adults with ADHD, the anticorrelation between the dACC and the precuneus was weaker~\cite{castellanos2008}, and pooling 1301 patients and 1301 controls showed weaker anticorrelation between the DMN and the dorsal attention (\(d = 0.17\)) and salience/ventral attention (\(d = 0.14\)) networks~\cite{norman2023dmn}.
+The effect is real but explains less than 1\% of trait variance, and a meta-analysis of 30 smaller studies found no consistent location~\cite{cortese2021rs}.
+Sonuga-Barke and Castellanos proposed that slow (below 0.1~Hz) DMN activity intrudes on tasks and causes periodic lapses of attention~\cite{sonugabarke2007dmn}.
+At the level of activation, a meta-analysis of 55 fMRI studies found under-activation mainly in the frontoparietal and ventral attention networks in children, and in the frontoparietal network in adults~\cite{cortese2012fmri}.
+Early small studies reported under-activation and smaller volume of the dACC in ADHD, but their effect sizes are probably inflated~\cite{bush2011}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{artifact/10_triple_network.png}
+\caption{Menon's triple-network model~\cite{menon2011triple}: the DMN, CEN and SN on the right hemisphere. The SN engages the CEN and disengages the DMN~\cite{sridharan2008}. From~\cite{hojjat2026artifact}.}
+\label{fig:triple}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{artifact/07_fpn.png}\\[2pt]
+\includegraphics[width=0.62\textwidth]{artifact/09_salience_van.png}\\[2pt]
+\includegraphics[width=0.62\textwidth]{artifact/06_dmn.png}
+\caption{Top to bottom: the CEN (frontoparietal control network), the SN with the right ventral attention network, and the DMN. Schaefer atlas with Yeo network labels~\cite{schaefer2018,yeo2011}; from~\cite{hojjat2026artifact}.}
+\label{fig:networks}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{artifact/03_acc.png}
+\caption{Anterior cingulate cortex: the dorsal division with the frontal and parietal regions of the cingulo-fronto-parietal attention network, and the rostral--ventral division. From~\cite{hojjat2026artifact}.}
+\label{fig:acc}
+\end{figure}
+
+\subsection{Reward loop: VTA, ventral striatum, ventral pallidum and thalamus}
+\label{sec:brain-reward}
+The ventral striatum (especially the nucleus accumbens) encodes the expected reward of a task.
+Its cortical input comes from vmPFC and medial OFC, which represent the value of options based on past experience, and from the dACC~\cite{haber2010reward}.
+The VTA sends dopamine to the ventral striatum, and this signal carries the reward prediction error~\cite{schultz1997}.
+The output of the ventral striatum reaches the mediodorsal thalamus through the ventral pallidum, and from there returns to the dACC and medial OFC; this is one of the parallel cortex--basal ganglia--thalamus--cortex loops~\cite{alexander1986loops,haber2010reward} (Figure~\ref{fig:bg}).
+Both steps, ventral striatum to ventral pallidum and ventral pallidum to thalamus, are inhibitory, so the loop works as a gate: when the ventral striatum fires, the thalamus is released from inhibition.
+The thalamus is not just a relay; it amplifies and sustains prefrontal activity~\cite{schmitt2017}.
+
+In ADHD, the ventral striatum responds less during reward anticipation~\cite{plichta2014}.
+In 53 non-medicated adults, PET showed lower availability of the dopamine transporter (DAT) and of D2/D3 receptors in the nucleus accumbens, midbrain and caudate~\cite{volkow2009reward}.
+The old ``high DAT'' report was a medication effect: a meta-analysis of 9 studies found raised DAT only in previously medicated patients (\(g = 1.56\), against \(g = -0.10\) in drug-naive patients)~\cite{fusarpoli2012dat}.
+Structurally, the ENIGMA mega-analysis (1713 patients, 1529 controls) found effect sizes of \(d = -0.11\) for the caudate, \(-0.14\) for the putamen and \(-0.15\) for the nucleus accumbens~\cite{hoogman2017subcortical}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{artifact/04_basal_ganglia.png}
+\caption{Basal ganglia structures: caudate, putamen, nucleus accumbens (part of the ventral striatum), globus pallidus, substantia nigra and thalamus, seen from the outer and inner side. CIT168 subcortical atlas~\cite{pauli2018}; from~\cite{hojjat2026artifact}.}
+\label{fig:bg}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{artifact/11_catecholamine_nuclei.png}
+\caption{Catecholamine nuclei: the locus coeruleus (A6) projecting to cortex, thalamus and cerebellum, and the substantia nigra (A9) and VTA (A10) projecting to striatum, nucleus accumbens and prefrontal cortex. CIT168 and Harvard AAN atlases~\cite{pauli2018,edlow2012}; from~\cite{hojjat2026artifact}.}
+\label{fig:nuclei}
+\end{figure}
+
+\subsection{Neurochemistry: catecholamines and the inverted U}
+The oldest neurochemical account holds that ADHD reflects under-regulated dopamine and noradrenaline signalling, mainly in fronto-striatal circuits.
+Its anchor is pharmacological: every first-line drug raises synaptic catecholamines (Section~\ref{sec:treatment}).
+Arnsten's work shows that working-memory networks in the prefrontal cortex need moderate catecholamine levels; both too little and too much degrade them.
+Moderate D1 stimulation sharpens neuronal tuning by suppressing responses to irrelevant inputs~\cite{vijayraghavan2007}.
+The same inverted-U relationship has been reported in humans for working memory and cognitive control~\cite{cools2011}.
+The ``dual-state'' theory of prefrontal dopamine states it in dynamical terms: D1 dominance deepens and stabilises attractors, D2 dominance makes them flexible~\cite{durstewitz2008}.
+Simulation~2 (Section~\ref{sec:sim-wm}) tests this idea in the Wilson--Cowan model.
+
+\subsection{Treatment effects on these circuits}
+\label{sec:treatment}
+Every first-line drug raises synaptic dopamine and/or noradrenaline (Table~\ref{tab:drugs}).
+At therapeutic doses this acts mainly on prefrontal signal-to-noise ratio and on striatal salience.
+Stimulants increase right inferior frontal activation~\cite{rubia2014stim} and restore default-mode suppression to control levels~\cite{peterson2009}.
+Off medication, only large rewards normalised default-mode deactivation; on methylphenidate it was normal at both reward levels~\cite{liddle2011}.
+This equivalence of medication and reward fits a shared ``gain'' or ``salience'' parameter.
+
+\begin{table}[htbp]
+\centering
+\caption{Mechanisms of the main ADHD medications.}
+\label{tab:drugs}
+\small
+\begin{tabularx}{\textwidth}{P{2.6cm}P{4.4cm}L}
+\toprule
+Drug & Molecular action & Key evidence \\
+\midrule
+Methylphenidate & Blocks the dopamine (DAT) and noradrenaline (NET) transporters & 20~mg occupies 54\% of striatal DAT~\cite{volkow1998mph}; low doses raise prefrontal catecholamines more than subcortical ones~\cite{berridge2006}. \\
+Amphetamines & Enter through DAT, reverse the transporters and release dopamine and noradrenaline & Mechanism reviewed in~\cite{faraone2018pharm}. \\
+Atomoxetine & Blocks NET & In rats, raises prefrontal noradrenaline and dopamine without raising striatal dopamine~\cite{bymaster2002}. \\
+Guanfacine & Stimulates \(\alpha\)2A adrenoceptors and closes HCN channels on dendritic spines & Strengthens delay-period firing in monkey prefrontal cortex~\cite{wang2007alpha2a}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{artifact/13_cortese2018_efficacy.png}
+\caption{Short-term drug effects against placebo (standardised mean difference, 95\% confidence interval; clinician ratings at about 12 weeks). Network meta-analysis of 133 double-blind trials~\cite{cortese2018nma}; chart from~\cite{hojjat2026artifact}.}
+\label{fig:cortese}
+\end{figure}
+
+The ranking of effects (Figure~\ref{fig:cortese}) follows the strength of catecholamine action: amphetamines release dopamine, methylphenidate only blocks its reuptake, and the noradrenaline-selective atomoxetine is weakest~\cite{cortese2018nma}.
+
+Long-term effects have two sides.
+In the MTA follow-up, medication history made no difference to symptoms at age 25~\cite{swanson2017mta}, and a year of methylphenidate raised striatal DAT availability by about 24\%~\cite{wang2013dat}.
+On the other hand, starting medication was associated with lower two-year mortality (hazard ratio 0.79)~\cite{li2024mortality}, and medicated periods were associated with fewer suicidal behaviours, substance misuse, transport accidents and crimes~\cite{zhang2025bmj}.
+Most non-drug treatments show effects near zero under blinded assessment: EEG neurofeedback has SMD~=~0.04~\cite{westwood2025nf} and computerised cognitive training SMD~=~0.12~\cite{westwood2023cct}.
+The most telling result comes from fMRI neurofeedback: training the right inferior frontal gyrus directly raised its activation but did not improve symptoms~\cite{lam2022nf}.
+The benefit of stimulants is therefore unlikely to be ``fixing one under-active node''; a distributed change in gain is a better explanation, and this is the idea the next section formalises.
+
+% ====================================================================
+\section{The Wilson--Cowan Model}
+\label{sec:wc}
+
+\subsection{From neurons to populations}
+A cortical column contains tens of thousands of neurons.
+Instead of tracking each one, Wilson and Cowan defined two variables: \(E(t)\), the fraction of excitatory neurons firing at time \(t\), and \(I(t)\), the same fraction for inhibitory neurons~\cite{wilson1972,wilson1973}.
+This mean-field model is the basis of the family of neural-mass models used today to simulate EEG and fMRI~\cite{breakspear2017}.
+Historical reviews place it between early network models and later neural-field theories~\cite{chow2020}, and Ermentrout and Terman give a full dynamical analysis~\cite{ermentrout2010}.
+
+Catecholamines set gain, gain shapes circuit dynamics, and each model family shows up as a fitted parameter and an observable behaviour~\cite{hauser2016gain}.
+
+\subsection{Equations}
+The original 1972 form also includes the refractory period~\cite{wilson1972}:
+\begin{align}
+\tau_E \frac{dE}{dt} &= -E + \left(k_E - r_E E\right) S_E\!\left(w_{EE} E - w_{EI} I + P(t)\right), \label{eq:wc-full-E}\\
+\tau_I \frac{dI}{dt} &= -I + \left(k_I - r_I I\right) S_I\!\left(w_{IE} E - w_{II} I + Q(t)\right). \label{eq:wc-full-I}
+\end{align}
+Here \(w_{XY}\) is the coupling strength from population \(Y\) to population \(X\), \(P\) and \(Q\) are external inputs, \(\tau_E\) and \(\tau_I\) are time constants, and \(r\) represents the refractory period.
+The population response function is a sigmoid shifted so that \(S(0)=0\):
+\begin{equation}
+S(x) = \frac{1}{1+e^{-a(x-\theta)}} - \frac{1}{1+e^{a\theta}},
+\label{eq:sigmoid}
+\end{equation}
+where \(\theta\) is the half-activation threshold and \(a\) the slope.
+As in most modern applications, this report sets \(r=0\) and \(k=1\):
+\begin{equation}
+\boxed{\;
+\tau_E \dot{E} = -E + S_E\!\left(w_{EE}E - w_{EI}I + P\right), \qquad
+\tau_I \dot{I} = -I + S_I\!\left(w_{IE}E - w_{II}I + Q\right)\;}
+\label{eq:wc}
+\end{equation}
+Parameter values are listed in Appendix~\ref{app:params}.
+The base set (\(w_{EE}=9\), \(w_{EI}=4\), \(w_{IE}=13\), \(w_{II}=11\), \(a_E=1.2\), \(\theta_E=2.8\), \(a_I=1\), \(\theta_I=4\)) is bistable.
+We take \(\tau_E=10\)~ms and \(\tau_I=20\)~ms.
+
+\subsection{Fixed points, nullclines and stability}
+Fixed points are where both derivatives vanish.
+Inverting the sigmoid gives the nullclines in closed form:
+\begin{equation}
+\dot E = 0:\; I = \frac{w_{EE}E + P - S_E^{-1}(E)}{w_{EI}}, \qquad
+\dot I = 0:\; E = \frac{w_{II}I - Q + S_I^{-1}(I)}{w_{IE}},
+\label{eq:nullclines}
+\end{equation}
+\begin{equation}
+S^{-1}(y) = \theta - \frac{1}{a}\ln\!\left(\frac{1}{y + (1+e^{a\theta})^{-1}} - 1\right).
+\end{equation}
+The stability of a fixed point \((E^*,I^*)\) is set by the Jacobian
+\begin{equation}
+J = \begin{pmatrix}
+\dfrac{-1 + w_{EE}S_E'}{\tau_E} & \dfrac{-w_{EI}S_E'}{\tau_E}\\[8pt]
+\dfrac{w_{IE}S_I'}{\tau_I} & \dfrac{-1 - w_{II}S_I'}{\tau_I}
+\end{pmatrix},
+\label{eq:jacobian}
+\end{equation}
+where \(S'\) is the slope of the sigmoid at the operating point.
+The point is stable if \(\operatorname{tr}J<0\) and \(\det J>0\).
+When \(\det J\) crosses zero, two fixed points meet in a saddle-node bifurcation; this creates bistability and hence persistent working memory~\cite{compte2000}.
+When \(\operatorname{tr}J\) crosses zero with \(\det J>0\), a Hopf bifurcation occurs and the circuit oscillates at roughly \(\omega=\sqrt{\det J}\); this is the origin of EEG rhythms in neural-mass models~\cite{ermentrout2010,breakspear2017}.
+
+\subsection{Neural gain}
+\label{sec:gain}
+Gain theory holds that catecholamines change the slope of neurons' input--output curve~\cite{servanschreiber1990}.
+Hauser and colleagues proposed that ADHD reflects low gain at every level of analysis: shallow attractors in circuits, a higher softmax temperature in algorithms, and more variable choices in behaviour~\cite{hauser2016gain}.
+Two definitions of gain are common, and Simulation~3 shows that the difference matters:
+\begin{align}
+\text{slope gain:}\quad & S_G(x) = \frac{1}{1+e^{-G a (x-\theta)}} - \frac{1}{1+e^{G a\theta}}, \label{eq:gain-slope}\\
+\text{input gain:}\quad & S_G(x) = \frac{1}{1+e^{-a (G x-\theta)}} - \frac{1}{1+e^{a\theta}}. \label{eq:gain-input}
+\end{align}
+In the first, \(G\) scales the slope parameter \(a\) of the Wilson--Cowan equations and the curve pivots about a fixed threshold.
+In the second, used by Servan-Schreiber and Hauser in the form \(f_G(x) = 1/(1+e^{-(Gx+B)})\)~\cite{servanschreiber1990,hauser2016gain}, gain multiplies the input while the bias stays fixed, so the effective threshold \(\theta/G\) rises as gain falls.
+Sikström and Söderlund's moderate brain arousal model also uses the second definition~\cite{sikstrom2007mba}:
+\begin{equation}
+p(N) = \frac{1}{1 + \exp\!\left(-\left[\gamma\,(S+N) + T\right]\right)},
+\end{equation}
+where \(S\) is the signal, \(N\) the noise and \(\gamma\) a dopamine-dependent gain.
+Simulations~1 and~2 use the slope definition (Equation~\ref{eq:gain-slope}), because it is the Wilson--Cowan model's native parameter.
+\(G=1\) is the reference circuit (the control group).
+Under both definitions gain acts inside the sigmoid, so noise that enters outside it (the random fluctuation of a finite population) is not scaled by gain; this is what lets gain change the signal-to-noise ratio.
+
+\subsection{Noise}
+\label{sec:noise}
+Adding noise turns Equation~\eqref{eq:wc} into a stochastic differential equation:
+\begin{equation}
+d\mathbf{x} = \mathbf{F}(\mathbf{x})\,dt + B\,d\mathbf{W}_t, \qquad
+B = \operatorname{diag}\!\left(\sigma/\sqrt{\tau_E},\, \sigma/\sqrt{\tau_I}\right),
+\label{eq:sde}
+\end{equation}
+where \(\mathbf{x}=(E,I)\) and \(\mathbf{W}_t\) is a Wiener process.
+We solve it with the Euler--Maruyama method.
+\subsection{ADHD hypotheses in the language of the model}
+Table~\ref{tab:hypotheses} shows which parameter each hypothesis changes and which simulation tests it.
+
+\begin{table}[htbp]
+\centering
+\caption{ADHD hypotheses translated into model parameters.}
+\label{tab:hypotheses}
+\small
+\begin{tabularx}{\textwidth}{P{4.2cm}P{2.8cm}LP{1.6cm}}
+\toprule
+Hypothesis & Model parameter & Prediction & Simulation \\
+\midrule
+Low catecholamine gain~\cite{hauser2016gain} & \(G<1\) & Shallow attractor, memory lapses & 1, 2 \\
+Inverted U of dopamine~\cite{vijayraghavan2007,cools2011} & range of \(G\) & Best performance at intermediate gain & 2 \\
+Moderate brain arousal~\cite{sikstrom2007mba} & \(G\) and external noise & Noise benefit at low gain & 3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ====================================================================
+\section{Testing the Model Against Data}
+\label{sec:data}
+
+This section tests the model against published data: group means and meta-analytic effect sizes.
+No raw patient data were fitted.
+
+\paragraph{Implementation.}
+All simulations are in the \texttt{simulations/} folder, written in Python (NumPy, SciPy, Matplotlib).
+The equations are integrated with the Euler--Maruyama method at time steps of 0.1--1~ms, and all random seeds are fixed.
+The command below, run in \texttt{simulations/}, regenerates every figure and the file \texttt{results/macros.tex}; the numbers in this section are read directly from that file:
+\begin{center}
+\texttt{nix-shell -{}-run "python run\_all.py"}
+\end{center}
+
+\subsection{Simulation 1: basic dynamics}
+\label{sec:sim-dyn}
+Figure~\ref{fig:sim1}(a) shows the nullclines of the bistable circuit at two gains.
+At \(G=1\) there are three fixed points: the quiescent state \((0,0)\), a saddle at \(E=\SimSaddleEControl\), and a stable ``up'' state at \(E=\SimUpEControl\).
+At \(G=0.75\) the up state falls to \(E=\SimUpELow\) and the saddle rises to \(E=\SimSaddleELow\), so the up state lies closer to the edge of its basin.
+Below \(G\approx0.65\) the up state disappears altogether.
+Figure~\ref{fig:sim1}(b) shows one noisy memory trial: at low gain the up state is lower and fluctuates more.
+Figure~\ref{fig:sim1}(c) shows the oscillatory parameter set, which forms a limit cycle at \SimLimitCycleHz~Hz (theta band) around an unstable focus.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{sim/sim1_dynamics.pdf}
+\caption{Basic dynamics of the Wilson--Cowan model. (a) Nullclines and fixed points at \(G=1\) and \(G=0.75\); filled circles are stable, open circles are saddles. (b) One noisy working-memory trial (\(\sigma=0.05\)). (c) Limit cycle of the oscillatory set with \(P=0.8\).}
+\label{fig:sim1}
+\end{figure}
+
+\subsection{Simulation 2: working memory and the inverted U}
+\label{sec:sim-wm}
+In each trial, after 200~ms a cue (\(+2\) to \(E\) for 50~ms) switches the circuit on, a 3~s noisy delay follows (\(\sigma=\SimWMSigma\)), and then a ``clear'' command (\(-1.4\) to \(E\) for 50~ms) arrives.
+A trial is correct if the memory survives the delay and is erased by the command.
+Each gain was simulated with 500 trials.
+
+Figure~\ref{fig:sim2}(a) shows an inverted U.
+Performance stays above 90\% for \(G=\SimWMPlateauLo\) to \(\SimWMPlateauHi\), and the control circuit (\(G=1\)) gets \SimWMCorrectControl\% of trials right.
+At low gain (\(G=0.75\)) the memory is still active just before the clear command (\(E>0.5\)) in only \SimWMKeptADHD\% of trials, and performance drops to \SimWMCorrectADHD\%: the circuit is ``distractible''.
+At high gain (\(G=1.6\)) the memory always survives but is cleared in only \SimWMClearHigh\% of trials: the circuit is ``perseverative''.
+Figure~\ref{fig:sim2}(b) shows that low-gain lapses are spread over time.
+Here the criterion is stricter (\(E\) must never fall below 0.35 during the delay) and each gain was simulated with 2000 trials: after 3~s the memory survives with probability \SimWMSurvivalADHD\% at \(G=0.75\) and \SimWMSurvivalLow\% at \(G=0.72\), while at \(G\ge0.8\) it almost never drops.
+
+\paragraph{Comparison with data.}
+The result reproduces three empirical findings in one simple circuit:
+\begin{enumerate}
+\item the inverted-U relationship between D1 stimulation and working-memory performance in monkey prefrontal neurons~\cite{vijayraghavan2007} and in humans~\cite{cools2011};
+\item the stability--flexibility trade-off of the dual-state theory of dopamine~\cite{durstewitz2008};
+\item the finding in rats that low doses of methylphenidate, comparable to clinical doses, preferentially raise prefrontal catecholamines and improve cognitive performance, while higher doses lack this advantage~\cite{berridge2006}.
+\end{enumerate}
+The model also makes a testable prediction: lapses caused by low gain occur at random with a roughly constant rate, so the probability of keeping a memory should fall exponentially with delay length, and medication should slow that decay.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{sim/sim2_working_memory.pdf}
+\caption{Gain sets the depth of the working-memory attractor. (a) Proportion of correct trials (held through the delay and cleared on command) as a function of \(G\); shaded regions mark the two kinds of failure. (b) Probability that the memory is still active as a function of time; 2000 trials per gain.}
+\label{fig:sim2}
+\end{figure}
+
+\subsection{Simulation 3: stochastic resonance and the benefit of noise}
+\label{sec:sim-sr}
+The moderate brain arousal model predicts that performance is an inverted U in noise (stochastic resonance), and that the peak shifts to higher noise when gain is low~\cite{sikstrom2007mba}.
+External noise should therefore help people with low gain and hurt others.
+Söderlund and colleagues reported that white noise improved memory in children with ADHD and impaired it in controls~\cite{soderlund2007noise}, but a later study of 65 children found only small effects~\cite{egeland2023}.
+
+The bistable circuit of Simulation~2 served as a detector.
+On half the trials a weak cue was given for 50~ms, and a ``yes'' response meant that the circuit switched on.
+For a fair comparison the cue is the same for both gains: 0.8 times the lower of the two noise-free switching thresholds.
+External noise entered with the input as an Ornstein--Uhlenbeck current (\(\tau=5\)~ms), so it passes through the sigmoid.
+Performance was scored as \(d'\) (3000 signal and 3000 noise-only trials per point).
+The experiment was repeated for both definitions of gain (Equations~\ref{eq:gain-slope} and~\ref{eq:gain-input}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{sim/sim5_resonance.pdf}
+\caption{Stochastic resonance in the bistable circuit. (a) Gain as the slope of the sigmoid. (b) Gain on the input, as in the moderate brain arousal model. Dashed lines mark ambient noise (\SimSRAmbient) and noise after adding more (\SimSRAmbient\ + \SimSRAdded); \(\Delta d'\) is the change in performance between the two.}
+\label{fig:sim5}
+\end{figure}
+
+\paragraph{Result.}
+The arousal model's prediction holds under only one of the two definitions of gain (Figure~\ref{fig:sim5}).
+\begin{itemize}
+\item \textbf{Gain on the input:} the effective threshold is higher at low gain, so the optimal noise moves from \SimSRInputBestCtrl\ at \(G=1\) to \SimSRInputBestLow\ at \(G=0.8\).
+Adding noise raised \(d'\) at low gain (\(\Delta d' = \SimSRInputChangeLow\)) and lowered it at control gain (\(\Delta d' = \SimSRInputChangeCtrl\)), the pattern Söderlund and colleagues reported~\cite{soderlund2007noise}.
+Note that under this definition the low-gain circuit's threshold is higher, so the same cue is only about half its own threshold and is almost never detected without noise; part of the noise benefit comes from this.
+That is exactly the premise of the arousal model: the same stimulus, a different gain.
+\item \textbf{Gain as slope:} the threshold is fixed and the flatter sigmoid passes more of the sub-threshold cue.
+The optimal noise is lower at low gain (\SimSRSlopeBestLow\ versus \SimSRSlopeBestCtrl), and adding noise hurt both groups (\(\Delta d' = \SimSRSlopeChangeLow\) and \(\SimSRSlopeChangeCtrl\)).
+\end{itemize}
+This result carries an important methodological point: ``low gain'' does not make a single prediction.
+Whether catecholamines change the slope of the curve or the scale of the input leads to opposite predictions about noise.
+A noise benefit also appears only when ambient noise lies below the low-gain group's optimum, which may be one reason for the mismatch between~\cite{soderlund2007noise} and~\cite{egeland2023}.
+
+% ====================================================================
+\section{Conclusion}
+ADHD is a heterogeneous disorder with high heritability, whose brain basis is distributed and, at the group level, small.
+The Wilson--Cowan model offers a simple language for linking these levels, because catecholamine ``gain'' maps directly onto the slope of the population response function.
+The simulations showed that a single gain parameter can produce the inverted U of medication.
+The predicted noise benefit depends on exactly how gain is defined.
+The key question for further work is whether a single latent gain per person explains these measures together, and against other clinical groups.
+
+% ====================================================================
+\newpage
+\printbibliography[heading=bibintoc,title={References}]
+
+% ====================================================================
+\appendix
+\section{Simulation parameters}
+\label{app:params}
+
+The code for each simulation is in the \texttt{simulations/} folder (\texttt{wc.py} is the model core; Simulations 1--3 are in \texttt{sim1\_dynamics.py}, \texttt{sim2\_working\_memory.py} and \texttt{sim5\_resonance.py}).
+In all cases \(\tau_E=10\)~ms, \(\tau_I=20\)~ms, \(a_E=1.2\), \(\theta_E=2.8\) and \(a_I=1\).
+
+\begin{table}[H]
+\centering
+\caption{Circuit parameter sets.}
+\small
+\begin{tabular}{lcccccl}
+\toprule
+Set & \(w_{EE}\) & \(w_{EI}\) & \(w_{IE}\) & \(w_{II}\) & \(\theta_I\) & Used in \\
+\midrule
+Bistable & 9 & 4 & 13 & 11 & 4 & Simulations 1, 2 and 3 \\
+Oscillatory (\(P=0.8\)) & 6.4 & 4.8 & 6 & 1.2 & 4 & Simulation 1(c) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Settings of each simulation.}
+\small
+\begin{tabularx}{\textwidth}{P{2.8cm}L}
+\toprule
+Simulation & Settings \\
+\midrule
+2. Working memory & Noise \(\sigma=\SimWMSigma\); cue \(+2\) for 50~ms; 3~s delay; clear command \(-1.4\) for 50~ms; 500 trials per gain; \(dt=0.5\)~ms. \\
+3. Stochastic resonance & Internal noise 0.03; external OU noise with \(\tau=5\)~ms; cue 0.8 times the lower threshold for 50~ms; 3000 trials of each type. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

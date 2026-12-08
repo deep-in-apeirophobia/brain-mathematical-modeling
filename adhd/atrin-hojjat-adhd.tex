@@ -1,0 +1,1509 @@
+% !TEX program = xelatex
+% Build:  latexmk -xelatex atrin-hojjat-adhd.tex      (latexmk runs biber for the references)
+% Numbers marked \Sim... come from simulations/results/macros.tex, written by
+% simulations/run_all.py. Re-run the simulations and the report updates itself.
+\documentclass[a4paper,11pt]{article}
+
+% ------------------------------------------------------------------ packages
+% xepersian must be the last package loaded.
+\usepackage[a4paper,margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[backend=biber,style=numeric-comp,sorting=none,maxbibnames=6,minbibnames=3,
+            giveninits=true,doi=true,url=true,isbn=false,eprint=false]{biblatex}
+\addbibresource{references.bib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,
+            urlcolor=blue!60!black]{hyperref}
+\usepackage{xepersian}
+
+% ------------------------------------------------------------------ fonts
+% Vazirmatn (SIL Open Font License) ships in fonts/. PersianTeXNoNumbers keeps Latin digits.
+\settextfont[Path=fonts/,BoldFont=Vazirmatn-Bold.ttf,Ligatures=PersianTeXNoNumbers,
+             Scale=0.95]{Vazirmatn-Regular.ttf}
+\setlatintextfont{Libertinus Serif}
+\linespread{1.3}
+\setlength{\emergencystretch}{2em}
+
+% ------------------------------------------------------------------ helpers
+\graphicspath{{figures/}}
+\input{simulations/results/macros.tex}
+% Numbers with a decimal point or a sign must be typeset left-to-right inside Persian text.
+\newcommand{\num}[1]{\lr{#1}}
+% English terms are kept on one line so a short phrase never wraps across a right-to-left break.
+\newcommand{\en}[1]{\lr{\mbox{#1}}}
+\newcolumntype{L}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\setlist{itemsep=2pt,topsep=4pt}
+% Dotted section numbers (e.g. 4.2) would be reversed by the right-to-left layout.
+\renewcommand{\thesubsection}{\lr{\thesection.\arabic{subsection}}}
+\renewcommand{\arraystretch}{1.25}
+
+\title{\textbf{%
+بررسی
+\en{ADHD}}\\[4pt]
+  \large
+مدارهای مغزی، درمان، و شبیه‌سازی با مدل
+\en{\mbox{Wilson--Cowan}}}
+\author{%
+آترین حجت}
+\date{%
+آبان 1405}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+اختلال نقص توجه/بیش‌فعالی
+(\en{ADHD})
+یکی از شایع‌ترین اختلال‌های عصبی-رشدی است و حدود 5 تا 7 درصد کودکان و
+\num{2.5}
+تا 7 درصد بزرگسالان را درگیر می‌کند.
+این گزارش در سه بخش تنظیم شده است.
+بخش نخست تعریف، تاریخچه و شواهد مربوط به فعالیت مغز در
+\en{ADHD}
+را مرور می‌کند: تفاوت‌ها به شکل تغییرهای کوچک و پراکنده در شبکه‌های
+\en{CEN}، \en{SN}
+و
+\en{DMN}
+و در حلقه‌ی پاداش
+\en{ventral striatum}
+دیده می‌شوند و هسته‌های کاتکول‌آمینی ساقه‌ی مغز همه‌ی آن‌ها را تنظیم می‌کنند.
+بخش دوم مدل جمعیتی
+\en{\mbox{Wilson--Cowan}}
+را معرفی می‌کند و نشان می‌دهد چگونه «بهره‌ی عصبی»
+(\en{neural gain})،
+یعنی شیب منحنی ورودی-خروجی که کاتکول‌آمین‌ها تنظیمش می‌کنند، در معادلات این مدل جای می‌گیرد.
+بخش سوم سه شبیه‌سازی پایتون را گزارش می‌کند و خروجی آن‌ها را با یافته‌های منتشرشده مقایسه می‌کند.
+تغییر بهره یک منحنی
+\en{U}
+وارونه می‌سازد: بهره‌ی پایین جاذب حافظه‌ی کاری را کم‌عمق می‌کند و بهره‌ی بالا پاک شدن حافظه را مختل می‌کند؛ این با اثر دوز داروهای محرک هم‌خوان است.
+پیش‌بینی «سود نویز» تنها وقتی برقرار است که بهره روی ورودی تعریف شود، نه روی شیب سیگموید.
+\end{abstract}
+
+\noindent\textbf{%
+کلیدواژه‌ها:}
+\en{ADHD}،
+مدل
+\en{\mbox{Wilson--Cowan}}،
+بهره‌ی عصبی، دوپامین و نورآدرنالین، تشدید تصادفی
+
+\tableofcontents
+\newpage
+
+% ====================================================================
+\section{%
+مقدمه}
+\label{sec:intro}
+
+اختلال نقص توجه/بیش‌فعالی
+(\en{Attention-Deficit/Hyperactivity Disorder, ADHD})
+یک اختلال عصبی-رشدی با وراثت‌پذیری بالا است که با دو دسته نشانه شناخته می‌شود: بی‌توجهی، و بیش‌فعالی-تکانشگری%
+~\cite{faraone2021consensus,faraone2024primer}.
+این نشانه‌ها از کودکی شروع می‌شوند، در چند محیط دیده می‌شوند، و در تحصیل، کار و روابط اختلال ایجاد می‌کنند.
+هیچ نشانگر زیستی‌ای برای تشخیص وجود ندارد و تشخیص بالینی است.
+
+\subsection{%
+نشانه‌ها}
+\label{sec:symptoms}
+نشانه‌های
+\en{ADHD}
+در سه دسته قرار می‌گیرند: بی‌توجهی، بیش‌فعالی و تکانشگری.
+\en{DSM-5-TR}
+بیش‌فعالی و تکانشگری را در یک حوزه
+(\en{A2})
+می‌آورد، اما سه نشانه‌ی آخر این حوزه تکانشگری را توصیف می‌کنند%
+~\cite{dsm5tr}.
+هر نشانه باید «اغلب» رخ دهد؛ فهرست زیر خلاصه‌ی نشانه‌هاست، نه متن کامل معیارها.
+
+\paragraph{%
+بی‌توجهی
+(\en{A1}).}
+\begin{enumerate}
+\item
+به جزئیات توجه نمی‌کند یا از روی بی‌دقتی اشتباه می‌کند.
+\item
+در حفظ توجه در تکالیف یا بازی مشکل دارد.
+\item
+وقتی مستقیم با او صحبت می‌شود، به نظر می‌رسد گوش نمی‌دهد.
+\item
+دستورها را دنبال نمی‌کند و کارها را تمام نمی‌کند.
+\item
+در سازمان‌دهی کارها و فعالیت‌ها مشکل دارد.
+\item
+از تکالیفی که تلاش ذهنی پایدار می‌خواهند دوری می‌کند.
+\item
+وسایل لازم برای کارها را گم می‌کند.
+\item
+به‌آسانی حواسش پرت می‌شود؛ در بزرگسالان حتی با افکار نامربوط.
+\item
+در فعالیت‌های روزانه فراموشکار است.
+\end{enumerate}
+
+\paragraph{%
+بیش‌فعالی
+(\en{A2}،
+نشانه‌های 1 تا 6).}
+\begin{enumerate}
+\item
+بی‌قرار است، با دست یا پا ضربه می‌زند یا در جایش وول می‌خورد.
+\item
+وقتی باید بنشیند، جایش را ترک می‌کند.
+\item
+در جای نامناسب می‌دود یا بالا می‌رود؛ در بزرگسالان، احساس بی‌قراری.
+\item
+نمی‌تواند آرام بازی کند یا به فعالیت‌های فراغتی بپردازد.
+\item
+همیشه «در حرکت» است، انگار موتوری او را می‌راند.
+\item
+بیش از حد حرف می‌زند.
+\end{enumerate}
+
+\paragraph{%
+تکانشگری
+(\en{A2}،
+نشانه‌های 7 تا 9).}
+\begin{enumerate}
+\item
+پیش از تمام شدن سؤال پاسخ می‌دهد.
+\item
+در انتظار نوبت مشکل دارد.
+\item
+حرف یا کار دیگران را قطع می‌کند یا در آن دخالت می‌کند.
+\end{enumerate}
+
+\paragraph{%
+ویژگی‌های همراه.}
+این ویژگی‌ها جزو معیارهای تشخیص نیستند، اما فراتحلیل‌ها و داده‌های ثبت ملی از آن‌ها پشتیبانی می‌کنند%
+~\cite{faraone2021consensus}:
+\begin{itemize}
+\item \textbf{%
+هیجانی:} بی‌ثباتی و تنظیم ضعیف هیجان، در کودکان و بزرگسالان.
+\item \textbf{%
+شناختی:} نقص متوسط در تغییرپذیری زمان واکنش، حافظه‌ی کاری، مهار پاسخ و برنامه‌ریزی، و ترجیح پاداش کوچک و فوری بر پاداش بزرگ و دیرتر.
+\item \textbf{%
+خواب:} مشکلات خواب و اختلال تنفسی هنگام خواب بیشتر است.
+\item \textbf{%
+همبودی:} اختلال‌های نافرمانی و سلوک، اضطراب، افسردگی، اوتیسم، اختلال‌های یادگیری و تیک بسیار با آن همراه‌اند.
+\end{itemize}
+
+\subsection{%
+معیارهای تشخیصی}
+در
+\en{DSM-5-TR}
+معیارها همان معیارهای
+\en{DSM-5}
+هستند و فقط متن توضیحی بازنگری شده است%
+~\cite{dsm5tr}.
+هر حوزه 9 نشانه دارد و هر نشانه باید «اغلب» رخ دهد.
+جدول%
+~\ref{tab:dsm}
+آستانه‌ها را خلاصه می‌کند.
+\en{ICD-11}
+(کد
+\en{6A05})
+به جای شمارش نشانه‌ها توصیف روایی می‌دهد، اما قواعد مدت، سن شروع و چند-محیطی بودن را حفظ کرده است%
+~\cite{icd11}.
+از دید مدل‌سازی، تشخیص یک قاعده‌ی آستانه روی دو بعد پیوسته و همبسته است و نقطه‌های برش قرارداد هستند، نه مرزهای تجربی.
+
+\begin{table}[htbp]
+\centering
+\caption{%
+خلاصه‌ی معیارهای
+\en{DSM-5-TR}
+برای
+\en{ADHD}~\cite{dsm5tr}.}
+\label{tab:dsm}
+\begin{tabularx}{\textwidth}{>{\bfseries}P{3.2cm}L}
+\toprule
+معیار & شرط
+\\
+\midrule
+بی‌توجهی
+(\en{A1}) &
+دست‌کم 6 مورد از 9 نشانه، مانند خطاهای ناشی از بی‌دقتی، دشواری در حفظ توجه، گم کردن وسایل، حواس‌پرتی و فراموشکاری.
+\\
+بیش‌فعالی-تکانشگری
+(\en{A2}) &
+دست‌کم 6 مورد از 9 نشانه، مانند ناآرامی، ترک صندلی، پرحرفی، پاسخ دادن پیش از تمام شدن سؤال، دشواری در انتظار نوبت و دخالت در کار یا حرف دیگران.
+\\
+آستانه در بزرگسالی & از 17 سالگی 5 نشانه در هر حوزه کافی است.
+\\
+مدت و شروع & دست‌کم 6 ماه؛ چند نشانه پیش از 12 سالگی.
+\\
+محیط و آسیب & چند نشانه در دو محیط یا بیشتر (مثلاً خانه و مدرسه)، همراه با اختلال روشن در عملکرد.
+\\
+استثنا & با اختلال روانی دیگری بهتر توضیح داده نشود؛ اوتیسم دیگر معیار استثنا نیست.
+\\
+نمودها & ترکیبی، عمدتاً بی‌توجه، عمدتاً بیش‌فعال-تکانشگر؛ نمود ممکن است با زمان عوض شود.
+\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ====================================================================
+\section{%
+تاریخچه}
+\label{sec:history}
+
+رفتارهای شبیه
+\en{ADHD}
+از 1775 توصیف شده‌اند%
+~\cite{barkley2012weikard}
+و مفهوم امروزی میان 1902 و 1994 شکل گرفت%
+~\cite{lange2010history}.
+در این مسیر، توضیح غالب از نقص در «کنترل اخلاقی» به آسیب مغزی، سپس به «بیش‌جنبشی» و سرانجام به اختلالی دوبعدی در توجه و کنترل تکانه رسید.
+پنج نقطه‌عطف مهم:
+\begin{enumerate}
+\item \textbf{1902:} \en{George Still}
+نخستین مجموعه‌ی موردی بالینی را در
+\en{The Lancet}
+منتشر کرد: کودکانی با «نقص غیرطبیعی در کنترل اخلاقی» و توجه پایدار ضعیف%
+~\cite{still1902}.
+\item \textbf{1937:} \en{Charles Bradley}
+به 30 کودک بنزدرین داد و بهبود رفتار و عملکرد مدرسه را دید؛ این نخستین درمان محرک بود%
+~\cite{bradley1937}.
+\item \textbf{\num{1917--1968}:}
+پس از همه‌گیری انسفالیت، آسیب مغزی توضیح غالب شد و به نام «اختلال کارکرد جزئی مغز» رسید%
+~\cite{lange2010history}؛ \en{DSM-II}
+آن را «واکنش بیش‌جنبشی کودکی» نامید.
+\item \textbf{\num{1980--1994}:}
+پس از کار
+\en{Virginia Douglas}
+که تمرکز را از بیش‌فعالی به توجه پایدار و کنترل تکانه برد%
+~\cite{douglas1972}، \en{DSM-III}
+نام «اختلال کمبود توجه» را برگزید،
+\en{DSM-III-R}
+نام
+\en{ADHD}
+را%
+~\cite{lange2010history}،
+و
+\en{DSM-IV}
+مدل دوبعدی امروزی را با 9 نشانه‌ی بی‌توجهی و 9 نشانه‌ی بیش‌فعالی-تکانشگری تثبیت کرد%
+~\cite{dsm4}.
+\item \textbf{\num{2013--2022}:} \en{DSM-5}
+سن شروع را به پیش از 12 سالگی رساند و آستانه‌ی بزرگسالان را 5 نشانه گذاشت%
+~\cite{dsm5}؛ \en{DSM-5-TR}
+و
+\en{ICD-11}
+این معیارها را هم‌راستا کردند%
+~\cite{dsm5tr,icd11}.
+\end{enumerate}
+به‌طور خلاصه، هر تعریف تازه مرز «مورد» را جابه‌جا کرده است، پس شیوع و اندازه‌ی اثرها میان نسخه‌های مختلف
+\en{DSM}
+مستقیماً قابل مقایسه نیستند.
+
+% ====================================================================
+\section{%
+فعالیت مغز}
+\label{sec:brain}
+
+برای بررسی
+\en{ADHD}%
+،
+از این تعریف شروع می‌کنیم:
+\en{ADHD}
+به دلیل عدم توازن هسته‌های کاتکول‌آمینی در ساقه مغز، بخشی که مسئول یادگیری
+\en{Risk/Reward}
+در تسک‌های مختلف هست، به درستی پاداش کار‌ها را نمی‌سنجد%
+~\cite{volkow2009reward,plichta2014}.
+این یکی از قدیمی‌ترین فرضیه‌ها برای توضیح
+\en{ADHD}
+است که از بررسی کارکرد دارو‌های
+\en{ADHD}
+نتیجه گرفته شده%
+~\cite{faraone2018pharm,bradley1937}.
+در این گزارش، تمرکز بر ناتوانی افراد دارای
+\en{ADHD}
+در انجام کار‌های چند مرحله‌ای و طولانی مدل می‌شود.
+
+شکل%
+~\ref{fig:circuit}
+مدارهای این فرضیه را نشان می‌دهد: سه شبکه‌ی بزرگ مغز در بالا و حلقه‌ی پاداش در پایین.
+بخش‌های بعدی اجزای این شکل را شرح می‌دهند.
+در نمونه‌های بزرگ، همه‌ی تفاوت‌های ساختاری و اتصالی کوچک‌اند
+(\num{d ≈ 0.1--0.2})~\cite{hoogman2017subcortical,norman2023dmn}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{brain_circuit.png}
+\caption{%
+مدارهای اصلی این گزارش. بالا: سه شبکه‌ی بزرگ مغز،
+\en{CEN}، \en{SN}
+(با
+\en{AI}
+و
+\en{dACC})
+و
+\en{DMN}
+(با
+\en{vmPFC}
+و
+\en{medial OFC})~\cite{menon2011triple}؛
+همبستگی منفی میان
+\en{DMN}
+و
+\en{dACC}
+در
+\en{ADHD}
+ضعیف‌تر است%
+~\cite{castellanos2008,norman2023dmn}.
+پایین: حلقه‌ی پاداش؛
+\en{VTA}
+دوپامین را به
+\en{ventral striatum}
+می‌فرستد%
+~\cite{schultz1997}، \en{ventral striatum}
+از
+\en{vmPFC}، \en{medial OFC}
+و
+\en{dACC}
+ورودی می‌گیرد، و خروجی آن از راه
+\en{ventral pallidum}
+و
+\en{thalamus}
+به
+\en{dACC}
+و
+\en{medial OFC}
+بازمی‌گردد%
+~\cite{alexander1986loops,haber2010reward}.}
+\label{fig:circuit}
+\end{figure}
+
+\subsection{%
+شبکه‌های بزرگ مغز:
+\en{CEN}، \en{SN}
+و
+\en{DMN}}
+\label{sec:brain-networks}
+سه شبکه‌ی بزرگ، کنترل توجه را میان خود تقسیم می‌کنند%
+~\cite{menon2011triple}
+(شکل‌های%
+~\ref{fig:triple}
+و%
+~\ref{fig:networks}).
+\en{CEN} (\en{central executive network})،
+با هسته‌ی
+\en{dorsolateral prefrontal cortex (dlPFC)}
+و
+\en{posterior parietal cortex}،
+اطلاعات را در طول تأخیر نگه می‌دارد (حافظه‌ی کاری) و قواعد تکلیف را اجرا می‌کند.
+کشف «سلول‌های تأخیر» در
+\en{dlPFC}
+که در سراسر دوره‌ی نگه‌داری شلیک می‌کنند%
+~\cite{fuster1971}
+ریشه‌ی تجربی مدل‌های جاذب حافظه‌ی کاری است؛ همان مدل‌هایی که بخش%
+~\ref{sec:wc}
+به کار می‌گیرد.
+\en{DMN} (\en{default mode network})،
+شامل
+\en{vmPFC}، \en{medial OFC}، \en{posterior cingulate cortex/precuneus}
+و
+\en{lateral parietal cortex}،
+در استراحت بیشترین فعالیت را دارد و هنگام انجام تکالیف بیرونی خاموش می‌شود%
+~\cite{raichle2001}.
+\en{SN} (\en{salience network})،
+شامل
+\en{anterior insula (AI)}
+و
+\en{dorsal anterior cingulate cortex (dACC)}،
+رویدادهای مهم را نشانه‌گذاری می‌کند%
+~\cite{seeley2007}.
+\en{AI}
+جابه‌جایی میان
+\en{DMN}
+و
+\en{CEN}
+را کنترل می‌کند%
+~\cite{sridharan2008}،
+و
+\en{dACC}
+تعارض و خطا را تشخیص می‌دهد و نیاز به کنترل بیشتر را اعلام می‌کند%
+~\cite{bush2000acc}
+(شکل%
+~\ref{fig:acc}).
+
+در
+\en{ADHD}،
+قوی‌ترین شاهد در این سطح ضعیف‌تر بودن همبستگی منفی میان
+\en{DMN}
+و شبکه‌های تکلیف است.
+در بزرگسالان مبتلا، همبستگی منفی میان
+\en{dACC}
+و
+\en{precuneus}
+ضعیف‌تر بود%
+~\cite{castellanos2008}،
+و ادغام داده‌ی 1301 بیمار و 1301 کنترل همبستگی منفی ضعیف‌تری میان
+\en{DMN}
+و شبکه‌های
+\en{dorsal attention} (\num{d = 0.17})
+و
+\en{salience/ventral attention} (\num{d = 0.14})
+نشان داد%
+~\cite{norman2023dmn}.
+این اثر واقعی است اما کمتر از 1 درصد واریانس صفت را توضیح می‌دهد، و فراتحلیل 30 مطالعه‌ی کوچک‌تر محل همگرایی پیدا نکرد%
+~\cite{cortese2021rs}.
+\en{Sonuga-Barke}
+و
+\en{Castellanos}
+پیشنهاد کردند که فعالیت آهسته‌ی
+\en{DMN}
+(زیر
+\num{0.1}
+هرتز) وارد تکلیف می‌شود و وقفه‌های دوره‌ای توجه ایجاد می‌کند%
+~\cite{sonugabarke2007dmn}.
+در سطح فعالیت، فراتحلیل 55 مطالعه‌ی
+\en{fMRI}
+کم‌فعالی را عمدتاً در شبکه‌های
+\en{frontoparietal}
+و
+\en{ventral attention}
+کودکان و در شبکه‌ی
+\en{frontoparietal}
+بزرگسالان یافت%
+~\cite{cortese2012fmri}.
+مطالعات اولیه‌ی کوچک کم‌فعالی و حجم کمتر
+\en{dACC}
+را در
+\en{ADHD}
+گزارش کردند، اما احتمالاً اندازه‌ی اثرشان بزرگ‌نمایی شده است%
+~\cite{bush2011}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{artifact/10_triple_network.png}
+\caption{%
+مدل سه‌شبکه‌ای
+\en{Menon}~\cite{menon2011triple}: \en{DMN}، \en{CEN}
+و
+\en{SN}
+روی نیمکره‌ی راست.
+\en{SN}
+شبکه‌ی
+\en{CEN}
+را فعال و
+\en{DMN}
+را غیرفعال می‌کند%
+~\cite{sridharan2008}.
+برگرفته از%
+~\cite{hojjat2026artifact}.}
+\label{fig:triple}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{artifact/07_fpn.png}\\[2pt]
+\includegraphics[width=0.62\textwidth]{artifact/09_salience_van.png}\\[2pt]
+\includegraphics[width=0.62\textwidth]{artifact/06_dmn.png}
+\caption{%
+از بالا به پایین:
+\en{CEN} (\en{frontoparietal control network})، \en{SN}
+همراه با
+\en{ventral attention network}
+راست، و
+\en{DMN}.
+اطلس
+\en{Schaefer}
+با برچسب‌های شبکه‌ای
+\en{Yeo}~\cite{schaefer2018,yeo2011}؛
+برگرفته از%
+~\cite{hojjat2026artifact}.}
+\label{fig:networks}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{artifact/03_acc.png}
+\caption{\en{Anterior cingulate cortex}:
+بخش
+\en{dorsal}
+همراه با نواحی
+\en{frontal}
+و
+\en{parietal}
+شبکه‌ی توجه
+\en{cingulo-fronto-parietal}،
+و بخش
+\en{rostral-ventral}.
+برگرفته از%
+~\cite{hojjat2026artifact}.}
+\label{fig:acc}
+\end{figure}
+
+\subsection{%
+حلقه‌ی پاداش:
+\en{VTA}، \en{ventral striatum}، \en{ventral pallidum}
+و
+\en{thalamus}}
+\label{sec:brain-reward}
+\en{Ventral striatum}
+(به‌ویژه
+\en{nucleus accumbens})
+پاداش مورد انتظار یک تکلیف را رمزگذاری می‌کند.
+ورودی قشری آن از
+\en{vmPFC}
+و
+\en{medial OFC}،
+که ارزش گزینه‌ها را بر پایه‌ی تجربه‌ی پیشین نشان می‌دهند، و از
+\en{dACC}
+می‌آید%
+~\cite{haber2010reward}.
+\en{VTA}
+دوپامین را به
+\en{ventral striatum}
+می‌فرستد و این سیگنال خطای پیش‌بینی پاداش را حمل می‌کند%
+~\cite{schultz1997}.
+خروجی
+\en{ventral striatum}
+از راه
+\en{ventral pallidum}
+به
+\en{mediodorsal thalamus}
+می‌رسد و از آن‌جا به
+\en{dACC}
+و
+\en{medial OFC}
+بازمی‌گردد؛ این یکی از حلقه‌های موازی
+\en{cortex--basal ganglia--thalamus--cortex}
+است%
+~\cite{alexander1986loops,haber2010reward}
+(شکل%
+~\ref{fig:bg}).
+هر دو گام
+\en{ventral striatum}
+به
+\en{ventral pallidum}
+و
+\en{ventral pallidum}
+به
+\en{thalamus}
+مهاری‌اند، پس حلقه مانند یک دروازه عمل می‌کند: وقتی
+\en{ventral striatum}
+فعال می‌شود،
+\en{thalamus}
+از مهار آزاد می‌شود.
+\en{Thalamus}
+فقط یک رله نیست و فعالیت
+\en{prefrontal cortex}
+را تقویت و پایدار می‌کند%
+~\cite{schmitt2017}.
+
+در
+\en{ADHD}
+پاسخ
+\en{ventral striatum}
+در انتظار پاداش کمتر است%
+~\cite{plichta2014}.
+در 53 بزرگسال بدون دارو،
+\en{PET}
+دسترس‌پذیری کمتر ناقل دوپامین
+(\en{DAT})
+و گیرنده‌های
+\en{D2/D3}
+را در
+\en{nucleus accumbens}، \en{midbrain}
+و
+\en{caudate}
+نشان داد%
+~\cite{volkow2009reward}.
+گزارش قدیمی
+«\en{DAT}
+بالا» اثر دارو بود: فراتحلیل 9 مطالعه افزایش
+\en{DAT}
+را فقط در بیمارانی یافت که قبلاً دارو گرفته بودند
+(\num{g = 1.56}
+در برابر
+\num{g = −0.10}
+در بیماران بی‌دارو)%
+~\cite{fusarpoli2012dat}.
+از نظر ساختاری، در فراتحلیل
+\en{ENIGMA}
+(1713 بیمار در برابر 1529 کنترل) اندازه‌ی اثر برای
+\en{caudate} \num{d = −0.11}،
+برای
+\en{putamen} \num{d = −0.14}
+و برای
+\en{nucleus accumbens} \num{d = −0.15}
+بود%
+~\cite{hoogman2017subcortical}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{artifact/04_basal_ganglia.png}
+\caption{%
+ساختارهای
+\en{basal ganglia}: \en{caudate}، \en{putamen}، \en{nucleus accumbens}
+(بخشی از
+\en{ventral striatum})، \en{globus pallidus}، \en{substantia nigra}
+و
+\en{thalamus}،
+از نمای بیرونی و درونی. اطلس زیرقشری
+\en{CIT168}~\cite{pauli2018}؛
+برگرفته از%
+~\cite{hojjat2026artifact}.}
+\label{fig:bg}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{artifact/11_catecholamine_nuclei.png}
+\caption{%
+هسته‌های کاتکول‌آمینی:
+\en{locus coeruleus} (\en{A6})
+با تابش به قشر،
+\en{thalamus}
+و
+\en{cerebellum}،
+و
+\en{substantia nigra} (\en{A9})
+و
+\en{VTA} (\en{A10})
+با تابش به
+\en{striatum}، \en{nucleus accumbens}
+و
+\en{prefrontal cortex}.
+اطلس‌های
+\en{CIT168}
+و
+\en{Harvard AAN}~\cite{pauli2018,edlow2012}؛
+برگرفته از%
+~\cite{hojjat2026artifact}.}
+\label{fig:nuclei}
+\end{figure}
+
+\subsection{%
+نوروشیمی: کاتکول‌آمین‌ها و منحنی
+\en{U}
+وارونه}
+قدیمی‌ترین توضیح نوروشیمیایی می‌گوید
+\en{ADHD}
+بازتاب تنظیم ناکافی دوپامین و نورآدرنالین، به‌ویژه در مدارهای
+\en{fronto-striatal}،
+است.
+تکیه‌گاه اصلی این فرضیه دارویی است: همه‌ی داروهای خط اول کاتکول‌آمین‌های سیناپسی را افزایش می‌دهند (بخش%
+~\ref{sec:treatment}).
+کارهای
+\en{Arnsten}
+نشان می‌دهد شبکه‌های حافظه‌ی کاری در
+\en{prefrontal cortex}
+به سطح متوسطی از کاتکول‌آمین‌ها نیاز دارند؛ کمبود و زیادی هر دو آن‌ها را مختل می‌کند.
+تحریک متوسط گیرنده‌ی
+\en{D1}
+گزینش‌پذیری
+(\en{tuning})
+نورون‌ها را با سرکوب پاسخ به ورودی‌های نامربوط تیزتر می‌کند%
+~\cite{vijayraghavan2007}.
+همین رابطه‌ی
+\en{U}
+وارونه در انسان هم برای حافظه‌ی کاری و کنترل شناختی گزارش شده است%
+~\cite{cools2011}.
+نظریه‌ی «دو حالت» دوپامین در
+\en{prefrontal cortex}
+آن را به زبان دینامیک بیان می‌کند: غلبه‌ی
+\en{D1}
+جاذب‌ها را عمیق و پایدار می‌کند و غلبه‌ی
+\en{D2}
+آن‌ها را منعطف%
+~\cite{durstewitz2008}.
+شبیه‌سازی 2 در بخش%
+~\ref{sec:sim-wm}
+همین ایده را در مدل
+\en{\mbox{Wilson--Cowan}}
+آزمایش می‌کند.
+
+\subsection{%
+اثر درمان بر این مدارها}
+\label{sec:treatment}
+همه‌ی داروهای خط اول دوپامین و/یا نورآدرنالین سیناپسی را افزایش می‌دهند (جدول%
+~\ref{tab:drugs}).
+در دوزهای درمانی این اثر عمدتاً بر نسبت سیگنال به نویز در
+\en{prefrontal cortex}
+و برجستگی در
+\en{striatum}
+اعمال می‌شود.
+متیل‌فنیدیت فعالیت
+\en{right inferior frontal gyrus}
+را افزایش می‌دهد%
+~\cite{rubia2014stim}
+و خاموش شدن
+\en{DMN}
+را به سطح کنترل بازمی‌گرداند%
+~\cite{peterson2009}.
+بدون دارو، فقط پاداش‌های بزرگ خاموشی
+\en{DMN}
+را عادی می‌کردند؛ با متیل‌فنیدیت در هر دو سطح پاداش عادی بود%
+~\cite{liddle2011}.
+این هم‌ارزی دارو و پاداش با یک پارامتر مشترک «بهره» یا «برجستگی» سازگار است.
+
+\begin{table}[htbp]
+\centering
+\caption{%
+سازوکار داروهای اصلی
+\en{ADHD}.}
+\label{tab:drugs}
+\small
+\begin{tabularx}{\textwidth}{P{2.6cm}P{4.2cm}L}
+\toprule
+دارو & کنش مولکولی & شواهد کلیدی
+\\
+\midrule
+متیل‌فنیدیت & مسدود کردن ناقل‌های دوپامین
+(\en{DAT})
+و نورآدرنالین
+(\en{NET}) & 20
+میلی‌گرم
+\num{54\%}
+از
+\en{DAT}
+در
+\en{striatum}
+را اشغال می‌کند%
+~\cite{volkow1998mph}؛
+دوز پایین کاتکول‌آمین‌های
+\en{prefrontal cortex}
+را بیش از نواحی زیرقشری بالا می‌برد%
+~\cite{berridge2006}. \\
+آمفتامین‌ها & ورود از راه
+\en{DAT}،
+معکوس کردن ناقل‌ها و آزادسازی دوپامین و نورآدرنالین & مرور سازوکار در%
+~\cite{faraone2018pharm}. \\
+اتوموکستین & مسدود کردن
+\en{NET} &
+در موش صحرایی نورآدرنالین و دوپامین
+\en{prefrontal cortex}
+را بدون افزایش دوپامین
+\en{striatum}
+بالا می‌برد%
+~\cite{bymaster2002}. \\
+گوانفاسین & تحریک گیرنده‌ی
+\en{α2A}
+و بستن کانال‌های
+\en{HCN}
+روی خارهای دندریتی & شلیک دوره‌ی تأخیر را در
+\en{prefrontal cortex}
+میمون تقویت می‌کند%
+~\cite{wang2007alpha2a}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{artifact/13_cortese2018_efficacy.png}
+\caption{%
+اثر کوتاه‌مدت داروها در برابر دارونما (تفاوت میانگین استانداردشده، فاصله‌ی اطمینان 95 درصد؛ ارزیابی بالینگر در حدود 12 هفته). فراتحلیل شبکه‌ای 133 کارآزمایی دوسوکور%
+~\cite{cortese2018nma}؛
+نمودار برگرفته از%
+~\cite{hojjat2026artifact}.}
+\label{fig:cortese}
+\end{figure}
+
+ترتیب اثرها (شکل%
+~\ref{fig:cortese})
+از شدت کنش کاتکول‌آمینی پیروی می‌کند: آمفتامین‌ها دوپامین آزاد می‌کنند، متیل‌فنیدیت فقط بازجذب را مسدود می‌کند و اتوموکستین که بر نورآدرنالین انتخابی است ضعیف‌تر است%
+~\cite{cortese2018nma}.
+
+اثر بلندمدت دو چهره دارد.
+در پیگیری
+\en{MTA}،
+سابقه‌ی دارو تا 25 سالگی تفاوتی در نشانه‌ها ایجاد نکرد%
+~\cite{swanson2017mta}،
+و یک سال متیل‌فنیدیت دسترس‌پذیری
+\en{DAT}
+در
+\en{striatum}
+را حدود 24 درصد بالا برد%
+~\cite{wang2013dat}.
+در مقابل، شروع دارو با کاهش مرگ‌ومیر دوساله همراه بود (نسبت خطر
+\num{0.79})~\cite{li2024mortality}،
+و دوره‌های مصرف دارو با کاهش رفتار خودکشی، سوءمصرف مواد، حوادث رانندگی و جرم همراه بودند%
+~\cite{zhang2025bmj}.
+بیشتر درمان‌های غیردارویی تحت ارزیابی دوسوکور اثر نزدیک به صفر دارند: نوروفیدبک
+\en{EEG}
+با
+\num{SMD = 0.04}~\cite{westwood2025nf}
+و آموزش شناختی رایانه‌ای با
+\num{SMD = 0.12}~\cite{westwood2023cct}.
+گویاترین نتیجه از نوروفیدبک
+\en{fMRI}
+می‌آید: آموزش مستقیم
+\en{right inferior frontal gyrus}
+فعالیت آن را بالا برد اما نشانه‌ها را بهتر نکرد%
+~\cite{lam2022nf}.
+پس سود محرک‌ها احتمالاً «درست کردن یک گره‌ی کم‌فعال» نیست و یک تغییر پراکنده در بهره توضیح بهتری است؛ این همان ایده‌ای است که بخش بعد صورت‌بندی می‌کند.
+
+% ====================================================================
+\section{%
+مدل
+\en{\mbox{Wilson--Cowan}}}
+\label{sec:wc}
+
+\subsection{%
+از نورون تا جمعیت}
+یک ستون قشری ده‌ها هزار نورون دارد.
+\en{Wilson}
+و
+\en{Cowan}
+به جای دنبال کردن تک‌تک آن‌ها، دو متغیر تعریف کردند:
+\(E(t)\)
+کسر نورون‌های تحریکی که در لحظه‌ی
+\(t\)
+شلیک می‌کنند و
+\(I(t)\)
+همین کسر برای نورون‌های مهاری%
+~\cite{wilson1972,wilson1973}.
+این «مدل میدان میانگین» پایه‌ی خانواده‌ی مدل‌های توده‌ی عصبی است که امروز برای شبیه‌سازی
+\en{EEG}
+و
+\en{fMRI}
+به کار می‌روند%
+~\cite{breakspear2017}.
+مرورهای تاریخی، جایگاه آن را میان مدل‌های اولیه‌ی شبکه و نظریه‌های میدان عصبی بعدی نشان می‌دهند%
+~\cite{chow2020}.
+کتاب
+\en{Ermentrout}
+و
+\en{Terman}
+تحلیل دینامیکی کامل آن را آورده است%
+~\cite{ermentrout2010}.
+
+کاتکول‌آمین‌ها بهره را تعیین می‌کنند، بهره دینامیک مدار را شکل می‌دهد، و هر خانواده‌ی مدل در قالب یک پارامتر برازش‌شده و یک رفتار مشاهده‌پذیر نمود می‌یابد%
+~\cite{hauser2016gain}.
+
+\subsection{%
+معادلات}
+شکل اصلی مدل در مقاله‌ی 1972 دوره‌ی تحریک‌ناپذیری را هم در نظر می‌گیرد%
+~\cite{wilson1972}:
+\begin{align}
+\tau_E \frac{dE}{dt} &= -E + \left(k_E - r_E E\right) S_E\!\left(w_{EE} E - w_{EI} I + P(t)\right), \label{eq:wc-full-E}\\
+\tau_I \frac{dI}{dt} &= -I + \left(k_I - r_I I\right) S_I\!\left(w_{IE} E - w_{II} I + Q(t)\right). \label{eq:wc-full-I}
+\end{align}
+در این معادلات
+\(w_{XY}\)
+قدرت اتصال از جمعیت
+\(Y\)
+به جمعیت
+\(X\)
+است،
+\(P\)
+و
+\(Q\)
+ورودی‌های بیرونی هستند،
+\(\tau_E\)
+و
+\(\tau_I\)
+ثابت‌های زمانی‌اند و
+\(r\)
+دوره‌ی تحریک‌ناپذیری را نشان می‌دهد.
+تابع پاسخ جمعیت یک سیگموید است که طوری جابه‌جا شده که
+\(S(0)=0\):
+\begin{equation}
+S(x) = \frac{1}{1+e^{-a(x-\theta)}} - \frac{1}{1+e^{a\theta}},
+\label{eq:sigmoid}
+\end{equation}
+که در آن
+\(\theta\)
+آستانه‌ی نیمه-فعال‌سازی و
+\(a\)
+شیب است.
+در این گزارش، مانند بیشتر کاربردهای امروزی،
+\(r=0\)
+و
+\(k=1\)
+گرفته می‌شود:
+\begin{equation}
+\boxed{\;
+\tau_E \dot{E} = -E + S_E\!\left(w_{EE}E - w_{EI}I + P\right), \qquad
+\tau_I \dot{I} = -I + S_I\!\left(w_{IE}E - w_{II}I + Q\right)\;}
+\label{eq:wc}
+\end{equation}
+مقادیر پارامترها در پیوست%
+~\ref{app:params}
+آمده‌اند.
+مجموعه‌ی پایه
+(\(w_{EE}=9\)، \(w_{EI}=4\)، \(w_{IE}=13\)، \(w_{II}=11\)، \(a_E=1.2\)، \(\theta_E=2.8\)، \(a_I=1\)، \(\theta_I=4\))
+دوپایا است.
+ثابت‌های زمانی را
+\(\tau_E=10\)
+و
+\(\tau_I=20\)
+میلی‌ثانیه گرفته‌ایم.
+
+\subsection{%
+نقاط تعادل، خم‌های صفرشیب و پایداری}
+نقاط تعادل جایی هستند که هر دو مشتق صفر شوند.
+با وارون کردن سیگموید، خم‌های صفرشیب
+(\en{nullclines})
+به شکل بسته به دست می‌آیند:
+\begin{equation}
+\dot E = 0:\; I = \frac{w_{EE}E + P - S_E^{-1}(E)}{w_{EI}}, \qquad
+\dot I = 0:\; E = \frac{w_{II}I - Q + S_I^{-1}(I)}{w_{IE}},
+\label{eq:nullclines}
+\end{equation}
+\begin{equation}
+S^{-1}(y) = \theta - \frac{1}{a}\ln\!\left(\frac{1}{y + (1+e^{a\theta})^{-1}} - 1\right).
+\end{equation}
+پایداری یک نقطه‌ی تعادل
+\((E^*,I^*)\)
+با ماتریس ژاکوبی تعیین می‌شود:
+\begin{equation}
+J = \begin{pmatrix}
+\dfrac{-1 + w_{EE}S_E'}{\tau_E} & \dfrac{-w_{EI}S_E'}{\tau_E}\\[8pt]
+\dfrac{w_{IE}S_I'}{\tau_I} & \dfrac{-1 - w_{II}S_I'}{\tau_I}
+\end{pmatrix},
+\label{eq:jacobian}
+\end{equation}
+که در آن
+\(S'\)
+شیب سیگموید در نقطه‌ی کار است.
+نقطه پایدار است اگر
+\(\operatorname{tr}J<0\)
+و
+\(\det J>0\).
+وقتی
+\(\det J\)
+از صفر بگذرد، دو نقطه‌ی تعادل در یک دوشاخگی زین-گره به هم می‌رسند؛ این سازوکار دوپایایی و در نتیجه حافظه‌ی کاری پایدار است%
+~\cite{compte2000}.
+وقتی
+\(\operatorname{tr}J\)
+با
+\(\det J>0\)
+از صفر بگذرد، دوشاخگی هوپف رخ می‌دهد و مدار با بسامد تقریبی
+\(\omega=\sqrt{\det J}\)
+نوسان می‌کند؛ این ریشه‌ی ریتم‌های
+\en{EEG}
+در مدل‌های توده‌ی عصبی است%
+~\cite{ermentrout2010,breakspear2017}.
+
+\subsection{%
+بهره‌ی عصبی}
+\label{sec:gain}
+نظریه‌ی بهره می‌گوید کاتکول‌آمین‌ها شیب منحنی ورودی-خروجی نورون‌ها را تغییر می‌دهند%
+~\cite{servanschreiber1990}.
+\en{Hauser}
+و همکاران پیشنهاد کردند
+\en{ADHD}
+بازتاب بهره‌ی پایین در همه‌ی سطوح تحلیل است: جاذب‌های کم‌عمق در مدار، دمای بالاتر
+\en{softmax}
+در الگوریتم، و انتخاب‌های متغیرتر در رفتار%
+~\cite{hauser2016gain}.
+دو تعریف رایج برای بهره وجود دارد و نتیجه‌ی شبیه‌سازی 3 نشان می‌دهد تفاوتشان مهم است:
+\begin{align}
+\text{%
+بهره‌ی شیب:}%
+\quad & S_G(x) = \frac{1}{1+e^{-G a (x-\theta)}} - \frac{1}{1+e^{G a\theta}}, \label{eq:gain-slope}\\
+\text{%
+بهره‌ی ورودی:}%
+\quad & S_G(x) = \frac{1}{1+e^{-a (G x-\theta)}} - \frac{1}{1+e^{a\theta}}. \label{eq:gain-input}
+\end{align}
+در تعریف نخست،
+\(G\)
+همان پارامتر شیب
+\(a\)
+در معادلات
+\en{\mbox{Wilson--Cowan}}
+را مقیاس می‌کند و منحنی حول آستانه‌ی ثابت می‌چرخد.
+در تعریف دوم، که
+\en{Servan-Schreiber}
+و
+\en{Hauser}
+به شکل
+\(f_G(x) = 1/(1+e^{-(Gx+B)})\)
+به کار برده‌اند%
+~\cite{servanschreiber1990,hauser2016gain}،
+بهره در ورودی ضرب می‌شود و سوگیری ثابت می‌ماند؛ بنابراین آستانه‌ی مؤثر
+\(\theta/G\)
+با کاهش بهره بالا می‌رود.
+مدل «انگیختگی متوسط مغز»
+\en{Sikström}
+و
+\en{Söderlund}
+هم از تعریف دوم استفاده می‌کند%
+~\cite{sikstrom2007mba}:
+\begin{equation}
+p(N) = \frac{1}{1 + \exp\!\left(-\left[\gamma\,(S+N) + T\right]\right)},
+\end{equation}
+که در آن
+\(S\)
+سیگنال،
+\(N\)
+نویز و
+\(\gamma\)
+بهره‌ی وابسته به دوپامین است.
+در شبیه‌سازی‌های 1 و 2 از تعریف شیب (معادله‌ی%
+~\ref{eq:gain-slope})
+استفاده کرده‌ایم، چون پارامتر بومی مدل
+\en{\mbox{Wilson--Cowan}}
+است.
+\(G=1\)
+مدار مرجع (گروه کنترل) است.
+در هر دو تعریف، بهره درون سیگموید اثر می‌کند، پس نویزی که بیرون از سیگموید وارد شود (نوسان تصادفی ناشی از اندازه‌ی محدود جمعیت) با بهره مقیاس نمی‌شود و همین است که به بهره اجازه می‌دهد نسبت سیگنال به نویز را تغییر دهد.
+
+\subsection{%
+نویز}
+\label{sec:noise}
+با افزودن نویز، معادله‌ی%
+~\eqref{eq:wc}
+به یک معادله‌ی دیفرانسیل تصادفی تبدیل می‌شود:
+\begin{equation}
+d\mathbf{x} = \mathbf{F}(\mathbf{x})\,dt + B\,d\mathbf{W}_t, \qquad
+B = \operatorname{diag}\!\left(\sigma/\sqrt{\tau_E},\, \sigma/\sqrt{\tau_I}\right),
+\label{eq:sde}
+\end{equation}
+که در آن
+\(\mathbf{x}=(E,I)\)
+و
+\(\mathbf{W}_t\)
+فرایند وینر است.
+این معادله را با روش
+\en{Euler--Maruyama}
+حل کرده‌ایم.
+\subsection{%
+فرضیه‌های
+\en{ADHD}
+به زبان مدل}
+جدول%
+~\ref{tab:hypotheses}
+نشان می‌دهد هر فرضیه کدام پارامتر را تغییر می‌دهد و در کدام شبیه‌سازی آزمایش شده است.
+
+\begin{table}[htbp]
+\centering
+\caption{%
+ترجمه‌ی فرضیه‌های
+\en{ADHD}
+به پارامترهای مدل.}
+\label{tab:hypotheses}
+\small
+\begin{tabularx}{\textwidth}{P{3.6cm}P{3.2cm}LP{1.4cm}}
+\toprule
+فرضیه & پارامتر در مدل & پیش‌بینی & شبیه‌سازی
+\\
+\midrule
+بهره‌ی کاتکول‌آمینی پایین%
+~\cite{hauser2016gain} & \(G<1\) &
+جاذب کم‌عمق، وقفه‌های حافظه & 1، 2
+\\
+منحنی
+\en{U}
+وارونه‌ی دوپامین%
+~\cite{vijayraghavan2007,cools2011} &
+دامنه‌ی
+\(G\) &
+عملکرد بهینه در بهره‌ی متوسط & 2
+\\
+انگیختگی متوسط مغز%
+~\cite{sikstrom2007mba} & \(G\)
+و نویز بیرونی & سود نویز در بهره‌ی پایین & 3
+\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ====================================================================
+\section{%
+بررسی مدل روی دیتا}
+\label{sec:data}
+
+در این بخش، مدل را با داده‌های منتشرشده می‌سنجیم: میانگین‌های گروهی و اندازه‌ی اثرهای فراتحلیل‌ها.
+هیچ داده‌ی خامی از بیماران برازش نشده است.
+
+\paragraph{%
+پیاده‌سازی.}
+همه‌ی شبیه‌سازی‌ها در پوشه‌ی
+\en{\texttt{simulations/}}
+با
+\en{Python} (\en{NumPy}، \en{SciPy}، \en{Matplotlib})
+نوشته شده‌اند.
+معادلات با روش
+\en{Euler--Maruyama}
+و گام زمانی
+\num{0.1}
+تا 1 میلی‌ثانیه حل شده‌اند و همه‌ی دانه‌های تصادفی ثابت‌اند.
+فرمان زیر، اجراشده در پوشه‌ی
+\en{\texttt{simulations/}}،
+همه‌ی شکل‌ها و فایل
+\en{\texttt{results/macros.tex}}
+را از نو می‌سازد و عددهای این بخش مستقیماً از همان فایل خوانده می‌شوند:
+\begin{center}
+\en{\texttt{nix-shell -{}-run "python run\_all.py"}}
+\end{center}
+
+\subsection{%
+شبیه‌سازی 1: دینامیک پایه}
+\label{sec:sim-dyn}
+بخش
+\en{(a)}
+شکل%
+~\ref{fig:sim1}
+خم‌های صفرشیب مدار دوپایا را در دو بهره نشان می‌دهد.
+در
+\(G=1\)
+سه نقطه‌ی تعادل وجود دارد: حالت خاموش
+\((0,0)\)،
+یک زین در
+\(E=\SimSaddleEControl\)
+و حالت «روشن» پایدار در
+\(E=\SimUpEControl\).
+در
+\(G=0.75\)
+حالت روشن به
+\(E=\SimUpELow\)
+پایین می‌آید و زین به
+\(E=\SimSaddleELow\)
+بالا می‌رود، پس فاصله‌ی حالت روشن تا مرز حوضه کم می‌شود.
+زیر
+\(G\approx0.65\)
+حالت روشن به‌کلی از بین می‌رود.
+بخش
+\en{(b)}
+شکل%
+~\ref{fig:sim1}
+یک کوشش حافظه با نویز را نشان می‌دهد: در بهره‌ی پایین حالت روشن پایین‌تر و پرنوسان‌تر است.
+بخش
+\en{(c)}
+شکل%
+~\ref{fig:sim1}
+مجموعه‌ی پارامتر نوسانی را نشان می‌دهد که حول یک کانون ناپایدار، چرخه‌ی حدی با بسامد
+\num{\SimLimitCycleHz}
+هرتز (باند تتا) می‌سازد.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{sim/sim1_dynamics.pdf}
+\caption{%
+دینامیک پایه‌ی مدل
+\en{\mbox{Wilson--Cowan}}. \en{(a)}
+خم‌های صفرشیب و نقاط تعادل در
+\(G=1\)
+و
+\(G=0.75\)؛
+دایره‌ی توپر پایدار و توخالی زین است.
+\en{(b)}
+یک کوشش حافظه‌ی کاری با نویز
+(\(\sigma=0.05\)). \en{(c)}
+چرخه‌ی حدی مجموعه‌ی نوسانی با
+\(P=0.8\).}
+\label{fig:sim1}
+\end{figure}
+
+\subsection{%
+شبیه‌سازی 2: حافظه‌ی کاری و منحنی
+\en{U}
+وارونه}
+\label{sec:sim-wm}
+در هر کوشش، پس از 200 میلی‌ثانیه، یک نشانه
+(\(+2\)
+به
+\(E\)
+به مدت 50 میلی‌ثانیه) مدار را روشن می‌کند، 3 ثانیه تأخیر با نویز
+(\(\sigma=\SimWMSigma\))
+می‌گذرد، و سپس یک فرمان «پاک کن»
+(\(-1.4\)
+به
+\(E\)
+به مدت 50 میلی‌ثانیه) می‌آید.
+کوشش درست است اگر حافظه در طول تأخیر بماند و با فرمان پاک شود.
+برای هر بهره 500 کوشش شبیه‌سازی شده است.
+
+بخش
+\en{(a)}
+شکل%
+~\ref{fig:sim2}
+یک منحنی
+\en{U}
+وارونه را نشان می‌دهد.
+عملکرد در بازه‌ی
+\(G=\SimWMPlateauLo\)
+تا
+\num{\SimWMPlateauHi}
+بالای 90 درصد است و مدار کنترل
+(\(G=1\)) \num{\SimWMCorrectControl}
+درصد کوشش‌ها را درست انجام می‌دهد.
+در بهره‌ی پایین
+(\(G=0.75\))
+حافظه فقط در
+\num{\SimWMKeptADHD}
+درصد کوشش‌ها درست پیش از فرمان پاک کردن فعال است
+(\(E>0.5\))
+و عملکرد به
+\num{\SimWMCorrectADHD}
+درصد می‌رسد: مدار «حواس‌پرت» است.
+در بهره‌ی بالا
+(\(G=1.6\))
+حافظه همیشه می‌ماند، اما فقط در
+\num{\SimWMClearHigh}
+درصد کوشش‌ها پاک می‌شود: مدار «پافشار» است.
+بخش
+\en{(b)}
+شکل%
+~\ref{fig:sim2}
+نشان می‌دهد وقفه‌ها در بهره‌ی پایین در زمان پخش‌اند. این‌جا معیار سخت‌تر است
+(\(E\)
+در هیچ لحظه‌ای از تأخیر زیر
+\num{0.35}
+نرود) و برای هر بهره 2000 کوشش شبیه‌سازی شده است: پس از 3 ثانیه حافظه در
+\(G=0.75\)
+با احتمال
+\num{\SimWMSurvivalADHD}
+درصد و در
+\(G=0.72\)
+با احتمال
+\num{\SimWMSurvivalLow}
+درصد باقی است، در حالی که در
+\(G\ge0.8\)
+تقریباً هرگز نمی‌افتد.
+
+\paragraph{%
+مقایسه با داده.}
+این نتیجه سه یافته‌ی تجربی را در یک مدار ساده بازسازی می‌کند:
+\begin{enumerate}
+\item
+رابطه‌ی
+\en{U}
+وارونه‌ی تحریک
+\en{D1}
+و عملکرد حافظه‌ی کاری در نورون‌های
+\en{prefrontal cortex}
+میمون%
+~\cite{vijayraghavan2007}
+و در انسان%
+~\cite{cools2011}؛
+\item
+مبادله‌ی پایداری-انعطاف در نظریه‌ی دو حالت دوپامین%
+~\cite{durstewitz2008}؛
+\item
+این یافته در موش صحرایی که دوزهای پایینِ متیل‌فنیدیت، هم‌تراز با دوزهای بالینی، کاتکول‌آمین‌های
+\en{prefrontal cortex}
+را ترجیحاً بالا می‌برند و عملکرد شناختی را بهتر می‌کنند، در حالی که دوزهای بالاتر چنین مزیتی ندارند%
+~\cite{berridge2006}.
+\end{enumerate}
+مدل یک پیش‌بینی قابل‌آزمون هم دارد: وقفه‌های ناشی از بهره‌ی پایین تصادفی و با نرخ تقریباً ثابت رخ می‌دهند، پس احتمال حفظ حافظه باید با طول تأخیر به‌صورت نمایی افت کند و این افت با دارو کندتر شود.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{sim/sim2_working_memory.pdf}
+\caption{%
+بهره عمق جاذب حافظه‌ی کاری را تعیین می‌کند.
+\en{(a)}
+نسبت کوشش‌های درست (حفظ در تأخیر و پاک شدن با فرمان) بر حسب
+\(G\)؛
+نواحی رنگی دو نوع شکست را نشان می‌دهند.
+\en{(b)}
+احتمال فعال ماندن حافظه بر حسب زمان؛ 2000 کوشش برای هر بهره.}
+\label{fig:sim2}
+\end{figure}
+
+\subsection{%
+شبیه‌سازی 3: تشدید تصادفی و سود نویز}
+\label{sec:sim-sr}
+مدل انگیختگی متوسط مغز پیش‌بینی می‌کند که عملکرد بر حسب نویز یک منحنی
+\en{U}
+وارونه است (تشدید تصادفی) و قله‌ی آن در بهره‌ی پایین به نویز بیشتر جابه‌جا می‌شود%
+~\cite{sikstrom2007mba}.
+پس نویز بیرونی باید به افراد با بهره‌ی پایین کمک کند و به دیگران آسیب بزند.
+\en{Söderlund}
+و همکاران گزارش کردند نویز سفید حافظه‌ی کودکان مبتلا را بهتر و حافظه‌ی گروه کنترل را بدتر کرد%
+~\cite{soderlund2007noise}،
+اما مطالعه‌ی بعدی روی 65 کودک فقط اثرهای کوچکی یافت%
+~\cite{egeland2023}.
+
+مدار دوپایای شبیه‌سازی 2 به‌عنوان آشکارساز به کار رفت.
+در نیمی از کوشش‌ها یک نشانه‌ی ضعیف به مدت 50 میلی‌ثانیه داده شد و پاسخ «بله» یعنی روشن شدن مدار.
+برای مقایسه‌ی منصفانه، نشانه برای هر دو بهره یکسان است:
+\num{0.8}
+برابر پایین‌ترین آستانه‌ی روشن شدن بدون نویز در میان دو بهره.
+نویز بیرونی به شکل یک جریان
+\en{Ornstein--Uhlenbeck} (\(\tau=5\)
+میلی‌ثانیه) همراه ورودی وارد شد؛ بنابراین از سیگموید عبور می‌کند.
+عملکرد با
+\(d'\)
+سنجیده شد (3000 کوشش سیگنال و 3000 کوشش بدون سیگنال در هر نقطه).
+آزمایش برای هر دو تعریف بهره (معادله‌های%
+~\ref{eq:gain-slope}
+و%
+~\ref{eq:gain-input})
+تکرار شد.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{sim/sim5_resonance.pdf}
+\caption{%
+تشدید تصادفی در مدار دوپایا.
+\en{(a)}
+بهره به‌عنوان شیب سیگموید.
+\en{(b)}
+بهره روی ورودی، مانند مدل انگیختگی متوسط مغز. خط‌چین‌ها نویز محیط
+(\num{\SimSRAmbient})
+و نویز پس از افزودن
+(\num{\SimSRAmbient} + \num{\SimSRAdded})
+را نشان می‌دهند؛
+\(\Delta d'\)
+تغییر عملکرد میان این دو است.}
+\label{fig:sim5}
+\end{figure}
+
+\paragraph{%
+نتیجه.}
+پیش‌بینی مدل انگیختگی فقط با یکی از دو تعریف بهره برقرار است (شکل%
+~\ref{fig:sim5}).
+\begin{itemize}
+\item \textbf{%
+بهره روی ورودی:} آستانه‌ی مؤثر در بهره‌ی پایین بالاتر است، پس نویز بهینه از
+\num{\SimSRInputBestCtrl}
+در
+\(G=1\)
+به
+\num{\SimSRInputBestLow}
+در
+\(G=0.8\)
+می‌رسد.
+افزودن نویز
+\(d'\)
+را در بهره‌ی پایین بالا برد
+(\num{Δd′ = \SimSRInputChangeLow})
+و در بهره‌ی کنترل پایین آورد
+(\num{Δd′ = \SimSRInputChangeCtrl})؛
+این همان الگوی
+\en{Söderlund}
+و همکاران است%
+~\cite{soderlund2007noise}.
+توجه کنید که در این تعریف آستانه‌ی مدار بهره‌پایین بالاتر است، پس همان نشانه برای آن تنها حدود نیمی از آستانه‌ی خودش است و بدون نویز تقریباً هرگز آشکار نمی‌شود؛ بخشی از سود نویز از همین‌جا می‌آید.
+این دقیقاً فرض مدل انگیختگی است: محرک یکسان، بهره‌ی متفاوت.
+\item \textbf{%
+بهره به‌عنوان شیب:} آستانه ثابت است و سیگموید تخت‌تر، نشانه‌های زیرآستانه را بیشتر عبور می‌دهد.
+نویز بهینه در بهره‌ی پایین کمتر است
+(\num{\SimSRSlopeBestLow}
+در برابر
+\num{\SimSRSlopeBestCtrl})
+و افزودن نویز به هر دو گروه آسیب زد
+(\num{Δd′ = \SimSRSlopeChangeLow}
+و
+\num{Δd′ = \SimSRSlopeChangeCtrl}).
+\end{itemize}
+این نتیجه یک نکته‌ی روش‌شناختی مهم دارد: «بهره‌ی پایین» یک پیش‌بینی واحد نمی‌سازد.
+اینکه کاتکول‌آمین‌ها شیب منحنی را عوض کنند یا مقیاس ورودی را، پیش‌بینی‌های مخالف درباره‌ی نویز می‌دهد.
+همچنین سود نویز فقط وقتی دیده می‌شود که نویز محیط زیر بهینه‌ی گروه بهره‌پایین باشد، که شاید یکی از دلایل ناهم‌خوانی میان%
+~\cite{soderlund2007noise}
+و%
+~\cite{egeland2023}
+باشد.
+
+% ====================================================================
+\section{%
+جمع‌بندی}
+\en{ADHD}
+یک اختلال ناهمگون با وراثت‌پذیری بالا است که پایه‌ی مغزی آن پراکنده و در سطح گروه کوچک است.
+مدل
+\en{\mbox{Wilson--Cowan}}
+زبان ساده‌ای برای پیوند دادن این سطوح فراهم می‌کند، چون «بهره»ی کاتکول‌آمینی در آن مستقیماً به شیب تابع پاسخ جمعیت تبدیل می‌شود.
+شبیه‌سازی‌ها نشان دادند یک پارامتر بهره می‌تواند منحنی
+\en{U}
+وارونه‌ی دارو را بسازد.
+پیش‌بینی سود نویز به این بستگی دارد که بهره دقیقاً چگونه تعریف شود.
+پرسش مهم برای کار بعدی این است که آیا یک بهره‌ی نهفته‌ی واحد در هر فرد، این سنجه‌ها را با هم و در برابر گروه‌های بالینی دیگر توضیح می‌دهد.
+
+% ====================================================================
+\newpage
+\section*{%
+مراجع
+(\en{References})}
+\addcontentsline{toc}{section}{%
+مراجع}
+\begin{latin}
+\printbibliography[heading=none]
+\end{latin}
+
+% ====================================================================
+\appendix
+\section{%
+پارامترهای شبیه‌سازی}
+\label{app:params}
+
+کد هر شبیه‌سازی در پوشه‌ی
+\en{\texttt{simulations/}}
+است
+(\en{\texttt{wc.py}}
+هسته‌ی مدل است؛ شبیه‌سازی‌های 1 تا 3 در فایل‌های
+\en{\texttt{sim1\_dynamics.py}}، \en{\texttt{sim2\_working\_memory.py}}
+و
+\en{\texttt{sim5\_resonance.py}}
+هستند).
+در همه‌ی موارد
+\(\tau_E=10\)
+و
+\(\tau_I=20\)
+میلی‌ثانیه،
+\(a_E=1.2\)، \(\theta_E=2.8\)
+و
+\(a_I=1\).
+
+\begin{table}[H]
+\centering
+\caption{%
+مجموعه‌پارامترهای مدار.}
+\small
+\begin{tabular}{lcccccl}
+\toprule
+مجموعه &
+\(w_{EE}\) & \(w_{EI}\) & \(w_{IE}\) & \(w_{II}\) & \(\theta_I\) &
+کاربرد
+\\
+\midrule
+دوپایا &
+\(9\) & \(4\) & \(13\) & \(11\) & \(4\) &
+شبیه‌سازی‌های 1، 2 و 3
+\\
+نوسانی
+(\(P=0.8\)) & \(6.4\) & \(4.8\) & \(6\) & \(1.2\) & \(4\) &
+شبیه‌سازی 1
+\en{(c)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{%
+تنظیمات هر شبیه‌سازی.}
+\small
+\begin{tabularx}{\textwidth}{P{2.4cm}L}
+\toprule
+شبیه‌سازی & تنظیمات
+\\
+\midrule
+2. حافظه‌ی کاری & نویز
+\(\sigma=\SimWMSigma\)؛
+نشانه
+\(+2\)
+به مدت 50 میلی‌ثانیه؛ تأخیر 3 ثانیه؛ فرمان پاک کردن
+\(-1.4\)
+به مدت 50 میلی‌ثانیه؛ 500 کوشش برای هر بهره؛
+\(dt=0.5\)
+میلی‌ثانیه.
+\\
+3. تشدید تصادفی & نویز درونی
+\(0.03\)؛
+نویز بیرونی
+\en{OU}
+با
+\(\tau=5\)
+میلی‌ثانیه؛ نشانه
+\num{0.8}
+برابر آستانه به مدت 50 میلی‌ثانیه؛ 3000 کوشش برای هر نوع.
+\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

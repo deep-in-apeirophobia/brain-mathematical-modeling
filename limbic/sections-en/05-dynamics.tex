@@ -1,0 +1,53 @@
+\section{Gradients, dynamics and models}\label{sec:dynamics}
+
+\subsection{Gradients}
+
+An unfolded map of the hippocampus showed an anterior--posterior connectivity gradient that follows long-axis landmarks and meta-analytic task findings~\cite{vosdewael2018anatomical}.
+A second, medial--lateral gradient follows hippocampal infolding and correlates with proxies of cortical myelin~\cite{vosdewael2018anatomical}.
+In the mesiotemporal lobe, anterior--posterior gradients separate transmodal from unimodal networks~\cite{paquola2020convergence}.
+The subcortical atlas of Section~\ref{sec:structure} was itself derived from connectivity gradients~\cite{tian2020topographic}.
+These results favour coordinates along continuous axes over hard parcel borders.
+
+\subsection{Fast events}
+
+In the mouse forebrain, hippocampal sharp-wave ripples coincide with a transient brain-wide increase in functional connectivity~\cite{nitzan2022brain}.
+In human intracranial recordings during sleep, hippocampal ripples come with widespread changes in high-frequency activity of the amygdala and temporal and frontal cortex~\cite{skelin2021coupling}.
+During recall of autobiographical events and semantic facts, the hippocampal ripple rate rose before reported recall~\cite{norman2021hippocampal}.
+Ripple-coupled cortical activation during recall was strongest within the default network~\cite{norman2021hippocampal}.
+
+\subsection{Modelling approaches}
+
+Table~\ref{tab:models} lists the main modelling approaches and the question each answers for limbic networks.
+
+\begin{table}[H]
+\centering\small
+\caption{Modelling approaches for limbic networks, each with one example.}
+\label{tab:models}
+\begin{tabularx}{\linewidth}{P{3.2cm}LL}
+\toprule
+Approach & Question & Example\\
+\midrule
+Network control theory & How easily can a limbic node steer the brain state? & Lower controllability in bipolar disorder~\cite{jeganathan2018fronto}\\
+Effective connectivity & Which way does influence flow between amygdala and prefrontal cortex? & Context-dependent rather than top-down loops~\cite{underwood2021networks}\\
+Whole-brain neural mass models & How does activity spread from a limbic focus through a patient's connectome? & Virtual epileptic patient~\cite{wang2023delineating}\\
+Spreading models & How does pathology spread along connections? & Tau spread in Alzheimer's disease~\cite{vogel2020spread}\\
+Predictive processing & Why do limbic cortices sit at the top of the hierarchy? & Interoceptive predictions~\cite{barrett2015interoceptive}, dual limbic divisions~\cite{tucker2023adaptive}\\
+Hippocampal computation & What does hippocampal--entorhinal circuitry compute? & Tolman--Eichenbaum machine~\cite{whittington2020tolman}\\
+Multimodal annotation & How do receptors shape connectivity and dynamics? & Atlas of 19 receptors and transporters~\cite{hansen2022mapping}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Network control theory treats the brain state $x$ as linear dynamics on the structural connectome $A$, driven by inputs $u$ at the control nodes selected by $B$~\cite{gu2015controllability}:
+\begin{equation}
+x(t+1) = A\,x(t) + B\,u(t), \qquad W = \sum_{\tau=0}^{\infty} A^{\tau} B B^{\top} \left(A^{\top}\right)^{\tau}.
+\label{eq:control}
+\end{equation}
+Average controllability of a node is the trace of the controllability Gramian $W$ when $B$ selects that node alone, and $A$ is scaled so that the dynamics are stable~\cite{gu2015controllability}.
+Densely connected areas, particularly in the default mode system, help move the brain into many easily reachable states~\cite{gu2015controllability}.
+In 38 patients with bipolar disorder and 84 relatives at high genetic risk, controllability was impaired in the left parahippocampal gyrus and in several frontal regions~\cite{jeganathan2018fronto}.
+
+The virtual epileptic patient gives each node of a patient's connectome a seizure model and fits its parameters to stereo-EEG recordings by Bayesian inference~\cite{wang2023delineating}.
+In 53 patients evaluated retrospectively, it reproduced the clinically defined epileptogenic networks with a precision of 0.6~\cite{wang2023delineating}.
+The Tolman--Eichenbaum machine treats medial entorhinal cells as a basis for structural knowledge that hippocampal cells bind to sensory input~\cite{whittington2020tolman}.
+After learning, its units resemble grid, border, object-vector, place and landmark cells~\cite{whittington2020tolman}.

@@ -1,0 +1,26 @@
+# key | free-text citation (input for finddois.py)
+maclean1949psychosomatic | MacLean PD 1949 Psychosomatic disease and the visceral brain; recent developments bearing on the Papez theory of emotion. Psychosomatic Medicine 11 338
+pessoa2023entangled | Pessoa L 2023 The entangled brain. Journal of Cognitive Neuroscience 35 349
+tucker2023adaptive | Tucker DM, Luu P 2023 Adaptive control of functional connectivity: dorsal and ventral limbic divisions regulate the dorsal and ventral neocortical networks. Cerebral Cortex
+paquola2020convergence | Paquola C et al 2020 Convergence of cortical types and functional motifs in the human mesiotemporal lobe. eLife 9 e60673
+parkes2022asymmetric | Parkes L et al 2022 Asymmetric signaling across the hierarchy of cytoarchitecture within the human connectome. Science Advances 8 eadd2185
+tian2020topographic | Tian Y, Margulies DS, Breakspear M, Zalesky A 2020 Topographic organization of the human subcortex unveiled with functional connectivity gradients. Nature Neuroscience 23 1421
+edmonds2024human | Edmonds D, Salvo JJ, Anderson N, Braga RM 2024 Social cognitive regions of human association cortex are selectively connected to the amygdala. eLife
+lindquist2012brain | Lindquist KA, Wager TD, Kober H, Bliss-Moreau E, Barrett LF 2012 The brain basis of emotion: a meta-analytic review. Behavioral and Brain Sciences 35 121
+bartra2013valuation | Bartra O, McGuire JT, Kable JW 2013 The valuation system: a coordinate-based meta-analysis of BOLD fMRI experiments examining neural correlates of subjective value. NeuroImage 76 412
+barrett2015interoceptive | Barrett LF, Simmons WK 2015 Interoceptive predictions in the brain. Nature Reviews Neuroscience 16 419
+vosdewael2018anatomical | Vos de Wael R et al 2018 Anatomical and microstructural determinants of hippocampal subfield functional connectome embedding. PNAS 115 10154
+nitzan2022brain | Nitzan N, Swanson R, Schmitz D, Buzsaki G 2022 Brain-wide interactions during hippocampal sharp wave ripples. PNAS 119 e2200931119
+norman2021hippocampal | Norman Y, Raccah O, Liu S, Parvizi J, Malach R 2021 Hippocampal ripples and their coordinated dialogue with the default mode network during recent and remote recollection. Neuron 109 2767
+skelin2021coupling | Skelin I et al 2021 Coupling between slow waves and sharp-wave ripples engages distributed neural activity during sleep in humans. PNAS 118 e2012075118
+whittington2020tolman | Whittington JCR et al 2020 The Tolman-Eichenbaum machine: unifying space and relational memory through generalization in the hippocampal formation. Cell 183 1249
+wang2023delineating | Wang HE et al 2023 Delineating epileptogenic networks using brain imaging data and personalized modeling in drug-resistant epilepsy. Science Translational Medicine 15 eabp8982
+hansen2022mapping | Hansen JY et al 2022 Mapping neurotransmitter systems to the structural and functional organization of the human neocortex. Nature Neuroscience 25 1569
+jeganathan2018fronto | Jeganathan J et al 2018 Fronto-limbic dysconnectivity leads to impaired brain network controllability in young people with bipolar disorder and those at high genetic risk. NeuroImage Clinical 19 71
+underwood2021networks | Underwood R, Tolmeijer E, Wibroe J, Peters E, Mason L 2021 Networks underpinning emotion: a systematic review and synthesis of functional and effective connectivity. NeuroImage 243 118486
+fox2012efficacy | Fox MD, Buckner RL, White MP, Greicius MD, Pascual-Leone A 2012 Efficacy of transcranial magnetic stimulation targets for depression is related to intrinsic functional connectivity with the subgenual cingulate. Biological Psychiatry 72 595
+cole2022stanford | Cole EJ et al 2022 Stanford Neuromodulation Therapy (SNT): a double-blind randomized controlled trial. American Journal of Psychiatry 179 132
+alagapan2023cingulate | Alagapan S et al 2023 Cingulate dynamics track depression recovery with deep brain stimulation. Nature 622 130
+siddiqi2024potential | Siddiqi SH et al 2024 A potential target for noninvasive neuromodulation of PTSD symptoms derived from focal brain lesions in veterans. Nature Neuroscience 27 2231
+padmanabhan2019human | Padmanabhan JL et al 2019 A human depression circuit derived from focal brain lesions. Biological Psychiatry 86 749
+vogel2020spread | Vogel JW et al 2020 Spread of pathological tau proteins through communicating neurons in human Alzheimer's disease. Nature Communications 11 2612

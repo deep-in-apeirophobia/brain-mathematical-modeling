@@ -1,0 +1,88 @@
+% ====================================================================
+\section{The network model}
+\label{sec:model}
+
+This section states the circuit of Section~\ref{sec:brain} as a network of eight Wilson--Cowan units~\cite{wilson1972excitatory,wilson1973mathematical}.
+The Wilson--Cowan unit has explicit inhibitory cells, known transitions between low and high activity, and a low cost per simulation, and it is a standard local unit of large-scale brain models~\cite{breakspear2017dynamic,deco2014local,abeysuriya2018biophysical}.
+Earlier models of MDD used two regions, ventral ACC and dlPFC~\cite{ramirezmahaluf2017computational,fang2023predictive}, or fitted whole-brain models to resting-state data~\cite{li2021multiscale,socorogarrigosa2025perturbing}.
+The model was specified in a design document and was re-implemented from it for this report (\texttt{simulations/wc\_mdd.py}).
+All parameters are hand-set and were not fitted to patient data.
+
+\subsection{From circuit to equations}
+Each region $X$ has an excitatory population $E_X$ and an inhibitory population $I_X$, which gives 16 state variables.
+All long-range projections are excitatory.
+A projection onto the excitatory cells of a target, with weight $w$, excites it.
+A projection onto the inhibitory cells of a target, with weight $v$, inhibits it.
+Top-down control by dlPFC, mPFC and anterior insula is built from projections of the second kind.
+A negative event enters the amygdala as an input $u$, a task enters the dlPFC, and reward enters the ventral striatum scaled by a dopamine gain $g_{DA}$.
+Time is in seconds, and activities are dimensionless.
+
+\subsection{Equations}
+Every region obeys the same rate equations:
+\begin{align}
+\tau_E\dot E_X &= -E_X + (1-E_X)\,S_E\big(h^E_X\big) + \sigma\,\xi_X(t), \label{eq:wc-E}\\
+\tau_I\dot I_X &= -I_X + (1-I_X)\,S_I\big(h^I_X\big), \label{eq:wc-I}
+\end{align}
+with $S_E(x)=1/(1+e^{-a_E(x-\theta_E)})$, $S_I(x)=1/(1+e^{-a_I(x-\theta_I)})$ and white noise $\xi_X$ on excitatory cells only.
+Regions differ only in their inputs:
+\begin{align}
+h^E_X &= c^X_{EE}E_X - c_{EI}I_X + P_X + G\sum_Y w_{Y\to X}E_Y + u_X(t), \label{eq:wc-hE}\\
+h^I_X &= c_{IE}E_X - c_{II}I_X + G\sum_Y v_{Y\to X}E_Y + u^I_X(t). \label{eq:wc-hI}
+\end{align}
+Here $c^X_{EE}$ is local recurrent excitation, $P_X$ a tonic drive and $G=1$ a global coupling; the ventral striatum receives the extra term $g_{DA}\,r(t)$.
+The equations are integrated by the Euler--Maruyama method with a step of 0.5~ms, and $E$ and $I$ are clipped to $[0,1]$.
+For comparison with fMRI, each $E_X$ drives a Balloon--Windkessel haemodynamic model~\cite{friston2000nonlinear}, and functional connectivity is the correlation of the resulting BOLD series sampled every second.
+
+\subsection{Connectivity}
+The circuit has 36 directed projections (Fig.~\ref{fig:connectivity}; Table~\ref{tab:params-edges} of the appendix).
+Its core is a limbic--thalamic loop from the amygdala through the mediodorsal thalamus to the ACC and back~\cite{ghashghaei2007sequence,ray1993organization}.
+The dlPFC inhibits ACC, mPFC and amygdala, and the mPFC inhibits the amygdala~\cite{fox2012efficacy,fox2005human,buhle2014cognitive,etkin2011emotional}.
+The anterior insula excites the dlPFC and inhibits the mPFC, which implements the switch between executive and default-mode states~\cite{sridharan2008critical}.
+The dlPFC reaches the hippocampus twice, by an excitatory component ($w=0.3$) and by a projection onto its interneurons ($v=0.8$) that carries memory suppression~\cite{anderson2004neural}.
+The direct inhibitory dlPFC--ACC link is a simplification, since the anatomical route passes through pregenual area 32~\cite{joyce2020serial}.
+Four weights (amygdala and mPFC to hippocampus, hippocampus to amygdala, thalamus to insula) are placeholders without a quantitative source.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/model_connectivity.pdf}
+\caption{Signed connectivity of the model. (a) Healthy weights; a positive value excites the target and a negative value reaches its interneurons. (b) Change of each weight in the MDD network.}
+\label{fig:connectivity}
+\end{figure}
+
+\subsection{Modelling MDD}
+MDD is represented by ten parameter changes, each tied to one finding of Section~\ref{sec:brain} (Table~\ref{tab:params-mdd}):
+\begin{itemize}
+\item \textbf{Limbic excitability:} amygdala and ACC recurrence rise from 12 to 16, and their tonic drive falls by 0.45~\cite{sheline2001increased,siegle2002cant,mayberg1999reciprocal}.
+\item \textbf{Salience:} insula drive and its projections to amygdala and ACC increase~\cite{hamilton2012functional,lynch2024frontostriatal}.
+\item \textbf{Control:} dlPFC drive, dlPFC top-down weights and mPFC inhibition of the amygdala decrease~\cite{kaiser2015large,johnstone2007failure}.
+\item \textbf{Default mode and memory:} ACC--mPFC coupling increases and hippocampal output decreases~\cite{greicius2007resting,schmaal2016subcortical,godsil2013hippocampal}.
+\item \textbf{Reward and thalamus:} striatal drive and dopamine gain decrease, and the amygdala--thalamus--ACC path is strengthened~\cite{pizzagalli2009reduced,huys2013mapping,greicius2007resting}.
+\end{itemize}
+A single scale $\lambda$ moves all ten changes together from the healthy network ($\lambda=0$) to the MDD network ($\lambda=1$).
+Each change can also be switched off alone, which gives the virtual lesions of Simulation~2.
+The lower tonic drive in the first item keeps the resting state low, so that a negative state needs a trigger.
+A whole-brain model fitted to patient data instead found decreased intrinsic inhibition in the amygdala~\cite{li2021multiscale}; both routes raise amygdala excitability.
+
+\subsection{Fixed points and multistability}
+An isolated region with $c_{EE}=12$ has two stable states only for drives between \SimNodeLowA{} and \SimNodeLowB.
+With $c_{EE}=16$ this range extends from \SimNodeHighA{} to \SimNodeHighB, so the MDD amygdala and ACC are bistable near rest.
+The healthy network has one stable state, in which cortical and limbic activity stays at or below \SimHealthyRestMax{} under noise.
+Along the path from healthy to MDD, a second stable state first appears at $\lambda=\SimLambdaCrit$.
+In this state only the amygdala is active (\SimAmyOnly), and without noise a negative event leaves the MDD network there.
+With noise the ACC, insula and mPFC are recruited within about a second, and the network settles in a state with ACC at \SimStateAcc, amygdala at \SimStateAmy, insula at \SimStateAi{} and mPFC at \SimStateMpfc.
+This state is called the negative state below, and a trial counts as being in it while ACC activity is above 0.15.
+The MDD network is therefore multistable: noise-free relaxation from \SimAttractorSnapshots{} snapshots of noisy runs ended in \SimAttractorCount{} distinct states, and in the full negative state in \SimAttractorFull\% of cases.
+
+\subsection{Treatments as perturbations}
+Treatments are of two kinds (Table~\ref{tab:params-treat}).
+State-resetting treatments push the network out of the negative state and leave its parameters unchanged.
+Parameter-changing treatments alter the circuit, which can weaken or remove the negative state.
+The SSRI-like treatment is a tonic inhibitory input to amygdala and ACC~\cite{godlewska2012short,ramirezmahaluf2017computational}, and the DBS-like treatment drives ACC interneurons~\cite{mayberg2005deep}.
+The TMS-like treatment is a train of dlPFC bursts, with or without stronger dlPFC inhibition of the ACC~\cite{fox2012efficacy,liston2014default}.
+The ketamine-like treatment lowers amygdala and ACC recurrence for 20~s and then restores hippocampal and dlPFC pathways~\cite{wang2001synaptic,li2010mtor,carreno2016activation}.
+The CBT-like treatment restores dlPFC drive, dlPFC top-down weights and mPFC inhibition of the amygdala~\cite{ochsner2005cognitive,buhle2014cognitive}.
+The psilocybin-like perturbation triples the noise of ACC, mPFC, insula and dlPFC~\cite{carhartharris2019rebus}.
+
+\subsection{Parameters}
+Parameter values are listed in Tables~\ref{tab:params-base} to~\ref{tab:params-treat} of the appendix.
+The standard negative event is an amygdala input of 1.5 for 0.5~s.
+The reward probe is $r=0.8$ for 0.5~s, and the task probe is a dlPFC input of 0.65 for 2~s.

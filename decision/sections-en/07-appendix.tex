@@ -1,0 +1,34 @@
+% ====================================================================
+\section{Appendix: parameters}
+\label{sec:appendix}
+
+Table~\ref{tab:params} lists the parameters of the re-implemented model.
+The source review gives Eqs.~\eqref{eq:net}--\eqref{eq:rate}, the network size, the latch weights (8, 6 and 4), the rate scale of 8~Hz and the two values of $\beta$.
+All other values were chosen in this report so that the model reproduces the psychometric and chronometric curves reported in the review.
+
+\begin{table}[H]\centering\small
+\caption{Parameters of Model 7. Source: R, the source review; C, chosen in this report.}
+\label{tab:params}
+\begin{tabularx}{\linewidth}{llLc}
+\toprule
+Symbol & Value & Meaning & Source\\
+\midrule
+$N$ & 200 & Number of rate units & R\\
+$\mathbf{m}_1, \mathbf{m}_2$ & Gaussian, orthogonal, $|\mathbf{m}|^2 = N$ & Loading vectors of the integration and commitment modes; $\mathbf{n}_1 = \mathbf{m}_1$ & R, C\\
+$\tau$ & 20~ms & Time constant of the network & C\\
+$\tau_g$ & 20~ms & Time constant of the trigger units & C\\
+$K$ & 2.5 & Drive of the commitment mode by the latch & C\\
+$a$ & 0.18 & Mean change of $\kappa_1$ per click & C\\
+$\sigma_s$ & 1.5 & Multiplicative sensory noise per click & C\\
+$\sigma$ & 1.0 & Noise on each unit & C\\
+$\theta$ & 1.3 & Latch threshold on $\kappa_1$ & C\\
+$\beta$ & 12 (soft latch: 2.5) & Latch sharpness & R\\
+$\sigma_g$ & 0.15 & Noise on the trigger units & C\\
+$t_{\mathrm{motor}}$ & 120~ms & Delay from latch to response & C\\
+$b_i$ & $\mathcal{N}(-0.8, 0.3^2)$ & Baseline input of the read-out & C\\
+$r_R + r_L$ & 40~Hz & Total click rate & C~\cite{brunton2013rats}\\
+$\gamma$ & $\pm 0.5, \pm 1.5, \pm 3$ & Log ratio of click rates & R\\
+$\Delta t$ & 1~ms & Integration step & C\\
+\bottomrule
+\end{tabularx}
+\end{table}
