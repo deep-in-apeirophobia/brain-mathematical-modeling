@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMN · Remote</title>
+<style>
+body{background:#102d3d;color:#f7f5ef;font:19px/1.5 system-ui;margin:auto;max-width:680px;padding:20px}
+header{display:flex;justify-content:space-between;color:#77ddc6}
+h1{font:30px Georgia}
+main{white-space:pre-line;padding-bottom:110px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:12px;background:#102d3d;padding:15px 15px max(20px,env(safe-area-inset-bottom));max-width:690px;margin:auto}
+button{flex:1;background:#f7f5ef;color:#102d3d;border:0;border-radius:12px;padding:20px 4px;font:bold 20px system-ui;touch-action:manipulation}
+button:last-child{background:#77ddc6}button:disabled{opacity:.4}
+</style>
+<header><span id="status">Connecting…</span><span id="count"></span></header>
+<h1></h1>
+<div id="regions" hidden></div>
+<style>#regions button{padding:10px 12px;margin:0 6px 6px 0;font-size:17px;background:#fff;color:#102d3d}#regions button.active{background:#ffa577}</style>
+<main></main>
+<nav><button disabled>Previous</button><button disabled>Next</button></nav>
+<script>
+const slides = /*NOTES*/
+const controls = /*CONTROLS*/
+const [prev,next] = document.querySelectorAll('nav button')
+const regions = document.querySelector('#regions')
+let page = 0
+const stream = new EventSource('/events')
+stream.addEventListener('region',e=>{
+  for(const button of regions.children) button.classList.toggle('active',button.value===e.data)
+})
+regions.onclick = async e=>{
+  if(e.target.tagName!=='BUTTON') return
+  const value=e.target.classList.contains('active')?'clear':e.target.value
+  await fetch('/region',{method:'POST',headers:{'x-key':location.pathname.split('/').pop(),'x-region':value}})
+}
+stream.onerror = () => document.querySelector('#status').textContent = 'Reconnecting…'
+stream.onmessage = ({data}) => {
+  document.querySelector('#status').textContent = 'Live · DMN'
+  if (page !== +data) window.scrollTo(0,0)
+  page = +data
+  regions.hidden = !controls[page]
+  regions.replaceChildren(...Object.entries(controls[page]||{}).map(([value,label])=>{
+    const button=document.createElement('button')
+    button.textContent=label
+    button.value=value
+    return button
+  }))
+  document.querySelector('#count').textContent = `${page} / ${slides.length}`
+  document.querySelector('h1').textContent = slides[page-1].title
+  document.querySelector('main').textContent = slides[page-1].text
+  prev.disabled = page === 1
+  next.disabled = page === slides.length
+}
+async function move(delta) {
+  try {
+    const result = await fetch('/move',{method:'POST', headers:{'x-key':location.pathname.split('/').pop(),'x-slide':page+delta}})
+    if (!result.ok) throw Error()
+  } catch { document.querySelector('#status').textContent = 'Move failed. Try again.' }
+}
+prev.onclick = () => move(-1)
+next.onclick = () => move(1)
+</script>

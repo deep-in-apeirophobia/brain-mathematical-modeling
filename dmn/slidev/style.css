@@ -1,0 +1,60 @@
+.slidev-layout {
+  background: #f7f5ef; color: #142f3e; padding: 48px 65px;
+  font: 24px/1.4 system-ui, sans-serif;
+}
+.slidev-layout.night { background: #102d3d; color: #f7f5ef; }
+.slidev-layout h1 { font: 48px/1.1 Georgia,serif; letter-spacing:-1.3px; margin: 20px 0 34px; }
+.slidev-layout.night h1 { font-size: 64px; max-width: 580px; margin: 62px 0 28px; }
+.slidev-layout header, .slidev-layout b { font: bold 16px/1.4 system-ui; color:#08746b; text-transform: uppercase; letter-spacing: 2px; }
+.slidev-layout.night header, .night b { color:#77ddc6; }
+.slidev-layout footer { position:absolute; bottom:28px; left:65px; font-size:15px; opacity:.78; }
+.slidev-layout section { display:grid; grid-template-columns: 1fr 1fr; gap:52px; margin-top:38px; font-size:23px; }
+.slidev-layout article { border-top: 2px solid #8bb6ad; padding-top:18px; }
+.slidev-layout b { display:block; margin-bottom:13px; }
+.slidev-layout aside { margin-top:32px; font: italic 28px/1.28 Georgia,serif; color:#08746b; }
+.slidev-layout .row {display:grid; grid-template-columns: 142px auto; align-items:baseline; gap:22px; border-top:1px solid #b2c9c4; padding:17px 0; font-size:22px;}
+.slidev-layout .row b {margin:0;}
+.anatomy .row {width:485px;grid-template-columns:78px auto;font-size:20px;padding:14px 0;}
+.slidev-layout .cards { position:absolute; right:90px; top:155px; transform:rotate(12deg); }
+.cards span { display:grid; place-items:center; width:145px; height:198px; border-radius:12px; background:#fffaf0; color:#c45137; font: 88px Georgia; border:2px solid #122f3e; }
+.cards span:first-child { position:absolute; transform:translate(-87px,14px) rotate(-27deg); color:#08746b; }
+.cards span:last-child { position:relative; }
+.slidev-layout .figure {display:block; height:395px; max-width:100%; object-fit:contain; margin:15px auto;}
+.slidev-layout.paper {background:white; padding-top:30px;}
+.slidev-layout .flow { display:flex; gap:24px; align-items:center; font: 34px Georgia; margin:55px 0 40px; color:#08746b; }
+.slidev-layout .flow i {flex:1; height:2px; background:currentColor; position:relative;}
+.flow i:after {content:''; position:absolute; right:0; top:-5px; width:12px; height:12px; border:solid currentColor; border-width:2px 2px 0 0; transform:rotate(45deg);}
+.overview .region-bar{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;gap:8px;z-index:3;pointer-events:auto}
+.overview .region-bar button{background:#e2eee8;color:#075e56;font:600 17px system-ui;border:none;border-radius:20px;padding:7px 19px}
+.overview [data-region]{pointer-events:all;cursor:pointer;transition:opacity .15s}
+.overview .halo{opacity:0}
+html[data-dmn="front"] .overview [data-region]:not([data-region="front"]),html[data-dmn="back"] .overview [data-region]:not([data-region="back"]),html[data-dmn="side"] .overview [data-region]:not([data-region="side"]){opacity:.42}
+html[data-dmn="front"] .overview [data-region="front"],html[data-dmn="back"] .overview [data-region="back"],html[data-dmn="side"] .overview [data-region="side"]{background:#a53a1a;color:white;fill:#a53a1a!important;text-decoration:underline}
+html[data-dmn="front"] .overview [data-region="front"] .halo,html[data-dmn="back"] .overview [data-region="back"] .halo,html[data-dmn="side"] .overview [data-region="side"] .halo{opacity:.72}
+.links-map{position:relative;display:grid;grid-template-columns:243px 243px;justify-content:space-between;grid-template-rows:96px 96px 96px;row-gap:22px;align-items:center;margin-top:-17px}
+.links-map svg{position:absolute;inset:0;width:100%}
+.links-map .atlas-tissue{position:absolute;top:61px;left:305px;width:240px;height:183.75px;overflow:hidden;pointer-events:none}
+.links-map .atlas-tissue img{display:block;width:100%;height:700%;max-height:none;transform:translateY(calc(-100% * var(--frame,0) / 7))}
+html[data-dmn="net-sensory"] .atlas-tissue{--frame:1}
+html[data-dmn="net-memory"] .atlas-tissue{--frame:2}
+html[data-dmn="net-attention"] .atlas-tissue{--frame:3}
+html[data-dmn="net-arousal"] .atlas-tissue{--frame:4}
+html[data-dmn="net-salience"] .atlas-tissue{--frame:5}
+html[data-dmn="net-basal"] .atlas-tissue{--frame:6}
+.links-map .hub,.links-map .site-name{position:absolute;top:238px;left:300px;width:250px;text-align:center;color:white;font:600 22px system-ui;letter-spacing:2px}
+.links-map .site-name{font:600 14px system-ui;letter-spacing:0;color:#ffda63}
+.links-map .network-3d{display:none;width:100%;height:100%}
+.links-map .network-3d.rendered{display:block}
+.links-map .network-3d.rendered+img{display:none}
+.links-map .site-name{display:none;pointer-events:none}
+.links-map .site-name.highlighted{display:block}
+.links-map:has(.site-name.highlighted) .hub{display:none}
+.links-map .branch{font:18px/1.26 system-ui;position:relative}
+.links-map .branch strong{display:block;color:#07695f;font:700 21px/1.25 system-ui;margin-bottom:5px}
+.links-map .branch:nth-last-child(-n+2) strong{color:#a34326}
+.links-map [data-region]{cursor:pointer;pointer-events:auto;transition:opacity .15s,background .15s,box-shadow .15s}
+.links-map:has(.site-name.highlighted) [data-region]:not(.highlighted,.atlas-tissue){opacity:.36}
+.links-map .branch.highlighted{background:#d5eee4;box-shadow:0 0 0 7px #d5eee4;border-radius:4px}
+.links-map .branch.highlighted:nth-last-child(-n+2){background:#ffe3d4;box-shadow:0 0 0 7px #ffe3d4}
+.links-map .highlighted .wire{stroke-width:6}
+.links-map .highlighted .wire+circle{r:9px}

@@ -1,0 +1,3 @@
+[submodule "dmn/slidev-light"]
+	path = dmn/slidev-light
+	url = https://github.com/deep-in-apeirophobia/dmn-slides.git

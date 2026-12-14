@@ -18,6 +18,12 @@ figures, labels and bibliography. It replaces the one-page DMN appendix of `../a
 | `tools/` | Bibliography scripts, `linebreak.py` for Persian sources, `shell.nix` for Python |
 | `fonts/` | Vazirmatn (SIL Open Font License 1.1) |
 
+## Presentation
+
+[View the 16 slides](https://deep-in-apeirophobia.github.io/dmn-slides/), [download the PDF](slidev/DMN.pdf), or [read the speaker notes](slidev/slides.md).
+
+The editable [Slidev project](slidev/) builds from a normal clone. The optional `slidev-light` submodule pins the published site without speaker notes. To fetch it, run `git submodule update --init dmn/slidev-light` from the repository root.
+
 ## Build
 
 ```sh

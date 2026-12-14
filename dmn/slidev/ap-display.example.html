@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMN · AP live display</title>
+<style>
+body{margin:0;background:#102d3d;color:white;font:18px system-ui}
+iframe{border:0;position:fixed;inset:0;width:100%;height:100%}
+output{position:fixed;bottom:0;background:#102d3d;padding:10px}
+</style>
+<iframe title="AP slide deck" allowfullscreen></iframe>
+<output>Connecting to AP…</output>
+<script>
+const frame=document.querySelector('iframe')
+const status=document.querySelector('output')
+const url=new URL('https://pages.example.com/dmn-slides/?view=remote#live')
+let slide=0,region='',ready=false
+function send(){
+  if(ready && slide)frame.contentWindow.postMessage({type:'dmn-live',slide,region},url.origin)
+}
+addEventListener('message',e=>{
+  if(e.origin!==url.origin || e.source!==frame.contentWindow || e.data!=='dmn-ready')return
+  ready=true
+  status.hidden=true
+  send()
+})
+frame.src=url.href
+const stream=new EventSource('/events')
+stream.onmessage=e=>{slide=Number(e.data);region='';status.hidden=ready;send()}
+stream.addEventListener('region',e=>{region=e.data;send()})
+stream.onerror=()=>{status.hidden=false;status.textContent='Reconnecting to phone control…'}
+</script>
