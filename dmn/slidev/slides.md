@@ -169,6 +169,8 @@ Activity describes the signal in a region. Connectivity here describes how close
 <footer>Approximate locations · Baldassano et al. 2017 · Yeshurun et al. 2021</footer>
 
 <!--
+Main point: The sounds keep changing, but you still know you’re in the same café. The auditory cortex tracks each sound, like a cup clinking or someone speaking. The angular gyrus, part of the DMN, helps you follow the whole scene. Slide 9 is about what holds a scene together. Slide 10 is about how you know it’s over.
+
 Point to 1. Auditory cortex processes sound. Part of it lies inside the fold above the temporal lobe. The dot shows its approximate location. At 2, the angular gyrus is a fold near the back of the brain that belongs to the default mode network. A timescale is how long a pattern tends to persist. The two regions illustrate different timescales, not a direct path between them.
 
 Think of the café again. Cups clink, people talk, and you still know you are in the same scene. What changes if the film suddenly cuts to a train station?
@@ -184,6 +186,8 @@ Think of the café again. Cups clink, people talk, and you still know you are in
 <footer>Approximate locations · The hippocampus lies beneath the surface. · Baldassano et al. 2017</footer>
 
 <!--
+Main point: Your brain breaks a story into scenes. When a movie cuts from a café to a train station, part of the DMN changes its activity pattern. At that moment, activity in the hippocampus, a memory center, gives a clue about which scenes you’ll remember later.
+
 We are looking at the same half of the brain from the inside. The forehead is now on the right. Posterior means toward the back and medial means toward the middle. At 1, parts of this inner surface show sustained patterns during a scene. At 2, imagine looking through the surface into the temporal lobe.
 
 Event segmentation is how we divide continuous experience into meaningful episodes. The transition is an event boundary. The hippocampus is a deep brain structure important for forming memories of events. Recall means bringing something back to mind. When an earlier activity pattern appears again researchers call it reinstatement. The scan predicted that return, which does not establish cause.
