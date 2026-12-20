@@ -7,6 +7,11 @@ body{background:#102d3d;color:#f7f5ef;font:19px/1.5 system-ui;margin:auto;max-wi
 header{display:flex;justify-content:space-between;color:#77ddc6}
 h1{font:30px Georgia}
 main{white-space:pre-line;padding-bottom:110px}
+details{margin:14px 0 20px;padding:12px 14px;background:#1a4354;border-radius:12px;font-size:17px}
+summary{cursor:pointer;color:#88ead5;font-weight:bold}
+details p{margin:10px 0 0}
+details strong{color:#ffcb98}
+details a{color:#a7e8f1;display:inline-block;margin:12px 14px 0 0}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:12px;background:#102d3d;padding:15px 15px max(20px,env(safe-area-inset-bottom));max-width:690px;margin:auto}
 button{flex:1;background:#f7f5ef;color:#102d3d;border:0;border-radius:12px;padding:20px 4px;font:bold 20px system-ui;touch-action:manipulation}
 button:last-child{background:#77ddc6}button:disabled{opacity:.4}
@@ -15,11 +20,150 @@ button:last-child{background:#77ddc6}button:disabled{opacity:.4}
 <h1></h1>
 <div id="regions" hidden></div>
 <style>#regions button{padding:10px 12px;margin:0 6px 6px 0;font-size:17px;background:#fff;color:#102d3d}#regions button.active{background:#ffa577}</style>
+<details id="study" open><summary>Experiment brief</summary><div></div></details>
 <main></main>
 <nav><button disabled>Previous</button><button disabled>Next</button></nav>
 <script>
 const slides = /*NOTES*/
 const controls = /*CONTROLS*/
+// Prompts are paraphrased unless quoted. Each brief is private to the remote.
+const cards = [
+  'Does the DMN help us discover a sorting rule or use one we already know?',
+  'People sorted cards during a brain scan. Feedback helped them work out whether to match by color, shape or number. They kept sorting until the rule changed.',
+  'Which card matches this one? The rule was hidden. The playing cards on screen are an illustration.',
+  'The DMN was more active when people used the learned rule. Save the answer for slide 8.',
+  ['Vatansever 2017','29078345']
+]
+const story = [
+  'Do different brain areas follow a story at different speeds?',
+  '17 people watched the first 50 minutes of the first episode of Sherlock in an MRI scanner. A computer model looked for stretches of stable brain activity and identified when each pattern changed.',
+  'Watch the episode. No one had to press a button every time a scene changed. The café is our example.',
+  'Sensory patterns changed often. Patterns in the angular gyrus lasted longer, sometimes across a whole event.',
+  ['Baldassano 2017','28772125']
+]
+const attention = [
+  'How does the brain respond when you have to stop an almost automatic action?',
+  '31 participants with implanted electrodes saw photos fade into one another every 0.8 seconds. Cities appeared often and mountains rarely.',
+  'Press for a city. Hold back for a mountain. Hearing your name is an analogy.',
+  'The team compared correct responses with mistakes. The attention, salience and default networks responded at different times.',
+  ['Kucyi 2020','31949140']
+]
+const briefs = [
+  cards,
+  [
+    'Do distant brain regions change together even at rest?',
+    'Researchers picked the posterior cingulate as a starting point and compared its changing MRI signal with signals across the brain.',
+    'Rest quietly. There was no story to remember or problem to solve.',
+    'Several distant regions fluctuated together. The curves show this relationship, not physical nerve paths.',
+    ['Greicius 2003','12506194']
+  ],
+  [
+    'Which areas become less active when people concentrate?',
+    'Researchers reanalyzed nine PET studies. PET uses a tracer to estimate blood flow. They compared demanding visual tasks with passive viewing.',
+    'Depending on the study, simply look at the display or make a judgment about what you see. There was no single shared question.',
+    'Blood flow dropped in similar regions across studies. Later resting scans showed these areas also changed together.',
+    ['Shulman 1997','23965122'],['Greicius 2003','12506194']
+  ],
+  [
+    'Why call areas at the front, back and sides one network?',
+    'This is an anatomy overview. To identify a network, researchers compare how signals from different brain areas change during a resting scan.',
+    'Rest in the scanner. The rotating brain is an average anatomical model, not an individual scan result.',
+    'Distant areas can have similar activity patterns even though they are separated by other tissue.',
+    ['Greicius 2003','12506194']
+  ],
+  [
+    'Do all parts of the DMN receive the same sensory input?',
+    'Researchers compared microscopic tissue layers from one donor with MRI estimates of nerve pathways and computer models of signal flow.',
+    'No participant question. The team compared the structure and connections of different regions.',
+    'The model suggested that some regions receive more direct sensory input. The arrows are estimates, not signals observed in real time.',
+    ['Paquola 2025','39875581']
+  ],
+  [
+    'Are imagining places and thinking about people handled by neighboring networks?',
+    'One team scanned four people 24 times each to map their networks. A later study scanned ten people answering 180 questions. Separate raters judged what each question required.',
+    'Raters considered: Did you picture where objects were? Did you think about another person’s feelings? The café questions are illustrations.',
+    'Network A tracked scene building. Network B tracked social reasoning. Mapping each person separately made the distinction clearer.',
+    ['Braga 2017','28728026'],['DiNicola 2023','36197013']
+  ],
+  [
+    'Can activity in another brain area change the DMN?',
+    'This diagram combines several studies. In two animal experiments, researchers used light to switch on selected nerve cells and measured changes in brain activity.',
+    'No verbal task. Compare activity with stimulation on and off, targeting the insula in one study and basal forebrain cells in the other.',
+    'Insula stimulation reduced DMN activity in rats. Activating selected basal forebrain cells increased it in rodents. The human brain drawing illustrates the locations.',
+    ['Menon 2023','36797303'],['Lozano-Montes 2020','33176133']
+  ],
+  [...cards.slice(0,3),'Using a familiar rule recruited the DMN more strongly. Coordination with memory and visual areas was linked to faster correct answers.',cards[4]],
+  story,
+  [
+    'Does what happens at a scene change predict later memory?',
+    'The same 17 Sherlock viewers stayed in the scanner. Researchers compared activity during the episode with activity as people retold it aloud.',
+    'Tell us everything you remember about the episode, in your own words. No hints or scene list.',
+    'Stronger hippocampal activity at the end of an event predicted a stronger return of its brain pattern during recall. This was a prediction, not proof of cause.',
+    story[4]
+  ],
+  attention,
+  [
+    'How do structures that support wakefulness connect to the DMN?',
+    'Researchers scanned three donated brains, stained tissue to identify cell groups and reconstructed likely nerve pathways. They also compared resting scans from living people.',
+    'No quiz. The researchers asked whether physical pathways and coordinated activity linked the two systems.',
+    'They found links between wakefulness centers and the DMN. This does not show that one region alone creates awareness.',
+    ['Edlow 2024','38691619']
+  ],
+  [
+    'Which network responds first when a rare mountain appears?',
+    attention[1],attention[2],
+    'Electrical responses peaked first in dorsal attention, then salience, then the DMN. People with stronger delayed, opposite responses between attention and DMN performed better. Timing alone does not prove cause.',
+    attention[4]
+  ],
+  [
+    'Does disrupting DMN activity change how unusual ideas are, or just how many people produce?',
+    '13 epilepsy patients had implanted electrodes. Nine received stimulation. Researchers compared the same people’s answers on trials with and without stimulation.',
+    'Participants saw an object and its usual function for 20 seconds. The actual question was “What are other uses for this object?” They listed answers aloud. The brick is an example.',
+    'With stimulation, answers were closer to ordinary uses. People gave about the same number of answers.',
+    ['Bartoli 2024','38889248']
+  ],
+  [
+    'Do people with depression show stronger or weaker coordination within the DMN?',
+    'A 2015 review combined resting-scan studies of 556 patients and 518 controls. A 2019 study compared 848 patients with 794 controls and separated first episodes from recurring depression.',
+    'Participants rested during scanning. Researchers compared signal patterns between groups, not answers to a particular question.',
+    'The review found stronger coordination. The later study found weaker coordination only in recurrent depression. Group averages cannot diagnose one person.',
+    ['Kaiser 2015','25785575'],['Yan 2019','30979801']
+  ],
+  [
+    'Would changing the question change which network responds to the same cards?',
+    'Proposed follow-up, not a published result. Show the same cards twice and vary only the instruction. Compare each person’s network A and B activity.',
+    'First: Where was each card? Then: What did the dealer want you to believe?',
+    'Prediction: A responds more to the layout and B more to the dealer’s intentions. The sorting study itself tested learned rules.',
+    cards[4],['DiNicola 2023','36197013']
+  ]
+]
+function showBrief(number) {
+  const panel=document.querySelector('#study')
+  const brief=briefs[number-1]
+  panel.hidden=!brief
+  if(!brief)return
+  panel.querySelector('summary').textContent=number===16?'Proposed experiment':'Experiment brief'
+  const body=panel.querySelector('div')
+  body.replaceChildren()
+  const labels=['Question','How','Task','Finding']
+  if(number===16)labels[3]='Prediction'
+  for(const [i,text] of brief.entries()){
+    if(i<4){
+      const line=document.createElement('p')
+      const label=document.createElement('strong')
+      label.textContent=labels[i]+': '
+      line.append(label,text)
+      body.append(line)
+    }else{
+      const link=document.createElement('a')
+      link.textContent=text[0]
+      link.href='https://pubmed.ncbi.nlm.nih.gov/'+text[1]+'/'
+      link.target='_blank'
+      link.rel='noreferrer'
+      body.append(link)
+    }
+  }
+}
 const [prev,next] = document.querySelectorAll('nav button')
 const regions = document.querySelector('#regions')
 let page = 0
@@ -37,6 +181,7 @@ stream.onmessage = ({data}) => {
   document.querySelector('#status').textContent = 'Live · DMN'
   if (page !== +data) window.scrollTo(0,0)
   page = +data
+  showBrief(page)
   regions.hidden = !controls[page]
   regions.replaceChildren(...Object.entries(controls[page]||{}).map(([value,label])=>{
     const button=document.createElement('button')
