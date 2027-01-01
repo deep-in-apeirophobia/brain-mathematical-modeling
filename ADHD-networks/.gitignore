@@ -1,0 +1,6 @@
+data/private/
+data/events/bart.tsv
+__pycache__/
+*.pyc
+results/quick/
+data/atlas.npz

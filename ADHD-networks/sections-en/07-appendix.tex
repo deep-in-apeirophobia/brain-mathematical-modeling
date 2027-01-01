@@ -1,0 +1,117 @@
+% ====================================================================
+\section{Reproduction, files, fitted values and data sources}
+\label{sec:appendix}
+
+\subsection{Commands}
+
+All code is in the folder \texttt{ADHD-networks/}.
+The tests need no real data, and the searches are seeded, so a rerun reproduces the result files.
+{\small
+\begin{verbatim}
+cd ADHD-networks
+uv run --no-project --with numpy --with scipy python tests/test_all.py
+uv run --no-project --with numpy --with scipy python run_all.py
+uv run --no-project --with numpy --with scipy python run_all.py --quick
+python3 make_macros.py
+uv run --no-project --with numpy --with scipy --with matplotlib \
+  --with pillow python make_figures.py
+latexmk atrin-hojjat-adhd-networks-en.tex
+\end{verbatim}
+}
+\noindent
+The second command runs the known-answer tests.
+The third runs the prediction test, the ADHD stage, the full-pipeline runs and the HTML report.
+The fourth is a smoke test with smaller searches and gives different numbers.
+The fifth writes the numbers of this document to \texttt{macros.tex}, the sixth draws its figures and the last builds the PDF.
+The prediction test took \SecPredict~s and the ADHD stage \SecAdhd~s on four cores of a laptop.
+The scripts \texttt{predict.py} and \texttt{adhd.py} need the participant-level file \texttt{data/private/cnp\_betas.npz}, which the scripts in \texttt{data/pipeline/} rebuild from the public dataset with about 700~MB of downloads.
+Participant-level values stay in \texttt{data/private/}, which is not published; the result files contain group statistics and model output only.
+
+\subsection{Files}
+
+\begin{table}[H]
+\centering\small
+\caption{Files of the project.}
+\label{tab:files}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}}
+\toprule
+File & Purpose\\
+\midrule
+\texttt{network.py} & The \NRegions{} regions and the signed, directed coupling blocks\\
+\texttt{model.py} & Population dynamics, fixed points, time integration, ablations\\
+\texttt{hemo.py} & Balloon model, canonical response, design matrix, regression, full pipeline for one task\\
+\texttt{baselines.py} & Average of other tasks, structural spread, distance, activity flow (seeds only and whole map)\\
+\texttt{nulls.py} & Moran spectral randomisation for spatially autocorrelated maps\\
+\texttt{cnp.py} & Access to the regional maps, $t$-maps, participant split, event timing\\
+\texttt{predict.py} & The held-out test of Section~\ref{sec:test}; writes \texttt{results/prediction.json}\\
+\texttt{adhd.py} & Section~\ref{sec:adhd}; writes \texttt{results/adhd.json}\\
+\texttt{export\_report\_data.py}, \texttt{build\_report.py} & Full-pipeline runs and the HTML report \texttt{report/index.html}\\
+\texttt{make\_macros.py} & The numbers and table bodies of this document\\
+\texttt{make\_figures.py} & The figures of this document\\
+\texttt{tests/test\_all.py} & Known-answer tests: signs of the wiring, rest state, direct-pathway disinhibition, balloon response, regression, spatial null, the whole scoring pipeline on synthetic participants\\
+\texttt{data/}, \texttt{data/pipeline/} & Connectome, atlas, contrast list, event timing, group maps; download and parcellation of the CNP maps\\
+\texttt{PREREGISTRATION.md} & The scoring plan with its change log\\
+\texttt{research/} & Three literature notes behind Sections~\ref{sec:brain} and~\ref{sec:adhd}\\
+\texttt{results/prediction\_first\_run.json} & The first scoring run, kept unchanged, from before the changes that followed the review\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Fitted parameter values}
+
+Table~\ref{tab:fitted} lists the six fitted parameters for each fold of the primary split.
+Each row is fitted on the training-half maps of the four tasks other than the one named.
+Table~\ref{tab:bounds} gives the search bounds and the values fitted to the control maps of all tasks, which the ADHD stage uses.
+The default-network suppression $\kappa$ ranges from \KappaMin{} to \KappaMax{} over the folds, against an upper bound of \BoundKappa, and is \KappaControl{} in the control model.
+
+\begin{table}[H]
+\centering\small\renewcommand{\arraystretch}{1.05}
+\caption{Fitted parameters per fold of the primary split. The last column is the mean map correlation on the training tasks.}
+\label{tab:fitted}
+\begin{tabular}{lccccccc}
+\toprule
+Held-out task & $G$ & $\lambda$ & $\kappa$ & $A$ & $w_\mathrm{sub}$ & $w_\mathrm{cb}$ & Training $r$\\
+\midrule
+\RowsFitted
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small\renewcommand{\arraystretch}{1.05}
+\caption{Search bounds of the fitted parameters and the values fitted to all control maps.}
+\label{tab:bounds}
+\begin{tabular}{lccc}
+\toprule
+Parameter & Lower bound & Upper bound & Control model\\
+\midrule
+\RowsBounds
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data sources and licences}
+
+\begin{table}[H]
+\centering\small\renewcommand{\arraystretch}{1.05}
+\caption{Sources and licences of the data.}
+\label{tab:sources}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}}
+\toprule
+Data & Source & Licence\\
+\midrule
+CNP participants, event timing, first-level task maps & OpenNeuro ds000030, release 1.0.5~\cite{poldrack2016phenomewide}; derivatives from fMRIPrep and FSL FEAT~\cite{gorgolewski2017preprocessed} & CC0\\
+Structural connectome and resting connectivity & HCP group matrices of the ENIGMA Toolbox~\cite{lariviere2021enigma} & See the toolbox\\
+Cortex, regions 1 to 100 & Schaefer atlas, 100 parcels, 7 networks, from TemplateFlow~\cite{schaefer2018local} & MIT\\
+Deep structures, regions 101 to 114 & Harvard--Oxford subcortical atlas, 25\% threshold, from TemplateFlow & FSL atlas licence, free for non-commercial use\\
+Cerebellum, regions 115 to 128 & Seven-network cerebellar atlas~\cite{buckner2011organization}, from a public repository of cerebellar atlases & No licence file is served by the repository; treated as unlicensed\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\enlargethispage{\baselineskip}
+Only derived label volumes and regional averages are stored in the project, and not the original atlas files.
+The cerebellar atlas should be cited and not redistributed until its licence is cleared.
+A participant is in a task only if the release has first-level output for it.
+The atlases were resampled to the grid of the activation maps by nearest neighbour, and a regional value is the mean over the voxels of the region inside the participant's brain mask.
+A region with less than half of its voxels covered is treated as missing.

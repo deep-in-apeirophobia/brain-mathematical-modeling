@@ -1,0 +1,30 @@
+% ====================================================================
+\section{Limits and next steps}
+\label{sec:limits}
+
+\subsection{Limits}
+
+\begin{itemize}
+\item \textbf{The target is second-hand.} The scans themselves, about 100~GB, could not be downloaded over the available connection, and no cloud machine was available. The test uses the published first-level maps of the dataset~\cite{gorgolewski2017preprocessed}. The regression applied to the real data is therefore that of FSL FEAT, with reaction-time and motion regressors, and the one applied to simulated signals is the equivalent of this project without them. Some published maps are unusual as task against rest, with visual cortex below baseline in two tasks, which depends on how those models defined the baseline.
+\item \textbf{Driven regions come from data.} They are the strongest parcels of the task in other people, a stand-in for what the task engages. A stricter test would name them from the task design alone.
+\item \textbf{\NCortex{} cortical parcels, \NTasks{} tasks, one dataset.} Five tasks make the leave-one-out average noisy, and all come from one scanner protocol.
+\item \textbf{Activity flow was handicapped.} Its resting connectivity is a group matrix from another sample, with negative correlations already set to zero by the toolbox~\cite{lariviere2021enigma}. With each person's own resting scan it would probably do better~\cite{cole2016activity}.
+\item \textbf{The suppression route is assumed.} Dorsal attention, salience and control cortex all suppress the default network with one shared strength. The evidence does not say which of them does so in humans (Section~\ref{sec:brain}), and the fit pushing that strength to its bound suggests that the mechanism is carrying more than it should.
+\item \textbf{Licence of one atlas.} The cerebellar network atlas~\cite{buckner2011organization} was taken from a public repository whose licence file is missing. Only regional averages made with it are used here, and the atlas itself should not be redistributed until that is cleared.
+\item \textbf{Hand-set parts.} The cerebellar wiring and its positive sign, the mirror-region links, the local circuit and the BOLD constants (values for 1.5~T on data from 3~T) were neither fitted nor varied.
+\item \textbf{Uncertainty is understated.} The intervals resample test participants only, and the optimiser adds run-to-run noise. The spatial null is one method, and it does not protect against predictions that are merely smooth around the seeds. A null that draws the seeds again from each surrogate map would do so.
+\item \textbf{Raw units.} The group $t$-maps are built from contrast estimates in scanner units. A $t$-statistic is insensitive to a common scale, but people with a larger scale weigh more.
+\item \textbf{What was seen before the rules were final.} The change of the seed rule was made after the raw group maps of the first 20 downloaded controls had been inspected, 8 of whom later fell in the test half. No prediction had been scored, and the original rule is reported beside the primary one (Table~\ref{tab:sensitivity}).
+\item \textbf{ADHD.} The sample has about 40 adults with ADHD, some medicated and recruited differently from controls~\cite{poldrack2016phenomewide}. A model cannot extract a mechanism from a difference that the data do not reliably contain. Nothing in this report is clinical guidance.
+\end{itemize}
+
+\subsection{What the next round should do}
+
+\begin{enumerate}
+\item \textbf{Get the time series.} The preprocessed scans of all 173 participants should be parcellated. That gives the same regression on real and simulated signals, each person's resting connectivity for a fair activity-flow baseline, and contrasts within a task (stop against go, memory load), where the average of other tasks has nothing to offer.
+\item \textbf{Name driven regions from the task design.} Visual input goes to visual cortex, responses to left motor cortex and rule cues to control cortex, and the model decides the rest.
+\item \textbf{Let the data choose the suppression route.} Dorsal attention, control and salience cortex should be fitted as separate sources of default-network suppression and compared on held-out tasks.
+\item \textbf{Finish the basal ganglia.} The pallidum should be split, and a subthalamic nucleus and a second striatal population added, so that dopamine can act with opposite sign on the two pathways~\cite{gerfen1990d1,surmeier2007d1}.
+\item \textbf{Test ADHD where an effect exists.} The replicated effects are in children and at rest, at $d$ of about 0.15 in thousands of participants~\cite{norman2023evidence,norman2024subcortico}. Large resting-state datasets of youths, with the simulator fitted to connectivity, are the place to ask which parameter moves.
+\item \textbf{More tasks and finer parcels.} The seven tasks of the Human Connectome Project at 200 to 400 parcels, with a cortical spin test beside the current null~\cite{alexanderbloch2018testing}.
+\end{enumerate}

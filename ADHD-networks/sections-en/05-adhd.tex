@@ -1,0 +1,212 @@
+% ====================================================================
+% \fitwidth shrinks a table to the text width only if it is wider.
+\providecommand{\fitwidth}[1]{\sbox0{#1}\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi}
+\section{ADHD}
+\label{sec:adhd}
+
+The second question put to the simulator is which change of a single parameter, if any, reproduces the difference between the activation maps of adults with attention-deficit/hyperactivity disorder (ADHD) and of controls.
+The answer depends first on whether the data contain a reliable difference.
+This section contains no clinical guidance.
+
+\subsection{What is established before looking at this dataset}
+
+Table~\ref{tab:adhd-lit} summarises the published evidence.
+
+\begin{table}[H]
+\centering\small
+\caption{Published group differences between people with ADHD and controls, with the best evidence for each and its strength.}
+\label{tab:adhd-lit}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}}
+\toprule
+Claim & Best evidence & Strength\\
+\midrule
+Lower fronto-striatal activation in tasks & Meta-analyses of 16 to 55 studies agree~\cite{dickstein2006neural,cortese2012toward,hart2013meta}. The largest, 96 studies of children and adolescents, finds no convergence~\cite{samea2019brain}. The inferior frontal gyrus is lower in one meta-analysis of inhibition~\cite{hart2013meta} and higher in another~\cite{lei2015functional} & Repeated, not robust\\
+Weaker separation of default and attention networks & Small early studies~\cite{castellanos2008cingulate}. Replicated in 1,301 matched pairs of youths at $d=0.14$ to $0.17$~\cite{norman2023evidence}. No spatial convergence across 30 studies~\cite{cortese2021systematic}. In one small study the task deficit vanished with incentive alone~\cite{liddle2011task} & Real in youth, very small, state-dependent; no large adult test\\
+Striatal connectivity & In 1,696 youths with ADHD against 6,737 controls, connectivity is greater, with $d$ of at most 0.15~\cite{norman2024subcortico} & Real, very small, opposite to weaker coupling\\
+Smaller deep structures & $d=-0.10$ to $-0.19$, not significant in adults; pallidum and thalamus do not differ (3,242 people)~\cite{hoogman2017subcortical} & Established in children\\
+Dopamine transporter & Lower in never-medicated adults~\cite{volkow2009evaluating}. 14\% higher when nine studies are pooled, with the sign tracking stimulant history~\cite{fusarpoli2012striatal} & Mixed\\
+Noradrenaline transporter & Two PET studies of about 20 per group disagree~\cite{vanicek2014norepinephrine,ulke2019adult} & Weak\\
+More variable reaction times & 319 studies, $g=0.76$ in children and 0.46 in adults; not specific to ADHD~\cite{kofler2013reaction} & Established as behaviour\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Task activation.}
+The meta-analyses of task fMRI disagree.
+Three earlier analyses reported lower activation in frontal, striatal and parietal regions~\cite{dickstein2006neural,cortese2012toward,hart2013meta}.
+One of them mapped the differences to networks and found lower activation in the frontoparietal network and higher activation in the default network, and stated that the differences largely reflected task features~\cite{cortese2012toward}.
+The largest analysis pooled 96 structural and functional studies of children and adolescents with current statistical thresholds and found no significant convergence~\cite{samea2019brain}.
+For response inhibition, the inferior frontal gyrus is under-activated in one meta-analysis~\cite{hart2013meta} and over-activated in another~\cite{lei2015functional}.
+The largest analysis covered children and adolescents only, so it does not test the adult maps directly.
+
+\paragraph{Default-network interference.}
+An early study of 20 adults with ADHD and 20 controls reported reduced negative coupling between the dorsal anterior cingulate cortex and the posterior default network at rest~\cite{castellanos2008cingulate}.
+In 1,301 youths with ADHD and 1,301 matched controls the direction replicated, with less anticorrelation between the default network and the attention networks at $d=0.14$ to $0.17$~\cite{norman2023evidence}.
+A coordinate-based meta-analysis of 30 resting-state studies found no spatial convergence~\cite{cortese2021systematic}.
+The two results are compatible, because an effect of this size is visible in thousands of participants and invisible in the samples of about 40 that such a meta-analysis pools.
+In 18 children the attenuated default deactivation during a task disappeared with a high incentive alone, so the difference depends on state~\cite{liddle2011task}.
+
+\paragraph{Striatum and catecholamines.}
+Striatal connectivity is greater in youths with ADHD, which is the opposite of a weaker cortico-striatal coupling, and the largest effect is $d=0.15$~\cite{norman2024subcortico}.
+Deep structures are slightly smaller in children, and the differences are not significant in adults~\cite{hoogman2017subcortical}.
+The dopamine transporter is lower in never-medicated adults in one study~\cite{volkow2009evaluating} and higher in a pooled analysis, in which the sign follows previous stimulant treatment~\cite{fusarpoli2012striatal}.
+Two PET studies of the noradrenaline transporter disagree~\cite{vanicek2014norepinephrine,ulke2019adult}.
+
+\paragraph{The prior for this dataset.}
+The prior is therefore that activation differences between adults with ADHD and controls are small or absent.
+The one published comparison on these participants, on the stop-signal task with 35 adults with ADHD and 62 controls, found no difference in performance or activation~\cite{congdon2014neural}.
+The cohort also has known confounds: patients were recruited by a different route from controls, stable medication was permitted and no washout is described~\cite{poldrack2016phenomewide}.
+
+\subsection{Data quality}
+
+The ADHD group has between \NAdhdMin{} and \NAdhdMax{} participants per task.
+An earlier review of the working-memory task found that a few participants produce most of the missed responses, and the event files confirm it.
+The \QcScapAdhdN{} participants with ADHD miss \QcScapAdhdMissed{} trials of that task in total, and four of them account for \QcScapAdhdTopFour{} (Table~\ref{tab:qc}).
+A participant who does not respond is not doing the task, and a group map built from such runs shows disengagement and not ADHD.
+
+The exclusion rules were fixed before group differences were examined.
+A participant is dropped from a task after missing more than \ExclMissPercent\% of its trials, or with a mean head displacement between frames above \ExclFd~mm.
+This excludes \NExclStop{} participants from the stop-signal task, \NExclSwitch{} from task switching, \NExclBart{} from the balloon task, \NExclScap{} from working memory and \NExclPam{} from memory retrieval.
+Head displacement is available for only part of the sample, and participants without a value were kept.
+The rule on missed responses could not be applied to the balloon and memory-retrieval tasks, whose event files do not record misses in a comparable way.
+The results in raw units are given with and without the exclusions.
+
+\begin{table}[H]
+\centering\small
+\caption{Real data: missed responses per task and group. ``Top four'' is the number of misses from the four participants with the most, ``above \ExclMissPercent\%'' the number of participants who missed more than that share of trials, and ``opening run'' the longest run of misses at the start of a scan.}
+\label{tab:qc}
+\begin{tabular}{llccccc}
+\toprule
+Task & Group & Participants & Missed & Top four & Above \ExclMissPercent\% & Opening run\\
+\midrule
+\RowsQc
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{No reliable group difference}
+
+Two tests ask whether there is a group difference to explain (Table~\ref{tab:adhd-diff}).
+The first takes the most extreme of the \NRegions{} regional Welch $t$-values for ADHD minus control and compares it with the same maximum under 1,000 shuffles of the diagnosis labels.
+Labels are shuffled per participant, once for all tasks.
+The second is the split-half correlation: the mean correlation between the difference map from one random half of both groups and the map from the other half.
+A value near zero means that the map does not reproduce.
+Its $p$-value compares it with the same mean under 200 label shuffles.
+The analysis is run on everyone, after the exclusions, and in percent signal change for the three tasks that allow the conversion.
+The published contrast maps are in raw scanner units, whose scale differs between people by a factor of two to three, and that can leak into a group contrast.
+
+\begin{table}[H]
+\centering\small
+\caption{Real data: ADHD minus control per task and analysis. Largest $|t|$ over \NRegions{} regions with its permutation $p$-value, and the split-half correlation of the difference map with its permutation $p$-value.}
+\label{tab:adhd-diff}
+\begin{tabular}{llcccccc}
+\toprule
+Task & Analysis & $n$ ADHD & $n$ control & Largest $|t|$ & $p$ & Split-half $r$ & $p$\\
+\midrule
+\RowsDifference
+\bottomrule
+\end{tabular}
+\end{table}
+
+There is no reliable difference in any task.
+The largest regional $|t|$ in any task and analysis is \MaxTMax, and the smallest permutation $p$-value of such a maximum is \PMaxMin, so every maximum is well inside what shuffled labels produce.
+The difference maps reproduce across halves of the sample weakly or not at all, with split-half correlations between \SplitHalfMin{} and \SplitHalfMax.
+Of the \NSplitHalfTests{} split-half tests in raw units, none has a $p$-value below 0.05, even without correction.
+Figure~\ref{fig:adhd} shows the measured difference maps.
+By the rule written beforehand, no parameter account should be given.
+The next subsection is reported so that the reader can see what the procedure does when there is little to fit.
+
+\begin{figure}[!tb]\centering
+\includegraphics[width=\linewidth]{fig-adhd}
+\caption{Real data: measured ADHD-minus-control maps of the five tasks, for everyone. In no task does the largest difference exceed what shuffled diagnosis labels produce.}
+\label{fig:adhd}
+\end{figure}
+
+\subsection{No parameter change is supported}
+
+There are \NParams{} candidate parameters: global gain $g$, striatal gain $g_\mathrm{str}$, default-network suppression $\kappa$, reticular gating $\lambda_\mathrm{thal}$, cortico-striatal coupling $w_\mathrm{cs}$ and cortical coupling $G$.
+The control model is the simulator fitted to the control maps of all tasks, with a fit of $r=$~\ControlFitR.
+For each candidate, the predicted difference map is the map with that one parameter changed minus the control map, with the resting state not re-tuned.
+These predicted maps are simulation.
+The direction and size of the change, 10 to 30\% either way, are chosen on four tasks and tested on the fifth.
+That choice and the scoring are repeated with diagnosis labels shuffled 1,000 times.
+The control model and the driven regions come from the control maps of all tasks and are not refitted inside the shuffles; the review checked that this does not inflate the result.
+At the largest increase of global gain or cortical coupling the model did not settle in some tasks, and such a step cannot be chosen.
+Reticular gating is changed relative to a fitted value of about zero, so its predicted difference maps are close to zero in size, and the correlation scores only their shape.
+A parameter counts as supported only if it is above the 95th percentile of the shuffled labels in at least four tasks with the same direction of change, and only if the difference maps themselves are reliable. In percent signal change, with \NTasksPsc{} tasks, it must hold in all of them.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Everyone. Each cell is the correlation between the predicted (simulation) and the measured (real data) difference map on the held-out task, with the change chosen on the other tasks in brackets. An asterisk marks a value above the 95th percentile of shuffled labels. The $p$-value of the mean is uncorrected for the \NParams{} parameters.}
+\label{tab:adhd-params}
+\fitwidth{%
+\begin{tabular}{lccccccccc}
+\toprule
+Parameter & Stop & Switch & Balloon & Memory & Retrieval & \shortstack{Mean\\$r$} & \shortstack{$p$ of\\mean} & \shortstack{Above\\null} & Verdict\\
+\midrule
+\RowsParamAll
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{The same after the pre-set exclusions.}
+\label{tab:adhd-params-excl}
+\fitwidth{%
+\begin{tabular}{lccccccccc}
+\toprule
+Parameter & Stop & Switch & Balloon & Memory & Retrieval & \shortstack{Mean\\$r$} & \shortstack{$p$ of\\mean} & \shortstack{Above\\null} & Verdict\\
+\midrule
+\RowsParamExcl
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{The same in percent signal change, after exclusions, for the three tasks that have the scaling needed for it.}
+\label{tab:adhd-params-psc}
+\fitwidth{%
+\begin{tabular}{lccccccc}
+\toprule
+Parameter & Stop & Switch & Memory & \shortstack{Mean\\$r$} & \shortstack{$p$ of\\mean} & \shortstack{Above\\null} & Verdict\\
+\midrule
+\RowsParamPsc
+\bottomrule
+\end{tabular}}
+\end{table}
+
+No parameter is supported.
+The number of supported parameters over all analyses is \NParamSupported.
+No parameter is above the shuffled labels in more than \MostTasksAboveNull{} task in any analysis, far from what the rule requires.
+In raw units there are \NParamTests{} tests per analysis, \NParams{} parameters by \NTasks{} tasks, and chance alone gives one or two asterisks.
+Tables~\ref{tab:adhd-params} and~\ref{tab:adhd-params-excl} each show more than that.
+In percent signal change there are fewer tests, \NParams{} parameters by \NTasksPsc{} tasks, and only global gain (\ParAboveGainPsc) and cortical coupling (\ParAboveCouplingPsc) have an asterisk.
+The tests are not independent, because several parameters scale the same map: striatal gain and cortico-striatal coupling, for example, predict almost the same difference map with opposite sign.
+No parameter has more than one asterisk in a table.
+The difference maps are also not reliable, so by the rule written beforehand nothing is claimed.
+
+\subsection{One pattern, labelled as a hint}
+
+Lower global gain and lower cortical coupling have the highest average correlations in all three analyses.
+Their uncorrected $p$-values are \ParMeanPGainAll{} and \ParMeanPCouplingAll{} for everyone, \ParMeanPGainExcl{} and \ParMeanPCouplingExcl{} after exclusions, and \ParMeanPGainPsc{} and \ParMeanPCouplingPsc{} in percent signal change.
+In raw units they do not stand apart by this measure: stronger reticular gating has $p$-values in the same range, \ParMeanPReticularAll{} for everyone and \ParMeanPReticularExcl{} after exclusions.
+Only in percent signal change, with \NTasksPsc{} tasks, do gain and coupling stand apart, where reticular gating has \ParMeanPReticularPsc.
+The hint rests on one task: lower gain and lower coupling each beat the shuffled labels only in the stop-signal task.
+The \NParams{} parameters were tried without correction, and no map of the group difference is reliable.
+What the two changes reproduce is simple.
+In every task the ADHD-minus-control map is negatively correlated with the control map, which is what a weaker copy of the control map looks like.
+Turning gain or coupling down makes the responses of the model weaker.
+What is strongest in the stop-signal task is the match of the model, not this pattern.
+A weaker group map has duller explanations as well: fewer participants, more head motion, less engagement and medication.
+This is a pattern to test in a larger sample.
+It is not a finding, and it is not evidence about noradrenaline.
+
+\subsection{Statistical power}
+
+The limit here is the data.
+The sample has roughly 40 adults with ADHD, some on medication.
+The large studies put the comparable effects near $d=0.15$ in children and have not measured them in adults~\cite{norman2023evidence,norman2024subcortico}.
+Detecting $d=0.15$ with 80\% power at a two-sided level of 0.05 needs about \PowerN{} people per group.
+A model cannot extract a mechanism from a difference that the data do not reliably contain.

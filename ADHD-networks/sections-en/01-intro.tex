@@ -1,0 +1,35 @@
+% ====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+A task in the scanner engages a few brain regions directly, and the fMRI activation map that results covers much of the brain.
+This report asks how much of that map follows from the wiring between regions and the dynamics on it.
+
+The report presents one model with one target.
+The model is a simulator of interacting brain networks.
+It takes the regions a task drives and the timing of the task's events, runs population dynamics on a measured human connectome~\cite{wilson1972excitatory,lariviere2021enigma}, turns the activity into a blood-oxygen signal~\cite{friston2003dynamic} and analyses that signal in the way a scan is analysed.
+The output is an activation map over \NRegions{} regions: \NCortex{} cortical parcels, 14 deep structures and 14 cerebellar nodes.
+The target is to predict measured activation maps of tasks and people that the model has not seen.
+
+The real data are those of the UCLA Consortium for Neuropsychiatric Phenomics, with 130 control participants and 43 adults with attention-deficit/hyperactivity disorder (ADHD)~\cite{poldrack2016phenomewide}.
+Every map called \emph{measured} in this report is real data.
+Every map called \emph{predicted} is simulation or the output of a comparison method.
+The rules of the test, including what result would mean that the simulator adds nothing, were written before any map had been scored.
+
+\subsection{What was found}
+
+\begin{itemize}
+\item \textbf{Prediction.} Given \KSeeds{} driven regions, the maps of the simulator correlate $r=$~\RSimulator{} with the held-out maps (other regions, other people, a task not used for fitting). That is about as good as a baseline that knows nothing about the new task, the average of the maps of the other tasks (\RGroupMean). On \NSplits{} other random splits of the participants the simulator is ahead of that average in only \SplitAheadGroupMean. With twenty driven regions instead of ten it falls to \RKTwentySimulator, well below that average (\RKTwentyGroupMean) and level with structural spread (\RKTwentyStructural). Half the participants agree with the other half at \RCeiling, so most of the explainable pattern is still unexplained.
+\item \textbf{Against methods with the same input.} The simulator is clearly better than seed-only activity flow (\RActflowSeeds) and spreading by distance (\RDistance). It is slightly better on average than spreading the seeds along the wiring with no dynamics (\RStructural), and that margin is small and not reliable across tasks or splits of the participants. All intervals in this report reflect the sampling of test participants only.
+\item \textbf{What the parts do.} The simulator puts the default network below baseline in all five tasks, as measured, with or without the deep structures and cerebellum. Without the targeted suppression it does so in no task, and neither does any other seed-based method. Removing the targeted suppression, or the deep structures and cerebellum, lowers the score by a small amount on most splits. General feedforward inhibition was fitted to about zero and adds nothing detectable.
+\item \textbf{An independent review changed the reading.} A second model was asked to attack the scoring. It found no leakage, and it showed that one pre-written check was too easy and that the percentile intervals were biased downward. The intervals are corrected, and the check is withdrawn as a claim.
+\item \textbf{ADHD.} In this dataset there is no reliable group difference to model. In none of the five tasks does the ADHD-minus-control map exceed what shuffled diagnosis labels give, and the difference map from one half of the participants does not reliably predict the map from the other half. No parameter change is supported, and none is claimed. That agrees with the one published comparison on these participants~\cite{congdon2014neural}.
+\end{itemize}
+
+\subsection{Structure of the report}
+
+Section~\ref{sec:brain} reviews the biology: the large-scale networks, how they suppress each other, the loops through the deep structures and the cerebellum, neuromodulators as gain, and the step from neural activity to the scanner signal.
+Section~\ref{sec:model} states the model and sorts its parameters into measured, hand-set and fitted.
+Section~\ref{sec:test} reports the held-out test.
+Section~\ref{sec:adhd} reports the ADHD stage.
+Section~\ref{sec:limits} lists the limits and the next steps, and the appendix gives the commands, files, fitted values and data sources.
