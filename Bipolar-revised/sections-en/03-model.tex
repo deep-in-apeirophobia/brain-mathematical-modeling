@@ -1,0 +1,87 @@
+% ====================================================================
+\section{The revised model}
+\label{sec:model}
+
+The revision has three layers: slow drives, the fast circuit and a measurement model.
+Each layer can be exchanged without changing the others.
+
+\subsection{Two slow drives}
+A depressive drive $d$ and an activation drive $a$, each in $[0, 1]$, move independently.
+In the noisy-recovery version each drive is the share of six on/off switches that are on.
+A switch keeps its state from one day to the next with probability $(1 + \rho)/2$, so that
+\begin{equation}
+d_t = K^d_t / 6, \qquad a_t = K^a_t / 6, \qquad
+\mathbb{E}\!\left[x_{t+1} - \tfrac12 \,\middle|\, x_t\right] = \rho \left(x_t - \tfrac12\right).
+\label{eq:recovery}
+\end{equation}
+Each drive keeps a share $\rho$ of its distance from one half each day, so a larger $\rho$ means slower recovery, and it is disturbed again every day.
+
+\subsection{The fast circuit with weaker brakes}
+The ten populations, equations and BD parameters are those of Model B, imported without change.
+The drives enter as currents, $0.8\,d$ into sgACC and $a$ into the ventral tegmental area (VTA).
+One number changes: the three inhibitory outputs of sgACC, onto VTA, the ventral striatum (VS) and the hub interneurons, are multiplied by a brake factor $\beta = \BrBrake$,
+\begin{equation}
+\tau_r \dot{r} = -r + F\!\left(W_\beta\, r + I(d, a)\right), \qquad
+(w_{SD}, w_{SV}, w_{SI}) = \beta \cdot (0.60,\ 0.50,\ 0.90).
+\label{eq:circuit}
+\end{equation}
+The depressive output $D$ is sgACC activity above rest, divided by its range.
+The manic output $M$ is the mean of VTA, VS and hub-valuation activity above rest, each divided by its rise under activation alone,
+\begin{equation}
+D = \frac{[\,r_{\mathrm{SG}} - r^0_{\mathrm{SG}}\,]_+}{\max r_{\mathrm{SG}} - r^0_{\mathrm{SG}}}, \qquad
+M = \Bigl[\, \tfrac13 \sum_{i \in \{\mathrm{VTA,\,VS,\,HV}\}} \frac{r_i - r^0_i}{r^a_i - r^0_i} \Bigr]_+ .
+\label{eq:readout}
+\end{equation}
+The circuit settles within about 0.3 seconds, so on a scale of days it is a fixed map from $(d, a)$ to $(D, M)$.
+
+The brake factor follows a design rule.
+It is the largest multiple of 0.05 for which $M$ at $d = a = 1$ stays at or above 0.5 in 95\% of \BrDraws{} circuits with perturbed weights (Fig.~\ref{fig:circuit}c).
+At $\beta = \BrBrake$ the joint outputs are $D = \BrDMixedRev$ and $M = \BrMMixedRev$ (5th to 95th percentile \BrMBandLo{} to \BrMBandHi), against $M = \BrMMixedOrig$ in the original circuit (Fig.~\ref{fig:circuit}a,b).
+No patient data entered this choice, and the factor is not identified by any data.
+The cost is weaker reward blunting in depression: the depressive drive alone lowers VTA activity by \BrVtaBluntRev\%, against \BrVtaBluntOrig\% in Model B.
+The revised circuit should not be paired with the original slow layer, which still keeps the two drives apart and allows joint elevation on only \BrRevJoint\% of days.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/circuit.pdf}
+\caption{The fast circuit as a map from drives to outputs. (a) Manic output $M$ over the drive square in the original circuit. (b) The same in the revised circuit. (c) $M$ with both drives at 1 against the brake factor: median and 5th to 95th percentile over circuits with perturbed weights. The rule selects \BrBrake.}
+\label{fig:circuit}
+\end{figure}
+
+\subsection{Measurement model}
+The diary scores are whole numbers from 0 to 42 for depression and from 0 to 30 for mania.
+Each score is an ordered reading of one circuit output.
+Let $z_j$ be output $j$ standardised over the stationary distribution of the drives.
+For person $i$,
+\begin{equation}
+Y^*_{j,t} = \sqrt{\lambda}\; z_j(d_t, a_t) + \sqrt{1 - \lambda}\; \varepsilon_{j,t}, \qquad
+Y_{j,t} = k \ \ \text{if}\ \ c_{i,j,k-1} < Y^*_{j,t} \le c_{i,j,k},
+\label{eq:measurement}
+\end{equation}
+with independent standard normal $\varepsilon_{j,t}$.
+The cut points $c_{i,j,k}$ are set so that the model reproduces the person's own score histogram on the fitting days, smoothed with five pseudo-days of the pooled histogram.
+Every candidate therefore has the same score distribution for each person, and candidates differ only in how today's ratings change the forecast for later days.
+The slow state is finite, so the forward filter and the forecast distribution are exact.
+A missed day skips the update.
+
+\subsection{Candidate slow processes}
+Table~\ref{tab:candidates} lists the slow processes.
+The cycle is Model B's noise-free limit cycle sampled daily, with an unknown starting phase for each person.
+The no-circuit controls read the two drives directly as $D$ and $M$.
+They test whether the circuit adds anything that daily ratings can detect.
+
+\begin{table}[H]\centering\small
+\caption{Candidate slow processes and the values selected on days 15--28. All people share one setting. Spell scales are for high spells; low spells use twice the scale.}
+\label{tab:candidates}
+\begin{tabularx}{\linewidth}{@{}P{3.2cm}LP{3.6cm}@{}}
+\toprule
+Slow process & Assumption & Selected \\
+\midrule
+\BrPeriod-day cycle & Model B's limit cycle; depression and activation follow its $s$ and $m$ & $\lambda = \BrPhaseSignal$ \\
+Cycle plus pressure & The cycle with an extra recovering drive that can raise depression at any phase & $\rho = \BrHybridRho$, $\lambda = \BrHybridSignal$ \\
+Noisy recovery & Two independent recovering drives through the revised circuit & $\rho = \BrRho$, $\lambda = \BrSignal$ \\
+Recovery, no circuit & The same drives read directly, at the circuit model's setting or at its own & $\rho = \BrDirectRho$, $\lambda = \BrDirectSignal$ when free \\
+Duration-aware spells & Low and high spells whose leaving rate changes with their age (discrete Weibull) & shape \BrDurationShape, scale \BrDurationScale{} days, $\lambda = \BrSpellSignal$ \\
+Memoryless spells & The same spells with a constant leaving rate & scale \BrMarkovScale{} days, $\lambda = \BrSpellSignal$ \\
+\bottomrule
+\end{tabularx}
+\end{table}

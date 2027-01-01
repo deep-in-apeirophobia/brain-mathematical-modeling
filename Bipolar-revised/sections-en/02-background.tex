@@ -1,0 +1,32 @@
+% ====================================================================
+\section{The original model and the evidence}
+\label{sec:background}
+
+\subsection{Model B}
+The slow layer of Model B has a reward variable $m$, an adaptation variable and a depressive variable $s$.
+A day is depressed if $s > 0.5$, and manic if $s \le 0.5$ and $m > 0.35$.
+Fresh runs reproduce the saved results of the earlier report.
+The euthymic point loses stability at a gain of $g = \BrGcrit$ with a local period of \BrLocalPeriod{} days, and at the published gain of 1.6 the noise-free cycle takes \BrPeriod{} days.
+Default courses spend \BrOrigManic\% of days manic and \BrOrigDep\% depressed, with \BrOrigEps{} episodes per year.
+
+Two features prevent mixed states.
+In the slow layer, activation suppresses $s$, so that $m > 0.35$ and $s > 0.5$ never coincide in 16 two-year courses.
+In the fast circuit, an active subgenual cingulate (sgACC) silences the reward loop.
+With both inputs set to 1 by hand, the manic output is \BrMMixedOrig.
+
+\subsection{Longitudinal evidence}
+Cochran et al.\ tested oscillation in 178 people followed for at least four years and called the evidence unclear~\cite{cochran2018testing}.
+Their bimonthly data cover 0.25 to 3 cycles per year and cannot see a seven-week period.
+Only a weekly subset of 15 people covers it.
+Judd et al.\ found symptoms in 47.3\% of follow-up weeks in bipolar~I disorder, depressive in 31.9\%, manic or hypomanic in 8.9\% and cycling or mixed in 5.9\%~\cite{judd2002long}, with a similar total in bipolar~II disorder (53.9\% of weeks), almost all of it depressive (50.3\%)~\cite{judd2003prospective}.
+Solomon et al.\ estimated episode duration with an eight-week recovery rule and censoring, and found quartiles of 5, 13 and 38 weeks~\cite{solomon2010longitudinal}.
+In the BipoSense study, people who entered in remission spent 6.9\% of days depressed and 3.3\% hypomanic or manic over a year~\cite{ebnerpriemer2020digital}.
+Attempts to predict transitions have had limited success.
+Early warning signals had positive predictive values of 27\% to 48\% in 20 people~\cite{bos2022anticipating}, and alerts from passive sensing were judged insufficient for clinical use~\cite{ludwig2025predicting}.
+A reward-history mechanism has support at the scale of single trials~\cite{eldar2015interaction,moningka2024misperceiving}, although the group difference in the most recent study was not significant.
+
+\subsection{Public data}
+Only one public record with separate daily depressive and manic scores was found: the digiBP study~\cite{sagorac2021digital}, with \BrNPeople{} people and \BrNDays{} days.
+Longer records exist, but each needs a request or a data-use agreement.
+Six weeks is shorter than one period of the model's cycle.
+This report therefore uses digiBP for short-horizon prediction and uses published aggregates, not new data, for episode statistics.

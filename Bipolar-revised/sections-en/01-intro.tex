@@ -1,0 +1,23 @@
+% ====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+The earlier report in this series described bipolar disorder (BD) with a slow--fast circuit model, Model B.
+Ten neural populations form a fast circuit, and three slow variables move it between euthymic, manic and depressed days.
+The slow layer oscillates without any outside input, so mood cycling is built in.
+
+A later review of that model raised three objections.
+First, each day receives one label, which excludes mixed states by construction, although depressive and manic symptoms do occur together~\cite{cochran2018testing,solomon2010longitudinal}.
+Second, the evidence for a regular mood cycle in people is weak~\cite{cochran2018testing}, and models fitted to mood series have needed noise as well as oscillation~\cite{bonsall2015bipolar}.
+Third, the reported tracking accuracy came from one simulated course that also supplied the labels.
+
+This report answers those objections with a revised model and a test on real data.
+The fast circuit is kept as a mechanistic hypothesis.
+Its output becomes two continuous symptom levels that can rise together, and the slow layer becomes a part that can be exchanged.
+An explicit measurement model links the outputs to diary scores.
+The autonomous cycle is then compared with noisy recovery and with spells that have duration memory, on days that no model has seen.
+
+Section~\ref{sec:background} summarises the original model and the longitudinal evidence.
+Section~\ref{sec:model} states the revised model.
+Section~\ref{sec:design} describes the data and the analysis, Section~\ref{sec:results} the results, and Section~\ref{sec:conclusion} the conclusions and limits.
+Nothing in this report is clinical advice.

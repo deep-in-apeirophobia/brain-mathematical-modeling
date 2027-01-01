@@ -1,0 +1,1522 @@
+{
+  "marginal": [
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4,
+        "direct": true
+      },
+      "signal": 0,
+      "shared": 0.0,
+      "validation": 5.2109609843091365
+    }
+  ],
+  "phase": [
+    {
+      "process": {
+        "family": "phase"
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.149628884298071
+    },
+    {
+      "process": {
+        "family": "phase"
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 5.405402508844943
+    },
+    {
+      "process": {
+        "family": "phase"
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 6.391160650974471
+    },
+    {
+      "process": {
+        "family": "phase"
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 8.409443232179317
+    }
+  ],
+  "weak_phase": [
+    {
+      "process": {
+        "family": "phase"
+      },
+      "signal": 0.0,
+      "shared": 0.0,
+      "validation": 5.210960984309113
+    },
+    {
+      "process": {
+        "family": "phase"
+      },
+      "signal": 0.01,
+      "shared": 0.0,
+      "validation": 5.189261455006294
+    },
+    {
+      "process": {
+        "family": "phase"
+      },
+      "signal": 0.05,
+      "shared": 0.0,
+      "validation": 5.152175446917054
+    },
+    {
+      "process": {
+        "family": "phase"
+      },
+      "signal": 0.1,
+      "shared": 0.0,
+      "validation": 5.1416345417589655
+    },
+    {
+      "process": {
+        "family": "phase"
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.149628884298071
+    },
+    {
+      "process": {
+        "family": "phase"
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 5.405402508844943
+    },
+    {
+      "process": {
+        "family": "phase"
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 6.391160650974471
+    },
+    {
+      "process": {
+        "family": "phase"
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 8.409443232179317
+    }
+  ],
+  "recovery": [
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.153759580395164
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 5.091551982426678
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.049303128724889
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.0315867143509685
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.080606410348469
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 4.981463038956834
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 4.939121785368182
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 4.9429405122568415
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.027941443979729
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 4.932044876018868
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 4.926787326173626
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.004974761937701
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.018720309466486
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 4.940369646833785
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 4.981595902624833
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.1626865821997665
+    }
+  ],
+  "direct": [
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4,
+        "direct": true
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.1360513599121544
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4,
+        "direct": true
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 5.052222532508161
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4,
+        "direct": true
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 4.994370427275165
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4,
+        "direct": true
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 4.968643410015624
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72,
+        "direct": true
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.04791098501177
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72,
+        "direct": true
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 4.931809853184756
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72,
+        "direct": true
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 4.8840195789282275
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72,
+        "direct": true
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 4.886601622994062
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9,
+        "direct": true
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 4.9881032417713405
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9,
+        "direct": true
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 4.886334862129319
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9,
+        "direct": true
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 4.885342571780417
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9,
+        "direct": true
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 4.969360313369681
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97,
+        "direct": true
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 4.984939586364824
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97,
+        "direct": true
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 4.905548862707964
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97,
+        "direct": true
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 4.952229665365109
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97,
+        "direct": true
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.144944326933
+    }
+  ],
+  "original_brake": [
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4,
+        "original_brake": true
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.195977712105678
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4,
+        "original_brake": true
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 5.260706499176517
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4,
+        "original_brake": true
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.46862224620182
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4,
+        "original_brake": true
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.858727622271934
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72,
+        "original_brake": true
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.151239184127597
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72,
+        "original_brake": true
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 5.209578042292347
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72,
+        "original_brake": true
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.394862408490201
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72,
+        "original_brake": true
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.766106690060444
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9,
+        "original_brake": true
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.12487087336173
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9,
+        "original_brake": true
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 5.193308326777528
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9,
+        "original_brake": true
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.395002012525985
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9,
+        "original_brake": true
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.809145818302276
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97,
+        "original_brake": true
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.119965662367925
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97,
+        "original_brake": true
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 5.222608514510226
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97,
+        "original_brake": true
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.5008641145821535
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97,
+        "original_brake": true
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.997897932420209
+    }
+  ],
+  "shared": [
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4
+      },
+      "signal": 0.15,
+      "shared": 0.15,
+      "validation": 5.135134557310639
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4
+      },
+      "signal": 0.4,
+      "shared": 0.15,
+      "validation": 5.06768792269874
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4
+      },
+      "signal": 0.65,
+      "shared": 0.15,
+      "validation": 5.020594880860155
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4
+      },
+      "signal": 0.8,
+      "shared": 0.15,
+      "validation": 5.032191859089713
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72
+      },
+      "signal": 0.15,
+      "shared": 0.15,
+      "validation": 5.064947182361019
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72
+      },
+      "signal": 0.4,
+      "shared": 0.15,
+      "validation": 4.964997523538722
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72
+      },
+      "signal": 0.65,
+      "shared": 0.15,
+      "validation": 4.917185439550712
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72
+      },
+      "signal": 0.8,
+      "shared": 0.15,
+      "validation": 4.953170281372145
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9
+      },
+      "signal": 0.15,
+      "shared": 0.15,
+      "validation": 5.017755604427087
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9
+      },
+      "signal": 0.4,
+      "shared": 0.15,
+      "validation": 4.925020384997647
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9
+      },
+      "signal": 0.65,
+      "shared": 0.15,
+      "validation": 4.927396852689715
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9
+      },
+      "signal": 0.8,
+      "shared": 0.15,
+      "validation": 5.099989085029413
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97
+      },
+      "signal": 0.15,
+      "shared": 0.15,
+      "validation": 5.012153244435977
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97
+      },
+      "signal": 0.4,
+      "shared": 0.15,
+      "validation": 4.941255837767554
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97
+      },
+      "signal": 0.65,
+      "shared": 0.15,
+      "validation": 5.023867685586162
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97
+      },
+      "signal": 0.8,
+      "shared": 0.15,
+      "validation": 5.44023978278473
+    }
+  ],
+  "direct_shared": [
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4,
+        "direct": true
+      },
+      "signal": 0.15,
+      "shared": 0.15,
+      "validation": 5.123381441151553
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4,
+        "direct": true
+      },
+      "signal": 0.4,
+      "shared": 0.15,
+      "validation": 5.039778849708229
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4,
+        "direct": true
+      },
+      "signal": 0.65,
+      "shared": 0.15,
+      "validation": 4.982379828679516
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.4,
+        "direct": true
+      },
+      "signal": 0.8,
+      "shared": 0.15,
+      "validation": 4.958880021201103
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72,
+        "direct": true
+      },
+      "signal": 0.15,
+      "shared": 0.15,
+      "validation": 5.038070935853439
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72,
+        "direct": true
+      },
+      "signal": 0.4,
+      "shared": 0.15,
+      "validation": 4.924103680097241
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72,
+        "direct": true
+      },
+      "signal": 0.65,
+      "shared": 0.15,
+      "validation": 4.880561890066092
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.72,
+        "direct": true
+      },
+      "signal": 0.8,
+      "shared": 0.15,
+      "validation": 4.898357571130382
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9,
+        "direct": true
+      },
+      "signal": 0.15,
+      "shared": 0.15,
+      "validation": 4.9830592173383526
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9,
+        "direct": true
+      },
+      "signal": 0.4,
+      "shared": 0.15,
+      "validation": 4.887115864315189
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9,
+        "direct": true
+      },
+      "signal": 0.65,
+      "shared": 0.15,
+      "validation": 4.910169675227702
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.9,
+        "direct": true
+      },
+      "signal": 0.8,
+      "shared": 0.15,
+      "validation": 5.1012709303425785
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97,
+        "direct": true
+      },
+      "signal": 0.15,
+      "shared": 0.15,
+      "validation": 4.982882094772348
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97,
+        "direct": true
+      },
+      "signal": 0.4,
+      "shared": 0.15,
+      "validation": 4.914301519543313
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97,
+        "direct": true
+      },
+      "signal": 0.65,
+      "shared": 0.15,
+      "validation": 5.0250285465638855
+    },
+    {
+      "process": {
+        "family": "recovery",
+        "speed": 0.97,
+        "direct": true
+      },
+      "signal": 0.8,
+      "shared": 0.15,
+      "validation": 5.528015717014067
+    }
+  ],
+  "hybrid": [
+    {
+      "process": {
+        "family": "hybrid",
+        "speed": 0.4
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.120992836327751
+    },
+    {
+      "process": {
+        "family": "hybrid",
+        "speed": 0.4
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 5.149014732643894
+    },
+    {
+      "process": {
+        "family": "hybrid",
+        "speed": 0.4
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.452980588089254
+    },
+    {
+      "process": {
+        "family": "hybrid",
+        "speed": 0.4
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 6.163478815717961
+    },
+    {
+      "process": {
+        "family": "hybrid",
+        "speed": 0.72
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.085974054031468
+    },
+    {
+      "process": {
+        "family": "hybrid",
+        "speed": 0.72
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 5.088884527064097
+    },
+    {
+      "process": {
+        "family": "hybrid",
+        "speed": 0.72
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.365840198182765
+    },
+    {
+      "process": {
+        "family": "hybrid",
+        "speed": 0.72
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 6.052498524101109
+    },
+    {
+      "process": {
+        "family": "hybrid",
+        "speed": 0.9
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.062500686366514
+    },
+    {
+      "process": {
+        "family": "hybrid",
+        "speed": 0.9
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 5.05976733293483
+    },
+    {
+      "process": {
+        "family": "hybrid",
+        "speed": 0.9
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.337726816521256
+    },
+    {
+      "process": {
+        "family": "hybrid",
+        "speed": 0.9
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 6.04199867331953
+    },
+    {
+      "process": {
+        "family": "hybrid",
+        "speed": 0.97
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.05587120631239
+    },
+    {
+      "process": {
+        "family": "hybrid",
+        "speed": 0.97
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 5.063821648674592
+    },
+    {
+      "process": {
+        "family": "hybrid",
+        "speed": 0.97
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.376169321526918
+    },
+    {
+      "process": {
+        "family": "hybrid",
+        "speed": 0.97
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 6.131574112533958
+    }
+  ],
+  "duration": [
+    {
+      "process": {
+        "family": "spells",
+        "speed": 2,
+        "shape": 0.6
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.070895867776559
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 2,
+        "shape": 0.6
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 4.988846094653269
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 2,
+        "shape": 0.6
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 4.986044804765696
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 2,
+        "shape": 0.6
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.050346643839339
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 2,
+        "shape": 1.8
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.217968127551923
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 2,
+        "shape": 1.8
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 5.257361490533904
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 2,
+        "shape": 1.8
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.363365827744179
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 2,
+        "shape": 1.8
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.51224242635363
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 6,
+        "shape": 0.6
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.0345008906597775
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 6,
+        "shape": 0.6
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 4.970383772472057
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 6,
+        "shape": 0.6
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.032711320268904
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 6,
+        "shape": 0.6
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.165463695868736
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 6,
+        "shape": 1.8
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.109084533567754
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 6,
+        "shape": 1.8
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 5.0474622239419915
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 6,
+        "shape": 1.8
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.128037464184045
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 6,
+        "shape": 1.8
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.3799121878330665
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 18,
+        "shape": 0.6
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.023379717073574
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 18,
+        "shape": 0.6
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 4.980821057964203
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 18,
+        "shape": 0.6
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.1191910985081845
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 18,
+        "shape": 0.6
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.338802643328651
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 18,
+        "shape": 1.8
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.007393482305027
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 18,
+        "shape": 1.8
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 4.977870311095282
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 18,
+        "shape": 1.8
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.222952013524005
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 18,
+        "shape": 1.8
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.612608666259583
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 42,
+        "shape": 0.6
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.02278875900558
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 42,
+        "shape": 0.6
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 4.99472149818517
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 42,
+        "shape": 0.6
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.188373362104008
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 42,
+        "shape": 0.6
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.479265311805198
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 42,
+        "shape": 1.8
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.005114126004574
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 42,
+        "shape": 1.8
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 5.019392255425274
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 42,
+        "shape": 1.8
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.370822579614065
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 42,
+        "shape": 1.8
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.910428421548117
+    }
+  ],
+  "memoryless": [
+    {
+      "process": {
+        "family": "spells",
+        "speed": 2,
+        "shape": 1.0
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.146409573526304
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 2,
+        "shape": 1.0
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 5.080326992348672
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 2,
+        "shape": 1.0
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.062987164324549
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 2,
+        "shape": 1.0
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.1148811860113526
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 6,
+        "shape": 1.0
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.056737397138745
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 6,
+        "shape": 1.0
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 4.9805393331195456
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 6,
+        "shape": 1.0
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.0383788588336
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 6,
+        "shape": 1.0
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.214983044621082
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 18,
+        "shape": 1.0
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.018189288660396
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 18,
+        "shape": 1.0
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 4.975032637727783
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 18,
+        "shape": 1.0
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.140357904780214
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 18,
+        "shape": 1.0
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.440930951000427
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 42,
+        "shape": 1.0
+      },
+      "signal": 0.15,
+      "shared": 0.0,
+      "validation": 5.01381938820087
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 42,
+        "shape": 1.0
+      },
+      "signal": 0.4,
+      "shared": 0.0,
+      "validation": 4.991415782094835
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 42,
+        "shape": 1.0
+      },
+      "signal": 0.65,
+      "shared": 0.0,
+      "validation": 5.233897320492657
+    },
+    {
+      "process": {
+        "family": "spells",
+        "speed": 42,
+        "shape": 1.0
+      },
+      "signal": 0.8,
+      "shared": 0.0,
+      "validation": 5.6261395581526275
+    }
+  ]
+}

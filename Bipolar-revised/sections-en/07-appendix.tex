@@ -1,0 +1,35 @@
+% ====================================================================
+\section{Appendix: parameters and reproducibility}
+\label{sec:appendix}
+
+Table~\ref{tab:status} separates what was set by hand, what was selected or calibrated on data, and what was simulated.
+
+\begin{table}[H]\centering\small
+\caption{Status of every quantity in the revised model and its tests.}
+\label{tab:status}
+\begin{tabularx}{\linewidth}{@{}P{5.2cm}P{2.6cm}L@{}}
+\toprule
+Quantity & Status & Source \\
+\midrule
+Fast-circuit equations and weights & hand-set & Model B, unchanged \\
+Brake factor $\beta = \BrBrake$ & hand-set & design rule on simulated circuits \\
+Six switches per drive; spell levels 0.15 and 0.85 & hand-set & discretisation \\
+Cycle period \BrPeriod{} days & simulated & Model B's limit cycle \\
+$\rho$, $\lambda$, spell scale and shape & selected on data & days 15--28, shared by all people \\
+Personal cut points & calibrated on data & each person's days 1--28 \\
+Forecast and alert scores & held-out data & days 29--42 \\
+Reference ranges for model comparisons & simulated & cohorts with real score distributions and missed days \\
+Spell lengths, identifiability, scan tracking & simulated & this report \\
+Episode and occupancy benchmarks & published & \cite{solomon2010longitudinal,judd2002long,ebnerpriemer2020digital} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The selection grids were $\rho \in \{0.4, 0.72, 0.9, 0.97\}$ and $\lambda \in \{0.15, 0.4, 0.65, 0.8\}$, spell scales of 2, 6, 18 and 42 days, and shapes of 0.6, 1 and 1.8.
+High spells use the scale as given and low spells twice that scale.
+Alert thresholds of one fifth and two fifths of the range, and alert probabilities of 0.1 and 0.3, were also computed and are in the result files.
+
+All code is in the folder of this report.
+The command \texttt{./reproduce} runs every stage and the tests, \texttt{./run texmacros.py} writes the number macros used in this text, and \texttt{./run figures.py} draws the figures.
+Every result in this report that comes from a simulation or from the diaries is read from those macros.
+Settings are typed by hand and match the code: the grids above, the selected values in Table~\ref{tab:candidates}, and the numbers of courses and resamples.

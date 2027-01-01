@@ -1,0 +1,863 @@
+{
+  "schema_version": 1,
+  "checked_on": "2027-01-01",
+  "purpose": "Published aggregate benchmarks for comparing simulated bipolar mood courses. Research reference only; no participant-level records.",
+  "verification_levels": {
+    "full_text": "open-access article text read (methods, results, tables)",
+    "abstract": "PubMed abstract only; detailed definitions unconfirmed",
+    "prior_review": "taken from mood-models.html, not recomputed"
+  },
+  "measurement_types": {
+    "screening_cutoff": "self-report questionnaire score above a threshold; not a diagnosis",
+    "interviewer_weekly_rating": "clinician weekly severity rating (LIFE PSR, RDC), reconstructed at 6- or 12-month interviews",
+    "interview_diagnosis": "structured interview decides whether episode criteria are met",
+    "continuous_score": "unthresholded symptom score"
+  },
+  "benchmarks": [
+    {
+      "id": "cochran2018",
+      "citation": "Cochran AL, Schultz A, McInnis MG, Forger DB. Testing frameworks for personalizing bipolar disorder. Transl Psychiatry 2018;8:36.",
+      "doi": "10.1038/s41398-017-0084-4",
+      "pmid": "29391394",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5804032/",
+      "verification": "full_text",
+      "measurement_type": "screening_cutoff",
+      "samples": {
+        "bimonthly": {
+          "n": 178,
+          "bp1": 138,
+          "bp2": 28,
+          "bp_nos": 12,
+          "female": 134,
+          "min_followup_years": 4,
+          "sampling_interval_months": 2,
+          "manic_measure": "ASRM (self-report)",
+          "depressive_measure": "PHQ-9 (self-report)",
+          "missing_pct": {
+            "phq9": 3.5,
+            "asrm": 0.55
+          }
+        },
+        "weekly": {
+          "n": 15,
+          "bp1": 9,
+          "bp2": 6,
+          "female": 12,
+          "min_ratings": 24,
+          "sampling_interval_weeks": 1,
+          "manic_measure": "YMRS (interviewer)",
+          "depressive_measure": "SIGH-D (interviewer)",
+          "missing_pct": {
+            "sighd": 9.2,
+            "ymrs": 9.7
+          }
+        },
+        "overlap_n": 10
+      },
+      "thresholds": {
+        "mania": "ASRM >= 6",
+        "depression": "PHQ-9 >= 10"
+      },
+      "endpoints": [
+        {
+          "name": "kendall_tau_d_m_within_person",
+          "dataset": "bimonthly",
+          "mean": -0.13,
+          "min": -0.6,
+          "max": 0.75
+        },
+        {
+          "name": "risk_mania_given_depressed",
+          "dataset": "bimonthly",
+          "definition": "per-person share of surveys with ASRM>=6 among those with PHQ-9>=10, averaged over people",
+          "value_pct": 15
+        },
+        {
+          "name": "risk_mania_given_not_depressed",
+          "dataset": "bimonthly",
+          "value_pct": 23
+        },
+        {
+          "name": "oscillation_single_frequency",
+          "method": "Thomson multitaper harmonic F test; 30 frequencies from 1/24 to 1/2 of sampling rate; mean p across people (Loughin)",
+          "bimonthly_band_cycles_per_year": [
+            0.25,
+            3.0
+          ],
+          "weekly_band_cycles_per_week": [
+            0.0417,
+            0.5
+          ],
+          "bimonthly_manic_significant": [
+            {
+              "cycles_per_year": 1.13,
+              "p": 0.028
+            },
+            {
+              "cycles_per_year": 1.78,
+              "p": 0.02
+            }
+          ],
+          "bimonthly_depressive_significant": [
+            {
+              "cycles_per_year": 2.53,
+              "p": 0.012
+            },
+            {
+              "cycles_per_year": 2.72,
+              "p": 0.017
+            }
+          ],
+          "weekly_non_fundamental_significant": false
+        },
+        {
+          "name": "oscillation_corrected_for_multiple_frequencies",
+          "result": "not significant in either dataset",
+          "p_greater_than": 0.19
+        },
+        {
+          "name": "multimodality",
+          "method": "Hartigan dip test on jittered scores, mean p across people",
+          "dataset": "bimonthly",
+          "result": "unimodality not rejected",
+          "p_greater_than": 0.5
+        },
+        {
+          "name": "affective_instability_model_fit",
+          "density_bimonthly": {
+            "manic_p": 0.29,
+            "depressive_p": 0.003
+          },
+          "transition_weekly": {
+            "manic_p": 0.46,
+            "depressive_p": 0.31
+          }
+        }
+      ],
+      "limitations": [
+        "self-report screening cut-offs",
+        "2-month spacing; missing values interpolated before spectral estimation",
+        "weekly test has N=15 and short records, so low power",
+        "75% female, 86% white, single cohort",
+        "Figure 2 caption swaps dataset N labels",
+        "bimonthly band cannot resolve periods shorter than 4 months; a 49-day cycle (7.45 cycles/year) aliases"
+      ],
+      "data_access": "Prechter programme, by request under agreement; not public"
+    },
+    {
+      "id": "judd2002_bp1",
+      "citation": "Judd LL et al. The long-term natural history of the weekly symptomatic status of bipolar I disorder. Arch Gen Psychiatry 2002;59:530-537.",
+      "doi": "10.1001/archpsyc.59.6.530",
+      "pmid": "12044195",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12044195/",
+      "verification": "abstract",
+      "measurement_type": "interviewer_weekly_rating",
+      "sample": {
+        "n": 146,
+        "diagnosis": "RDC bipolar I",
+        "cohort": "NIMH Collaborative Depression Study, entry 1978-1981",
+        "mean_followup_years": 12.8
+      },
+      "denominator": "all follow-up weeks pooled over patients",
+      "includes_subsyndromal": true,
+      "pct_weeks": {
+        "any_symptom": 47.3,
+        "depressive": 31.9,
+        "manic_or_hypomanic": 8.9,
+        "cycling_or_mixed": 5.9,
+        "asymptomatic_derived": 52.7,
+        "subsyndromal_minor_hypomanic": 29.9,
+        "syndromal_major_depression_or_mania": 11.2
+      },
+      "changes_per_year": {
+        "symptom_status": 6,
+        "polarity_more_than": 3
+      },
+      "limitations": [
+        "polarity categories sum to 46.7, not 47.3; gap unexplained in abstract",
+        "rating-to-category mapping not confirmed (paywalled)",
+        "retrospective weekly ratings at 6-12 month interviews",
+        "uncontrolled treatment; mostly inpatients at academic centres",
+        "pooled week shares, not per-person means"
+      ],
+      "data_access": "not public"
+    },
+    {
+      "id": "judd2003_bp2",
+      "citation": "Judd LL et al. A prospective investigation of the natural history of the long-term weekly symptomatic status of bipolar II disorder. Arch Gen Psychiatry 2003;60:261-269.",
+      "doi": "10.1001/archpsyc.60.3.261",
+      "pmid": "12622659",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12622659/",
+      "verification": "abstract",
+      "measurement_type": "interviewer_weekly_rating",
+      "sample": {
+        "n": 86,
+        "diagnosis": "bipolar II",
+        "mean_followup_years": 13.4,
+        "interview_interval_months": [
+          6,
+          12
+        ]
+      },
+      "denominator": "all follow-up weeks pooled over patients",
+      "includes_subsyndromal": true,
+      "pct_weeks": {
+        "any_symptom": 53.9,
+        "depressive": 50.3,
+        "hypomanic": 1.3,
+        "cycling_or_mixed": 2.3,
+        "asymptomatic_derived": 46.1
+      },
+      "limitations": [
+        "same as judd2002_bp1"
+      ],
+      "data_access": "not public"
+    },
+    {
+      "id": "solomon2010",
+      "citation": "Solomon DA et al. Longitudinal course of bipolar I disorder: duration of mood episodes. Arch Gen Psychiatry 2010;67:339-347.",
+      "doi": "10.1001/archgenpsychiatry.2010.15",
+      "pmid": "20368510",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3677763/",
+      "verification": "full_text",
+      "measurement_type": "interviewer_weekly_rating",
+      "sample": {
+        "n": 219,
+        "selection": "major mood episode at enrolment; bipolar I or schizoaffective mainly affective (n=24); recovered from intake episode; at least 1 recurrence",
+        "followup_years": {
+          "mean": 17.3,
+          "sd": 7.9,
+          "median": 20,
+          "max": 25
+        },
+        "inpatient_at_intake_pct": 89,
+        "intake_polarity_pct": {
+          "mania": 65,
+          "major_depression": 28,
+          "mixed": 7
+        }
+      },
+      "rules": {
+        "recovery": "at least 8 consecutive weeks with no symptoms or only 1-2 mild symptoms and no impairment",
+        "onset": {
+          "major_depression_weeks": 2,
+          "mania_weeks": 1,
+          "minor_depression_weeks": 2,
+          "hypomania_weeks": 1,
+          "requires_prior_recovery": true
+        },
+        "duration": "weeks from first week of episode until recovery; well periods under 8 weeks stay inside the episode",
+        "cycling": "alternating poles contiguous or separated by under 8 well weeks count as one episode",
+        "censoring": "end of follow-up (25 y), withdrawal or death; Kaplan-Meier",
+        "excluded": "intake episode; episodes beyond the fifth recurrence in Kaplan-Meier analyses"
+      },
+      "episodes": {
+        "total": 1208,
+        "per_subject": {
+          "median": 4,
+          "min": 1,
+          "max": 21,
+          "mean": 5.5,
+          "sd": 4.6
+        },
+        "per_subject_year": {
+          "mean": 0.4,
+          "sd": 0.3
+        },
+        "first_five_total": 768
+      },
+      "pct_followup_time_in_episode": {
+        "mean": 31,
+        "sd": 27,
+        "median": 23,
+        "includes_subsyndromal": false
+      },
+      "duration_quartiles_weeks_first_five": {
+        "q1": 5,
+        "median": 13,
+        "q3": 38
+      },
+      "km_recovery_by_episode": [
+        {
+          "episode": 1,
+          "n": 219,
+          "m1": 0.15,
+          "m3": 0.47,
+          "m6": 0.67,
+          "y1": 0.79,
+          "y2": 0.89,
+          "y5": 0.95
+        },
+        {
+          "episode": 2,
+          "n": 181,
+          "m1": 0.15,
+          "m3": 0.48,
+          "m6": 0.63,
+          "y1": 0.76,
+          "y2": 0.85,
+          "y5": 0.9
+        },
+        {
+          "episode": 3,
+          "n": 146,
+          "m1": 0.18,
+          "m3": 0.45,
+          "m6": 0.65,
+          "y1": 0.77,
+          "y2": 0.87,
+          "y5": 0.95
+        },
+        {
+          "episode": 4,
+          "n": 120,
+          "m1": 0.26,
+          "m3": 0.59,
+          "m6": 0.7,
+          "y1": 0.78,
+          "y2": 0.87,
+          "y5": 0.91
+        },
+        {
+          "episode": 5,
+          "n": 102,
+          "m1": 0.12,
+          "m3": 0.41,
+          "m6": 0.71,
+          "y1": 0.9,
+          "y2": null,
+          "y5": null
+        }
+      ],
+      "duration_by_type_weeks": [
+        {
+          "type": "major_depression",
+          "episodes": 373,
+          "pct": 31,
+          "q1": 6,
+          "q1_se": 0.6,
+          "median": 15,
+          "median_se": 1.1,
+          "q3": 35,
+          "q3_se": 3.7
+        },
+        {
+          "type": "minor_depression",
+          "episodes": 157,
+          "pct": 13,
+          "q1": 3,
+          "q1_se": 0.3,
+          "median": 7,
+          "median_se": 0.8,
+          "q3": 15,
+          "q3_se": 2.0
+        },
+        {
+          "type": "mania",
+          "episodes": 246,
+          "pct": 20,
+          "q1": 4,
+          "q1_se": 0.3,
+          "median": 7,
+          "median_se": 0.7,
+          "q3": 15,
+          "q3_se": 2.0
+        },
+        {
+          "type": "hypomania",
+          "episodes": 126,
+          "pct": 10,
+          "q1": 2,
+          "q1_se": 0.2,
+          "median": 3,
+          "median_se": 0.4,
+          "q3": 6,
+          "q3_se": 0.9
+        },
+        {
+          "type": "major_cycling",
+          "episodes": 182,
+          "pct": 15,
+          "q1": 21,
+          "q1_se": 1.4,
+          "median": 42,
+          "median_se": 4.2,
+          "q3": 111,
+          "q3_se": 23.5
+        },
+        {
+          "type": "mixed_major_cycling",
+          "episodes": 94,
+          "pct": 8,
+          "q1": 25,
+          "q1_se": 4.6,
+          "median": 61,
+          "median_se": 19.9,
+          "q3": 368,
+          "q3_se": 104.7
+        },
+        {
+          "type": "minor_cycling",
+          "episodes": 28,
+          "pct": 2,
+          "q1": 9,
+          "q1_se": 1.4,
+          "median": 13,
+          "median_se": 4.9,
+          "q3": 35,
+          "q3_se": 20.7
+        },
+        {
+          "type": "mixed",
+          "episodes": 2,
+          "pct": 0,
+          "q1": 7,
+          "median": 7,
+          "q3": 76
+        }
+      ],
+      "recovery_hazard_ratios": {
+        "reference": "major depression",
+        "n_episodes": 1178,
+        "minor_depression": 2.027,
+        "mania": 1.713,
+        "hypomania": 4.502,
+        "major_cycling": 0.438,
+        "mixed_major_cycling": 0.335,
+        "severe_onset": 0.746,
+        "cumulative_morbidity_per_year": 0.917,
+        "prior_episodes": 1.005
+      },
+      "within_subject_duration_icc": 0.124,
+      "cycling_components_weeks": {
+        "n_cycling_episodes": 304,
+        "depression": {
+          "mean": 84,
+          "median": 23
+        },
+        "elevation": {
+          "mean": 28,
+          "median": 7
+        },
+        "mixed": {
+          "mean": 8,
+          "median": 0
+        },
+        "well_under_8_weeks": {
+          "mean": 11,
+          "median": 2
+        }
+      },
+      "limitations": [
+        "conditioned on recovery from intake episode and at least one recurrence",
+        "89% inpatients at intake; white only by design; recruited 1978-1981; no bipolar II",
+        "hypomania required 1 week",
+        "6-month then yearly interviews; recall bias",
+        "44% of episodes depressive, fewer than STEP-BD (72% of recurrences)"
+      ],
+      "data_access": "not public"
+    },
+    {
+      "id": "biposense2020",
+      "citation": "Ebner-Priemer UW et al. Digital phenotyping: towards replicable findings with comprehensive assessments and integrative models in bipolar disorders. Int J Bipolar Disord 2020;8:35.",
+      "pmid": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7677415/",
+      "verification": "full_text",
+      "measurement_type": "interview_diagnosis",
+      "sample": {
+        "n": 29,
+        "bp1": 17,
+        "bp2": 12,
+        "mean_age": 44,
+        "female_pct": 55,
+        "entry_state": "full remission (YMRS<=12 and MADRS<=12)",
+        "inclusion": "at least 3 affective episodes in last 5 years incl. one (hypo)manic",
+        "mean_days": 356,
+        "sd_days": 15.6
+      },
+      "assessment": {
+        "interviews": "every 2 weeks, 26 per person; SCID-I section A (DSM-5) for previous 2 weeks; YMRS, BRMRS, MADRS for previous 3 days",
+        "daily": "end-of-day VAS depressed-to-elevated 0-100 (single bipolar axis)",
+        "compliance_pct": {
+          "interviews": 97,
+          "ediary": 89,
+          "sensing": 99
+        }
+      },
+      "days_by_state": {
+        "euthymic": 9509,
+        "depressed": 731,
+        "hypomanic": 291,
+        "manic": 56,
+        "total_derived": 10587
+      },
+      "pct_days_derived": {
+        "euthymic": 89.8,
+        "depressed": 6.9,
+        "hypomanic": 2.7,
+        "manic": 0.5
+      },
+      "episodes": {
+        "total": 39,
+        "depressive": 21,
+        "hypomanic": 15,
+        "manic": 3,
+        "per_patient": {
+          "depressive": 0.7,
+          "hypomanic": 0.5,
+          "manic": 0.1
+        }
+      },
+      "limitations": [
+        "remitted at entry; recruited for recent recurrence",
+        "daily diary does not separate D and M",
+        "single site, N=29"
+      ],
+      "data_access": "on reasonable request from corresponding author; code at https://github.com/CarlBittendorf/BipoSense"
+    },
+    {
+      "id": "ludwig2025_biposense_spc",
+      "citation": "Ludwig VM et al. Predicting depressive and manic episodes in patients with bipolar disorder using statistical process control methods on passive sensing data. J Psychopathol Clin Sci 2025;134:971-981.",
+      "doi": "10.1037/abn0001002",
+      "pmid": "40689911",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40689911/",
+      "verification": "abstract",
+      "measurement_type": "interview_diagnosis",
+      "sample": {
+        "n": 28
+      },
+      "emerging_episodes": {
+        "depressive": 26,
+        "hypo_manic": 20
+      },
+      "qualitative_results": [
+        "passive sensing did not robustly detect episodes or pre-episode weeks",
+        "self-rated daily mood outperformed sensing for current episodes; limited for pre-episode weeks",
+        "personalised control limits did not beat clinical cut-offs",
+        "detections versus false alarms insufficient for clinical use after tuning"
+      ],
+      "numeric_alert_performance": null,
+      "limitations": [
+        "no sensitivity, false-alarm rate or window length in abstract",
+        "episode count differs from design paper (46 vs 39), unexplained in abstract"
+      ],
+      "data_access": "not public"
+    },
+    {
+      "id": "bos2022",
+      "citation": "Bos FM, Schreuder MJ et al. Anticipating manic and depressive transitions in patients with bipolar disorder using early warning signals. Int J Bipolar Disord 2022;10:12.",
+      "doi": "10.1186/s40345-022-00258-4",
+      "pmid": "35397076",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8994809/",
+      "verification": "full_text",
+      "measurement_type": "screening_cutoff",
+      "sample": {
+        "n": 20,
+        "diagnosis": "bipolar I or II in treatment",
+        "inclusion": "at least 2 episodes in previous year",
+        "ema_per_day": 5,
+        "mean_weeks": 18,
+        "range_weeks": [
+          16,
+          32
+        ],
+        "compliance_pct": 76,
+        "mean_assessments": 491,
+        "range_assessments": [
+          197,
+          869
+        ]
+      },
+      "definitions": {
+        "transition": "rise of >= 6 points within one week on ASRM or QIDS-SR, with no such rise in the two preceding weeks",
+        "warning_signal": "significant rise (Kendall tau; Hamed-Rao and FDR corrected) in lag-1 autocorrelation or standard deviation over the 2 weeks before transition",
+        "window_observations": 70,
+        "window_weeks": 2,
+        "items": 17,
+        "detrending": "Gaussian kernel",
+        "comparison_period": "about 245 observations with no change >= 4 on either scale; available for 7 of 9 people without a transition"
+      },
+      "transitions": {
+        "people_with_transition": 11,
+        "people_with_two": 4,
+        "total": 15,
+        "manic": 7,
+        "depressive": 8,
+        "mean_rise": {
+          "asrm": 6.7,
+          "asrm_sd": 1.5,
+          "qids": 11.3,
+          "qids_sd": 5.8
+        },
+        "episode_weeks_after": {
+          "manic_mean": 1.9,
+          "manic_sd": 0.9,
+          "depressive_mean": 2.6,
+          "depressive_sd": 3.1
+        }
+      },
+      "base_rate_pct": {
+        "manic": 32,
+        "depressive": 36,
+        "denominator": 22,
+        "denominator_note": "not defined in main text; equals 15 transitions + 7 comparison periods (reader inference)"
+      },
+      "predictive_values_pct": {
+        "depressive": {
+          "autocorrelation": {
+            "ppv": 46,
+            "npv": 63
+          },
+          "sd": {
+            "ppv": 27,
+            "npv": 58
+          }
+        },
+        "manic": {
+          "autocorrelation": {
+            "ppv": 48,
+            "npv": 69
+          },
+          "sd": {
+            "ppv": 41,
+            "npv": 71
+          }
+        }
+      },
+      "signal_overlap_pct": {
+        "depressive": 7,
+        "manic": 28
+      },
+      "limitations": [
+        "transition is a self-report score jump, not a diagnosed episode",
+        "abstract SD range 29-41% differs from results text (27% depressive)",
+        "item-level values depend on detrending method",
+        "during manic transitions all but two also exceeded the depression threshold",
+        "N=20 with frequent recent episodes"
+      ],
+      "data_access": "on reasonable request from corresponding author"
+    },
+    {
+      "id": "moningka2024",
+      "citation": "Moningka H, Mason L. Misperceiving Momentum: Computational Mechanisms of Biased Striatal Reward Prediction Errors in Bipolar Disorder. Biol Psychiatry Glob Open Sci 2024;4:100330.",
+      "doi": "10.1016/j.bpsgos.2024.100330",
+      "pmid": "39132577",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11313182/",
+      "verification": "full_text",
+      "measurement_type": "cross_sectional_task_fmri",
+      "longitudinal": false,
+      "sample": {
+        "bipolar_n": 21,
+        "bp1": 18,
+        "bp2": 3,
+        "control_n": 21,
+        "diagnosis": "SCID DSM-IV",
+        "state": "out of episode for 2 months",
+        "age_range": [
+          18,
+          45
+        ]
+      },
+      "task": {
+        "name": "Roulette",
+        "trials": 272,
+        "blocks": 8,
+        "reward_probabilities": [
+          0.25,
+          0.75
+        ],
+        "stakes_gbp": [
+          3,
+          9
+        ]
+      },
+      "ventral_striatum_tracking": {
+        "unbiased_rpe": {
+          "bipolar": {
+            "mean": 0.28,
+            "sd": 0.22,
+            "t": 6.16,
+            "df": 20,
+            "d": 1.27
+          },
+          "control": {
+            "mean": 0.2,
+            "sd": 0.14,
+            "t": 6.04,
+            "df": 20,
+            "d": 1.42
+          }
+        },
+        "momentum_biased_rpe": {
+          "bipolar": {
+            "mean": 0.75,
+            "sd": 1.37,
+            "t": 2.61,
+            "df": 20,
+            "p": 0.0063,
+            "d": 0.54
+          },
+          "control": {
+            "mean": 0.19,
+            "sd": 1.08,
+            "t": 0.78,
+            "df": 20,
+            "p": 0.22,
+            "d": 0.18
+          },
+          "group_difference": {
+            "t": 1.46,
+            "df": 40,
+            "p": 0.075,
+            "d": 0.46,
+            "significant": false
+          }
+        }
+      },
+      "limitations": [
+        "cross-sectional, trial-scale, euthymic sample; no rate, duration or period to match",
+        "between-group test not significant",
+        "p-values appear one-tailed",
+        "does not constrain a multi-day time constant"
+      ],
+      "data_access": "no public data deposit identified"
+    },
+    {
+      "id": "perlis2006_stepbd",
+      "citation": "Perlis RH et al. Predictors of recurrence in bipolar disorder: primary outcomes from STEP-BD. Am J Psychiatry 2006;163:217-224.",
+      "doi": "10.1176/appi.ajp.163.2.217",
+      "pmid": "16449474",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16449474/",
+      "verification": "abstract",
+      "measurement_type": "interview_diagnosis",
+      "sample": {
+        "symptomatic_at_entry": 1469,
+        "recovered": 858,
+        "recovered_pct": 58.4,
+        "max_followup_months": 24
+      },
+      "recurrence_among_recovered": {
+        "any": 416,
+        "any_pct": 48.5,
+        "depressive": 298,
+        "depressive_pct": 34.7,
+        "manic_hypomanic_mixed": 118,
+        "manic_hypomanic_mixed_pct": 13.8
+      },
+      "weeks_until_25pct_recurred": {
+        "depressive": 21.4,
+        "manic_hypomanic_mixed": 85.0
+      },
+      "limitations": [
+        "recovery rule not stated in abstract",
+        "guideline-treated specialty-clinic sample",
+        "recurrence measured only among those who recovered"
+      ],
+      "data_access": "NIMH Data Archive under data-use agreement"
+    },
+    {
+      "id": "digibp2021",
+      "citation": "Sagorac Gruichich T et al. A digital self-report survey of mood for bipolar disorder. Bipolar Disord 2021;23:810-820.",
+      "doi": "10.1111/bdi.13058",
+      "pmid": "33587813",
+      "url": "https://github.com/cochran4/digiBP",
+      "verification": "abstract",
+      "measurement_type": "continuous_score",
+      "sample": {
+        "n": 43,
+        "weeks": 6,
+        "cadence": "daily"
+      },
+      "scores": {
+        "m": "manic severity",
+        "d": "depressive severity",
+        "items": 6
+      },
+      "external_validity_r2": {
+        "ymrs": 0.47,
+        "sighd": 0.58
+      },
+      "prior_review_values": {
+        "verification": "prior_review",
+        "days_with_both_scores": 1614,
+        "possible_days": 1806,
+        "median_within_person_correlation": 0.12,
+        "iqr": [
+          -0.1,
+          0.39
+        ],
+        "n_with_variation": 42
+      },
+      "data_access": "public, MIT licence; files longitudinal_analysis_data.xlsx, regression_analysis_data.xlsx, dailybp.dat"
+    }
+  ],
+  "public_data_search": {
+    "conclusion": "No openly downloadable record longer than digiBP with separate depressive and manic scores was found.",
+    "searched": [
+      "Zenodo dataset records",
+      "DataCite dataset titles",
+      "web search for open bipolar diary/EMA data",
+      "data statements of candidate papers"
+    ],
+    "caveat": "title-based repository searches can miss deposits; result is 'not found', not 'does not exist'",
+    "candidates": [
+      {
+        "name": "digiBP",
+        "length": "6 weeks daily, n=43",
+        "d_and_m": true,
+        "access": "public (MIT)"
+      },
+      {
+        "name": "Prechter Longitudinal Study",
+        "length": "4+ years bimonthly n=178; weekly subset n=15",
+        "d_and_m": true,
+        "access": "request + data-use agreement",
+        "url": "https://medresearch.umich.edu/labs-departments/centers/prechter-program/research/longitudinal-study-bipolar-disorder/data-requests-repositories"
+      },
+      {
+        "name": "BipoSense",
+        "length": "12 months daily + fortnightly, n=29",
+        "d_and_m": "fortnightly yes; daily single axis",
+        "access": "on request"
+      },
+      {
+        "name": "Bos 2022",
+        "length": "~4 months, 5/day + weekly, n=20",
+        "d_and_m": true,
+        "access": "on request"
+      },
+      {
+        "name": "Bonsall 2015 True Colours",
+        "length": "weekly QIDS-SR, 42 recruited",
+        "d_and_m": "depression only analysed",
+        "access": "no data statement in article",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4685840/"
+      },
+      {
+        "name": "Collaborative Depression Study",
+        "length": "up to 25 years weekly ratings",
+        "d_and_m": true,
+        "access": "not public"
+      },
+      {
+        "name": "STEP-BD",
+        "length": "up to 24 months visit-based",
+        "d_and_m": true,
+        "access": "NIMH Data Archive, data-use agreement"
+      },
+      {
+        "name": "Vivli trial packages",
+        "length": "weeks to 18 months visit-based",
+        "d_and_m": true,
+        "access": "application + agreement; treatment trials"
+      }
+    ]
+  },
+  "not_checked": [
+    "Judd 2002/2003 full texts",
+    "Ludwig 2025 full text",
+    "Perlis 2006 full text",
+    "digiBP article full text and workbook contents",
+    "supplementary files of all papers"
+  ]
+}

@@ -1,0 +1,16 @@
+\begin{abstract}
+Model B of the earlier report describes bipolar disorder as a fast brain circuit driven by a slow layer that cycles on its own, with a noise-free period of \BrPeriod{} days.
+It gives each day one label, so depressive and manic symptoms cannot occur together.
+This report revises the model and tests it against daily diaries.
+The revised circuit returns two continuous outputs, a depressive level and a manic level, and the slow layer becomes a replaceable part.
+Weakening three inhibitory connections of the subgenual cingulate raises the manic output under joint drive from \BrMMixedOrig{} to \BrMMixedRev.
+An explicit measurement model maps the outputs to bounded diary scores, so that a fixed cycle, two noisy recovering drives, spells with duration memory and the same drives without the circuit can be compared on held-out days.
+In the public digiBP diaries (\BrNPeople{} people, \BrNDays{} days) the fixed cycle lowers next-day log loss by \BrSaveObs{} nats against a forecast with no memory, a difference whose interval includes zero.
+Cohorts simulated from the cycle show \BrSaveZeroOneFive{} to \BrSaveZeroSixFive, and none of \BrNCycle{} came as close to zero as the diaries.
+Noisy recovery forecasts best among the mechanisms (next-day error \BrErrRecovery\% of the scale range through the circuit and \BrErrMatched\% without it), and a running average of past ratings does as well (\BrErrEwma\%).
+Six weeks cannot separate the circuit from direct drives.
+Alerts for a new next-day depressive crossing caught \BrDTp{} of \BrDEvents{} with \BrDFp{} false alarms.
+The circuit parameters are hand-set, the settings of the slow processes are selected on the diaries, and the diary analysis is exploratory.
+
+\medskip\noindent\textbf{Keywords:} bipolar disorder, mixed states, mood cycling, state-space model, ordinal measurement, forecasting, early warning, identifiability
+\end{abstract}
