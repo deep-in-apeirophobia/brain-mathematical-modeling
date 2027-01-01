@@ -1,0 +1,209 @@
+% ====================================================================
+\section{Replication on UCLA CNP}
+\label{sec:replication}
+
+The claims of Section~\ref{sec:gain} were tested on a cohort that played no part in developing them.
+UCLA gives \num{\nUcla} people after the 60-frame rule, \num{\nPatUcla} patients and \num{\nConUcla} controls, on two scanners and with the \num{\nRegCx} cortical regions only (Table~\ref{tab:cohorts}).
+Three analyses were fixed in the frozen plan (Section~\ref{sec:methods-plan}).
+In the transfer analysis the models fitted on COBRE are scored on UCLA people with nothing refitted.
+In the within-cohort analysis the whole procedure of Section~\ref{sec:gain} is repeated on UCLA alone, with five folds of people.
+In the pattern analysis the lead-lag matrices of the two cohorts are compared.
+Table~\ref{tab:replication} and Fig.~\ref{fig:forest} give the results, and the COBRE column is the cortex-only analysis.
+All numbers in this section are real data.
+Numbers called post hoc were computed after the UCLA outcomes had been seen, in answer to an internal review, and were not part of the plan.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{The pre-specified claims on COBRE (cortex) and on UCLA. Differences in held-out \Rsq{} with 95\% bootstrap intervals over people; group differences are patients minus controls, adjusted as in Eq.~\eqref{eq:design}, with permutation $p$ in brackets. A dash marks an analysis that the plan did not include. $^{\dagger}$ Post hoc.}
+\label{tab:replication}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Lccc@{}}
+\toprule
+ & COBRE, cortex & UCLA, transfer & UCLA, within\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{H1 (primary)} Other regions improve the forecast. \emph{Replicated.}}\\
+VAR(2) minus AR(2) & \num{\gainCobreCx} [\num{\gainCobreCxLo}, \num{\gainCobreCxHi}] & \num{\gainTransfer} [\num{\gainTransferLo}, \num{\gainTransferHi}] & \num{\gainWithin} [\num{\gainWithinLo}, \num{\gainWithinHi}]\\
+People with a positive gain & \num{\gainCobreCxWins} of \num{\gainCobreCxN} & \num{\gainTransferWins} of \num{\gainTransferN} & \num{\gainWithinWins} of \num{\gainWithinN}\\
+\addlinespace
+\multicolumn{4}{@{}l}{\textbf{H2} The global signal does not explain the gain. \emph{Replicated.}}\\
+Global-signal gain, \% of the tuned VAR gain & \num{\gsShareCobreCx} & \num{\gsShareTransfer} & \num{\gsShareWithin}\\
+VAR(2) gain after global signal regression & \num{\gainGsrCobreCx} [\num{\gainGsrCobreCxLo}, \num{\gainGsrCobreCxHi}] & -- & \num{\gainGsrWithin} [\num{\gainGsrWithinLo}, \num{\gainGsrWithinHi}]\\
+\addlinespace
+\multicolumn{4}{@{}l}{\textbf{H3} A simpler model is as good as the tuned VAR(2). \emph{Dropped in transfer; rule not met within UCLA.}}\\
+Tuned VAR(2) minus pooled & \num{\tunedMinusSepCobreCx} [\num{\tunedMinusSepCobreCxLo}, \num{\tunedMinusSepCobreCxHi}] & \num{\tunedMinusSepTransfer} [\num{\tunedMinusSepTransferLo}, \num{\tunedMinusSepTransferHi}] & \num{\tunedMinusSepWithin} [\num{\tunedMinusSepWithinLo}, \num{\tunedMinusSepWithinHi}]\\
+Tuned VAR(2) minus 20 components & \num{\xTunedMinusPcTwentyCobreCx} [\num{\xTunedMinusPcTwentyCobreCxLo}, \num{\xTunedMinusPcTwentyCobreCxHi}]$^{\dagger}$ & \num{\tunedMinusPcTransfer} [\num{\tunedMinusPcTransferLo}, \num{\tunedMinusPcTransferHi}] & \num{\xTunedMinusPcTwentyWithin} [\num{\xTunedMinusPcTwentyWithinLo}, \num{\xTunedMinusPcTwentyWithinHi}]$^{\dagger}$\\
+Tuned VAR(2) minus tuned components & \num{\tunedMinusPcCobreCx} [\num{\tunedMinusPcCobreCxLo}, \num{\tunedMinusPcCobreCxHi}] & -- & \num{\tunedMinusPcWithin} [\num{\tunedMinusPcWithinLo}, \num{\tunedMinusPcWithinHi}]\\
+\addlinespace
+\multicolumn{4}{@{}l}{\textbf{H4} The gain is beyond own history of matched length. \emph{Replicated.}}\\
+AR(6) + 20 components minus AR(6) & \num{\sharedOverArSixCobreCx} [\num{\sharedOverArSixCobreCxLo}, \num{\sharedOverArSixCobreCxHi}] & -- & \num{\sharedOverArSixWithin} [\num{\sharedOverArSixWithinLo}, \num{\sharedOverArSixWithinHi}]\\
+\addlinespace
+\multicolumn{4}{@{}l}{\textbf{H5} The gain is not spatial blur. \emph{Replicated.}}\\
+Regions farther than \num{\radiusMm}~mm only & \num{\gainFarCobreCx} [\num{\gainFarCobreCxLo}, \num{\gainFarCobreCxHi}] & -- & \num{\gainFarWithin} [\num{\gainFarWithinLo}, \num{\gainFarWithinHi}]\\
+Regions nearer than \num{\radiusMm}~mm only & \num{\gainNearCobreCx} [\num{\gainNearCobreCxLo}, \num{\gainNearCobreCxHi}] & -- & \num{\gainNearWithin} [\num{\gainNearWithinLo}, \num{\gainNearWithinHi}]\\
+\addlinespace
+\multicolumn{4}{@{}l}{\textbf{H6} Part of the gain needs the direction of time, with a stable pattern. \emph{Replicated.}}\\
+Forward minus direction-blind fit & \num{\leadLagCobreCx} [\num{\leadLagCobreCxLo}, \num{\leadLagCobreCxHi}] & \num{\leadLagTransfer} [\num{\leadLagTransferLo}, \num{\leadLagTransferHi}] & \num{\leadLagWithin} [\num{\leadLagWithinLo}, \num{\leadLagWithinHi}]\\
+Direction-blind fit minus AR(2) & \num{\symGainCobreCx} [\num{\symGainCobreCxLo}, \num{\symGainCobreCxHi}] & \num{\symGainTransfer} [\num{\symGainTransferLo}, \num{\symGainTransferHi}] & \num{\symGainWithin} [\num{\symGainWithinLo}, \num{\symGainWithinHi}]\\
+Split-half correlation of the lead-lag matrix & \num{\splitHalfRCobreCx} & -- & \num{\splitHalfRWithin}\\
+\addlinespace
+\multicolumn{4}{@{}l}{\textbf{H7a} Patients are less forecastable. \emph{Replicated under the pre-stated rule.}}\\
+AR(2) \Rsq{}, adjusted group difference & \num{\fcastAdjCobreCx} ($p=\num{\fcastAdjCobreCxP}$) & \num{\fcastAdjTransfer} ($p=\num{\fcastAdjTransferP}$) & \num{\fcastAdjWithin} ($p=\num{\fcastAdjWithinP}$)\\
+\addlinespace
+\multicolumn{4}{@{}l}{\textbf{H7b} The gain does not differ between groups. \emph{Unresolved.}}\\
+Pooled gain, adjusted group difference & \num{\pooledGainAdjCobreCx} ($p=\num{\pooledGainAdjCobreCxP}$) & \num{\pooledGainAdjTransfer} ($p=\num{\pooledGainAdjTransferP}$) & \num{\pooledGainAdjWithin} ($p=\num{\pooledGainAdjWithinP}$)\\
+VAR(2) gain, adjusted group difference & \num{\varGainAdjCobreCx} ($p=\num{\varGainAdjCobreCxP}$) & \num{\varGainAdjTransfer} ($p=\num{\varGainAdjTransferP}$) & \num{\varGainAdjWithin} ($p=\num{\varGainAdjWithinP}$)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{report_forest}
+\caption{The claims H1 to H6 as differences in held-out \Rsq{}, with 95\% bootstrap intervals over people: COBRE cortex, UCLA transfer and UCLA within. The grey band is the tie margin of the frozen plan ($\pm\num{\tieMargin}$). Real data.}
+\label{fig:forest}
+\end{figure}
+
+\subsection{Transfer of the frozen models}
+The primary test is H1 in transfer.
+AR(2) fitted on COBRE reaches a held-out \Rsq{} of \num{\rsqArTransfer} on UCLA people, and VAR(2) fitted on COBRE reaches \num{\rsqVarTransfer}.
+The gain is \num{\gainTransfer} [\num{\gainTransferLo}, \num{\gainTransferHi}], positive in \num{\gainTransferWins} of \num{\gainTransferN} people.
+It holds on each scanner: \num{\gainTransferScanA} [\num{\gainTransferScanALo}, \num{\gainTransferScanAHi}] on scanner \num{\scanA} and \num{\gainTransferScanB} [\num{\gainTransferScanBLo}, \num{\gainTransferScanBHi}] on scanner \num{\scanB}.
+The interval excludes zero, so H1 is replicated.
+
+The size of this gain depends on a weak baseline.
+AR(2) fitted on UCLA itself reaches \num{\rsqArWithin}, so own-history coefficients from COBRE transfer imperfectly.
+Post hoc, the COBRE-fitted VAR(2) was compared with the UCLA-fitted AR(2) in the same people.
+It still gains \num{\xHardBase} [\num{\xHardBaseLo}, \num{\xHardBaseHi}], in \num{\xHardBaseWins} of \num{\xHardBaseN} people.
+In patients alone this harder comparison has an interval that includes zero (\num{\xHardBasePat} [\num{\xHardBasePatLo}, \num{\xHardBasePatHi}]); in controls it is \num{\xHardBaseCon} [\num{\xHardBaseConLo}, \num{\xHardBaseConHi}].
+In UCLA, \num{\xLowAcN} scans have an abnormally low autocorrelation and were kept, as the plan fixed.
+Without them (post hoc) the transfer gain is \num{\xGainTransferNoLowAc} [\num{\xGainTransferNoLowAcLo}, \num{\xGainTransferNoLowAcHi}].
+The intervals of the transfer analysis resample UCLA people with the COBRE fit held fixed.
+
+\subsection{The fit within UCLA}
+Fitted and scored within UCLA, AR(2) reaches \num{\rsqArWithin} and VAR(2) \num{\rsqVarWithin}.
+The gain is \num{\gainWithin} [\num{\gainWithinLo}, \num{\gainWithinHi}], positive in all \num{\gainWithinN} people.
+This is larger than on COBRE (\num{\gainCobreCx}).
+A likely reason, which was not tested, is that unsmoothed surface parcels are noisier: AR(2) reaches \num{\rsqArWithin} here against \num{\rsqArCobreCx} on COBRE cortex.
+The cohorts also differ in pipeline, scanner and sample size (Table~\ref{tab:pipeline}).
+The part of the gain that is symmetric in time grows most, from \num{\symGainCobreCx} to \num{\symGainWithin}.
+
+\subsection{The claims about the source of the gain}
+\textbf{H2, global signal.}
+Own history plus the global signal gives \num{\gsShareTransfer}\% of the tuned VAR gain in transfer (\num{\gainGsTransfer} of \num{\gainTunedTransfer}) and \num{\gsShareWithin}\% within UCLA.
+After global signal regression the within-UCLA gain of VAR(2) is \num{\gainGsrWithin} [\num{\gainGsrWithinLo}, \num{\gainGsrWithinHi}].
+The share is far below one half and the gain survives the regression, so H2 is replicated.
+
+\textbf{H3, a simpler model is as good.}
+This claim is dropped in transfer by the pre-stated rule; within UCLA the rule is not met.
+In transfer the tuned VAR(2) beats the pooled model by \num{\tunedMinusSepTransfer} [\num{\tunedMinusSepTransferLo}, \num{\tunedMinusSepTransferHi}] and the 20 shared components by \num{\tunedMinusPcTransfer} [\num{\tunedMinusPcTransferLo}, \num{\tunedMinusPcTransferHi}].
+Both lower bounds are above the margin of \num{\tieMargin}, which is the condition for dropping H3.
+Within UCLA the tuned VAR(2) beats the pre-specified 20 components by \num{\xTunedMinusPcTwentyWithin} [\num{\xTunedMinusPcTwentyWithinLo}, \num{\xTunedMinusPcTwentyWithinHi}]; this paired interval was computed post hoc from the pre-specified fits.
+It beats the pooled model by \num{\tunedMinusSepWithin} [\num{\tunedMinusSepWithinLo}, \num{\tunedMinusSepWithinHi}], and the components with a tuned number (\num{\xPcRankWithin} in every fold) by \num{\tunedMinusPcWithin} [\num{\tunedMinusPcWithinLo}, \num{\tunedMinusPcWithinHi}].
+The rule is not met within UCLA, because the lower bound against the pooled model stays inside the margin, but the unconstrained model is still the better one.
+On UCLA the unconstrained model is needed.
+The first of the three reasons against directed coupling in Section~\ref{sec:gain} is therefore specific to COBRE at \num{2}~s.
+
+\textbf{H4, longer own history.}
+Within UCLA, 20 shared components add \num{\sharedOverArSixWithin} [\num{\sharedOverArSixWithinLo}, \num{\sharedOverArSixWithinHi}] to AR(6), in \num{\sharedOverArSixWithinWins} of \num{\sharedOverArSixWithinN} people.
+AR(6) itself reaches \num{\rsqArSixWithin} against \num{\rsqArTwoLongWithin} for AR(2) on the same frames.
+H4 is replicated; it was not part of the transfer analysis.
+
+\textbf{H5, distant regions.}
+Regions farther than \num{\radiusMm}~mm alone gain \num{\gainFarWithin} [\num{\gainFarWithinLo}, \num{\gainFarWithinHi}], and nearer regions alone \num{\gainNearWithin} [\num{\gainNearWithinLo}, \num{\gainNearWithinHi}].
+H5 is replicated.
+
+\textbf{H6, direction of time.}
+The forward fit beats the direction-blind fit by \num{\leadLagTransfer} [\num{\leadLagTransferLo}, \num{\leadLagTransferHi}] in transfer (\num{\leadLagTransferWins} of \num{\leadLagTransferN} people) and by \num{\leadLagWithin} [\num{\leadLagWithinLo}, \num{\leadLagWithinHi}] within UCLA (\num{\leadLagWithinWins} of \num{\leadLagWithinN}).
+A fit on time-reversed UCLA scans falls below AR(2), at \num{\revGainWithin}.
+The share of the forward gain that needs the direction of time is \num{\xLeadLagShareTransfer}\% in transfer and \num{\leadLagShareWithin}\% within UCLA, against \num{\leadLagShareCobreCx}\% on COBRE cortex.
+Most of the gain is symmetric in time in both cohorts, and more so on UCLA.
+
+\subsection{The lead-lag pattern across cohorts}
+The lead-lag matrices of the two cohorts, Eq.~\eqref{eq:leadlag}, were computed separately and compared over the \num{\nPairs} pairs of cortical regions.
+Their correlation is \num{\patternR}.
+The \num{95}th percentile of the null that permutes region labels is \num{\patternNull}, and the permutation $p$ is \num{\patternP}.
+This null shuffles regions freely and ignores spatial smoothness and the similarity of the two hemispheres, so the $p$ value is probably too small; the correlation is the result.
+It holds for each UCLA scanner alone (\num{\patternRScanA} and \num{\patternRScanB}), and for UCLA patients (\num{\patternRPat}) and controls (\num{\patternRCon}).
+The lag scores of the \num{\nRegCx} regions, Eq.~\eqref{eq:lagscore}, correlate at \num{\lagScoreR} between cohorts (Fig.~\ref{fig:leadlag}).
+In both cohorts somatomotor and salience regions lead (UCLA lag scores \num{\lagScoreSmnWithin} and \num{\lagScoreSalWithin}; COBRE cortex \num{\lagScoreSmnCobreCx} and \num{\lagScoreSalCobreCx}).
+Visual regions follow most (\num{\lagScoreVisWithin}; \num{\lagScoreVisCobreCx}), then frontoparietal and limbic regions.
+Within UCLA the first singular pair holds \num{\firstPairShareWithin}\% of the antisymmetric lag-1 covariance, and the split-half correlation of the matrix is \num{\splitHalfRWithin}.
+The lead-lag gain does not differ between groups in either cohort (COBRE cortex $p=\num{\leadLagGroupPCobreCx}$; UCLA within $p=\num{\leadLagGroupPWithin}$; transfer, adjusted, $p=\num{\leadLagGroupAdjTransferP}$).
+
+Somatomotor regions leading frontoparietal regions is the direction reported for waves tied to arousal~\cite{raut2021waves}.
+That report also places higher-order visual cortex among the leading regions, whereas the visual network as a whole follows here.
+The replication shows that the pattern is a stable property of the measurement in two cohorts, two pipelines and three scanners.
+It does not show which of the sources listed in Section~\ref{sec:gain-time} produces it.
+The bootstrap interval that the code printed for the pattern correlation is not reported, because it is biased low (Section~\ref{sec:app-deviations}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{report_leadlag}
+\caption{The lead-lag pattern in the two cohorts. Left: mean lag score of each cortical network in COBRE (cortex) and UCLA; a negative score means the network leads. Right: the lag scores of the \num{\nRegCx} regions in COBRE against UCLA, coloured by network. Real data.}
+\label{fig:leadlag}
+\end{figure}
+
+\subsection{Patients against controls}
+\textbf{H7a, forecastability.}
+In UCLA, as in COBRE, own history forecasts patients less well than controls (Fig.~\ref{fig:groups}).
+Within UCLA, AR(2) reaches \num{\rsqArPatWithin} in patients and \num{\rsqArConWithin} in controls.
+Unadjusted, the difference is \num{\fcastUnadjWithin} ($d=\num{\fcastDWithin}$, $p=\num{\fcastUnadjWithinP}$); on the transfer scores it is \num{\fcastUnadjTransfer} ($d=\num{\fcastDTransfer}$, $p=\num{\fcastUnadjTransferP}$); on COBRE cortex it is \num{\fcastUnadjCobreCx} ($d=\num{\fcastDCobreCx}$, $p=\num{\fcastUnadjCobreCxP}$).
+Adjusted for age, sex, motion, kept frames and scanner, the difference is \num{\fcastAdjWithin} ($p=\num{\fcastAdjWithinP}$) within UCLA and \num{\fcastAdjTransfer} ($p=\num{\fcastAdjTransferP}$) in transfer.
+Adjustment removes \num{\fcastMotionShareWithin}\% of the unadjusted difference within UCLA (\num{\fcastMotionShareCobreCx}\% on COBRE cortex).
+Inside scanner \num{\scanA} (\num{\nPatScanA} patients, \num{\nConScanA} controls) the adjusted difference is \num{\fcastScanA} ($p=\num{\fcastScanAP}$), and inside scanner \num{\scanB} (\num{\nPatScanB} patients, \num{\nConScanB} controls) it is \num{\fcastScanB} ($p=\num{\fcastScanBP}$).
+The plan called the difference ``beyond data quality'' if the adjusted $p$ is below 0.05 and the sign is the same inside each scanner.
+Both conditions are met, so H7a is replicated under the pre-stated rule.
+
+Five qualifiers belong to this verdict.
+First, the quieter half of UCLA, where the adjusted difference is \num{\fcastLowMotionWithin} ($p=\num{\fcastLowMotionWithinP}$), has only \num{\nPatLowMotionWithin} patients against \num{\nConLowMotionWithin} controls.
+Second, forecastability rises with global-signal amplitude ($r=\num{\fcastCorrGsWithin}$ in UCLA, \num{\fcastCorrGsCobreCx} on COBRE cortex), which is also mean connectivity and a proxy of vigilance.
+With this amplitude added as a covariate the difference shrinks to \num{\fcastAdjGsWithin} ($p=\num{\fcastAdjGsWithinP}$) within UCLA and to \num{\fcastAdjGsCobreCx} ($p=\num{\fcastAdjGsCobreCxP}$) on COBRE cortex.
+Third, the result is weaker for the better model.
+For the \Rsq{} of VAR(2) within UCLA the adjusted difference is \num{\xRsqVarAdjWithin} ($p=\num{\xRsqVarAdjWithinP}$), but it is not significant in the quieter half ($p=\num{\xRsqVarLowMotionWithinP}$), with global-signal amplitude added ($p=\num{\xRsqVarAdjGsWithinP}$) or inside either scanner ($p=\num{\xRsqVarScanAWithinP}$ and \num{\xRsqVarScanBWithinP}).
+Fourth, data quality differs between the groups beyond motion.
+The dataset's ghosting flag marks \num{\xGhostPatPct}\% of the patients and \num{\xGhostConPct}\% of the controls analysed; with the flag as a further covariate (post hoc) the within-UCLA difference is \num{\xFcastAdjGhostWithin} ($p=\num{\xFcastAdjGhostWithinP}$).
+Of the \num{\xLowAcN} low-autocorrelation scans, \num{\xLowAcPat} are patients; without them (post hoc) the difference is \num{\xFcastAdjNoLowAcWithin} ($p=\num{\xFcastAdjNoLowAcWithinP}$).
+Fifth, neither cohort separates this difference from medication (Section~\ref{sec:limits}).
+
+The transfer scores were not tested inside each scanner by the pre-specified code.
+Post hoc, the adjusted difference in the \Rsq{} of AR(2) on the transfer scores is \num{\xFcastScanATransfer} ($p=\num{\xFcastScanATransferP}$) inside scanner \num{\scanA} and \num{\xFcastScanBTransfer} ($p=\num{\xFcastScanBTransferP}$) inside scanner \num{\scanB}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{report_groups}
+\caption{Forecastability of patients and controls. Left: mean held-out \Rsq{} of AR(2) in COBRE (cortex), in UCLA and on each UCLA scanner (A is \num{\scanA}, B is \num{\scanB}). Right: the difference, patients minus controls, unadjusted, adjusted, and adjusted with global-signal amplitude added. The bars on the right are $\pm1.96$ standard errors of the regression coefficient; they are not the permutation tests quoted in the text. Real data.}
+\label{fig:groups}
+\end{figure}
+
+\textbf{H7b, the gain from other regions.}
+On COBRE the gain did not differ between groups.
+On UCLA this question is unresolved, and the result is not a clean null.
+For the pooled gain there is no group difference in either cohort: the adjusted difference is \num{\pooledGainAdjCobreCx} ($p=\num{\pooledGainAdjCobreCxP}$) on COBRE cortex, \num{\pooledGainAdjTransfer} ($p=\num{\pooledGainAdjTransferP}$) in transfer and \num{\pooledGainAdjWithin} ($p=\num{\pooledGainAdjWithinP}$) within UCLA.
+For the VAR(2) gain the answer depends on the model and the scanner.
+In transfer it is \num{\gainPatTransfer} in patients and \num{\gainConTransfer} in controls: unadjusted the difference is \num{\varGainUnadjTransfer} ($p=\num{\varGainUnadjTransferP}$), adjusted \num{\varGainAdjTransfer} ($p=\num{\varGainAdjTransferP}$).
+Within UCLA the adjusted difference is \num{\varGainAdjWithin} ($p=\num{\varGainAdjWithinP}$).
+By the plan's rule, an adjusted $p$ below 0.05, neither pre-specified test rejects the claim.
+
+The scanners disagree.
+Within UCLA, the adjusted difference in the VAR(2) gain is \num{\xVarGainScanAWithin} ($p=\num{\xVarGainScanAWithinP}$) inside scanner \num{\scanA} and \num{\xVarGainScanBWithin} ($p=\num{\xVarGainScanBWithinP}$) inside scanner \num{\scanB}.
+Post hoc, on the transfer scores it is \num{\xVarGainScanATransfer} ($p=\num{\xVarGainScanATransferP}$) inside scanner \num{\scanA} and \num{\xVarGainScanBTransfer} ($p=\num{\xVarGainScanBTransferP}$) inside scanner \num{\scanB}.
+For the tuned VAR(2) the adjusted transfer difference is \num{\xTunedGainAdjTransfer} ($p=\num{\xTunedGainAdjTransferP}$, post hoc); with global-signal amplitude added it is \num{\xTunedGainAdjGsTransfer} ($p=\num{\xTunedGainAdjGsTransferP}$), and in the quieter half $p=\num{\xTunedGainLowMotionTransferP}$.
+Inside scanners \num{\scanA} and \num{\scanB} the tuned difference is \num{\xTunedGainScanATransfer} ($p=\num{\xTunedGainScanATransferP}$) and \num{\xTunedGainScanBTransfer} ($p=\num{\xTunedGainScanBTransferP}$), and the pooled difference is \num{\xPooledGainScanATransfer} ($p=\num{\xPooledGainScanATransferP}$) and \num{\xPooledGainScanBTransfer} ($p=\num{\xPooledGainScanBTransferP}$), all post hoc.
+A related quantity, computed by the frozen code, points the same way.
+Within UCLA the advantage of the tuned VAR(2) over the pooled model is larger in patients: adjusted \num{\xVarMinusPooledAdjWithin} ($p=\num{\xVarMinusPooledAdjWithinP}$), and \num{\xVarMinusPooledLowMotionWithin} ($p=\num{\xVarMinusPooledLowMotionWithinP}$) in the quieter half.
+COBRE does not show it ($p=\num{\xVarMinusPooledAdjCobreCxP}$ on cortex).
+These are secondary tests without correction for their number, and they rest mainly on the \num{\nPatScanB} patients and \num{\nConScanB} controls of scanner \num{\scanB}.
+They do not establish a group difference, and a non-significant test is not evidence that the groups are equal.
+
+\subsection{Four seconds ahead}
+The plan fixed the \num{4}~s forecast as secondary.
+Within UCLA, AR(2) reaches \num{\rsqArFourSecWithin} at \num{4}~s, and the VAR(2) gain is \num{\xFourSecVarWithin} [\num{\xFourSecVarWithinLo}, \num{\xFourSecVarWithinHi}], positive in \num{\xFourSecVarWithinWins} of \num{\gainWithinN} people.
+The tuned VAR(2) beats the pooled model by \num{\xFourSecTunedMinusSepWithin} [\num{\xFourSecTunedMinusSepWithinLo}, \num{\xFourSecTunedMinusSepWithinHi}], as it does on COBRE at this horizon.
+The transfer analysis was not scored at \num{4}~s.
+
+\subsection{Summary of the replication}
+The primary claim replicated: models of all regions fitted on COBRE forecast unseen UCLA people better than own history, on both scanners.
+The global signal, longer own history and spatial blur do not explain the gain in UCLA either.
+Part of the gain needs the direction of time, and the pattern of who leads whom is nearly the same in the two cohorts.
+The claim that a simpler model is as good as the unconstrained one is dropped in transfer by the pre-stated rule; within UCLA the rule is not met, although the unconstrained model is still better.
+Patients are less forecastable in both cohorts, with the qualifiers above.
+Whether the gain differs between groups is unresolved.
+The thalamic claim (H8) is treated in Section~\ref{sec:thalamus}.
+The mechanistic models (H9) were not run on UCLA (Section~\ref{sec:mechanistic}).

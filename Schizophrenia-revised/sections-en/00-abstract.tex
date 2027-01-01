@@ -1,0 +1,16 @@
+\begin{abstract}
+This report asks whether the next 2~s of a brain region's resting-state fMRI signal is forecast better from the past of all regions than from the region's own past, what such a gain means, and whether forecasts differ in schizophrenia.
+All models are fitted on some people and scored on others.
+In the COBRE cohort (\num{\nPatCobre} patients, \num{\nConCobre} controls) the all-region model raises held-out \Rsq{} from \num{\rsqArCobre} to \num{\rsqVarCobre}, a gain of \num{\gainCobre} \num{[\gainCobreLo, \gainCobreHi]}.
+The global signal gives \num{\gsShareCobre\%} of that gain, and the gain survives global signal regression, own history of matched length and the removal of nearby regions.
+A plan with drop rules was then frozen and tested on a second cohort, UCLA CNP (\num{\nPatUcla} patients, \num{\nConUcla} controls).
+Models fitted on COBRE alone, scored on UCLA people without refitting, gain \num{\gainTransfer} \num{[\gainTransferLo, \gainTransferHi]}, in \num{\gainTransferWins} of \num{\gainTransferN} people; this was the single primary outcome.
+The gain cannot be called directed coupling: most of it is the same in both directions of time, and the remainder is a lead--lag pattern that is stable across cohorts (correlation \num{\patternR} over region pairs) but whose neural, arousal-related or vascular origin these data cannot separate.
+Three results are negative.
+The claim that a simpler model is as good as the unconstrained one was dropped in the transfer test by the rule written in advance.
+A dynamic mean field model on the structural connectome forecasts worse than own history, and the mechanistic models were not tested on the second cohort.
+A thalamic ``state'' in patients is exactly what ordinary connectivity predicts, so the state claim is dropped; the thalamus--sensorimotor connectivity difference found in COBRE ($d=\num{\thalDRawCobre}$, $p=\num{\thalPRawCobre}$) did not replicate in UCLA ($p=\num{\thalPScannerRawUcla}$ with scanner as covariate, on globally regressed, unscrubbed data).
+Patients are less forecastable than controls in both cohorts after adjustment for age, sex, motion and kept frames (COBRE \num{\fcastAdjCobreCx}, $p=\num{\fcastAdjCobreCxP}$; UCLA transfer \num{\fcastAdjTransfer}, $p=\num{\fcastAdjTransferP}$).
+This difference cannot be separated from medication, residual motion, vascular differences or sleepiness, and whether the gain itself differs between the groups is unresolved.
+Nothing in this report is clinical advice.
+\end{abstract}

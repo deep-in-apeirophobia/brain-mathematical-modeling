@@ -1,0 +1,560 @@
+% ====================================================================
+\section{%
+آیا بهره در
+\en{COBRE}
+جفت‌شدگی واقعی است؟}
+\label{sec:gain}
+
+تحلیلِ بازبینی‌شده گزارش کرده بود که مدلی از همه‌ی نواحی،
+\en{VAR(2)}،
+فریم بعدی را بهتر از گذشته‌ی خود هر ناحیه،
+\en{AR(2)}،
+پیش‌بینی می‌کند.
+این نتیجه روی
+\nCobre{}
+فرد
+\en{COBRE}
+و همه‌ی
+\nRegCobre{}
+ناحیه بازتولید شد:
+\Rsq{}
+در افراد کنارگذاشته برای
+\en{AR(2)}
+برابر
+\num{\rsqArCobre}
+و برای
+\en{VAR(2)}
+برابر
+\num{\rsqVarCobre}
+است.
+بهره‌ی معادله‌ی%
+~\eqref{eq:gain}
+برابر
+\num{\gainCobre} \num{[\gainCobreLo, \gainCobreHi]}
+است و در
+\gainCobreWins{}
+نفر از
+\gainCobreN{}
+نفر مثبت است.
+چنین بهره‌ای را اغلب جفت‌شدگی میان نواحی می‌خوانند.
+این بخش توضیح‌های ساده‌تر را یک‌به‌یک می‌آزماید.
+هر توضیح مدلی است که کمتر از
+\en{VAR(2)}
+می‌بیند و روی همان افراد کنارگذاشته و همان فریم‌ها امتیازدهی می‌شود (جدول%
+~\ref{tab:gain}،
+شکل%
+~\ref{fig:gain}).
+همه‌ی عددهای این بخش از داده‌ی واقعی‌اند.
+
+\begin{table}[htbp]
+\centering\small
+\caption{%
+بهره‌ی
+\Rsq{}
+در افراد کنارگذاشته نسبت به گذشته‌ی خود ناحیه در
+\en{COBRE}، 2
+ثانیه جلوتر، با بازه‌ی
+\num{95\%}
+بوت‌استرپ روی افراد. برد: شمار افرادی که بهره‌ی مثبت دارند، از
+\gainCobreN{}
+نفر
+(\sharedOverArSixCobreN{}
+نفر در سطر آخر که به پنجره‌های بلندتر نیاز دارد). بلوک نخست نسبت به
+\en{AR(2)}
+است، معادله‌ی%
+~\eqref{eq:gain}.}
+\label{tab:gain}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\nRegCobre{}
+ناحیه} &
+\multicolumn{2}{c}{\nRegCx{}
+ناحیه‌ی قشری}%
+\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+مدل & بهره & برد & بهره & برد%
+\\
+\midrule
+\en{VAR(2)}، \en{ridge}
+برابر
+\num{0.05} & \num{\gainCobre{} [\gainCobreLo, \gainCobreHi]} & \gainCobreWins{} & \num{\gainCobreCx{} [\gainCobreCxLo, \gainCobreCxHi]} & \gainCobreCxWins{}\\
+\en{VAR(2)}
+تنظیم‌شده &
+\num{\gainTunedCobre{} [\gainTunedCobreLo, \gainTunedCobreHi]} & \gainTunedCobreWins{} & \num{\gainTunedCobreCx{} [\gainTunedCobreCxLo, \gainTunedCobreCxHi]} & \gainTunedCobreCxWins{}\\
+\en{AR(2)}
++ سیگنال سراسری &
+\num{\gainGsCobre{} [\gainGsCobreLo, \gainGsCobreHi]} & \gainGsCobreWins{} & \num{\gainGsCobreCx{} [\gainGsCobreCxLo, \gainGsCobreCxHi]} & \gainGsCobreCxWins{}\\
+\en{AR(2)}
++ 1 مؤلفه &
+\num{\gainPcOneCobre{} [\gainPcOneCobreLo, \gainPcOneCobreHi]} & \gainPcOneCobreWins{} & \num{\gainPcOneCobreCx{} [\gainPcOneCobreCxLo, \gainPcOneCobreCxHi]} & \gainPcOneCobreCxWins{}\\
+\en{AR(2)}
++ 3 مؤلفه &
+\num{\gainPcThreeCobre{} [\gainPcThreeCobreLo, \gainPcThreeCobreHi]} & \gainPcThreeCobreWins{} & \num{\gainPcThreeCobreCx{} [\gainPcThreeCobreCxLo, \gainPcThreeCobreCxHi]} & \gainPcThreeCobreCxWins{}\\
+\en{AR(2)}
++ 5 مؤلفه &
+\num{\gainPcFiveCobre{} [\gainPcFiveCobreLo, \gainPcFiveCobreHi]} & \gainPcFiveCobreWins{} & \num{\gainPcFiveCobreCx{} [\gainPcFiveCobreCxLo, \gainPcFiveCobreCxHi]} & \gainPcFiveCobreCxWins{}\\
+\en{AR(2)}
++ 10 مؤلفه &
+\num{\gainPcTenCobre{} [\gainPcTenCobreLo, \gainPcTenCobreHi]} & \gainPcTenCobreWins{} & \num{\gainPcTenCobreCx{} [\gainPcTenCobreCxLo, \gainPcTenCobreCxHi]} & \gainPcTenCobreCxWins{}\\
+\en{AR(2)}
++ 20 مؤلفه &
+\num{\gainPcTwentyCobre{} [\gainPcTwentyCobreLo, \gainPcTwentyCobreHi]} & \gainPcTwentyCobreWins{} & \num{\gainPcTwentyCobreCx{} [\gainPcTwentyCobreCxLo, \gainPcTwentyCobreCxHi]} & \gainPcTwentyCobreCxWins{}\\
+\en{AR(2)}
++ 40 مؤلفه &
+\num{\gainPcFortyCobre{} [\gainPcFortyCobreLo, \gainPcFortyCobreHi]} & \gainPcFortyCobreWins{} & \num{\gainPcFortyCobreCx{} [\gainPcFortyCobreCxLo, \gainPcFortyCobreCxHi]} & \gainPcFortyCobreCxWins{}\\
+ادغامی (تفکیک‌پذیر) تنظیم‌شده &
+\num{\gainSepCobre{} [\gainSepCobreLo, \gainSepCobreHi]} & \gainSepCobreWins{} & \num{\gainSepCobreCx{} [\gainSepCobreCxLo, \gainSepCobreCxHi]} & \gainSepCobreCxWins{}\\
+\en{AR(2)}
++ نواحی نزدیک‌تر از
+\radiusMm{}
+میلی‌متر &
+\num{\gainNearCobre{} [\gainNearCobreLo, \gainNearCobreHi]} & \gainNearCobreWins{} & \num{\gainNearCobreCx{} [\gainNearCobreCxLo, \gainNearCobreCxHi]} & \gainNearCobreCxWins{}\\
+\en{AR(2)}
++ نواحی دورتر از
+\radiusMm{}
+میلی‌متر &
+\num{\gainFarCobre{} [\gainFarCobreLo, \gainFarCobreHi]} & \gainFarCobreWins{} & \num{\gainFarCobreCx{} [\gainFarCobreCxLo, \gainFarCobreCxHi]} & \gainFarCobreCxWins{}\\
+\en{VAR(2)}
+بی‌اعتنا به جهت زمان &
+\num{\symGainCobre{} [\symGainCobreLo, \symGainCobreHi]} & \symGainCobreWins{} & \num{\symGainCobreCx{} [\symGainCobreCxLo, \symGainCobreCxHi]} & \symGainCobreCxWins{}\\
+\midrule
+\multicolumn{5}{@{}r}{\emph{%
+پس از رگرسیون سیگنال سراسری، نسبت به
+\en{AR(2)}
+روی سیگنال‌های رگرسیون‌شده}}%
+\\
+\en{VAR(2)}، \en{ridge}
+برابر
+\num{0.05} & \num{\gainGsrCobre{} [\gainGsrCobreLo, \gainGsrCobreHi]} & \gainGsrCobreWins{} & \num{\gainGsrCobreCx{} [\gainGsrCobreCxLo, \gainGsrCobreCxHi]} & \gainGsrCobreCxWins{}\\
+ادغامی (تفکیک‌پذیر) تنظیم‌شده &
+\num{\gainSepGsrCobre{} [\gainSepGsrCobreLo, \gainSepGsrCobreHi]} & \gainSepGsrCobreWins{} & \num{\gainSepGsrCobreCx{} [\gainSepGsrCobreCxLo, \gainSepGsrCobreCxHi]} & \gainSepGsrCobreCxWins{}\\
+\midrule
+\multicolumn{5}{@{}r}{\emph{%
+نسبت به گذشته‌ی شش‌تأخیری خود ناحیه،
+\en{AR(6)}}}\\
+\en{AR(6)}
++ 20 مؤلفه &
+\num{\sharedOverArSixCobre{} [\sharedOverArSixCobreLo, \sharedOverArSixCobreHi]} & \sharedOverArSixCobreWins{} & \num{\sharedOverArSixCobreCx{} [\sharedOverArSixCobreCxLo, \sharedOverArSixCobreCxHi]} & \sharedOverArSixCobreCxWins{}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{report_gain}
+\caption{%
+بهره‌ی
+\Rsq{}
+در افراد کنارگذاشته نسبت به
+\en{AR(2)}
+برای هر مدل، 2 ثانیه جلوتر، با بازه‌ی
+\num{95\%}
+بوت‌استرپ روی افراد. چپ:
+\en{COBRE}
+با
+\nRegCx{}
+ناحیه‌ی قشری (توپر) و با همه‌ی
+\nRegCobre{}
+ناحیه (توخالی). راست:
+\en{UCLA}،
+برازش درون‌کوهورتی (توپر) و انتقال از
+\en{COBRE}
+بدون برازش دوباره (توخالی)؛ بخش%
+~\ref{sec:replication}
+این قاب را بررسی می‌کند. داده‌ی واقعی.}
+\label{fig:gain}
+\end{figure}
+
+\subsection{%
+سیگنال سراسری}
+نخستین نامزد یک سیگنال مشترک در کل مغز است.
+گذشته‌ی خود ناحیه به‌اضافه‌ی میانگین نواحی، معادله‌ی%
+~\eqref{eq:shared}،
+بهره‌ای برابر
+\num{\gainGsCobre} \num{[\gainGsCobreLo, \gainGsCobreHi]}
+دارد.
+این مقدار
+\num{\gsShareCobre\%}
+از بهره‌ی
+\en{VAR(2)}
+تنظیم‌شده است که برابر
+\num{\gainTunedCobre}
+است.
+سیگنال سراسری بهره را توضیح نمی‌دهد.
+
+\subsection{%
+چند مؤلفه‌ی مشترک}
+نامزد دوم شمار کمی سیگنال مشترک است.
+گذشته‌ی خود ناحیه به‌اضافه‌ی نخستین 1، 3، 5، 10، 20 و 40 مؤلفه‌ی اصلی به‌ترتیب بهره‌ای برابر
+\num{\gainPcOneCobre}، \num{\gainPcThreeCobre}، \num{\gainPcFiveCobre}، \num{\gainPcTenCobre}، \num{\gainPcTwentyCobre}
+و
+\num{\gainPcFortyCobre}
+دارد.
+برای رسیدن به
+\en{VAR(2)}
+حدود 20 مؤلفه لازم است، پس بهره را یک یا چند سیگنال حمل نمی‌کنند.
+وقتی شمار مؤلفه‌ها روی بخش‌های درونی تنظیم می‌شود
+(\xPcRankCobre{}
+در هر بخش)، مدل مؤلفه‌ها از
+\en{VAR(2)}
+تنظیم‌شده جلوتر است: تفاوت برابر
+\num{\tunedMinusPcCobre} \num{[\tunedMinusPcCobreLo, \tunedMinusPcCobreHi]}
+است.
+روی نواحی قشری به‌تنهایی این دو برابرند
+(\num{\tunedMinusPcCobreCx} \num{[\tunedMinusPcCobreCxLo, \tunedMinusPcCobreCxHi]}).
+پس در
+\en{COBRE}
+یک توصیف کم‌رتبه به‌خوبی مدل آزاد است.
+
+\subsection{%
+مدل ادغامی (تفکیک‌پذیر)}
+در مدل ادغامی معادله‌ی%
+~\eqref{eq:sep}
+هر ناحیه‌ی منبع با نیم‌رخ تأخیر خود ناحیه‌ی هدف بر آن اثر می‌کند.
+این مدل هیچ ضریبی ندارد که ویژه‌ی یک منبع و یک تأخیر باشد.
+بهره‌ی آن
+\num{\gainSepCobre} \num{[\gainSepCobreLo, \gainSepCobreHi]}
+است، در
+\gainSepCobreWins{}
+نفر از
+\gainSepCobreN{}
+نفر مثبت است و از
+\en{VAR(2)}
+تنظیم‌شده بهتر است:
+\en{VAR(2)}
+تنظیم‌شده منهای مدل ادغامی برابر
+\num{\tunedMinusSepCobre} \num{[\tunedMinusSepCobreLo, \tunedMinusSepCobreHi]}
+است.
+در
+\en{COBRE}
+و در افق 2 ثانیه به نیم‌رخ تأخیر ویژه‌ی هر منبع نیازی نیست.
+این نتیجه نشان نمی‌دهد که اثر تأخیری وجود ندارد.
+وزن‌های فضایی مدل ادغامی در فریم‌های گذشته ضرب می‌شوند، پس می‌توانند اثر تأخیری یک ناحیه بر ناحیه‌ی دیگر را حمل کنند.
+
+\subsection{%
+گذشته‌ی بلندتر خود ناحیه}
+بهره می‌تواند حافظه‌ای باشد که
+\en{AR(2)}
+ندارد.
+روی فریم‌هایی که شش تأخیر را ممکن می‌کنند
+(\sharedOverArSixCobreN{}
+نفر)،
+\en{AR(6)}
+به
+\num{\rsqArSixCobre}
+می‌رسد، در برابر
+\num{\rsqArTwoLongCobre}
+برای
+\en{AR(2)}.
+بیست مؤلفه‌ی مشترک روی همان فریم‌ها
+\num{\sharedOverArSixCobre} \num{[\sharedOverArSixCobreLo, \sharedOverArSixCobreHi]}
+به
+\en{AR(6)}
+و
+\num{\sharedOverArTwoCobre}
+به
+\en{AR(2)}
+می‌افزایند.
+\en{VAR(2)}
+همچنان از مدل تنظیم‌شده‌ی گذشته‌ی خود ناحیه به اندازه‌ی
+\num{\varMinusArSixCobre} \num{[\varMinusArSixCobreLo, \varMinusArSixCobreHi]}
+بهتر است.
+اطلاعات نواحی دیگر بر گذشته‌ی هم‌طول خود ناحیه افزوده می‌شود.
+
+\subsection{%
+رگرسیون سیگنال سراسری}
+حذف سیگنال سراسری از هر ناحیه با رگرسیون پیش از پیش‌بینی، معادله‌ی%
+~\eqref{eq:gsr}،
+بهره‌ی
+\en{VAR(2)}
+را
+\num{\gainGsrCobre} \num{[\gainGsrCobreLo, \gainGsrCobreHi]}
+و بهره‌ی مدل ادغامی را
+\num{\gainSepGsrCobre}
+باقی می‌گذارد.
+بهره از این گام جان به در می‌برد.
+
+\subsection{%
+نواحی نزدیک و دور}
+نواحی همسایه از راه هموارسازی و مرز ناحیه‌ها سیگنال مشترک دارند.
+فقط با نواحی نزدیک‌تر از
+\radiusMm{}
+میلی‌متر، معادله‌ی%
+~\eqref{eq:subset}،
+بهره
+\num{\gainNearCobre} \num{[\gainNearCobreLo, \gainNearCobreHi]}
+است.
+فقط با نواحی دورتر، بهره
+\num{\gainFarCobre} \num{[\gainFarCobreLo, \gainFarCobreHi]}
+است.
+نواحی دور برای بیشتر بهره کافی‌اند، پس بهره تاری فضایی نیست.
+نواحی نزدیک به‌تنهایی بیش از نیمی از آن را می‌دهند.
+مجموعه‌ی دور نواحی بیشتری از مجموعه‌ی نزدیک دارد، پس این مقایسه نشان نمی‌دهد که خود فاصله کمک می‌کند.
+
+\subsection{%
+جهت زمان}
+\label{sec:gain-time}
+سه برازش از یک مدل روی همان پنجره‌های رو به جلو امتیازدهی شدند: برازش رو به جلو، برازش روی اسکن‌های آموزش وارونه‌ی زمانی، و برازش روی هر دو جهت با هم (بی‌اعتنا به جهت زمان).
+برازش رو به جلو
+\num{\fwdGainCobre}
+نسبت به
+\en{AR(2)}
+بهره دارد.
+برازش روی اسکن‌های وارونه پایین‌تر از
+\en{AR(2)}
+می‌افتد و به
+\num{\revGainCobre}
+می‌رسد.
+برازش بی‌اعتنا به جهت زمان
+\num{\symGainCobre} \num{[\symGainCobreLo, \symGainCobreHi]}
+بهره دارد، معادله‌ی%
+~\eqref{eq:symgain}.
+برازش رو به جلو از برازش بی‌اعتنا به جهت زمان به اندازه‌ی
+\num{\leadLagCobre} \num{[\leadLagCobreLo, \leadLagCobreHi]}
+بهتر است، در
+\leadLagCobreWins{}
+نفر از
+\leadLagCobreN{}
+نفر، معادله‌ی%
+~\eqref{eq:laggain}.
+پس
+\num{\symShareCobre\%}
+از بهره‌ی رو به جلو در هر دو جهت زمان یکسان است و
+\num{\leadLagShareCobre\%}
+آن نیاز دارد بداند کدام ناحیه پیشرو است.
+
+بخش بی‌اعتنا به جهت زمان همان چیزی است که سیگنال‌های کند مشترک با نویز مستقل پدید می‌آورند: نواحی دیگر به برآورد حالت کنونی یک ناحیه کمک می‌کنند.
+بخش باقی‌مانده یک الگوی تقدم و تأخر است که ماتریس معادله‌ی%
+~\eqref{eq:leadlag}
+آن را توصیف می‌کند.
+یک مد بر آن چیره است: نخستین جفت تکین
+\num{\firstPairShareCobre\%}
+از کوواریانس پادمتقارن تأخیر 1 را در بر دارد
+(\num{\firstPairShareCobreCx\%}
+در قشر).
+بر پایه‌ی امتیاز تأخیر معادله‌ی%
+~\eqref{eq:lagscore}،
+نواحی حسی‌حرکتی
+(\num{\lagScoreSmnCobre})
+و برجستگی
+(\num{\lagScoreSalCobre})
+پیشرو هستند، و نواحی بینایی
+(\num{\lagScoreVisCobre})،
+لیمبیک
+(\num{\lagScoreLimCobre})،
+تالاموسی
+(\num{\lagScoreThaCobre})
+و پیشانی‌آهیانه‌ای
+(\num{\lagScoreFpnCobre})
+پیرو.
+الگو پایدار است: همبستگی آن میان دو نیمه‌ی افراد
+\num{\splitHalfRCobre}
+و میان بیماران و گروه کنترل
+\num{\patConRCobre}
+است.
+بهره‌ی تقدم و تأخر میان دو گروه فرق ندارد
+($p=\leadLagGroupPCobre$؛
+قشر
+$p=\leadLagGroupPCobreCx$).
+
+الگوی تقدم و تأخر در سیگنال
+\en{BOLD}
+چند خاستگاه ممکن دارد.
+تأخیرهایی حدود 1 ثانیه میان نواحی توصیف شده و به فرایندهای نورونی نسبت داده شده‌اند%
+~\cite{mitra2014lag}.
+موج‌های سراسری وابسته به برانگیختگی از قشر حسی‌حرکتی و بینایی به سوی قشر ارتباطی حرکت می‌کنند%
+~\cite{raut2021waves}،
+و موج‌های فعالیت در امتداد سلسله‌مراتب قشری گزارش شده‌اند%
+~\cite{gu2021waves}.
+یک سیگنال سیستمیک کم‌بسامد نیز همراه خون در مغز جابه‌جا می‌شود، با تأخیرهایی در حد چند ثانیه%
+~\cite{tong2019systemic}.
+تفاوت‌های ناحیه‌ای در تأخیر همودینامیکی و در زمان برداشت برش‌ها نامزدهای دیگرند.
+این داده‌ها نمی‌توانند این خاستگاه‌ها را از هم جدا کنند.
+
+\subsection{%
+حرکت و فریم‌های باقی‌مانده}
+از بیماران فریم‌های کمتری نسبت به گروه کنترل باقی می‌ماند
+(\framesPatCobre{}
+در برابر
+\framesConCobre)
+و آن‌ها اندکی بیشتر حرکت می‌کنند (میانگین جابه‌جایی فریم‌به‌فریم
+\num{\fdPatCobre}
+در برابر
+\num{\fdConCobre}
+میلی‌متر).
+میان افراد، بهره‌ی مدل ادغامی با حرکت
+($r=\pooledGainCorrFdCobre$)
+و با شمار فریم‌های باقی‌مانده
+($r=\pooledGainCorrFramesCobre$)
+رابطه‌ای ندارد.
+بهره‌ی
+\en{VAR(2)}
+در افرادی که حرکت بیشتر
+($r=\xVarGainCorrFdCobre$)
+و فریم‌های کمتری
+($r=\xVarGainCorrFramesCobre$)
+دارند اندکی بزرگ‌تر است و با دامنه‌ی سیگنال سراسری رابطه‌ای ندارد
+($r=\xVarGainCorrGsCobre$).
+پس کیفیت داده ممکن است بر اندازه‌ی بهره‌ی
+\en{VAR(2)}
+اثر بگذارد، اما این همبستگی‌ها کوچک‌تر از آن‌اند که بهره‌ای را توضیح دهند که در
+\gainCobreWins{}
+نفر از
+\gainCobreN{}
+نفر دیده می‌شود.
+
+بهره در دو گروه یکسان است:
+\num{\gainPatCobre}
+در بیماران و
+\num{\gainConCobre}
+در گروه کنترل.
+پس از تعدیل برای سن، جنس، حرکت و فریم‌های باقی‌مانده (معادله‌ی%
+~\eqref{eq:design})،
+تفاوت برای
+\en{VAR(2)}
+برابر
+\num{\varGainAdjCobre} ($p=\varGainAdjCobreP$)
+و برای مدل ادغامی برابر
+\num{\pooledGainAdjCobre} ($p=\pooledGainAdjCobreP$)
+است.
+خود پیش‌بینی‌پذیری فرق دارد.
+\en{AR(2)}
+در بیماران به
+\num{\rsqArPatCobre}
+و در گروه کنترل به
+\num{\rsqArConCobre}
+می‌رسد، یعنی تفاوتی برابر
+\num{\fcastUnadjCobre} ($d=\fcastDCobre$، $p=\fcastUnadjCobreP$).
+تعدیل
+\num{\fcastMotionShareCobre\%}
+از آن را برمی‌دارد و
+\num{\fcastAdjCobre} ($p=\fcastAdjCobreP$)
+باقی می‌گذارد.
+در نیمه‌ی کم‌حرکت‌تر کوهورت
+(\nPatLowMotionCobre{}
+بیمار،
+\nConLowMotionCobre{}
+کنترل) تفاوت تعدیل‌شده
+\num{\fcastLowMotionCobre} ($p=\fcastLowMotionCobreP$)
+است.
+پیش‌بینی‌پذیری با کاهش حرکت
+($r=\fcastCorrFdCobre$)،
+با شمار فریم‌های باقی‌مانده
+($r=\fcastCorrFramesCobre$)
+و با دامنه‌ی سیگنال سراسری
+($r=\fcastCorrGsCobre$)
+نیز بالا می‌رود.
+با افزودن دامنه‌ی سیگنال سراسری به‌عنوان متغیر کمکی، تفاوت گروهی به
+\num{\fcastAdjGsCobre} ($p=\fcastAdjGsCobreP$)
+کاهش می‌یابد.
+
+\subsection{%
+چهار ثانیه جلوتر}
+افق فرعی رتبه‌بندی دیگری می‌دهد.
+در 4 ثانیه
+\en{AR(2)}
+فقط به
+\num{\rsqArFourSecCobre}
+می‌رسد و بهره‌ی
+\en{VAR(2)}
+برابر
+\num{\xFourSecVarCobre} \num{[\xFourSecVarCobreLo, \xFourSecVarCobreHi]}
+است که در
+\xFourSecVarCobreWins{}
+نفر از
+\gainCobreN{}
+نفر مثبت است.
+\en{VAR(2)}
+تنظیم‌شده
+\num{\gainFourSecCobre} \num{[\gainFourSecCobreLo, \gainFourSecCobreHi]}
+بهره دارد.
+این مدل اکنون از مدل ادغامی به اندازه‌ی
+\num{\xFourSecTunedMinusSepCobre} \num{[\xFourSecTunedMinusSepCobreLo, \xFourSecTunedMinusSepCobreHi]}
+بهتر است.
+پس برتری مدل ادغامی ویژه‌ی پیش‌بینی 2 ثانیه‌ای است.
+در بیماران به‌تنهایی بهره‌ی
+\en{VAR(2)}
+ثابت در 4 ثانیه از صفر قابل تشخیص نیست:
+\num{\xFourSecVarPatCobre} \num{[\xFourSecVarPatCobreLo, \xFourSecVarPatCobreHi]}،
+در برابر
+\num{\xFourSecVarConCobre} \num{[\xFourSecVarConCobreLo, \xFourSecVarConCobreHi]}
+در گروه کنترل.
+
+\subsection{%
+خوانش نتیجه‌ها و آنچه تثبیت شد}
+نواحی دیگر درباره‌ی 2 ثانیه‌ی بعدی یک ناحیه اطلاعاتی دارند که گذشته‌ی خود آن ناحیه ندارد.
+این اطلاعات سیگنال سراسری نیست، تاری فضایی نیست و حافظه‌ی کوتاه
+\en{AR(2)}
+هم نیست.
+آن را نمی‌توان جفت‌شدگی جهت‌دار نامید، به سه دلیل.
+نخست، در
+\en{COBRE}
+و در 2 ثانیه یک توصیف کم‌رتبه یا ادغامی به‌خوبی مدل آزاد یا بهتر از آن پیش‌بینی می‌کند.
+این دلیل در 4 ثانیه برقرار نماند و در
+\en{UCLA}
+هم برقرار نماند (بخش%
+~\ref{sec:replication})،
+پس استدلال بر دو دلیل دیگر تکیه دارد.
+دوم، بیشتر بهره نسبت به زمان متقارن است: حدود دوسوم در
+\en{COBRE}،
+و این همان چیزی است که سیگنال‌های کند مشترک با نویز مستقل پدید می‌آورند.
+سوم، باقی‌مانده یک الگوی واقعی تقدم و تأخر است و این داده‌ها نمی‌توانند خاستگاه آن را مشخص کنند.
+
+یک محدودیت درباره‌ی هر
+\Rsq{}
+در اینجا صادق است.
+رگرسیون متغیرهای مزاحم و نرمال‌سازی از کل اسکن هر فرد استفاده کرده‌اند، پس مقدارهای مطلق مهارت پیش‌بینی بی‌درنگ نیستند.
+در یک شبیه‌سازی پسینی روی نویز سفید که پس از بازبینی انجام شد، این گام به‌تنهایی به
+\en{AR(2)}
+یک
+\Rsq{}
+برابر
+\num{\xLookaheadAr}
+داد و بهره‌ی
+\en{VAR(2)}
+را به اندازه‌ی
+\num{\xLookaheadGain}
+تغییر داد.
+این گام
+\Rsq{}
+گذشته‌ی خود ناحیه را اندکی بالا می‌برد و از نواحی دیگر بهره‌ای نمی‌سازد.
+
+این نتیجه‌ها به ادعاهای
+\en{H1}
+تا
+\en{H7}
+جدول%
+~\ref{tab:plan}
+تبدیل شدند، در شکل فقط‌قشری که
+\en{UCLA}
+ممکن می‌کند (نیمه‌ی قشری جدول%
+~\ref{tab:gain}).
+در قشر بهره‌ی
+\en{VAR(2)}
+برابر
+\num{\gainCobreCx} \num{[\gainCobreCxLo, \gainCobreCxHi]}
+است، سیگنال سراسری
+\num{\gsShareCobreCx\%}
+از بهره‌ی تنظیم‌شده را می‌دهد،
+\en{VAR(2)}
+تنظیم‌شده منهای مدل ادغامی
+\num{\tunedMinusSepCobreCx} \num{[\tunedMinusSepCobreCxLo, \tunedMinusSepCobreCxHi]}
+است، بیست مؤلفه
+\num{\sharedOverArSixCobreCx}
+به
+\en{AR(6)}
+می‌افزایند، نواحی دور
+\num{\gainFarCobreCx}
+بهره دارند، و بهره‌ی تقدم و تأخر
+\num{\leadLagCobreCx} \num{[\leadLagCobreCxLo, \leadLagCobreCxHi]}
+است با همبستگی دونیمه‌ای الگو برابر
+\num{\splitHalfRCobreCx}.
+برنامه مدل‌ها، جریمه‌ها و شبکه‌های نامزد آن‌ها، آزمون‌ها و نتیجه‌ای را که هر ادعا را رد می‌کند ثابت کرد (بخش%
+~\ref{sec:methods-plan}).
+مدل‌های آزمون انتقال روی همه‌ی
+\nCobre{}
+فرد
+\en{COBRE}
+برازش شدند.
+برنامه و کد پیش از محاسبه‌ی هر نتیجه‌ی پیش‌بینی، اتصال یا تفاوت گروهی روی
+\en{UCLA}
+تثبیت شدند.

@@ -1,0 +1,91 @@
+% !TEX program = xelatex
+% English version of atrin-hojjat-schizophrenia-revised.tex (the Persian report). Same figures,
+% bibliography and numbers.
+% Build:  latexmk atrin-hojjat-schizophrenia-revised-en.tex   (.latexmkrc selects XeLaTeX; biber runs)
+% Regenerate macros.tex and macros-results.tex from the aggregate results as described in LATEX.md. See LATEX.md.
+\documentclass[a4paper,11pt]{article}
+
+% ------------------------------------------------------------------ packages
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Libertinus Serif}
+\setsansfont{Libertinus Sans}
+\setmathfont{Libertinus Math}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[backend=biber,style=numeric-comp,sorting=none,maxbibnames=6,minbibnames=3,
+            giveninits=true,doi=true,url=true,isbn=false,eprint=false]{biblatex}
+\addbibresource{references.bib}
+\appto{\bibsetup}{\sloppy}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,
+            urlcolor=blue!60!black]{hyperref}
+
+% ------------------------------------------------------------------ helpers
+\graphicspath{{figures/}}
+\input{macros.tex}
+\input{macros-results.tex}
+% The Persian version needs \num and \en for direction. Here they print their argument; \num only
+% turns the ASCII minus of a macro value into a real minus sign.
+\makeatletter
+\DeclareRobustCommand{\numminus}{\ifmmode-\else\textminus\fi}
+\ExplSyntaxOn
+\NewDocumentCommand{\num}{m}
+  {
+    \protected@edef \l_tmpa_tl {#1}
+    \tl_replace_all:Nnn \l_tmpa_tl {-} {\numminus}
+    \tl_use:N \l_tmpa_tl
+  }
+\ExplSyntaxOff
+\makeatother
+\newcommand{\en}[1]{#1}
+\newcommand{\Rsq}{\ensuremath{R^2}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\emergencystretch}{1.5em}
+% Let text share a page with a large table or figure.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+
+\title{\textbf{Forecasting the Resting-State fMRI Signal in Schizophrenia}\\[4pt]
+  \large A review of the gain from other regions in the COBRE cohort and its replication in the
+  UCLA CNP cohort}
+\author{Atrin Hojjat}
+\date{January 2027}
+
+\begin{document}
+\maketitle
+
+\input{sections-en/00-abstract.tex}
+
+\tableofcontents
+\newpage
+
+\input{sections-en/01-intro.tex}
+\input{sections-en/02-data.tex}
+\input{sections-en/03-methods.tex}
+\input{sections-en/04-gain.tex}
+\input{sections-en/05-replication.tex}
+\input{sections-en/06-mechanistic.tex}
+\input{sections-en/07-thalamus.tex}
+\input{sections-en/08-limits-conclusion.tex}
+
+% ====================================================================
+\newpage
+\printbibliography[heading=bibintoc,title={References}]
+
+% ====================================================================
+\appendix
+\input{sections-en/09-appendix.tex}
+
+\end{document}

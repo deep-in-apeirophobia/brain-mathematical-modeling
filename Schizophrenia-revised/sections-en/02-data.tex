@@ -1,0 +1,105 @@
+% ====================================================================
+\section{Data}
+\label{sec:data}
+
+Two public cohorts of resting-state fMRI are used.
+All models and controls were developed on COBRE, and UCLA CNP was opened only after the plan of Section~\ref{sec:methods-plan} was frozen.
+Table~\ref{tab:cohorts} compares them.
+
+\begin{table}[H]
+\centering\small
+\caption{The two cohorts after cleaning and the inclusion rule. Kept frames, framewise displacement and global-signal amplitude are means over people.}
+\label{tab:cohorts}
+\begin{tabularx}{\linewidth}{@{}P{4.2cm} L L@{}}
+\toprule
+ & COBRE (developed on) & UCLA CNP (tested on)\\
+\midrule
+Patients, controls & \num{\nPatCobre}, \num{\nConCobre} & \num{\nPatUcla}, \num{\nConUcla}\\
+Scanners & one & two: \num{\scanA} (\num{\nPatScanA} patients, \num{\nConScanA} controls) and \num{\scanB} (\num{\nPatScanB} patients, \num{\nConScanB} controls)\\
+Repetition time, frames & \num{2}~s, 150 & \num{2}~s, 152\\
+Regions & \num{\nRegCx} cortical parcels and \num{\nRegDeep} deep structures, from volumes smoothed to 6~mm & the same \num{\nRegCx} cortical parcels, sampled on the surface without smoothing\\
+Kept frames, patients / controls & \num{\framesPatCobre} / \num{\framesConCobre} & \num{\framesPatUcla} / \num{\framesConUcla}\\
+Framewise displacement (mm), patients / controls & \num{\fdPatCobre} / \num{\fdConCobre} & \num{\fdPatUcla} / \num{\fdConUcla}\\
+Global-signal amplitude, patients / controls & \num{\gsAmpPatCobre} / \num{\gsAmpConCobre} & \num{\gsAmpPatUcla} / \num{\gsAmpConUcla}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{COBRE}
+\label{sec:data-cobre}
+The COBRE sample is used in the release preprocessed with the NIAK pipeline~\cite{bellec2016cobre,bellec2010bootstrap}.
+The release holds 72 patients with schizophrenia and 74 healthy controls, with 150 volumes at a repetition time of 2~s, resampled to 6~mm in MNI space; no confound was regressed by its authors~\cite{bellec2016cobre}.
+Regional signals are averages over the 100 cortical parcels of Schaefer et al.~\cite{schaefer2018parcellation} and over 14 deep structures: accumbens, amygdala, caudate, hippocampus, pallidum, putamen and thalamus on each side.
+Slow drifts, six motion parameters and the mean white-matter and ventricle signals are regressed out of each region, with the regression fitted on kept frames only.
+Each region is then z-scored over kept frames.
+High-motion frames are taken from the release's own flags, which follow the scrubbing method of Power et al.~\cite{power2012motion} with a threshold of 0.5~mm of framewise displacement.
+In the NIAK source code the default is to remove a flagged frame together with the frames from 3~s before to 6~s after it, which at 2~s is one frame before and three after~\cite{niak017}.
+That differs from the rule of Power et al.\ (one frame before, two after)~\cite{power2012motion}, and it could not be confirmed that the release used the default.
+Removed frames stay in place as gaps and are never interpolated.
+A person is included if the recorded diagnosis matches the group (a schizophrenia-spectrum code for patients, no diagnosis for controls) and at least 60 frames are kept.
+This leaves \num{\nPatCobre} patients and \num{\nConCobre} controls.
+
+\subsection{UCLA CNP}
+\label{sec:data-ucla}
+The UCLA Consortium for Neuropsychiatric Phenomics study scanned 130 healthy people and 50 people with schizophrenia, among other groups, with an eyes-open resting scan of 304~s~\cite{poldrack2016phenome}.
+The forecasting analysis uses the public fMRIPrep derivatives of that dataset~\cite{gorgolewski2017preprocessed,bilder2020ucla}.
+Resting derivatives exist for 50 patients and 122 controls.
+The surface files of each person are averaged inside the same 100 cortical parcels~\cite{schaefer2018parcellation}, so the regions match COBRE's one by one, but the signals are not spatially smoothed.
+The deep structures are not available in the surface files, so the UCLA forecasting analysis covers cortex only.
+A frame is removed if its framewise displacement exceeds 0.5~mm, together with one frame before and two frames after it~\cite{power2012motion}.
+Six cosine drift terms (down to 0.01~Hz), six motion parameters and the white-matter signal are regressed out on kept frames; the derivatives contain no ventricle or cerebrospinal-fluid signal.
+The same 60-frame rule leaves \num{\nPatUcla} patients and \num{\nConUcla} controls.
+Two scanners were used, and their use differs between the groups: scanner \num{\scanB} has \num{\nPatScanB} of the \num{\nPatUcla} patients but only \num{\nConScanB} of the \num{\nConUcla} controls.
+Every group comparison in UCLA therefore carries the scanner as a covariate and is repeated inside each scanner.
+The dataset marks scans with a ghosting artefact: \num{\suppGhostPat} of the \num{\nPatUcla} patients analysed (\num{\suppGhostPctPat\%}) and \num{\suppGhostCon} of the \num{\nConUcla} controls (\num{\suppGhostPctCon\%}) carry the flag.
+In \num{\suppLowAcN} scans (\num{\suppLowAcPat} patients, \num{\suppLowAcCon} controls) the signal has an abnormally low autocorrelation from one frame to the next.
+The frozen plan excludes nobody for either reason, so all of these people are kept; these counts were made after the outcomes were seen.
+The dataset also publishes a medication table, which did not enter any model.
+In it (a post hoc count) \num{\suppMedPat} of the \num{\nPatUcla} patients analysed and \num{\suppMedCon} of the \num{\nConUcla} controls have at least one named medication, so medication almost coincides with diagnosis.
+The COBRE table used here has no medication column.
+Included patients are older than included controls (mean age \num{\agePatUcla} against \num{\ageConUcla} years).
+
+\subsection{A second UCLA release, for the thalamus}
+\label{sec:data-thalamus-release}
+The thalamic analysis needs the thalamus, which the surface data lack.
+It uses the release of Bryant et al.~\cite{bryant2023data,bryant2024signatures}, which gives \num{\nRegThalUcla} regions of the same UCLA scans, including one thalamic region per side, for \num{\nPatThalUcla} patients and \num{\nConThalUcla} controls.
+Its authors denoised the data with ICA-AROMA and regressed out the white-matter, cerebrospinal-fluid and global grey-matter signals~\cite{bryant2024signatures}.
+No frames were removed for motion in this release and the 60-frame rule was not applied to it, so its series are unscrubbed.
+Because a global signal is already removed, correlations in this release are shifted towards negative values~\cite{murphy2009global}, and they can be compared only with the centred version of the COBRE analysis (Section~\ref{sec:thalamus}).
+
+\subsection{What differs between the cohorts}
+\label{sec:data-differences}
+Table~\ref{tab:pipeline} lists the differences that can change a number without bearing on a claim.
+The frozen plan named three of them in advance as reasons for lower UCLA values: surface sampling without smoothing, a different preprocessing pipeline, and cortex only.
+Unsmoothed surface signals are noisier than 6~mm volumes, which lowers the \Rsq{} of own history in UCLA (\num{\rsqArWithin} against \num{\rsqArCobreCx} on the COBRE cortex).
+The two measures of framewise displacement come from different motion estimates, so the 0.5~mm threshold does not cut at exactly the same place.
+In both cohorts patients move more and keep fewer frames than controls.
+
+\begin{table}[H]
+\centering\small
+\caption{Differences between the two processing pipelines.}
+\label{tab:pipeline}
+\begin{tabularx}{\linewidth}{@{}P{2.9cm} L L@{}}
+\toprule
+ & COBRE & UCLA CNP\\
+\midrule
+Preprocessing & NIAK release~\cite{bellec2016cobre} & fMRIPrep derivatives~\cite{gorgolewski2017preprocessed}\\
+Sampling & MNI volumes, 6~mm & fsaverage5 surface, no smoothing\\
+Regions & 100 cortical, 14 deep & 100 cortical\\
+Slow drifts & the release's drift regressors & six cosines, 0.01~Hz\\
+Tissue signals & white matter and ventricles & white matter only\\
+Motion removal & the release's flags (0.5~mm; window not confirmed) & 0.5~mm, one frame before and two after\\
+Diagnosis check & group and diagnosis code & group only\\
+Scanner & one & two, unbalanced between groups\\
+Medication data & none in the table used & public table, not used in any model\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Other inputs and licences}
+\label{sec:data-licences}
+The mechanistic models of Section~\ref{sec:mechanistic} use a group structural connectome of healthy adults in the same parcellation, taken from the ENIGMA Toolbox~\cite{lariviere2021enigma}.
+Distances between regions are distances between parcel centroids.
+The COBRE release is distributed under CC~BY~4.0; its documentation notes that the original COBRE sample was released under a non-commercial attribution licence~\cite{bellec2016cobre}.
+The UCLA dataset on OpenNeuro is distributed under CC0~\cite{bilder2020ucla}, and the release of Bryant et al.\ under CC~BY~4.0~\cite{bryant2023data}.
+Participant-level files are not part of this report or of its repository; only group summaries and region-level averages are stored.

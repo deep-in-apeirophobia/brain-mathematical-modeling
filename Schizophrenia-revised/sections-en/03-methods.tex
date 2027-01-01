@@ -1,0 +1,202 @@
+% ====================================================================
+\section{Methods}
+\label{sec:methods}
+
+All forecasting code is in \texttt{core.py}, \texttt{controls.py} and \texttt{replicate.py}.
+Everything in this section is an analysis of real data; the only simulation in the report is the mean field model of Section~\ref{sec:mechanistic}.
+
+\subsection{Notation and windows}
+\label{sec:methods-windows}
+Let $x_i(t)$ be the signal of region $i$ at frame $t$ of one person, z-scored over that person's kept frames.
+Frames are \num{2}~s apart in both cohorts.
+A forecast $h$ frames ahead uses only frames up to $t$; the main horizon is $h=1$ (\num{2}~s) and $h=2$ (\num{4}~s) is secondary.
+Frames removed for motion split a scan into runs of consecutive frames.
+A window is a target $x(t+h)$ together with the $p$ frames $x(t),\dots,x(t-p+1)$ that precede it, and it must lie inside one run.
+No frame is interpolated, so two neighbouring frames of a window are always \num{2}~s apart.
+
+\subsection{Forecasting models}
+\label{sec:methods-models}
+The reference model forecasts each region from its own past, an autoregression of order $p$:
+\begin{equation}
+\text{AR}(p):\qquad \hat x_i(t+h) = \sum_{k=0}^{p-1} a_{ik}\, x_i(t-k). \label{eq:ar}
+\end{equation}
+The unconstrained model forecasts each region from the past of all $N$ regions, a vector autoregression:
+\begin{equation}
+\text{VAR}(p):\qquad \hat x_i(t+h) = \sum_{k=0}^{p-1}\sum_{j=1}^{N} B_{ijk}\, x_j(t-k). \label{eq:var}
+\end{equation}
+Its coefficients minimise the squared error plus a ridge penalty $\lambda T\sum_{ijk}B_{ijk}^2$, where $T$ is the number of training windows.
+Four further models sit between the two and each encodes one simple explanation of the gain.
+
+\paragraph{Shared signals.}
+Own history is extended by $q$ signals that all regions share:
+\begin{equation}
+\hat x_i(t+h) = \sum_{k=0}^{p-1} a_{ik}\, x_i(t-k) + \sum_{k=0}^{p-1}\sum_{m=1}^{q} c_{imk}\, z_m(t-k),
+\qquad z_m(t) = \sum_{j=1}^{N} V_{jm}\, x_j(t). \label{eq:shared}
+\end{equation}
+With $q=1$ and $V_{j1}=1/N$ the shared signal is the global mean (the global-signal model).
+Otherwise the columns of $V$ are the first $q$ principal components of the training people's frames.
+
+\paragraph{Pooled (separable) model.}
+Regions are first pooled at the same instant, and the pooled signal then follows the target region's own dynamics:
+\begin{equation}
+\hat x_i(t+h) = \sum_{k=0}^{p-1} a_{ik}\, s_i(t-k), \qquad s_i(t) = \sum_{j=1}^{N} K_{ij}\, x_j(t). \label{eq:sep}
+\end{equation}
+This is a VAR whose coefficient for source $j$ at lag $k$ is $a_{ik}K_{ij}$, so every source acts on region $i$ with region $i$'s own lag profile.
+$K$ is shrunk towards the identity with penalty $\lambda T$, and $a$ and $K$ are fitted by four sweeps of alternating least squares that start from AR($p$) and $K=I$.
+A tie of this model with the VAR shows that no source-specific lag profile is needed.
+It does not show that delayed influence is absent, because $K$ multiplies past frames.
+
+\paragraph{Near and far regions.}
+Region $i$ is forecast from itself and only from the regions $j$ in a set $M_i$:
+\begin{equation}
+\hat x_i(t+h) = \sum_{k=0}^{p-1}\;\sum_{j\in\{i\}\cup M_i} B_{ijk}\, x_j(t-k), \label{eq:subset}
+\end{equation}
+with the same ridge penalty as the VAR.
+The near model takes the regions whose centroids lie closer than \num{\radiusMm}~mm to region $i$, and the far model takes all the others.
+
+\paragraph{Fixed and tuned settings.}
+All main models use $p=2$ lags.
+The fixed VAR uses $\lambda=0.05$.
+Each tuned family chooses among six candidates by four inner folds over the training people and is then refitted on all of them: $\lambda\in\{0.005, 0.02, 0.05, 0.1, 0.2, 0.5\}$ for the VAR and the pooled model, $q\in\{1,3,5,10,20,40\}$ for the shared components, and $p\in\{1,\dots,6\}$ for own history.
+Table~\ref{tab:models} lists the models.
+
+\begin{table}[H]
+\centering\small
+\caption{Forecasting models. Every coefficient is fitted on training people only; the settings in the last column are hand-set.}
+\label{tab:models}
+\begin{tabularx}{\linewidth}{@{}l l L l@{}}
+\toprule
+Model & Equation & What region $i$ is forecast from & Setting\\
+\midrule
+AR(2) & \eqref{eq:ar} & its own two past frames & none\\
+AR($p$), tuned & \eqref{eq:ar} & its own $p$ past frames & $p$ from 1 to 6\\
+AR + global signal & \eqref{eq:shared} & own history and the mean over regions & none\\
+AR + $q$ components & \eqref{eq:shared} & own history and $q$ principal components & $q$ fixed or tuned\\
+Pooled (separable) & \eqref{eq:sep} & one weighted sum of all regions, with its own lag profile & $\lambda$ tuned\\
+AR + near, AR + far & \eqref{eq:subset} & itself and the regions nearer or farther than \num{\radiusMm}~mm & $\lambda=0.05$\\
+VAR(2) & \eqref{eq:var} & two past frames of every region & $\lambda=0.05$\\
+VAR(2), tuned & \eqref{eq:var} & two past frames of every region & $\lambda$ tuned\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Scoring on held-out people}
+\label{sec:methods-scoring}
+A model is always fitted on some people and scored on other people.
+The score of a model for person $s$ is the share of variance explained over all regions and all held-out windows of that person:
+\begin{equation}
+R^2_s = 1 - \frac{\sum_{t}\sum_{i}\big(x_i(t+h) - \hat x_i(t+h)\big)^2}{\sum_{t}\sum_{i} x_i(t+h)^2}. \label{eq:rsq}
+\end{equation}
+The \emph{gain} of a model $m$ over own history is the paired difference
+\begin{equation}
+\Delta_s(m) = R^2_s(m) - R^2_s\big(\text{AR}(2)\big), \label{eq:gain}
+\end{equation}
+computed on the same windows for both models.
+A person with fewer than 20 held-out windows is not scored.
+The report uses three analyses:
+\begin{itemize}
+\item \textbf{COBRE.} Five folds of people, stratified by diagnosis; each person is scored by the model fitted on the other four folds.
+\item \textbf{UCLA, transfer.} Every model is fitted once on all \num{\nCobre} COBRE people (the \num{\nRegCx} cortical regions) and scored on every UCLA person. No coefficient, penalty or rank is refitted on UCLA.
+\item \textbf{UCLA, within.} The COBRE procedure repeated on UCLA alone, with five folds of UCLA people.
+\end{itemize}
+The confound regression and the z-score of Section~\ref{sec:data} use each person's whole scan.
+This does not leak information between people, but it means that an \Rsq{} value is not the skill of a real-time forecast.
+
+\subsection{Control analyses}
+\label{sec:methods-controls}
+\paragraph{Own history of matched length.}
+AR($p$) for $p$ from 1 to 6 is scored on the windows that have six past frames.
+The gain from other regions is then measured against own history of the same length, as AR($p$) plus 20 shared components (two lags) minus AR($p$).
+
+\paragraph{Global signal regression.}
+The mean over regions $g(t)$ is regressed out of every region and the residual is z-scored again,
+\begin{equation}
+\tilde x_i(t) = x_i(t) - \frac{\sum_{t'} x_i(t')\,g(t')}{\sum_{t'} g(t')^2}\; g(t), \qquad g(t)=\frac1N\sum_{j} x_j(t) - \text{mean}, \label{eq:gsr}
+\end{equation}
+and all models are fitted and scored again on $\tilde x$.
+
+\paragraph{Direction of time.}
+A process in which no region leads another looks the same when it runs backwards.
+The same model, VAR(2) with $\lambda=0.1$, is therefore fitted in three ways and scored on the same forward windows: on forward training windows, on time-reversed training windows, and on both together.
+The third fit is the best forecast that ignores the direction of time.
+Two parts of the gain follow:
+\begin{align}
+\Delta^{\text{sym}}_s &= R^2_s(\text{direction-blind}) - R^2_s\big(\text{AR}(2)\big), \label{eq:symgain}\\
+\Delta^{\text{lag}}_s &= R^2_s(\text{forward}) - R^2_s(\text{direction-blind}). \label{eq:laggain}
+\end{align}
+The first is what other regions know about a region's present state; the second exists only because some regions lead others.
+
+\paragraph{Lead--lag pattern.}
+Who leads whom is summarised by the antisymmetric part of the lag-1 covariance, pooled over people:
+\begin{equation}
+A_{ij} = \tfrac12\big(C_{ij} - C_{ji}\big), \qquad C_{ij} = \big\langle x_i(t+1)\,x_j(t)\big\rangle. \label{eq:leadlag}
+\end{equation}
+$A_{ij}>0$ means that region $j$ tends to lead region $i$.
+The lag score of a region is the row mean
+\begin{equation}
+\ell_i = \frac1N\sum_{j=1}^{N} A_{ij}, \label{eq:lagscore}
+\end{equation}
+which is negative for a region that leads the others and positive for one that follows.
+The stability of the pattern is the correlation of $A$ between two random halves of the people (mean over 50 splits), over all region pairs.
+Across cohorts, the COBRE matrix is correlated with the UCLA matrix over the \num{\nPairs} pairs of cortical regions, and the null distribution permutes the region labels of one matrix (\num{5000} permutations).
+
+\subsection{Comparing patients with controls}
+\label{sec:methods-groups}
+Group differences are tested on one number per person $y_s$ (an \Rsq{} or a gain) with a linear model:
+\begin{equation}
+y_s = \beta_0 + \beta_1\,\text{patient}_s + \gamma^{\top} c_s + \varepsilon_s. \label{eq:design}
+\end{equation}
+The covariates $c_s$ are age, sex, mean framewise displacement and the number of kept frames, each z-scored.
+In UCLA the scanner is an added covariate, and the test is repeated inside each scanner that has at least eight people per group.
+The unadjusted test has no covariates.
+A further model adds the global-signal amplitude, the standard deviation over kept frames of the mean over regions, which is also a proxy of vigilance~\cite{wong2013vigilance}.
+The test is also repeated in the half of each cohort with the lower mean framewise displacement.
+The $p$ value of $\beta_1$ comes from \num{5000} permutations by the Freedman--Lane procedure, in the permutation framework for linear models with nuisance covariates of~\cite{winkler2014permutation}.
+Effect sizes are Cohen's $d$ with the pooled standard deviation.
+
+\subsection{Thalamus and mechanistic models}
+\label{sec:methods-other}
+The thalamic analysis compares one signed contrast, fixed in advance, with what each person's own connectivity predicts, using phase-randomised surrogates~\cite{prichard1994surrogate}; its definitions are in Section~\ref{sec:thalamus}.
+The mechanistic models restrict the VAR by a structural connectome~\cite{lariviere2021enigma} or replace it with a dynamic mean field model~\cite{deco2013resting,deco2014local}; they are defined in Section~\ref{sec:mechanistic}, and they are scored with Eq.~\eqref{eq:rsq} on the same folds.
+
+\subsection{The frozen plan}
+\label{sec:methods-plan}
+All models and controls were developed on COBRE.
+Before any forecasting, connectivity, thalamic or group outcome was computed on UCLA, the plan for that cohort was written to \texttt{PLAN\_FROZEN.md} together with the hashes of the four code files it runs.
+Until then the UCLA data had only been downloaded and parcellated, and only quality-control counts had been reported.
+The plan names one primary outcome, claim H1 in the transfer analysis.
+Each claim has a baseline it must beat and a result that makes it fail (Table~\ref{tab:plan}).
+All other claims are secondary and are reported whatever their result, without correction for multiple tests.
+The plan also fixes the horizon, the two lags, the penalties, the candidate grids, the \num{\radiusMm}~mm radius, the tie margin of \num{\tieMargin} in \Rsq{}, and that no person is excluded beyond the 60-frame rule and no covariate is added.
+Deviations from the plan are listed in Appendix~\ref{sec:app-deviations}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Claims of the frozen plan with the rule, written in advance, under which each is dropped. ``Interval'' is the 95\% bootstrap interval over people of the paired difference.}
+\label{tab:plan}
+\begin{tabularx}{\linewidth}{@{}l P{4.1cm} P{2.6cm} L@{}}
+\toprule
+ & Claim from COBRE & Tested on UCLA in & Dropped if\\
+\midrule
+H1 & Other regions improve the \num{2}~s forecast: VAR(2) beats AR(2). Primary. & transfer & the interval of the gain includes 0\\
+H2 & The global signal does not explain the gain. & within & the global-signal model reaches half of the tuned VAR gain, or the gain after global signal regression has an interval including 0\\
+H3 & A simpler model (pooled, or 20 shared components) is as good as the tuned VAR. & transfer and within & the tuned VAR beats both simpler models with a lower interval bound above \num{\tieMargin}\\
+H4 & The gain is beyond own history of matched length, AR(6). & within & the interval includes 0\\
+H5 & The gain is not spatial blur: regions farther than \num{\radiusMm}~mm carry it. & within & the far-only gain has an interval including 0\\
+H6 & Part of the gain needs the direction of time, and who leads whom is a stable pattern. & transfer, within, pattern & $\Delta^{\text{lag}}$ has an interval including 0, or the cross-cohort pattern correlation is not above its permutation null ($p\ge 0.05$)\\
+H7a & Patients are less forecastable by AR(2). & adjusted test & called ``beyond data quality'' only with adjusted $p<0.05$ and the same sign inside each scanner\\
+H7b & The gain does not differ between groups. & adjusted test & an adjusted difference with $p<0.05$\\
+H8 & Thalamus: more positive thalamus--sensorimotor correlation in patients, nothing state-like beyond it. & thalamic analysis & the rules of Section~\ref{sec:thalamus}\\
+H9 & Mechanistic models. & cortex & the criteria of Section~\ref{sec:mechanistic}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Statistics}
+\label{sec:methods-stats}
+The unit of every test is the person.
+A difference between two models is the mean over people of the paired difference of Eq.~\eqref{eq:rsq}, with a 95\% percentile bootstrap interval from \num{10000} resamples of people.
+``Wins'' is the number of people in whom the first model scores higher.
+Intervals in the transfer analysis resample UCLA people with the COBRE fit held fixed, so they leave out the uncertainty of the COBRE training sample.
+Group tests use the permutation $p$ values of Section~\ref{sec:methods-groups}.
+Apart from the four primary thalamic tests, $p$ values are not corrected for the number of tests, and a non-significant test is not read as evidence that two groups are equal.

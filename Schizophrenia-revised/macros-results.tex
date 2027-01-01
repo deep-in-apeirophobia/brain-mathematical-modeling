@@ -1,0 +1,2162 @@
+% Written by tools/make_macros_results.py from results/*.json. Do not edit: re-run the script.
+% Values are plain number text (ASCII minus, leading zero). Names start with \x.
+%
+% \xFourSecVarCobre                     0.0097  VAR(2), ridge .05, gain over AR(2) 4 s ahead, COBRE 114 regions
+% \xFourSecVarCobreLo                   0.0039  lower bound
+% \xFourSecVarCobreHi                   0.0156  upper bound
+% \xFourSecVarCobreWins                     61  people in whom it is positive
+% \xFourSecSepCobre                     0.0152  tuned pooled model gain 4 s ahead, COBRE 114 regions
+% \xFourSecSepCobreLo                   0.0121  lower bound
+% \xFourSecSepCobreHi                   0.0182  upper bound
+% \xFourSecSepCobreWins                     83  people in whom it is positive
+% \xFourSecTunedMinusSepCobre           0.0083  tuned VAR minus tuned pooled model 4 s ahead, COBRE 114 regions
+% \xFourSecTunedMinusSepCobreLo         0.0045  lower bound
+% \xFourSecTunedMinusSepCobreHi         0.0122  upper bound
+% \xFourSecTunedMinusSepCobreWins           59  people in whom it is positive
+% \xFourSecTunedMinusPcCobre            0.0027  tuned VAR minus tuned components 4 s ahead, COBRE 114 regions
+% \xFourSecTunedMinusPcCobreLo          0.0002  lower bound
+% \xFourSecTunedMinusPcCobreHi          0.0053  upper bound
+% \xFourSecTunedMinusPcCobreWins            53  people in whom it is positive
+% \xPcRankCobre                             40  number of components chosen by the inner folds at 2 s, COBRE 114 regions (may be two values)
+% \xVarGainCorrFdCobre                    0.20  r of the VAR(2) gain with motion, COBRE 114 regions
+% \xVarGainCorrFramesCobre               -0.19  r of the VAR(2) gain with kept frames, COBRE 114 regions
+% \xVarGainCorrGsCobre                    0.03  r of the VAR(2) gain with global-signal amplitude, COBRE 114 regions
+% \xPooledGainCorrGsCobre                -0.01  r of the pooled gain with global-signal amplitude, COBRE 114 regions
+% \xVarMinusPooledAdjCobre              0.0012  adjusted group difference in tuned VAR minus pooled, COBRE 114 regions
+% \xVarMinusPooledAdjCobreP               0.75  permutation p
+% \xRsqVarAdjCobre                      -0.041  adjusted group difference in VAR(2) R2, COBRE 114 regions
+% \xRsqVarAdjCobreP                      0.010  permutation p
+% \xRsqVarAdjGsCobre                    -0.029  the same with global-signal amplitude added, COBRE 114 regions
+% \xRsqVarAdjGsCobreP                    0.098  permutation p
+% \xVarGainLowMotionCobre              -0.0076  group difference in VAR(2) gain in the quieter half, COBRE 114 regions
+% \xVarGainLowMotionCobreP                0.28  permutation p
+% \xFourSecVarCobreCx                   0.0095  VAR(2), ridge .05, gain over AR(2) 4 s ahead, COBRE cortex
+% \xFourSecVarCobreCxLo                 0.0035  lower bound
+% \xFourSecVarCobreCxHi                 0.0156  upper bound
+% \xFourSecVarCobreCxWins                   60  people in whom it is positive
+% \xFourSecSepCobreCx                   0.0158  tuned pooled model gain 4 s ahead, COBRE cortex
+% \xFourSecSepCobreCxLo                 0.0124  lower bound
+% \xFourSecSepCobreCxHi                 0.0193  upper bound
+% \xFourSecSepCobreCxWins                   82  people in whom it is positive
+% \xFourSecTunedMinusSepCobreCx         0.0056  tuned VAR minus tuned pooled model 4 s ahead, COBRE cortex
+% \xFourSecTunedMinusSepCobreCxLo       0.0016  lower bound
+% \xFourSecTunedMinusSepCobreCxHi       0.0097  upper bound
+% \xFourSecTunedMinusSepCobreCxWins         54  people in whom it is positive
+% \xFourSecTunedMinusPcCobreCx          0.0009  tuned VAR minus tuned components 4 s ahead, COBRE cortex
+% \xFourSecTunedMinusPcCobreCxLo       -0.0016  lower bound
+% \xFourSecTunedMinusPcCobreCxHi        0.0033  upper bound
+% \xFourSecTunedMinusPcCobreCxWins          55  people in whom it is positive
+% \xPcRankCobreCx                     20 or 40  number of components chosen by the inner folds at 2 s, COBRE cortex (may be two values)
+% \xVarGainCorrFdCobreCx                  0.21  r of the VAR(2) gain with motion, COBRE cortex
+% \xVarGainCorrFramesCobreCx             -0.18  r of the VAR(2) gain with kept frames, COBRE cortex
+% \xVarGainCorrGsCobreCx                  0.00  r of the VAR(2) gain with global-signal amplitude, COBRE cortex
+% \xPooledGainCorrGsCobreCx              -0.04  r of the pooled gain with global-signal amplitude, COBRE cortex
+% \xVarMinusPooledAdjCobreCx            0.0009  adjusted group difference in tuned VAR minus pooled, COBRE cortex
+% \xVarMinusPooledAdjCobreCxP             0.80  permutation p
+% \xRsqVarAdjCobreCx                    -0.041  adjusted group difference in VAR(2) R2, COBRE cortex
+% \xRsqVarAdjCobreCxP                    0.014  permutation p
+% \xRsqVarAdjGsCobreCx                  -0.029  the same with global-signal amplitude added, COBRE cortex
+% \xRsqVarAdjGsCobreCxP                   0.11  permutation p
+% \xVarGainLowMotionCobreCx            -0.0083  group difference in VAR(2) gain in the quieter half, COBRE cortex
+% \xVarGainLowMotionCobreCxP              0.27  permutation p
+% \xFourSecVarWithin                    0.0316  VAR(2), ridge .05, gain over AR(2) 4 s ahead, UCLA within
+% \xFourSecVarWithinLo                  0.0270  lower bound
+% \xFourSecVarWithinHi                  0.0363  upper bound
+% \xFourSecVarWithinWins                   145  people in whom it is positive
+% \xFourSecSepWithin                    0.0283  tuned pooled model gain 4 s ahead, UCLA within
+% \xFourSecSepWithinLo                  0.0242  lower bound
+% \xFourSecSepWithinHi                  0.0323  upper bound
+% \xFourSecSepWithinWins                   138  people in whom it is positive
+% \xFourSecTunedMinusSepWithin          0.0062  tuned VAR minus tuned pooled model 4 s ahead, UCLA within
+% \xFourSecTunedMinusSepWithinLo        0.0042  lower bound
+% \xFourSecTunedMinusSepWithinHi        0.0083  upper bound
+% \xFourSecTunedMinusSepWithinWins         110  people in whom it is positive
+% \xFourSecTunedMinusPcWithin           0.0022  tuned VAR minus tuned components 4 s ahead, UCLA within
+% \xFourSecTunedMinusPcWithinLo         0.0008  lower bound
+% \xFourSecTunedMinusPcWithinHi         0.0035  upper bound
+% \xFourSecTunedMinusPcWithinWins           90  people in whom it is positive
+% \xPcRankWithin                            40  number of components chosen by the inner folds at 2 s, UCLA within (may be two values)
+% \xVarGainCorrFdWithin                   0.15  r of the VAR(2) gain with motion, UCLA within
+% \xVarGainCorrFramesWithin              -0.22  r of the VAR(2) gain with kept frames, UCLA within
+% \xVarGainCorrGsWithin                   0.09  r of the VAR(2) gain with global-signal amplitude, UCLA within
+% \xPooledGainCorrGsWithin                0.08  r of the pooled gain with global-signal amplitude, UCLA within
+% \xVarMinusPooledAdjWithin             0.0055  adjusted group difference in tuned VAR minus pooled, UCLA within
+% \xVarMinusPooledAdjWithinP             0.026  permutation p
+% \xRsqVarAdjWithin                     -0.040  adjusted group difference in VAR(2) R2, UCLA within
+% \xRsqVarAdjWithinP                     0.010  permutation p
+% \xRsqVarAdjGsWithin                   -0.021  the same with global-signal amplitude added, UCLA within
+% \xRsqVarAdjGsWithinP                    0.10  permutation p
+% \xVarGainLowMotionWithin              0.0095  group difference in VAR(2) gain in the quieter half, UCLA within
+% \xVarGainLowMotionWithinP               0.45  permutation p
+% \xVarGainPatScanAWithin               0.0800  VAR(2) gain, patients, UCLA within, scanner 35343
+% \xVarGainConScanAWithin               0.0774  VAR(2) gain, controls, UCLA within, scanner 35343
+% \xVarGainScanAWithin                  0.0011  adjusted group difference in VAR(2) gain inside scanner 35343, UCLA within
+% \xVarGainScanAWithinP                   0.90  permutation p
+% \xPooledGainPatScanAWithin            0.0727  pooled gain, patients, UCLA within, scanner 35343
+% \xPooledGainConScanAWithin            0.0737  pooled gain, controls, UCLA within, scanner 35343
+% \xPooledGainScanAWithin              -0.0016  adjusted group difference in pooled gain inside scanner 35343, UCLA within
+% \xPooledGainScanAWithinP                0.83  permutation p
+% \xVarMinusPooledPatScanAWithin        0.0090  tuned VAR minus pooled, patients, UCLA within, scanner 35343
+% \xVarMinusPooledConScanAWithin        0.0032  tuned VAR minus pooled, controls, UCLA within, scanner 35343
+% \xVarMinusPooledScanAWithin           0.0045  adjusted group difference in tuned VAR minus pooled inside scanner 35343, UCLA within
+% \xVarMinusPooledScanAWithinP            0.13  permutation p
+% \xVarGainPatScanBWithin               0.0937  VAR(2) gain, patients, UCLA within, scanner 35426
+% \xVarGainConScanBWithin               0.0766  VAR(2) gain, controls, UCLA within, scanner 35426
+% \xVarGainScanBWithin                  0.0207  adjusted group difference in VAR(2) gain inside scanner 35426, UCLA within
+% \xVarGainScanBWithinP                  0.095  permutation p
+% \xPooledGainPatScanBWithin            0.0823  pooled gain, patients, UCLA within, scanner 35426
+% \xPooledGainConScanBWithin            0.0717  pooled gain, controls, UCLA within, scanner 35426
+% \xPooledGainScanBWithin               0.0144  adjusted group difference in pooled gain inside scanner 35426, UCLA within
+% \xPooledGainScanBWithinP                0.17  permutation p
+% \xVarMinusPooledPatScanBWithin        0.0141  tuned VAR minus pooled, patients, UCLA within, scanner 35426
+% \xVarMinusPooledConScanBWithin        0.0050  tuned VAR minus pooled, controls, UCLA within, scanner 35426
+% \xVarMinusPooledScanBWithin           0.0081  adjusted group difference in tuned VAR minus pooled inside scanner 35426, UCLA within
+% \xVarMinusPooledScanBWithinP            0.11  permutation p
+% \xGainTransferPatScanA                0.0401  VAR(2) gain, transfer, patients on scanner 35343
+% \xGainTransferPatScanALo              0.0300  lower bound
+% \xGainTransferPatScanAHi              0.0500  upper bound
+% \xGainTransferPatScanAWins                19  people in whom it is positive
+% \xGainTransferConScanA                0.0359  VAR(2) gain, transfer, controls on scanner 35343
+% \xGainTransferConScanALo              0.0308  lower bound
+% \xGainTransferConScanAHi              0.0410  upper bound
+% \xGainTransferConScanAWins                90  people in whom it is positive
+% \xGainTransferPatScanB                0.0633  VAR(2) gain, transfer, patients on scanner 35426
+% \xGainTransferPatScanBLo              0.0478  lower bound
+% \xGainTransferPatScanBHi              0.0795  upper bound
+% \xGainTransferPatScanBWins                23  people in whom it is positive
+% \xGainTransferConScanB                0.0385  VAR(2) gain, transfer, controls on scanner 35426
+% \xGainTransferConScanBLo              0.0292  lower bound
+% \xGainTransferConScanBHi              0.0484  upper bound
+% \xGainTransferConScanBWins                22  people in whom it is positive
+% \xLeadLagShareTransfer                    19  % of the forward gain that needs the direction of time, transfer
+% \xPooledGainDTransfer                   0.25  Cohen d of the pooled gain, transfer
+% \xVarGainDTransfer                      0.59  Cohen d of the VAR(2) gain, transfer
+% \xHardBase                            0.0157  post hoc: COBRE-fitted VAR(2) minus UCLA-fitted AR(2), UCLA people
+% \xHardBaseLo                          0.0103  lower bound
+% \xHardBaseHi                          0.0211  upper bound
+% \xHardBaseWins                           116  people in whom it is positive
+% \xHardBaseN                              162  people scored
+% \xHardBasePat                         0.0068  post hoc: the same, patients
+% \xHardBasePatLo                      -0.0027  lower bound
+% \xHardBasePatHi                       0.0157  upper bound
+% \xHardBasePatWins                         29  people in whom it is positive
+% \xHardBaseCon                         0.0189  post hoc: the same, controls
+% \xHardBaseConLo                       0.0124  lower bound
+% \xHardBaseConHi                       0.0254  upper bound
+% \xHardBaseConWins                         87  people in whom it is positive
+% \xHardBaseTuned                       0.0246  post hoc: COBRE-fitted tuned VAR minus UCLA-fitted AR(2)
+% \xHardBaseTunedLo                     0.0197  lower bound
+% \xHardBaseTunedHi                     0.0293  upper bound
+% \xHardBaseTunedWins                      128  people in whom it is positive
+% \xTunedMinusPcTwentyWithin            0.0112  post hoc: tuned VAR minus the pre-specified 20 components, UCLA within
+% \xTunedMinusPcTwentyWithinLo          0.0092  lower bound
+% \xTunedMinusPcTwentyWithinHi          0.0131  upper bound
+% \xTunedMinusPcTwentyWithinWins           133  people in whom it is positive
+% \xTunedMinusPcTwentyCobreCx          -0.0013  post hoc: tuned VAR minus 20 components, COBRE cortex
+% \xTunedMinusPcTwentyCobreCxLo        -0.0040  lower bound
+% \xTunedMinusPcTwentyCobreCxHi         0.0015  upper bound
+% \xTunedMinusPcTwentyCobreCxWins           41  people in whom it is positive
+% \xFcastAdjTransfer                    -0.068  post hoc: group difference in AR(2) R2, transfer, adjusted
+% \xFcastAdjTransferP                    0.002  permutation p
+% \xFcastAdjGsTransfer                  -0.043  post hoc: group difference in AR(2) R2, transfer, adjusted + global-signal amplitude
+% \xFcastAdjGsTransferP                  0.024  permutation p
+% \xFcastLowMotionTransfer              -0.088  post hoc: group difference in AR(2) R2, transfer, quieter half
+% \xFcastLowMotionTransferP              0.020  permutation p
+% \xFcastScanATransfer                  -0.046  post hoc: group difference in AR(2) R2, transfer, inside scanner 35343
+% \xFcastScanATransferP                  0.077  permutation p
+% \xFcastScanBTransfer                  -0.112  post hoc: group difference in AR(2) R2, transfer, inside scanner 35426
+% \xFcastScanBTransferP                  0.011  permutation p
+% \xRsqVarAdjTransfer                   -0.058  post hoc: group difference in VAR(2) R2, transfer, adjusted
+% \xRsqVarAdjTransferP                   0.005  permutation p
+% \xRsqVarAdjGsTransfer                 -0.035  post hoc: group difference in VAR(2) R2, transfer, adjusted + global-signal amplitude
+% \xRsqVarAdjGsTransferP                 0.042  permutation p
+% \xRsqVarLowMotionTransfer             -0.079  post hoc: group difference in VAR(2) R2, transfer, quieter half
+% \xRsqVarLowMotionTransferP             0.028  permutation p
+% \xRsqVarScanATransfer                 -0.045  post hoc: group difference in VAR(2) R2, transfer, inside scanner 35343
+% \xRsqVarScanATransferP                 0.072  permutation p
+% \xRsqVarScanBTransfer                 -0.080  post hoc: group difference in VAR(2) R2, transfer, inside scanner 35426
+% \xRsqVarScanBTransferP                 0.039  permutation p
+% \xVarGainAdjTransfer                  0.0096  post hoc: group difference in VAR(2) gain, transfer, adjusted
+% \xVarGainAdjTransferP                  0.093  permutation p
+% \xVarGainAdjGsTransfer                0.0076  post hoc: group difference in VAR(2) gain, transfer, adjusted + global-signal amplitude
+% \xVarGainAdjGsTransferP                 0.18  permutation p
+% \xVarGainLowMotionTransfer            0.0085  post hoc: group difference in VAR(2) gain, transfer, quieter half
+% \xVarGainLowMotionTransferP             0.45  permutation p
+% \xVarGainScanATransfer                0.0015  post hoc: group difference in VAR(2) gain, transfer, inside scanner 35343
+% \xVarGainScanATransferP                 0.81  permutation p
+% \xVarGainScanBTransfer                0.0327  post hoc: group difference in VAR(2) gain, transfer, inside scanner 35426
+% \xVarGainScanBTransferP                0.009  permutation p
+% \xTunedGainAdjTransfer                0.0130  post hoc: group difference in tuned VAR gain, transfer, adjusted
+% \xTunedGainAdjTransferP                0.035  permutation p
+% \xTunedGainAdjGsTransfer              0.0097  post hoc: group difference in tuned VAR gain, transfer, adjusted + global-signal amplitude
+% \xTunedGainAdjGsTransferP               0.11  permutation p
+% \xTunedGainLowMotionTransfer          0.0131  post hoc: group difference in tuned VAR gain, transfer, quieter half
+% \xTunedGainLowMotionTransferP           0.25  permutation p
+% \xTunedGainScanATransfer              0.0047  post hoc: group difference in tuned VAR gain, transfer, inside scanner 35343
+% \xTunedGainScanATransferP               0.49  permutation p
+% \xTunedGainScanBTransfer              0.0367  post hoc: group difference in tuned VAR gain, transfer, inside scanner 35426
+% \xTunedGainScanBTransferP              0.005  permutation p
+% \xPooledGainAdjTransfer               0.0017  post hoc: group difference in pooled gain, transfer, adjusted
+% \xPooledGainAdjTransferP                0.68  permutation p
+% \xPooledGainAdjGsTransfer             0.0018  post hoc: group difference in pooled gain, transfer, adjusted + global-signal amplitude
+% \xPooledGainAdjGsTransferP              0.67  permutation p
+% \xPooledGainLowMotionTransfer        -0.0002  post hoc: group difference in pooled gain, transfer, quieter half
+% \xPooledGainLowMotionTransferP          0.98  permutation p
+% \xPooledGainScanATransfer            -0.0036  post hoc: group difference in pooled gain, transfer, inside scanner 35343
+% \xPooledGainScanATransferP              0.44  permutation p
+% \xPooledGainScanBTransfer             0.0164  post hoc: group difference in pooled gain, transfer, inside scanner 35426
+% \xPooledGainScanBTransferP             0.063  permutation p
+% \xGhostPat                                16  post hoc: UCLA patients with the ghosting flag
+% \xGhostPatPct                             37  as % of the group
+% \xGhostCon                                14  post hoc: UCLA controls with the ghosting flag
+% \xGhostConPct                             12  as % of the group
+% \xFcastAdjGhostWithin                 -0.039  post hoc: adjusted group difference in AR(2) R2 with the ghost flag added, UCLA within
+% \xFcastAdjGhostWithinP                 0.014  permutation p
+% \xLowAcN                                   7  post hoc: UCLA scans with median lag-1 autocorrelation below 0.2
+% \xLowAcPat                                 5  of these, patients
+% \xLowAcCon                                 2  of these, controls
+% \xGainTransferNoLowAc                 0.0379  post hoc: VAR(2) gain, transfer, without the low-autocorrelation scans
+% \xGainTransferNoLowAcLo               0.0339  lower bound
+% \xGainTransferNoLowAcHi               0.0417  upper bound
+% \xGainTransferNoLowAcWins                147  people in whom it is positive
+% \xGainTransferNoLowAcN                   155  people scored
+% \xFcastAdjNoLowAcWithin               -0.033  post hoc: adjusted group difference in AR(2) R2 without those scans, UCLA within
+% \xFcastAdjNoLowAcWithinP               0.020  permutation p
+% \xFcastAdjNoLowAcTransfer             -0.050  post hoc: the same, transfer
+% \xFcastAdjNoLowAcTransferP             0.012  permutation p
+% \xLookaheadAr                          0.014  simulation, post hoc: AR(2) R2 that whole-scan confound regression creates on white noise
+% \xLookaheadGain                       -0.001  simulation, post hoc: change of the VAR(2) gain on white noise caused by the regression
+% \xMedPat                                  39  post hoc: UCLA patients with a named medication
+% \xMedCon                                   0  post hoc: UCLA controls with a named medication
+% \xVarMinusPooledLowMotionWithin       0.0124  group difference in tuned VAR minus pooled, quieter half, UCLA within
+% \xVarMinusPooledLowMotionWithinP       0.005  permutation p
+% \xRsqVarLowMotionWithin               -0.042  group difference in VAR(2) R2, quieter half, UCLA within
+% \xRsqVarLowMotionWithinP                0.11  permutation p
+% \xRsqVarScanAWithin                   -0.032  adjusted group difference in VAR(2) R2 inside scanner 35343, UCLA within
+% \xRsqVarScanAWithinP                    0.10  permutation p
+% \xRsqVarScanBWithin                   -0.054  adjusted group difference in VAR(2) R2 inside scanner 35426, UCLA within
+% \xRsqVarScanBWithinP                   0.074  permutation p
+% \xFourSecVarPatCobre                  0.0045  VAR(2) gain 4 s ahead, patients, controls_cobre
+% \xFourSecVarPatCobreLo               -0.0040  lower bound
+% \xFourSecVarPatCobreHi                0.0131  upper bound
+% \xFourSecVarPatCobreWins                  24  people in whom it is positive
+% \xFourSecVarConCobre                  0.0137  VAR(2) gain 4 s ahead, controls, controls_cobre
+% \xFourSecVarConCobreLo                0.0061  lower bound
+% \xFourSecVarConCobreHi                0.0211  upper bound
+% \xFourSecVarConCobreWins                  37  people in whom it is positive
+% \xFourSecVarPatCobreCx                0.0043  VAR(2) gain 4 s ahead, patients, controls_cobre100
+% \xFourSecVarPatCobreCxLo             -0.0045  lower bound
+% \xFourSecVarPatCobreCxHi              0.0132  upper bound
+% \xFourSecVarPatCobreCxWins                22  people in whom it is positive
+% \xFourSecVarConCobreCx                0.0135  VAR(2) gain 4 s ahead, controls, controls_cobre100
+% \xFourSecVarConCobreCxLo              0.0058  lower bound
+% \xFourSecVarConCobreCxHi              0.0211  upper bound
+% \xFourSecVarConCobreCxWins                38  people in whom it is positive
+% \xFourSecVarPatWithin                 0.0285  VAR(2) gain 4 s ahead, patients, controls_ucla
+% \xFourSecVarPatWithinLo               0.0190  lower bound
+% \xFourSecVarPatWithinHi               0.0374  upper bound
+% \xFourSecVarPatWithinWins                 37  people in whom it is positive
+% \xFourSecVarConWithin                 0.0328  VAR(2) gain 4 s ahead, controls, controls_ucla
+% \xFourSecVarConWithinLo               0.0274  lower bound
+% \xFourSecVarConWithinHi               0.0381  upper bound
+% \xFourSecVarConWithinWins                108  people in whom it is positive
+% \xMechArPar                              228  free parameters of AR(2), COBRE 114 regions
+% \xMechArRsq                            0.245  held-out R2 of AR(2), COBRE 114 regions
+% \xMechArVsVar                        -0.0287  AR(2) minus VAR(2), COBRE 114 regions
+% \xMechArVsVarLo                      -0.0342  lower bound
+% \xMechArVsVarHi                      -0.0234  upper bound
+% \xMechArVsVarWins                         14  people in whom it is positive
+% \xMechVarPar                           25992  free parameters of VAR(2), ridge .05, COBRE 114 regions
+% \xMechVarRsq                           0.274  held-out R2 of VAR(2), ridge .05, COBRE 114 regions
+% \xMechVarVsAr                         0.0287  VAR(2), ridge .05 minus AR(2), COBRE 114 regions
+% \xMechVarVsArLo                       0.0234  lower bound
+% \xMechVarVsArHi                       0.0342  upper bound
+% \xMechVarVsArWins                         83  people in whom it is positive
+% \xMechGsPar                              456  free parameters of Own history + global signal, COBRE 114 regions
+% \xMechGsRsq                            0.250  held-out R2 of Own history + global signal, COBRE 114 regions
+% \xMechGsVsAr                          0.0046  Own history + global signal minus AR(2), COBRE 114 regions
+% \xMechGsVsArLo                        0.0031  lower bound
+% \xMechGsVsArHi                        0.0061  upper bound
+% \xMechGsVsArWins                          72  people in whom it is positive
+% \xMechGsVsVar                        -0.0241  Own history + global signal minus VAR(2), COBRE 114 regions
+% \xMechGsVsVarLo                      -0.0290  lower bound
+% \xMechGsVsVarHi                      -0.0192  upper bound
+% \xMechGsVsVarWins                         18  people in whom it is positive
+% \xMechBoneRawPar                         230  free parameters of b1 global gain, raw connectome, COBRE 114 regions
+% \xMechBoneRawRsq                       0.248  held-out R2 of b1 global gain, raw connectome, COBRE 114 regions
+% \xMechBoneRawVsAr                     0.0031  b1 global gain, raw connectome minus AR(2), COBRE 114 regions
+% \xMechBoneRawVsArLo                   0.0015  lower bound
+% \xMechBoneRawVsArHi                   0.0045  upper bound
+% \xMechBoneRawVsArWins                     64  people in whom it is positive
+% \xMechBoneRawVsVar                   -0.0257  b1 global gain, raw connectome minus VAR(2), COBRE 114 regions
+% \xMechBoneRawVsVarLo                 -0.0307  lower bound
+% \xMechBoneRawVsVarHi                 -0.0207  upper bound
+% \xMechBoneRawVsVarWins                    16  people in whom it is positive
+% \xMechBtwoRawPar                         456  free parameters of b2 regional gain, raw connectome, COBRE 114 regions
+% \xMechBtwoRawRsq                       0.250  held-out R2 of b2 regional gain, raw connectome, COBRE 114 regions
+% \xMechBtwoRawVsAr                     0.0052  b2 regional gain, raw connectome minus AR(2), COBRE 114 regions
+% \xMechBtwoRawVsArLo                   0.0035  lower bound
+% \xMechBtwoRawVsArHi                   0.0068  upper bound
+% \xMechBtwoRawVsArWins                     73  people in whom it is positive
+% \xMechBtwoRawVsVar                   -0.0235  b2 regional gain, raw connectome minus VAR(2), COBRE 114 regions
+% \xMechBtwoRawVsVarLo                 -0.0285  lower bound
+% \xMechBtwoRawVsVarHi                 -0.0187  upper bound
+% \xMechBtwoRawVsVarWins                    19  people in whom it is positive
+% \xMechBoneNormPar                        230  free parameters of b1 global gain, norm connectome, COBRE 114 regions
+% \xMechBoneNormRsq                      0.249  held-out R2 of b1 global gain, norm connectome, COBRE 114 regions
+% \xMechBoneNormVsAr                    0.0036  b1 global gain, norm connectome minus AR(2), COBRE 114 regions
+% \xMechBoneNormVsArLo                  0.0019  lower bound
+% \xMechBoneNormVsArHi                  0.0053  upper bound
+% \xMechBoneNormVsArWins                    67  people in whom it is positive
+% \xMechBoneNormVsVar                  -0.0251  b1 global gain, norm connectome minus VAR(2), COBRE 114 regions
+% \xMechBoneNormVsVarLo                -0.0302  lower bound
+% \xMechBoneNormVsVarHi                -0.0201  upper bound
+% \xMechBoneNormVsVarWins                   16  people in whom it is positive
+% \xMechBtwoNormPar                        456  free parameters of b2 regional gain, norm connectome, COBRE 114 regions
+% \xMechBtwoNormRsq                      0.250  held-out R2 of b2 regional gain, norm connectome, COBRE 114 regions
+% \xMechBtwoNormVsAr                    0.0056  b2 regional gain, norm connectome minus AR(2), COBRE 114 regions
+% \xMechBtwoNormVsArLo                  0.0038  lower bound
+% \xMechBtwoNormVsArHi                  0.0072  upper bound
+% \xMechBtwoNormVsArWins                    73  people in whom it is positive
+% \xMechBtwoNormVsVar                  -0.0231  b2 regional gain, norm connectome minus VAR(2), COBRE 114 regions
+% \xMechBtwoNormVsVarLo                -0.0281  lower bound
+% \xMechBtwoNormVsVarHi                -0.0183  upper bound
+% \xMechBtwoNormVsVarWins                   21  people in whom it is positive
+% \xMechBthreePar                         6952  free parameters of b3 connectome edges only, COBRE 114 regions
+% \xMechBthreeRsq                        0.272  held-out R2 of b3 connectome edges only, COBRE 114 regions
+% \xMechBthreeVsAr                      0.0269  b3 connectome edges only minus AR(2), COBRE 114 regions
+% \xMechBthreeVsArLo                    0.0229  lower bound
+% \xMechBthreeVsArHi                    0.0310  upper bound
+% \xMechBthreeVsArWins                      90  people in whom it is positive
+% \xMechBthreeVsVar                    -0.0019  b3 connectome edges only minus VAR(2), COBRE 114 regions
+% \xMechBthreeVsVarLo                  -0.0043  lower bound
+% \xMechBthreeVsVarHi                   0.0006  upper bound
+% \xMechBthreeVsVarWins                     39  people in whom it is positive
+% \xMechBthreePermPar                     6952  free parameters of b3 null mask: labels permuted (mean of 100), COBRE 114 regions
+% \xMechBthreePermRsq                    0.267  held-out R2 of b3 null mask: labels permuted (mean of 100), COBRE 114 regions
+% \xMechBthreePermVsAr                  0.0216  b3 null mask: labels permuted (mean of 100) minus AR(2), COBRE 114 regions
+% \xMechBthreePermVsArLo                0.0180  lower bound
+% \xMechBthreePermVsArHi                0.0254  upper bound
+% \xMechBthreePermVsArWins                  87  people in whom it is positive
+% \xMechBthreePermVsVar                -0.0071  b3 null mask: labels permuted (mean of 100) minus VAR(2), COBRE 114 regions
+% \xMechBthreePermVsVarLo              -0.0095  lower bound
+% \xMechBthreePermVsVarHi              -0.0047  upper bound
+% \xMechBthreePermVsVarWins                 29  people in whom it is positive
+% \xMechBthreeRandPar                     6952  free parameters of b3 null mask: random, same edges per region (mean of 100), COBRE 114 regions
+% \xMechBthreeRandRsq                    0.267  held-out R2 of b3 null mask: random, same edges per region (mean of 100), COBRE 114 regions
+% \xMechBthreeRandVsAr                  0.0220  b3 null mask: random, same edges per region (mean of 100) minus AR(2), COBRE 114 regions
+% \xMechBthreeRandVsArLo                0.0183  lower bound
+% \xMechBthreeRandVsArHi                0.0258  upper bound
+% \xMechBthreeRandVsArWins                  88  people in whom it is positive
+% \xMechBthreeRandVsVar                -0.0067  b3 null mask: random, same edges per region (mean of 100) minus VAR(2), COBRE 114 regions
+% \xMechBthreeRandVsVarLo              -0.0091  lower bound
+% \xMechBthreeRandVsVarHi              -0.0043  upper bound
+% \xMechBthreeRandVsVarWins                 27  people in whom it is positive
+% \xMechBthreeDistPar                     6952  free parameters of b3 null mask: distance-matched (mean of 100), COBRE 114 regions
+% \xMechBthreeDistRsq                    0.270  held-out R2 of b3 null mask: distance-matched (mean of 100), COBRE 114 regions
+% \xMechBthreeDistVsAr                  0.0252  b3 null mask: distance-matched (mean of 100) minus AR(2), COBRE 114 regions
+% \xMechBthreeDistVsArLo                0.0215  lower bound
+% \xMechBthreeDistVsArHi                0.0291  upper bound
+% \xMechBthreeDistVsArWins                  90  people in whom it is positive
+% \xMechBthreeDistVsVar                -0.0035  b3 null mask: distance-matched (mean of 100) minus VAR(2), COBRE 114 regions
+% \xMechBthreeDistVsVarLo              -0.0057  lower bound
+% \xMechBthreeDistVsVarHi              -0.0012  upper bound
+% \xMechBthreeDistVsVarWins                 37  people in whom it is positive
+% \xMechDmfPar                               8  free parameters of Dynamic mean field model, COBRE 114 regions
+% \xMechDmfRsq                           0.201  held-out R2 of Dynamic mean field model, COBRE 114 regions
+% \xMechDmfVsAr                        -0.0444  Dynamic mean field model minus AR(2), COBRE 114 regions
+% \xMechDmfVsArLo                      -0.0547  lower bound
+% \xMechDmfVsArHi                      -0.0349  upper bound
+% \xMechDmfVsArWins                         17  people in whom it is positive
+% \xMechDmfVsVar                       -0.0731  Dynamic mean field model minus VAR(2), COBRE 114 regions
+% \xMechDmfVsVarLo                     -0.0841  lower bound
+% \xMechDmfVsVarHi                     -0.0626  upper bound
+% \xMechDmfVsVarWins                         4  people in whom it is positive
+% \xMechDmfOwnPar                            8  free parameters of Dynamic mean field model, own history only, COBRE 114 regions
+% \xMechDmfOwnRsq                        0.236  held-out R2 of Dynamic mean field model, own history only, COBRE 114 regions
+% \xMechDmfOwnVsAr                     -0.0086  Dynamic mean field model, own history only minus AR(2), COBRE 114 regions
+% \xMechDmfOwnVsArLo                   -0.0098  lower bound
+% \xMechDmfOwnVsArHi                   -0.0074  upper bound
+% \xMechDmfOwnVsArWins                       6  people in whom it is positive
+% \xMechDmfOwnVsVar                    -0.0373  Dynamic mean field model, own history only minus VAR(2), COBRE 114 regions
+% \xMechDmfOwnVsVarLo                  -0.0429  lower bound
+% \xMechDmfOwnVsVarHi                  -0.0318  upper bound
+% \xMechDmfOwnVsVarWins                      7  people in whom it is positive
+% \xMechDmfPermPar                           8  free parameters of Dynamic mean field model, connectome labels permuted (mean of 9), COBRE 114 regions
+% \xMechDmfPermRsq                       0.209  held-out R2 of Dynamic mean field model, connectome labels permuted (mean of 9), COBRE 114 regions
+% \xMechDmfPermVsAr                    -0.0355  Dynamic mean field model, connectome labels permuted (mean of 9) minus AR(2), COBRE 114 regions
+% \xMechDmfPermVsArLo                  -0.0451  lower bound
+% \xMechDmfPermVsArHi                  -0.0267  upper bound
+% \xMechDmfPermVsArWins                     19  people in whom it is positive
+% \xMechDmfPermVsVar                   -0.0643  Dynamic mean field model, connectome labels permuted (mean of 9) minus VAR(2), COBRE 114 regions
+% \xMechDmfPermVsVarLo                 -0.0740  lower bound
+% \xMechDmfPermVsVarHi                 -0.0553  upper bound
+% \xMechDmfPermVsVarWins                     6  people in whom it is positive
+% \xEdgeDensity                             26  % of region pairs with a connectome edge (b3 coefficients as % of VAR(2) coefficients), COBRE 114 regions
+% \xMechBthreeShare                         93  gain of b3 connectome edges only as % of the VAR(2) gain, COBRE 114 regions
+% \xMechBthreeRandShare                     77  gain of b3 null mask: random, same edges per region (mean of 100) as % of the VAR(2) gain, COBRE 114 regions
+% \xMechBthreeDistShare                     88  gain of b3 null mask: distance-matched (mean of 100) as % of the VAR(2) gain, COBRE 114 regions
+% \xNullBoneRawPermN                       200  number of permuted_labels nulls for b1 global gain, raw connectome, COBRE 114 regions
+% \xNullBoneRawPermP                     0.005  one-sided p of the real connectome
+% \xNullBoneRawPermDiff                 0.0012  real minus permuted_labels null, b1 global gain, raw connectome, COBRE 114 regions
+% \xNullBoneRawPermDiffLo               0.0008  lower bound
+% \xNullBoneRawPermDiffHi               0.0016  upper bound
+% \xNullBoneRawPermDiffWins                 69  people in whom it is positive
+% \xNullBoneRawDistDiff                 0.0008  real minus distance_rank null, b1 global gain, raw connectome, COBRE 114 regions
+% \xNullBoneRawDistDiffLo               0.0004  lower bound
+% \xNullBoneRawDistDiffHi               0.0013  upper bound
+% \xNullBoneRawDistDiffWins                 68  people in whom it is positive
+% \xNullBtwoRawPermN                       200  number of permuted_labels nulls for b2 regional gain, raw connectome, COBRE 114 regions
+% \xNullBtwoRawPermP                     0.005  one-sided p of the real connectome
+% \xNullBtwoRawPermDiff                 0.0009  real minus permuted_labels null, b2 regional gain, raw connectome, COBRE 114 regions
+% \xNullBtwoRawPermDiffLo               0.0004  lower bound
+% \xNullBtwoRawPermDiffHi               0.0014  upper bound
+% \xNullBtwoRawPermDiffWins                 60  people in whom it is positive
+% \xNullBtwoRawDistDiff                 0.0005  real minus distance_rank null, b2 regional gain, raw connectome, COBRE 114 regions
+% \xNullBtwoRawDistDiffLo               0.0001  lower bound
+% \xNullBtwoRawDistDiffHi               0.0009  upper bound
+% \xNullBtwoRawDistDiffWins                 58  people in whom it is positive
+% \xNullBoneNormPermN                      200  number of permuted_labels nulls for b1 global gain, norm connectome, COBRE 114 regions
+% \xNullBoneNormPermP                    0.005  one-sided p of the real connectome
+% \xNullBoneNormPermDiff                0.0017  real minus permuted_labels null, b1 global gain, norm connectome, COBRE 114 regions
+% \xNullBoneNormPermDiffLo              0.0011  lower bound
+% \xNullBoneNormPermDiffHi              0.0022  upper bound
+% \xNullBoneNormPermDiffWins                70  people in whom it is positive
+% \xNullBoneNormDistDiff                0.0014  real minus distance_rank null, b1 global gain, norm connectome, COBRE 114 regions
+% \xNullBoneNormDistDiffLo              0.0008  lower bound
+% \xNullBoneNormDistDiffHi              0.0019  upper bound
+% \xNullBoneNormDistDiffWins                69  people in whom it is positive
+% \xNullBtwoNormPermN                      200  number of permuted_labels nulls for b2 regional gain, norm connectome, COBRE 114 regions
+% \xNullBtwoNormPermP                    0.005  one-sided p of the real connectome
+% \xNullBtwoNormPermDiff                0.0015  real minus permuted_labels null, b2 regional gain, norm connectome, COBRE 114 regions
+% \xNullBtwoNormPermDiffLo              0.0008  lower bound
+% \xNullBtwoNormPermDiffHi              0.0021  upper bound
+% \xNullBtwoNormPermDiffWins                61  people in whom it is positive
+% \xNullBtwoNormDistDiff                0.0007  real minus distance_rank null, b2 regional gain, norm connectome, COBRE 114 regions
+% \xNullBtwoNormDistDiffLo              0.0001  lower bound
+% \xNullBtwoNormDistDiffHi              0.0012  upper bound
+% \xNullBtwoNormDistDiffWins                59  people in whom it is positive
+% \xNullBthreePermN                        100  number of permuted_labels nulls for b3 connectome edges only, COBRE 114 regions
+% \xNullBthreePermP                      0.010  one-sided p of the real connectome
+% \xNullBthreePermDiff                  0.0052  real minus permuted_labels null, b3 connectome edges only, COBRE 114 regions
+% \xNullBthreePermDiffLo                0.0042  lower bound
+% \xNullBthreePermDiffHi                0.0062  upper bound
+% \xNullBthreePermDiffWins                  84  people in whom it is positive
+% \xNullBthreeRandN                        100  number of random_same_degree nulls for b3 connectome edges only, COBRE 114 regions
+% \xNullBthreeRandP                      0.010  one-sided p of the real connectome
+% \xNullBthreeRandDiff                  0.0048  real minus random_same_degree null, b3 connectome edges only, COBRE 114 regions
+% \xNullBthreeRandDiffLo                0.0039  lower bound
+% \xNullBthreeRandDiffHi                0.0058  upper bound
+% \xNullBthreeRandDiffWins                  81  people in whom it is positive
+% \xNullBthreeDistN                        100  number of distance_matched nulls for b3 connectome edges only, COBRE 114 regions
+% \xNullBthreeDistP                      0.010  one-sided p of the real connectome
+% \xNullBthreeDistDiff                  0.0016  real minus distance_matched null, b3 connectome edges only, COBRE 114 regions
+% \xNullBthreeDistDiffLo                0.0009  lower bound
+% \xNullBthreeDistDiffHi                0.0023  upper bound
+% \xNullBthreeDistDiffWins                  66  people in whom it is positive
+% \xNullDmfPermN                             9  number of permuted_labels nulls for Dynamic mean field model, COBRE 114 regions
+% \xNullDmfPermP                          1.00  one-sided p of the real connectome
+% \xNullDmfPermDiff                    -0.0089  real minus permuted_labels null, Dynamic mean field model, COBRE 114 regions
+% \xNullDmfPermDiffLo                  -0.0126  lower bound
+% \xNullDmfPermDiffHi                  -0.0054  upper bound
+% \xNullDmfPermDiffWins                     30  people in whom it is positive
+% \xAnatomyShare                             6  b3 real minus distance-matched mask as % of the VAR(2) gain, COBRE 114 regions
+% \xDmfLossReal                          0.030  covariance loss of the mean field fit, COBRE 114 regions
+% \xDmfLossNullLo                        0.034  smallest loss with a permuted connectome
+% \xDmfLossNullHi                        0.035  largest loss with a permuted connectome
+% \xDmfNullRsqLo                         0.207  smallest R2 with a permuted connectome
+% \xDmfNullRsqHi                         0.211  largest R2 with a permuted connectome
+% \xDmfNullBetter                            9  permuted connectomes that forecast better than the real one
+% \xDmfPar                                   8  fitted parameters of the mean field model, COBRE 114 regions
+% \xDmfRLagZero                           0.49  model v data correlation over region pairs, lag 0, COBRE 114 regions
+% \xDmfRLagOne                            0.39  the same at lag 1
+% \xDmfAcOneModel                         0.49  mean lag-1 autocorrelation, model
+% \xDmfAcOneData                          0.49  mean lag-1 autocorrelation, data
+% \xDmfAcTwoModel                         0.12  mean lag-2 autocorrelation, model
+% \xDmfAcTwoData                          0.13  mean lag-2 autocorrelation, data
+% \xDmfSlowLo                             0.54  slowest mode of the linearised model (s), smallest over folds
+% \xDmfSlowHi                             0.69  slowest mode (s), largest over folds
+% \xDmfEtaCortex                          0.34  fitted measurement noise variance of cortex as a share of mean signal variance
+% \xDmfEtaDeep                            0.89  the same for deep structures
+% \xDmfStretch                            0.77  fitted haemodynamic stretch
+% \xDmfGLo                                1.36  global coupling G, smallest over folds
+% \xDmfGHi                                1.49  global coupling G, largest over folds
+% \xDmfGControls                          1.65  global coupling G, fit to all controls
+% \xSimAr                                0.268  simulation: own-history R2, fitted model, COBRE 114 regions
+% \xSimVar                               0.316  simulation: all-region R2, fitted model
+% \xSimGain                             0.0485  simulation: gain, fitted model
+% \xSimArNoNoise                         0.600  simulation: own-history R2, measurement noise removed, COBRE 114 regions
+% \xSimVarNoNoise                        0.600  simulation: all-region R2, measurement noise removed
+% \xSimGainNoNoise                      0.0002  simulation: gain, measurement noise removed
+% \xSimNotSeparable                        1.3  simulation: lag-1 covariance minus rho C(0), % of its norm, noise removed
+% \xSimAsymmetry                           0.4  simulation: asymmetry of lag-1 covariance, %
+% \xObsArCon                             0.275  observed AR(2) R2, controls, COBRE 114 regions
+% \xObsVarCon                            0.302  observed VAR(2) R2, controls
+% \xObsGainCon                           0.027  observed VAR(2) gain, controls
+% \xObsDAr                             -0.0696  observed patient minus control AR(2) R2, COBRE 114 regions
+% \xObsDVar                            -0.0662  observed patient minus control VAR(2) R2
+% \xObsDGain                            0.0033  observed patient minus control gain
+% \xObsPatShare                             38  % of frames that come from patients
+% \xObsFcMean                           -0.058  observed mean connectivity change (Fisher z)
+% \xObsFcPairs                              55  network-block pairs in the connectivity test
+% \xObsThalSmn                           0.087  observed thalamus-somatomotor change (z)
+% \xObsThalSmnLo                        -0.007  lower bound
+% \xObsThalSmnHi                         0.181  upper bound
+% \xObsThalSmnAdj                        0.099  the same adjusted for covariates
+% \xPcGFactor                             0.90  fitted factor: Global coupling G, COBRE 114 regions
+% \xPcGDAr                             -0.0482  predicted change of AR(2) R2
+% \xPcGDVar                            -0.0789  predicted change of VAR(2) R2
+% \xPcGDGain                           -0.0307  predicted change of the gain
+% \xPcGErr                               0.025  fit error on the two numbers
+% \xPcGFcR                                0.05  correlation of predicted with observed connectivity change
+% \xPcGFcRLo                             -0.16  lower bound
+% \xPcGFcRHi                              0.24  upper bound
+% \xPcGFcP                                0.43  its permutation p
+% \xPcGFcMean                           -0.188  predicted mean connectivity change (z)
+% \xPcGThalSmn                          -0.201  predicted thalamus-somatomotor change (z)
+% \xPcExcFactor                           0.76  fitted factor: Recurrent excitation, all regions, COBRE 114 regions
+% \xPcExcDAr                           -0.0573  predicted change of AR(2) R2
+% \xPcExcDVar                          -0.0801  predicted change of VAR(2) R2
+% \xPcExcDGain                         -0.0228  predicted change of the gain
+% \xPcExcErr                             0.019  fit error on the two numbers
+% \xPcExcFcR                              0.07  correlation of predicted with observed connectivity change
+% \xPcExcFcRLo                           -0.15  lower bound
+% \xPcExcFcRHi                            0.26  upper bound
+% \xPcExcFcP                              0.40  its permutation p
+% \xPcExcFcMean                         -0.163  predicted mean connectivity change (z)
+% \xPcExcThalSmn                        -0.176  predicted thalamus-somatomotor change (z)
+% \xPcExcAssocFactor                      0.41  fitted factor: Recurrent excitation, association areas, COBRE 114 regions
+% \xPcExcAssocDAr                      -0.0553  predicted change of AR(2) R2
+% \xPcExcAssocDVar                     -0.0770  predicted change of VAR(2) R2
+% \xPcExcAssocDGain                    -0.0217  predicted change of the gain
+% \xPcExcAssocErr                        0.018  fit error on the two numbers
+% \xPcExcAssocFcR                         0.10  correlation of predicted with observed connectivity change
+% \xPcExcAssocFcRLo                      -0.10  lower bound
+% \xPcExcAssocFcRHi                       0.27  upper bound
+% \xPcExcAssocFcP                         0.34  its permutation p
+% \xPcExcAssocFcMean                    -0.153  predicted mean connectivity change (z)
+% \xPcExcAssocThalSmn                   -0.154  predicted thalamus-somatomotor change (z)
+% \xPcInhFactor                           1.09  fitted factor: Inhibition onto excitatory pool (J), COBRE 114 regions
+% \xPcInhDAr                           -0.0466  predicted change of AR(2) R2
+% \xPcInhDVar                          -0.0768  predicted change of VAR(2) R2
+% \xPcInhDGain                         -0.0303  predicted change of the gain
+% \xPcInhErr                             0.025  fit error on the two numbers
+% \xPcInhFcR                              0.05  correlation of predicted with observed connectivity change
+% \xPcInhFcRLo                           -0.16  lower bound
+% \xPcInhFcRHi                            0.25  upper bound
+% \xPcInhFcP                              0.43  its permutation p
+% \xPcInhFcMean                         -0.185  predicted mean connectivity change (z)
+% \xPcInhThalSmn                        -0.199  predicted thalamus-somatomotor change (z)
+% \xPcDriveInhFactor                      1.11  fitted factor: Excitatory drive to inhibitory pool, COBRE 114 regions
+% \xPcDriveInhDAr                      -0.0527  predicted change of AR(2) R2
+% \xPcDriveInhDVar                     -0.0730  predicted change of VAR(2) R2
+% \xPcDriveInhDGain                    -0.0203  predicted change of the gain
+% \xPcDriveInhErr                        0.018  fit error on the two numbers
+% \xPcDriveInhFcR                         0.03  correlation of predicted with observed connectivity change
+% \xPcDriveInhFcRLo                      -0.19  lower bound
+% \xPcDriveInhFcRHi                       0.24  upper bound
+% \xPcDriveInhFcP                         0.47  its permutation p
+% \xPcDriveInhFcMean                    -0.149  predicted mean connectivity change (z)
+% \xPcDriveInhThalSmn                   -0.161  predicted thalamus-somatomotor change (z)
+% \xPcLocalNoiseFactor                    0.71  fitted factor: Local noise amplitude, COBRE 114 regions
+% \xPcLocalNoiseDAr                    -0.0791  predicted change of AR(2) R2
+% \xPcLocalNoiseDVar                   -0.0501  predicted change of VAR(2) R2
+% \xPcLocalNoiseDGain                   0.0290  predicted change of the gain
+% \xPcLocalNoiseErr                      0.019  fit error on the two numbers
+% \xPcLocalNoiseFcR                      -0.43  correlation of predicted with observed connectivity change
+% \xPcLocalNoiseFcRLo                    -0.58  lower bound
+% \xPcLocalNoiseFcRHi                    -0.16  upper bound
+% \xPcLocalNoiseFcP                       0.90  its permutation p
+% \xPcLocalNoiseFcMean                   0.024  predicted mean connectivity change (z)
+% \xPcLocalNoiseThalSmn                  0.017  predicted thalamus-somatomotor change (z)
+% \xPcKappaFactor                         0.10  fitted factor: Shared drive kappa, COBRE 114 regions
+% \xPcKappaDAr                         -0.0354  predicted change of AR(2) R2
+% \xPcKappaDVar                        -0.0489  predicted change of VAR(2) R2
+% \xPcKappaDGain                       -0.0134  predicted change of the gain
+% \xPcKappaErr                           0.038  fit error on the two numbers
+% \xPcKappaFcR                            0.21  correlation of predicted with observed connectivity change
+% \xPcKappaFcRLo                         -0.01  lower bound
+% \xPcKappaFcRHi                          0.40  upper bound
+% \xPcKappaFcP                            0.22  its permutation p
+% \xPcKappaFcMean                       -0.122  predicted mean connectivity change (z)
+% \xPcKappaThalSmn                      -0.128  predicted thalamus-somatomotor change (z)
+% \xPcEtaFactor                           1.55  fitted factor: Measurement noise eta, COBRE 114 regions
+% \xPcEtaDAr                           -0.0702  predicted change of AR(2) R2
+% \xPcEtaDVar                          -0.0586  predicted change of VAR(2) R2
+% \xPcEtaDGain                          0.0116  predicted change of the gain
+% \xPcEtaErr                             0.008  fit error on the two numbers
+% \xPcEtaFcR                             -0.41  correlation of predicted with observed connectivity change
+% \xPcEtaFcRLo                           -0.56  lower bound
+% \xPcEtaFcRHi                           -0.13  upper bound
+% \xPcEtaFcP                              0.89  its permutation p
+% \xPcEtaFcMean                         -0.040  predicted mean connectivity change (z)
+% \xPcEtaThalSmn                        -0.046  predicted thalamus-somatomotor change (z)
+% \xPcNoiseFactor                         1.13  fitted factor: Measurement noise added to the controls' data (no brain model), COBRE 114 regions
+% \xPcNoiseDAr                         -0.0707  predicted change of AR(2) R2
+% \xPcNoiseDVar                        -0.0694  predicted change of VAR(2) R2
+% \xPcNoiseDGain                        0.0013  predicted change of the gain
+% \xPcNoiseErr                           0.003  fit error on the two numbers
+% \xPcNoiseFcR                            0.33  correlation of predicted with observed connectivity change
+% \xPcNoiseFcRLo                          0.06  lower bound
+% \xPcNoiseFcRHi                          0.49  upper bound
+% \xPcNoiseFcP                            0.14  its permutation p
+% \xPcNoiseFcMean                       -0.042  predicted mean connectivity change (z)
+% \xPcNoiseThalSmn                      -0.025  predicted thalamus-somatomotor change (z)
+% \xPcModelErrLo                         0.008  smallest fit error of a change inside the mean field model, COBRE 114 regions
+% \xPcModelErrHi                         0.038  largest fit error of a change inside the mean field model
+% \xPcBioErrLo                           0.018  smallest fit error of a biological one-parameter change, COBRE 114 regions
+% \xPcBioErrHi                           0.038  largest fit error of a biological one-parameter change
+% \xMechArParCx                            200  free parameters of AR(2), COBRE cortex
+% \xMechArRsqCx                          0.256  held-out R2 of AR(2), COBRE cortex
+% \xMechArVsVarCx                      -0.0295  AR(2) minus VAR(2), COBRE cortex
+% \xMechArVsVarCxLo                    -0.0350  lower bound
+% \xMechArVsVarCxHi                    -0.0241  upper bound
+% \xMechArVsVarCxWins                       13  people in whom it is positive
+% \xMechVarParCx                         20000  free parameters of VAR(2), ridge .05, COBRE cortex
+% \xMechVarRsqCx                         0.285  held-out R2 of VAR(2), ridge .05, COBRE cortex
+% \xMechVarVsArCx                       0.0295  VAR(2), ridge .05 minus AR(2), COBRE cortex
+% \xMechVarVsArCxLo                     0.0241  lower bound
+% \xMechVarVsArCxHi                     0.0350  upper bound
+% \xMechVarVsArCxWins                       84  people in whom it is positive
+% \xMechGsParCx                            400  free parameters of Own history + global signal, COBRE cortex
+% \xMechGsRsqCx                          0.260  held-out R2 of Own history + global signal, COBRE cortex
+% \xMechGsVsArCx                        0.0044  Own history + global signal minus AR(2), COBRE cortex
+% \xMechGsVsArCxLo                      0.0029  lower bound
+% \xMechGsVsArCxHi                      0.0058  upper bound
+% \xMechGsVsArCxWins                        71  people in whom it is positive
+% \xMechGsVsVarCx                      -0.0251  Own history + global signal minus VAR(2), COBRE cortex
+% \xMechGsVsVarCxLo                    -0.0300  lower bound
+% \xMechGsVsVarCxHi                    -0.0202  upper bound
+% \xMechGsVsVarCxWins                       14  people in whom it is positive
+% \xMechBoneRawParCx                       202  free parameters of b1 global gain, raw connectome, COBRE cortex
+% \xMechBoneRawRsqCx                     0.258  held-out R2 of b1 global gain, raw connectome, COBRE cortex
+% \xMechBoneRawVsArCx                   0.0026  b1 global gain, raw connectome minus AR(2), COBRE cortex
+% \xMechBoneRawVsArCxLo                 0.0011  lower bound
+% \xMechBoneRawVsArCxHi                 0.0040  upper bound
+% \xMechBoneRawVsArCxWins                   62  people in whom it is positive
+% \xMechBoneRawVsVarCx                 -0.0269  b1 global gain, raw connectome minus VAR(2), COBRE cortex
+% \xMechBoneRawVsVarCxLo               -0.0319  lower bound
+% \xMechBoneRawVsVarCxHi               -0.0218  upper bound
+% \xMechBoneRawVsVarCxWins                  15  people in whom it is positive
+% \xMechBtwoRawParCx                       400  free parameters of b2 regional gain, raw connectome, COBRE cortex
+% \xMechBtwoRawRsqCx                     0.260  held-out R2 of b2 regional gain, raw connectome, COBRE cortex
+% \xMechBtwoRawVsArCx                   0.0047  b2 regional gain, raw connectome minus AR(2), COBRE cortex
+% \xMechBtwoRawVsArCxLo                 0.0032  lower bound
+% \xMechBtwoRawVsArCxHi                 0.0061  upper bound
+% \xMechBtwoRawVsArCxWins                   72  people in whom it is positive
+% \xMechBtwoRawVsVarCx                 -0.0248  b2 regional gain, raw connectome minus VAR(2), COBRE cortex
+% \xMechBtwoRawVsVarCxLo               -0.0297  lower bound
+% \xMechBtwoRawVsVarCxHi               -0.0199  upper bound
+% \xMechBtwoRawVsVarCxWins                  18  people in whom it is positive
+% \xMechBoneNormParCx                      202  free parameters of b1 global gain, norm connectome, COBRE cortex
+% \xMechBoneNormRsqCx                    0.259  held-out R2 of b1 global gain, norm connectome, COBRE cortex
+% \xMechBoneNormVsArCx                  0.0031  b1 global gain, norm connectome minus AR(2), COBRE cortex
+% \xMechBoneNormVsArCxLo                0.0014  lower bound
+% \xMechBoneNormVsArCxHi                0.0046  upper bound
+% \xMechBoneNormVsArCxWins                  63  people in whom it is positive
+% \xMechBoneNormVsVarCx                -0.0264  b1 global gain, norm connectome minus VAR(2), COBRE cortex
+% \xMechBoneNormVsVarCxLo              -0.0315  lower bound
+% \xMechBoneNormVsVarCxHi              -0.0214  upper bound
+% \xMechBoneNormVsVarCxWins                 16  people in whom it is positive
+% \xMechBtwoNormParCx                      400  free parameters of b2 regional gain, norm connectome, COBRE cortex
+% \xMechBtwoNormRsqCx                    0.261  held-out R2 of b2 regional gain, norm connectome, COBRE cortex
+% \xMechBtwoNormVsArCx                  0.0050  b2 regional gain, norm connectome minus AR(2), COBRE cortex
+% \xMechBtwoNormVsArCxLo                0.0034  lower bound
+% \xMechBtwoNormVsArCxHi                0.0065  upper bound
+% \xMechBtwoNormVsArCxWins                  73  people in whom it is positive
+% \xMechBtwoNormVsVarCx                -0.0244  b2 regional gain, norm connectome minus VAR(2), COBRE cortex
+% \xMechBtwoNormVsVarCxLo              -0.0294  lower bound
+% \xMechBtwoNormVsVarCxHi              -0.0195  upper bound
+% \xMechBtwoNormVsVarCxWins                 18  people in whom it is positive
+% \xMechBthreeParCx                       4628  free parameters of b3 connectome edges only, COBRE cortex
+% \xMechBthreeRsqCx                      0.281  held-out R2 of b3 connectome edges only, COBRE cortex
+% \xMechBthreeVsArCx                    0.0257  b3 connectome edges only minus AR(2), COBRE cortex
+% \xMechBthreeVsArCxLo                  0.0218  lower bound
+% \xMechBthreeVsArCxHi                  0.0297  upper bound
+% \xMechBthreeVsArCxWins                    90  people in whom it is positive
+% \xMechBthreeVsVarCx                  -0.0038  b3 connectome edges only minus VAR(2), COBRE cortex
+% \xMechBthreeVsVarCxLo                -0.0063  lower bound
+% \xMechBthreeVsVarCxHi                -0.0013  upper bound
+% \xMechBthreeVsVarCxWins                   35  people in whom it is positive
+% \xMechBthreePermParCx                   4628  free parameters of b3 null mask: labels permuted (mean of 100), COBRE cortex
+% \xMechBthreePermRsqCx                  0.276  held-out R2 of b3 null mask: labels permuted (mean of 100), COBRE cortex
+% \xMechBthreePermVsArCx                0.0200  b3 null mask: labels permuted (mean of 100) minus AR(2), COBRE cortex
+% \xMechBthreePermVsArCxLo              0.0164  lower bound
+% \xMechBthreePermVsArCxHi              0.0239  upper bound
+% \xMechBthreePermVsArCxWins                87  people in whom it is positive
+% \xMechBthreePermVsVarCx              -0.0094  b3 null mask: labels permuted (mean of 100) minus VAR(2), COBRE cortex
+% \xMechBthreePermVsVarCxLo            -0.0119  lower bound
+% \xMechBthreePermVsVarCxHi            -0.0069  upper bound
+% \xMechBthreePermVsVarCxWins               23  people in whom it is positive
+% \xMechBthreeRandParCx                   4628  free parameters of b3 null mask: random, same edges per region (mean of 100), COBRE cortex
+% \xMechBthreeRandRsqCx                  0.276  held-out R2 of b3 null mask: random, same edges per region (mean of 100), COBRE cortex
+% \xMechBthreeRandVsArCx                0.0203  b3 null mask: random, same edges per region (mean of 100) minus AR(2), COBRE cortex
+% \xMechBthreeRandVsArCxLo              0.0166  lower bound
+% \xMechBthreeRandVsArCxHi              0.0241  upper bound
+% \xMechBthreeRandVsArCxWins                87  people in whom it is positive
+% \xMechBthreeRandVsVarCx              -0.0092  b3 null mask: random, same edges per region (mean of 100) minus VAR(2), COBRE cortex
+% \xMechBthreeRandVsVarCxLo            -0.0116  lower bound
+% \xMechBthreeRandVsVarCxHi            -0.0067  upper bound
+% \xMechBthreeRandVsVarCxWins               21  people in whom it is positive
+% \xMechBthreeDistParCx                   4628  free parameters of b3 null mask: distance-matched (mean of 100), COBRE cortex
+% \xMechBthreeDistRsqCx                  0.279  held-out R2 of b3 null mask: distance-matched (mean of 100), COBRE cortex
+% \xMechBthreeDistVsArCx                0.0238  b3 null mask: distance-matched (mean of 100) minus AR(2), COBRE cortex
+% \xMechBthreeDistVsArCxLo              0.0201  lower bound
+% \xMechBthreeDistVsArCxHi              0.0277  upper bound
+% \xMechBthreeDistVsArCxWins                89  people in whom it is positive
+% \xMechBthreeDistVsVarCx              -0.0056  b3 null mask: distance-matched (mean of 100) minus VAR(2), COBRE cortex
+% \xMechBthreeDistVsVarCxLo            -0.0080  lower bound
+% \xMechBthreeDistVsVarCxHi            -0.0032  upper bound
+% \xMechBthreeDistVsVarCxWins               31  people in whom it is positive
+% \xMechDmfParCx                             7  free parameters of Dynamic mean field model, COBRE cortex
+% \xMechDmfRsqCx                         0.211  held-out R2 of Dynamic mean field model, COBRE cortex
+% \xMechDmfVsArCx                      -0.0450  Dynamic mean field model minus AR(2), COBRE cortex
+% \xMechDmfVsArCxLo                    -0.0557  lower bound
+% \xMechDmfVsArCxHi                    -0.0353  upper bound
+% \xMechDmfVsArCxWins                       16  people in whom it is positive
+% \xMechDmfVsVarCx                     -0.0745  Dynamic mean field model minus VAR(2), COBRE cortex
+% \xMechDmfVsVarCxLo                   -0.0857  lower bound
+% \xMechDmfVsVarCxHi                   -0.0639  upper bound
+% \xMechDmfVsVarCxWins                       5  people in whom it is positive
+% \xMechDmfOwnParCx                          7  free parameters of Dynamic mean field model, own history only, COBRE cortex
+% \xMechDmfOwnRsqCx                      0.249  held-out R2 of Dynamic mean field model, own history only, COBRE cortex
+% \xMechDmfOwnVsArCx                   -0.0067  Dynamic mean field model, own history only minus AR(2), COBRE cortex
+% \xMechDmfOwnVsArCxLo                 -0.0079  lower bound
+% \xMechDmfOwnVsArCxHi                 -0.0054  upper bound
+% \xMechDmfOwnVsArCxWins                    15  people in whom it is positive
+% \xMechDmfOwnVsVarCx                  -0.0361  Dynamic mean field model, own history only minus VAR(2), COBRE cortex
+% \xMechDmfOwnVsVarCxLo                -0.0417  lower bound
+% \xMechDmfOwnVsVarCxHi                -0.0306  upper bound
+% \xMechDmfOwnVsVarCxWins                   10  people in whom it is positive
+% \xMechDmfPermParCx                         7  free parameters of Dynamic mean field model, connectome labels permuted (mean of 9), COBRE cortex
+% \xMechDmfPermRsqCx                     0.217  held-out R2 of Dynamic mean field model, connectome labels permuted (mean of 9), COBRE cortex
+% \xMechDmfPermVsArCx                  -0.0389  Dynamic mean field model, connectome labels permuted (mean of 9) minus AR(2), COBRE cortex
+% \xMechDmfPermVsArCxLo                -0.0491  lower bound
+% \xMechDmfPermVsArCxHi                -0.0294  upper bound
+% \xMechDmfPermVsArCxWins                   19  people in whom it is positive
+% \xMechDmfPermVsVarCx                 -0.0683  Dynamic mean field model, connectome labels permuted (mean of 9) minus VAR(2), COBRE cortex
+% \xMechDmfPermVsVarCxLo               -0.0784  lower bound
+% \xMechDmfPermVsVarCxHi               -0.0589  upper bound
+% \xMechDmfPermVsVarCxWins                   6  people in whom it is positive
+% \xEdgeDensityCx                           23  % of region pairs with a connectome edge (b3 coefficients as % of VAR(2) coefficients), COBRE cortex
+% \xMechBthreeShareCx                       87  gain of b3 connectome edges only as % of the VAR(2) gain, COBRE cortex
+% \xMechBthreeRandShareCx                   69  gain of b3 null mask: random, same edges per region (mean of 100) as % of the VAR(2) gain, COBRE cortex
+% \xMechBthreeDistShareCx                   81  gain of b3 null mask: distance-matched (mean of 100) as % of the VAR(2) gain, COBRE cortex
+% \xNullBoneRawPermNCx                     200  number of permuted_labels nulls for b1 global gain, raw connectome, COBRE cortex
+% \xNullBoneRawPermPCx                   0.005  one-sided p of the real connectome
+% \xNullBoneRawPermDiffCx               0.0010  real minus permuted_labels null, b1 global gain, raw connectome, COBRE cortex
+% \xNullBoneRawPermDiffCxLo             0.0006  lower bound
+% \xNullBoneRawPermDiffCxHi             0.0014  upper bound
+% \xNullBoneRawPermDiffCxWins               63  people in whom it is positive
+% \xNullBoneRawDistDiffCx               0.0009  real minus distance_rank null, b1 global gain, raw connectome, COBRE cortex
+% \xNullBoneRawDistDiffCxLo             0.0005  lower bound
+% \xNullBoneRawDistDiffCxHi             0.0015  upper bound
+% \xNullBoneRawDistDiffCxWins               65  people in whom it is positive
+% \xNullBtwoRawPermNCx                     200  number of permuted_labels nulls for b2 regional gain, raw connectome, COBRE cortex
+% \xNullBtwoRawPermPCx                   0.005  one-sided p of the real connectome
+% \xNullBtwoRawPermDiffCx               0.0006  real minus permuted_labels null, b2 regional gain, raw connectome, COBRE cortex
+% \xNullBtwoRawPermDiffCxLo             0.0001  lower bound
+% \xNullBtwoRawPermDiffCxHi             0.0012  upper bound
+% \xNullBtwoRawPermDiffCxWins               55  people in whom it is positive
+% \xNullBtwoRawDistDiffCx               0.0006  real minus distance_rank null, b2 regional gain, raw connectome, COBRE cortex
+% \xNullBtwoRawDistDiffCxLo             0.0001  lower bound
+% \xNullBtwoRawDistDiffCxHi             0.0011  upper bound
+% \xNullBtwoRawDistDiffCxWins               58  people in whom it is positive
+% \xNullBoneNormPermNCx                    200  number of permuted_labels nulls for b1 global gain, norm connectome, COBRE cortex
+% \xNullBoneNormPermPCx                  0.005  one-sided p of the real connectome
+% \xNullBoneNormPermDiffCx              0.0015  real minus permuted_labels null, b1 global gain, norm connectome, COBRE cortex
+% \xNullBoneNormPermDiffCxLo            0.0009  lower bound
+% \xNullBoneNormPermDiffCxHi            0.0020  upper bound
+% \xNullBoneNormPermDiffCxWins              70  people in whom it is positive
+% \xNullBoneNormDistDiffCx              0.0014  real minus distance_rank null, b1 global gain, norm connectome, COBRE cortex
+% \xNullBoneNormDistDiffCxLo            0.0008  lower bound
+% \xNullBoneNormDistDiffCxHi            0.0020  upper bound
+% \xNullBoneNormDistDiffCxWins              69  people in whom it is positive
+% \xNullBtwoNormPermNCx                    200  number of permuted_labels nulls for b2 regional gain, norm connectome, COBRE cortex
+% \xNullBtwoNormPermPCx                  0.005  one-sided p of the real connectome
+% \xNullBtwoNormPermDiffCx              0.0011  real minus permuted_labels null, b2 regional gain, norm connectome, COBRE cortex
+% \xNullBtwoNormPermDiffCxLo            0.0004  lower bound
+% \xNullBtwoNormPermDiffCxHi            0.0018  upper bound
+% \xNullBtwoNormPermDiffCxWins              55  people in whom it is positive
+% \xNullBtwoNormDistDiffCx              0.0008  real minus distance_rank null, b2 regional gain, norm connectome, COBRE cortex
+% \xNullBtwoNormDistDiffCxLo            0.0002  lower bound
+% \xNullBtwoNormDistDiffCxHi            0.0014  upper bound
+% \xNullBtwoNormDistDiffCxWins              58  people in whom it is positive
+% \xNullBthreePermNCx                      100  number of permuted_labels nulls for b3 connectome edges only, COBRE cortex
+% \xNullBthreePermPCx                    0.010  one-sided p of the real connectome
+% \xNullBthreePermDiffCx                0.0056  real minus permuted_labels null, b3 connectome edges only, COBRE cortex
+% \xNullBthreePermDiffCxLo              0.0046  lower bound
+% \xNullBthreePermDiffCxHi              0.0066  upper bound
+% \xNullBthreePermDiffCxWins                82  people in whom it is positive
+% \xNullBthreeRandNCx                      100  number of random_same_degree nulls for b3 connectome edges only, COBRE cortex
+% \xNullBthreeRandPCx                    0.010  one-sided p of the real connectome
+% \xNullBthreeRandDiffCx                0.0054  real minus random_same_degree null, b3 connectome edges only, COBRE cortex
+% \xNullBthreeRandDiffCxLo              0.0044  lower bound
+% \xNullBthreeRandDiffCxHi              0.0063  upper bound
+% \xNullBthreeRandDiffCxWins                81  people in whom it is positive
+% \xNullBthreeDistNCx                      100  number of distance_matched nulls for b3 connectome edges only, COBRE cortex
+% \xNullBthreeDistPCx                    0.010  one-sided p of the real connectome
+% \xNullBthreeDistDiffCx                0.0018  real minus distance_matched null, b3 connectome edges only, COBRE cortex
+% \xNullBthreeDistDiffCxLo              0.0011  lower bound
+% \xNullBthreeDistDiffCxHi              0.0026  upper bound
+% \xNullBthreeDistDiffCxWins                72  people in whom it is positive
+% \xNullDmfPermNCx                           9  number of permuted_labels nulls for Dynamic mean field model, COBRE cortex
+% \xNullDmfPermPCx                        1.00  one-sided p of the real connectome
+% \xNullDmfPermDiffCx                  -0.0062  real minus permuted_labels null, Dynamic mean field model, COBRE cortex
+% \xNullDmfPermDiffCxLo                -0.0102  lower bound
+% \xNullDmfPermDiffCxHi                -0.0025  upper bound
+% \xNullDmfPermDiffCxWins                   45  people in whom it is positive
+% \xAnatomyShareCx                           6  b3 real minus distance-matched mask as % of the VAR(2) gain, COBRE cortex
+% \xDmfLossRealCx                        0.032  covariance loss of the mean field fit, COBRE cortex
+% \xDmfLossNullLoCx                      0.037  smallest loss with a permuted connectome
+% \xDmfLossNullHiCx                      0.038  largest loss with a permuted connectome
+% \xDmfNullRsqLoCx                       0.215  smallest R2 with a permuted connectome
+% \xDmfNullRsqHiCx                       0.219  largest R2 with a permuted connectome
+% \xDmfNullBetterCx                          9  permuted connectomes that forecast better than the real one
+% \xDmfParCx                                 7  fitted parameters of the mean field model, COBRE cortex
+% \xDmfRLagZeroCx                         0.47  model v data correlation over region pairs, lag 0, COBRE cortex
+% \xDmfRLagOneCx                          0.37  the same at lag 1
+% \xDmfAcOneModelCx                       0.51  mean lag-1 autocorrelation, model
+% \xDmfAcOneDataCx                        0.50  mean lag-1 autocorrelation, data
+% \xDmfAcTwoModelCx                       0.12  mean lag-2 autocorrelation, model
+% \xDmfAcTwoDataCx                        0.14  mean lag-2 autocorrelation, data
+% \xDmfSlowLoCx                           0.47  slowest mode of the linearised model (s), smallest over folds
+% \xDmfSlowHiCx                           0.55  slowest mode (s), largest over folds
+% \xDmfEtaCortexCx                        0.36  fitted measurement noise variance of cortex as a share of mean signal variance
+% \xDmfStretchCx                          0.78  fitted haemodynamic stretch
+% \xDmfGLoCx                              1.85  global coupling G, smallest over folds
+% \xDmfGHiCx                              1.97  global coupling G, largest over folds
+% \xDmfGControlsCx                        2.22  global coupling G, fit to all controls
+% \xSimArCx                              0.282  simulation: own-history R2, fitted model, COBRE cortex
+% \xSimVarCx                             0.335  simulation: all-region R2, fitted model
+% \xSimGainCx                           0.0530  simulation: gain, fitted model
+% \xSimArNoNoiseCx                       0.604  simulation: own-history R2, measurement noise removed, COBRE cortex
+% \xSimVarNoNoiseCx                      0.605  simulation: all-region R2, measurement noise removed
+% \xSimGainNoNoiseCx                    0.0003  simulation: gain, measurement noise removed
+% \xSimNotSeparableCx                      1.5  simulation: lag-1 covariance minus rho C(0), % of its norm, noise removed
+% \xSimAsymmetryCx                         0.2  simulation: asymmetry of lag-1 covariance, %
+% \xObsArConCx                           0.287  observed AR(2) R2, controls, COBRE cortex
+% \xObsVarConCx                          0.315  observed VAR(2) R2, controls
+% \xObsGainConCx                         0.028  observed VAR(2) gain, controls
+% \xObsDArCx                           -0.0714  observed patient minus control AR(2) R2, COBRE cortex
+% \xObsDVarCx                          -0.0685  observed patient minus control VAR(2) R2
+% \xObsDGainCx                          0.0029  observed patient minus control gain
+% \xObsPatShareCx                           38  % of frames that come from patients
+% \xObsFcMeanCx                         -0.083  observed mean connectivity change (Fisher z)
+% \xObsFcPairsCx                            28  network-block pairs in the connectivity test
+% \xPcGFactorCx                           0.94  fitted factor: Global coupling G, COBRE cortex
+% \xPcGDArCx                           -0.0486  predicted change of AR(2) R2
+% \xPcGDVarCx                          -0.0801  predicted change of VAR(2) R2
+% \xPcGDGainCx                         -0.0315  predicted change of the gain
+% \xPcGErrCx                             0.026  fit error on the two numbers
+% \xPcGFcRCx                             -0.15  correlation of predicted with observed connectivity change
+% \xPcGFcRLoCx                           -0.44  lower bound
+% \xPcGFcRHiCx                            0.15  upper bound
+% \xPcGFcPCx                              0.70  its permutation p
+% \xPcGFcMeanCx                         -0.207  predicted mean connectivity change (z)
+% \xPcExcFactorCx                         1.19  fitted factor: Recurrent excitation, all regions, COBRE cortex
+% \xPcExcDArCx                         -0.0007  predicted change of AR(2) R2
+% \xPcExcDVarCx                        -0.0014  predicted change of VAR(2) R2
+% \xPcExcDGainCx                       -0.0007  predicted change of the gain
+% \xPcExcErrCx                           0.097  fit error on the two numbers
+% \xPcExcFcRCx                           -0.40  correlation of predicted with observed connectivity change
+% \xPcExcFcRLoCx                         -0.65  lower bound
+% \xPcExcFcRHiCx                          0.13  upper bound
+% \xPcExcFcPCx                            0.80  its permutation p
+% \xPcExcFcMeanCx                       -0.004  predicted mean connectivity change (z)
+% \xPcExcAssocFactorCx                    6.15  fitted factor: Recurrent excitation, association areas, COBRE cortex
+% \xPcExcAssocDArCx                    -0.0552  predicted change of AR(2) R2
+% \xPcExcAssocDVarCx                   -0.0817  predicted change of VAR(2) R2
+% \xPcExcAssocDGainCx                  -0.0265  predicted change of the gain
+% \xPcExcAssocErrCx                      0.021  fit error on the two numbers
+% \xPcExcAssocFcRCx                      -0.56  correlation of predicted with observed connectivity change
+% \xPcExcAssocFcRLoCx                    -0.76  lower bound
+% \xPcExcAssocFcRHiCx                    -0.04  upper bound
+% \xPcExcAssocFcPCx                       0.88  its permutation p
+% \xPcExcAssocFcMeanCx                  -0.185  predicted mean connectivity change (z)
+% \xPcInhFactorCx                         1.07  fitted factor: Inhibition onto excitatory pool (J), COBRE cortex
+% \xPcInhDArCx                         -0.0430  predicted change of AR(2) R2
+% \xPcInhDVarCx                        -0.0745  predicted change of VAR(2) R2
+% \xPcInhDGainCx                       -0.0315  predicted change of the gain
+% \xPcInhErrCx                           0.029  fit error on the two numbers
+% \xPcInhFcRCx                           -0.07  correlation of predicted with observed connectivity change
+% \xPcInhFcRLoCx                         -0.41  lower bound
+% \xPcInhFcRHiCx                          0.23  upper bound
+% \xPcInhFcPCx                            0.60  its permutation p
+% \xPcInhFcMeanCx                       -0.203  predicted mean connectivity change (z)
+% \xPcDriveInhFactorCx                    1.11  fitted factor: Excitatory drive to inhibitory pool, COBRE cortex
+% \xPcDriveInhDArCx                    -0.0551  predicted change of AR(2) R2
+% \xPcDriveInhDVarCx                   -0.0788  predicted change of VAR(2) R2
+% \xPcDriveInhDGainCx                  -0.0237  predicted change of the gain
+% \xPcDriveInhErrCx                      0.019  fit error on the two numbers
+% \xPcDriveInhFcRCx                      -0.11  correlation of predicted with observed connectivity change
+% \xPcDriveInhFcRLoCx                    -0.43  lower bound
+% \xPcDriveInhFcRHiCx                     0.20  upper bound
+% \xPcDriveInhFcPCx                       0.65  its permutation p
+% \xPcDriveInhFcMeanCx                  -0.179  predicted mean connectivity change (z)
+% \xPcLocalNoiseFactorCx                  0.76  fitted factor: Local noise amplitude, COBRE cortex
+% \xPcLocalNoiseDArCx                  -0.0780  predicted change of AR(2) R2
+% \xPcLocalNoiseDVarCx                 -0.0578  predicted change of VAR(2) R2
+% \xPcLocalNoiseDGainCx                 0.0202  predicted change of the gain
+% \xPcLocalNoiseErrCx                    0.013  fit error on the two numbers
+% \xPcLocalNoiseFcRCx                    -0.52  correlation of predicted with observed connectivity change
+% \xPcLocalNoiseFcRLoCx                  -0.64  lower bound
+% \xPcLocalNoiseFcRHiCx                  -0.19  upper bound
+% \xPcLocalNoiseFcPCx                     0.97  its permutation p
+% \xPcLocalNoiseFcMeanCx                -0.009  predicted mean connectivity change (z)
+% \xPcKappaFactorCx                       0.10  fitted factor: Shared drive kappa, COBRE cortex
+% \xPcKappaDArCx                       -0.0176  predicted change of AR(2) R2
+% \xPcKappaDVarCx                      -0.0227  predicted change of VAR(2) R2
+% \xPcKappaDGainCx                     -0.0052  predicted change of the gain
+% \xPcKappaErrCx                         0.071  fit error on the two numbers
+% \xPcKappaFcRCx                         -0.12  correlation of predicted with observed connectivity change
+% \xPcKappaFcRLoCx                       -0.33  lower bound
+% \xPcKappaFcRHiCx                        0.15  upper bound
+% \xPcKappaFcPCx                          0.69  its permutation p
+% \xPcKappaFcMeanCx                     -0.060  predicted mean connectivity change (z)
+% \xPcEtaFactorCx                         1.55  fitted factor: Measurement noise eta, COBRE cortex
+% \xPcEtaDArCx                         -0.0730  predicted change of AR(2) R2
+% \xPcEtaDVarCx                        -0.0599  predicted change of VAR(2) R2
+% \xPcEtaDGainCx                        0.0131  predicted change of the gain
+% \xPcEtaErrCx                           0.009  fit error on the two numbers
+% \xPcEtaFcRCx                           -0.57  correlation of predicted with observed connectivity change
+% \xPcEtaFcRLoCx                         -0.68  lower bound
+% \xPcEtaFcRHiCx                         -0.24  upper bound
+% \xPcEtaFcPCx                            0.98  its permutation p
+% \xPcEtaFcMeanCx                       -0.038  predicted mean connectivity change (z)
+% \xPcNoiseFactorCx                       1.13  fitted factor: Measurement noise added to the controls' data (no brain model), COBRE cortex
+% \xPcNoiseDArCx                       -0.0736  predicted change of AR(2) R2
+% \xPcNoiseDVarCx                      -0.0701  predicted change of VAR(2) R2
+% \xPcNoiseDGainCx                      0.0035  predicted change of the gain
+% \xPcNoiseErrCx                         0.003  fit error on the two numbers
+% \xPcNoiseFcRCx                          0.10  correlation of predicted with observed connectivity change
+% \xPcNoiseFcRLoCx                       -0.27  lower bound
+% \xPcNoiseFcRHiCx                        0.36  upper bound
+% \xPcNoiseFcPCx                          0.38  its permutation p
+% \xPcNoiseFcMeanCx                     -0.046  predicted mean connectivity change (z)
+% \xPcModelErrLoCx                       0.009  smallest fit error of a change inside the mean field model, COBRE cortex
+% \xPcModelErrHiCx                       0.097  largest fit error of a change inside the mean field model
+% \xPcBioErrLoCx                         0.013  smallest fit error of a biological one-parameter change, COBRE cortex
+% \xPcBioErrHiCx                         0.097  largest fit error of a biological one-parameter change
+% \xThalNThCobre                             2  thalamic regions, COBRE
+% \xThalNSmCobre                            14  sensorimotor regions, COBRE
+% \xThalRzPRawCobre                      0.045  p of the group difference in Fisher z of r, COBRE raw
+% \xThalRzGsPRawCobre                    0.002  the same with global-signal amplitude as covariate, COBRE raw
+% \xThalOccPatRawCobre                     9.4  occ (% of frames), patients, COBRE raw
+% \xThalOccConRawCobre                    12.1  occ, controls, COBRE raw
+% \xThalOccDiffRawCobre                   -2.6  occ, patients minus controls, COBRE raw
+% \xThalOccSurrPatRawCobre                 9.4  occ expected from surrogates, patients, COBRE raw
+% \xThalOccSurrConRawCobre                12.4  occ expected from surrogates, controls, COBRE raw
+% \xThalOccSurrDiffRawCobre               -3.0  occ expected from surrogates, patients minus controls, COBRE raw
+% \xThalOccExcessDiffRawCobre             0.32  occ excess over surrogates, patients minus controls, COBRE raw
+% \xThalOccExcessDiffLoRawCobre          -0.57  lower bound
+% \xThalOccExcessDiffHiRawCobre           1.25  upper bound
+% \xThalOccExcessAllRawCobre             -0.16  occ excess over surrogates, all people, COBRE raw
+% \xThalOccExcessAllPRawCobre             0.49  its sign-flip p
+% \xThalDwellPatRawCobre                  1.18  dwell (frames), patients, COBRE raw
+% \xThalDwellConRawCobre                  1.33  dwell, controls, COBRE raw
+% \xThalDwellDiffRawCobre                -0.16  dwell, patients minus controls, COBRE raw
+% \xThalDwellSurrPatRawCobre              1.18  dwell expected from surrogates, patients, COBRE raw
+% \xThalDwellSurrConRawCobre              1.27  dwell expected from surrogates, controls, COBRE raw
+% \xThalDwellSurrDiffRawCobre            -0.10  dwell expected from surrogates, patients minus controls, COBRE raw
+% \xThalDwellExcessDiffRawCobre         -0.058  dwell excess over surrogates, patients minus controls, COBRE raw
+% \xThalDwellExcessDiffLoRawCobre       -0.124  lower bound
+% \xThalDwellExcessDiffHiRawCobre        0.005  upper bound
+% \xThalDwellExcessAllRawCobre           0.032  dwell excess over surrogates, all people, COBRE raw
+% \xThalDwellExcessAllPRawCobre          0.080  its sign-flip p
+% \xThalOccGaussDiffRawCobre              -2.9  occupancy expected from a Gaussian with the person's r, patients minus controls, COBRE raw
+% \xThalFirstHalfDRawCobre                0.28  d of Fisher z of r in the first half of the scan, COBRE raw
+% \xThalFirstHalfPRawCobre               0.092  its permutation p
+% \xThalDriftGroupPRawCobre               0.67  p of the group difference in the drift of r_z, COBRE raw
+% \xThalSplitRRawCobre                      96  % of 200 splits of people where both halves keep the sign of the r_z difference, COBRE raw
+% \xThalSplitOccExcessRawCobre              30  the same for the occupancy excess, COBRE raw
+% \xThalRzGsCorrRawCobre                  0.21  r across people of r_z with global-signal amplitude, COBRE raw
+% \xThalRzPCenCobre                      0.002  p of the group difference in Fisher z of r, COBRE centred
+% \xThalRzGsPCenCobre                    0.011  the same with global-signal amplitude as covariate, COBRE centred
+% \xThalOccPatCenCobre                    20.7  occ (% of frames), patients, COBRE centred
+% \xThalOccConCenCobre                    24.9  occ, controls, COBRE centred
+% \xThalOccDiffCenCobre                   -4.2  occ, patients minus controls, COBRE centred
+% \xThalOccSurrPatCenCobre                21.2  occ expected from surrogates, patients, COBRE centred
+% \xThalOccSurrConCenCobre                25.9  occ expected from surrogates, controls, COBRE centred
+% \xThalOccSurrDiffCenCobre               -4.7  occ expected from surrogates, patients minus controls, COBRE centred
+% \xThalOccExcessDiffCenCobre             0.48  occ excess over surrogates, patients minus controls, COBRE centred
+% \xThalOccExcessDiffLoCenCobre          -0.90  lower bound
+% \xThalOccExcessDiffHiCenCobre           1.86  upper bound
+% \xThalOccExcessAllCenCobre             -0.77  occ excess over surrogates, all people, COBRE centred
+% \xThalOccExcessAllPCenCobre            0.034  its sign-flip p
+% \xThalDwellPatCenCobre                  1.40  dwell (frames), patients, COBRE centred
+% \xThalDwellConCenCobre                  1.61  dwell, controls, COBRE centred
+% \xThalDwellDiffCenCobre                -0.21  dwell, patients minus controls, COBRE centred
+% \xThalDwellSurrPatCenCobre              1.37  dwell expected from surrogates, patients, COBRE centred
+% \xThalDwellSurrConCenCobre              1.55  dwell expected from surrogates, controls, COBRE centred
+% \xThalDwellSurrDiffCenCobre            -0.18  dwell expected from surrogates, patients minus controls, COBRE centred
+% \xThalDwellExcessDiffCenCobre         -0.033  dwell excess over surrogates, patients minus controls, COBRE centred
+% \xThalDwellExcessDiffLoCenCobre       -0.096  lower bound
+% \xThalDwellExcessDiffHiCenCobre        0.030  upper bound
+% \xThalDwellExcessAllCenCobre           0.047  dwell excess over surrogates, all people, COBRE centred
+% \xThalDwellExcessAllPCenCobre          0.005  its sign-flip p
+% \xThalOccGaussDiffCenCobre              -4.7  occupancy expected from a Gaussian with the person's r, patients minus controls, COBRE centred
+% \xThalFirstHalfDCenCobre                0.66  d of Fisher z of r in the first half of the scan, COBRE centred
+% \xThalFirstHalfPCenCobre              0.0008  its permutation p
+% \xThalDriftGroupPCenCobre               0.53  p of the group difference in the drift of r_z, COBRE centred
+% \xThalSplitRCenCobre                     100  % of 200 splits of people where both halves keep the sign of the r_z difference, COBRE centred
+% \xThalSplitOccExcessCenCobre              36  the same for the occupancy excess, COBRE centred
+% \xThalRzGsCorrCenCobre                 -0.21  r across people of r_z with global-signal amplitude, COBRE centred
+% \xThalRPatNetCobre                     -0.17  thalamus-sensorimotor r, patients, COBRE netcentred
+% \xThalRConNetCobre                     -0.34  thalamus-sensorimotor r, controls, COBRE netcentred
+% \xThalDNetCobre                         0.69  Cohen d of r, COBRE netcentred
+% \xThalPNetCobre                       0.0008  permutation p of the group difference in r, COBRE netcentred
+% \xThalOccExcessPNetCobre                0.80  p of the group difference in occ excess over surrogates, COBRE netcentred
+% \xThalDwellExcessPNetCobre              0.41  p of the group difference in dwell excess over surrogates, COBRE netcentred
+% \xThalGsAmpPatCobre                     0.48  global-signal amplitude, patients, COBRE
+% \xThalGsAmpConCobre                     0.55  global-signal amplitude, controls, COBRE
+% \xThalRuleOneCobre                       yes  drop rule (i) triggered, COBRE (word, not a number)
+% \xThalRuleTwoCobre                        no  drop rule (ii) triggered, COBRE (word, not a number)
+% \xThalNThUcla                              2  thalamic regions, UCLA
+% \xThalNSmUcla                              6  sensorimotor regions, UCLA
+% \xThalRzPRawUcla                       0.069  p of the group difference in Fisher z of r, UCLA raw
+% \xThalRzGsPRawUcla                     0.064  the same with global-signal amplitude as covariate, UCLA raw
+% \xThalOccPatRawUcla                     19.8  occ (% of frames), patients, UCLA raw
+% \xThalOccConRawUcla                     22.4  occ, controls, UCLA raw
+% \xThalOccDiffRawUcla                    -2.6  occ, patients minus controls, UCLA raw
+% \xThalOccSurrPatRawUcla                 20.4  occ expected from surrogates, patients, UCLA raw
+% \xThalOccSurrConRawUcla                 22.7  occ expected from surrogates, controls, UCLA raw
+% \xThalOccSurrDiffRawUcla                -2.3  occ expected from surrogates, patients minus controls, UCLA raw
+% \xThalOccExcessDiffRawUcla             -0.28  occ excess over surrogates, patients minus controls, UCLA raw
+% \xThalOccExcessDiffLoRawUcla           -1.10  lower bound
+% \xThalOccExcessDiffHiRawUcla            0.51  upper bound
+% \xThalOccExcessAllRawUcla              -0.40  occ excess over surrogates, all people, UCLA raw
+% \xThalOccExcessAllPRawUcla             0.052  its sign-flip p
+% \xThalDwellPatRawUcla                   1.39  dwell (frames), patients, UCLA raw
+% \xThalDwellConRawUcla                   1.56  dwell, controls, UCLA raw
+% \xThalDwellDiffRawUcla                 -0.17  dwell, patients minus controls, UCLA raw
+% \xThalDwellSurrPatRawUcla               1.37  dwell expected from surrogates, patients, UCLA raw
+% \xThalDwellSurrConRawUcla               1.52  dwell expected from surrogates, controls, UCLA raw
+% \xThalDwellSurrDiffRawUcla             -0.16  dwell expected from surrogates, patients minus controls, UCLA raw
+% \xThalDwellExcessDiffRawUcla          -0.011  dwell excess over surrogates, patients minus controls, UCLA raw
+% \xThalDwellExcessDiffLoRawUcla        -0.078  lower bound
+% \xThalDwellExcessDiffHiRawUcla         0.062  upper bound
+% \xThalDwellExcessAllRawUcla            0.028  dwell excess over surrogates, all people, UCLA raw
+% \xThalDwellExcessAllPRawUcla           0.051  its sign-flip p
+% \xThalOccGaussDiffRawUcla               -2.3  occupancy expected from a Gaussian with the person's r, patients minus controls, UCLA raw
+% \xThalFirstHalfDRawUcla                 0.33  d of Fisher z of r in the first half of the scan, UCLA raw
+% \xThalFirstHalfPRawUcla                0.037  its permutation p
+% \xThalDriftGroupPRawUcla                0.41  p of the group difference in the drift of r_z, UCLA raw
+% \xThalSplitRRawUcla                       96  % of 200 splits of people where both halves keep the sign of the r_z difference, UCLA raw
+% \xThalSplitOccExcessRawUcla               22  the same for the occupancy excess, UCLA raw
+% \xThalRzGsCorrRawUcla                   0.06  r across people of r_z with global-signal amplitude, UCLA raw
+% \xThalRzPCenUcla                        0.14  p of the group difference in Fisher z of r, UCLA centred
+% \xThalRzGsPCenUcla                      0.14  the same with global-signal amplitude as covariate, UCLA centred
+% \xThalOccPatCenUcla                     22.3  occ (% of frames), patients, UCLA centred
+% \xThalOccConCenUcla                     24.1  occ, controls, UCLA centred
+% \xThalOccDiffCenUcla                    -1.8  occ, patients minus controls, UCLA centred
+% \xThalOccSurrPatCenUcla                 22.8  occ expected from surrogates, patients, UCLA centred
+% \xThalOccSurrConCenUcla                 24.5  occ expected from surrogates, controls, UCLA centred
+% \xThalOccSurrDiffCenUcla                -1.7  occ expected from surrogates, patients minus controls, UCLA centred
+% \xThalOccExcessDiffCenUcla             -0.04  occ excess over surrogates, patients minus controls, UCLA centred
+% \xThalOccExcessDiffLoCenUcla           -0.91  lower bound
+% \xThalOccExcessDiffHiCenUcla            0.81  upper bound
+% \xThalOccExcessAllCenUcla              -0.47  occ excess over surrogates, all people, UCLA centred
+% \xThalOccExcessAllPCenUcla             0.032  its sign-flip p
+% \xThalDwellPatCenUcla                   1.41  dwell (frames), patients, UCLA centred
+% \xThalDwellConCenUcla                   1.56  dwell, controls, UCLA centred
+% \xThalDwellDiffCenUcla                 -0.15  dwell, patients minus controls, UCLA centred
+% \xThalDwellSurrPatCenUcla               1.41  dwell expected from surrogates, patients, UCLA centred
+% \xThalDwellSurrConCenUcla               1.56  dwell expected from surrogates, controls, UCLA centred
+% \xThalDwellSurrDiffCenUcla             -0.15  dwell expected from surrogates, patients minus controls, UCLA centred
+% \xThalDwellExcessDiffCenUcla          -0.008  dwell excess over surrogates, patients minus controls, UCLA centred
+% \xThalDwellExcessDiffLoCenUcla        -0.076  lower bound
+% \xThalDwellExcessDiffHiCenUcla         0.073  upper bound
+% \xThalDwellExcessAllCenUcla            0.005  dwell excess over surrogates, all people, UCLA centred
+% \xThalDwellExcessAllPCenUcla            0.77  its sign-flip p
+% \xThalOccGaussDiffCenUcla               -1.7  occupancy expected from a Gaussian with the person's r, patients minus controls, UCLA centred
+% \xThalFirstHalfDCenUcla                 0.25  d of Fisher z of r in the first half of the scan, UCLA centred
+% \xThalFirstHalfPCenUcla                0.090  its permutation p
+% \xThalDriftGroupPCenUcla                0.57  p of the group difference in the drift of r_z, UCLA centred
+% \xThalSplitRCenUcla                       92  % of 200 splits of people where both halves keep the sign of the r_z difference, UCLA centred
+% \xThalSplitOccExcessCenUcla               36  the same for the occupancy excess, UCLA centred
+% \xThalRzGsCorrCenUcla                  -0.08  r across people of r_z with global-signal amplitude, UCLA centred
+% \xThalGsAmpPatUcla                      0.15  global-signal amplitude, patients, UCLA
+% \xThalGsAmpConUcla                      0.15  global-signal amplitude, controls, UCLA
+% \xThalRuleOneUcla                        yes  drop rule (i) triggered, UCLA (word, not a number)
+% \xThalRuleTwoUcla                         no  drop rule (ii) triggered, UCLA (word, not a number)
+%
+\newcommand{\xFourSecVarCobre}{0.0097}
+\newcommand{\xFourSecVarCobreLo}{0.0039}
+\newcommand{\xFourSecVarCobreHi}{0.0156}
+\newcommand{\xFourSecVarCobreWins}{61}
+\newcommand{\xFourSecSepCobre}{0.0152}
+\newcommand{\xFourSecSepCobreLo}{0.0121}
+\newcommand{\xFourSecSepCobreHi}{0.0182}
+\newcommand{\xFourSecSepCobreWins}{83}
+\newcommand{\xFourSecTunedMinusSepCobre}{0.0083}
+\newcommand{\xFourSecTunedMinusSepCobreLo}{0.0045}
+\newcommand{\xFourSecTunedMinusSepCobreHi}{0.0122}
+\newcommand{\xFourSecTunedMinusSepCobreWins}{59}
+\newcommand{\xFourSecTunedMinusPcCobre}{0.0027}
+\newcommand{\xFourSecTunedMinusPcCobreLo}{0.0002}
+\newcommand{\xFourSecTunedMinusPcCobreHi}{0.0053}
+\newcommand{\xFourSecTunedMinusPcCobreWins}{53}
+\newcommand{\xPcRankCobre}{40}
+\newcommand{\xVarGainCorrFdCobre}{0.20}
+\newcommand{\xVarGainCorrFramesCobre}{-0.19}
+\newcommand{\xVarGainCorrGsCobre}{0.03}
+\newcommand{\xPooledGainCorrGsCobre}{-0.01}
+\newcommand{\xVarMinusPooledAdjCobre}{0.0012}
+\newcommand{\xVarMinusPooledAdjCobreP}{0.75}
+\newcommand{\xRsqVarAdjCobre}{-0.041}
+\newcommand{\xRsqVarAdjCobreP}{0.010}
+\newcommand{\xRsqVarAdjGsCobre}{-0.029}
+\newcommand{\xRsqVarAdjGsCobreP}{0.098}
+\newcommand{\xVarGainLowMotionCobre}{-0.0076}
+\newcommand{\xVarGainLowMotionCobreP}{0.28}
+\newcommand{\xFourSecVarCobreCx}{0.0095}
+\newcommand{\xFourSecVarCobreCxLo}{0.0035}
+\newcommand{\xFourSecVarCobreCxHi}{0.0156}
+\newcommand{\xFourSecVarCobreCxWins}{60}
+\newcommand{\xFourSecSepCobreCx}{0.0158}
+\newcommand{\xFourSecSepCobreCxLo}{0.0124}
+\newcommand{\xFourSecSepCobreCxHi}{0.0193}
+\newcommand{\xFourSecSepCobreCxWins}{82}
+\newcommand{\xFourSecTunedMinusSepCobreCx}{0.0056}
+\newcommand{\xFourSecTunedMinusSepCobreCxLo}{0.0016}
+\newcommand{\xFourSecTunedMinusSepCobreCxHi}{0.0097}
+\newcommand{\xFourSecTunedMinusSepCobreCxWins}{54}
+\newcommand{\xFourSecTunedMinusPcCobreCx}{0.0009}
+\newcommand{\xFourSecTunedMinusPcCobreCxLo}{-0.0016}
+\newcommand{\xFourSecTunedMinusPcCobreCxHi}{0.0033}
+\newcommand{\xFourSecTunedMinusPcCobreCxWins}{55}
+\newcommand{\xPcRankCobreCx}{20 or 40}
+\newcommand{\xVarGainCorrFdCobreCx}{0.21}
+\newcommand{\xVarGainCorrFramesCobreCx}{-0.18}
+\newcommand{\xVarGainCorrGsCobreCx}{0.00}
+\newcommand{\xPooledGainCorrGsCobreCx}{-0.04}
+\newcommand{\xVarMinusPooledAdjCobreCx}{0.0009}
+\newcommand{\xVarMinusPooledAdjCobreCxP}{0.80}
+\newcommand{\xRsqVarAdjCobreCx}{-0.041}
+\newcommand{\xRsqVarAdjCobreCxP}{0.014}
+\newcommand{\xRsqVarAdjGsCobreCx}{-0.029}
+\newcommand{\xRsqVarAdjGsCobreCxP}{0.11}
+\newcommand{\xVarGainLowMotionCobreCx}{-0.0083}
+\newcommand{\xVarGainLowMotionCobreCxP}{0.27}
+\newcommand{\xFourSecVarWithin}{0.0316}
+\newcommand{\xFourSecVarWithinLo}{0.0270}
+\newcommand{\xFourSecVarWithinHi}{0.0363}
+\newcommand{\xFourSecVarWithinWins}{145}
+\newcommand{\xFourSecSepWithin}{0.0283}
+\newcommand{\xFourSecSepWithinLo}{0.0242}
+\newcommand{\xFourSecSepWithinHi}{0.0323}
+\newcommand{\xFourSecSepWithinWins}{138}
+\newcommand{\xFourSecTunedMinusSepWithin}{0.0062}
+\newcommand{\xFourSecTunedMinusSepWithinLo}{0.0042}
+\newcommand{\xFourSecTunedMinusSepWithinHi}{0.0083}
+\newcommand{\xFourSecTunedMinusSepWithinWins}{110}
+\newcommand{\xFourSecTunedMinusPcWithin}{0.0022}
+\newcommand{\xFourSecTunedMinusPcWithinLo}{0.0008}
+\newcommand{\xFourSecTunedMinusPcWithinHi}{0.0035}
+\newcommand{\xFourSecTunedMinusPcWithinWins}{90}
+\newcommand{\xPcRankWithin}{40}
+\newcommand{\xVarGainCorrFdWithin}{0.15}
+\newcommand{\xVarGainCorrFramesWithin}{-0.22}
+\newcommand{\xVarGainCorrGsWithin}{0.09}
+\newcommand{\xPooledGainCorrGsWithin}{0.08}
+\newcommand{\xVarMinusPooledAdjWithin}{0.0055}
+\newcommand{\xVarMinusPooledAdjWithinP}{0.026}
+\newcommand{\xRsqVarAdjWithin}{-0.040}
+\newcommand{\xRsqVarAdjWithinP}{0.010}
+\newcommand{\xRsqVarAdjGsWithin}{-0.021}
+\newcommand{\xRsqVarAdjGsWithinP}{0.10}
+\newcommand{\xVarGainLowMotionWithin}{0.0095}
+\newcommand{\xVarGainLowMotionWithinP}{0.45}
+\newcommand{\xVarGainPatScanAWithin}{0.0800}
+\newcommand{\xVarGainConScanAWithin}{0.0774}
+\newcommand{\xVarGainScanAWithin}{0.0011}
+\newcommand{\xVarGainScanAWithinP}{0.90}
+\newcommand{\xPooledGainPatScanAWithin}{0.0727}
+\newcommand{\xPooledGainConScanAWithin}{0.0737}
+\newcommand{\xPooledGainScanAWithin}{-0.0016}
+\newcommand{\xPooledGainScanAWithinP}{0.83}
+\newcommand{\xVarMinusPooledPatScanAWithin}{0.0090}
+\newcommand{\xVarMinusPooledConScanAWithin}{0.0032}
+\newcommand{\xVarMinusPooledScanAWithin}{0.0045}
+\newcommand{\xVarMinusPooledScanAWithinP}{0.13}
+\newcommand{\xVarGainPatScanBWithin}{0.0937}
+\newcommand{\xVarGainConScanBWithin}{0.0766}
+\newcommand{\xVarGainScanBWithin}{0.0207}
+\newcommand{\xVarGainScanBWithinP}{0.095}
+\newcommand{\xPooledGainPatScanBWithin}{0.0823}
+\newcommand{\xPooledGainConScanBWithin}{0.0717}
+\newcommand{\xPooledGainScanBWithin}{0.0144}
+\newcommand{\xPooledGainScanBWithinP}{0.17}
+\newcommand{\xVarMinusPooledPatScanBWithin}{0.0141}
+\newcommand{\xVarMinusPooledConScanBWithin}{0.0050}
+\newcommand{\xVarMinusPooledScanBWithin}{0.0081}
+\newcommand{\xVarMinusPooledScanBWithinP}{0.11}
+\newcommand{\xGainTransferPatScanA}{0.0401}
+\newcommand{\xGainTransferPatScanALo}{0.0300}
+\newcommand{\xGainTransferPatScanAHi}{0.0500}
+\newcommand{\xGainTransferPatScanAWins}{19}
+\newcommand{\xGainTransferConScanA}{0.0359}
+\newcommand{\xGainTransferConScanALo}{0.0308}
+\newcommand{\xGainTransferConScanAHi}{0.0410}
+\newcommand{\xGainTransferConScanAWins}{90}
+\newcommand{\xGainTransferPatScanB}{0.0633}
+\newcommand{\xGainTransferPatScanBLo}{0.0478}
+\newcommand{\xGainTransferPatScanBHi}{0.0795}
+\newcommand{\xGainTransferPatScanBWins}{23}
+\newcommand{\xGainTransferConScanB}{0.0385}
+\newcommand{\xGainTransferConScanBLo}{0.0292}
+\newcommand{\xGainTransferConScanBHi}{0.0484}
+\newcommand{\xGainTransferConScanBWins}{22}
+\newcommand{\xLeadLagShareTransfer}{19}
+\newcommand{\xPooledGainDTransfer}{0.25}
+\newcommand{\xVarGainDTransfer}{0.59}
+\newcommand{\xHardBase}{0.0157}
+\newcommand{\xHardBaseLo}{0.0103}
+\newcommand{\xHardBaseHi}{0.0211}
+\newcommand{\xHardBaseWins}{116}
+\newcommand{\xHardBaseN}{162}
+\newcommand{\xHardBasePat}{0.0068}
+\newcommand{\xHardBasePatLo}{-0.0027}
+\newcommand{\xHardBasePatHi}{0.0157}
+\newcommand{\xHardBasePatWins}{29}
+\newcommand{\xHardBaseCon}{0.0189}
+\newcommand{\xHardBaseConLo}{0.0124}
+\newcommand{\xHardBaseConHi}{0.0254}
+\newcommand{\xHardBaseConWins}{87}
+\newcommand{\xHardBaseTuned}{0.0246}
+\newcommand{\xHardBaseTunedLo}{0.0197}
+\newcommand{\xHardBaseTunedHi}{0.0293}
+\newcommand{\xHardBaseTunedWins}{128}
+\newcommand{\xTunedMinusPcTwentyWithin}{0.0112}
+\newcommand{\xTunedMinusPcTwentyWithinLo}{0.0092}
+\newcommand{\xTunedMinusPcTwentyWithinHi}{0.0131}
+\newcommand{\xTunedMinusPcTwentyWithinWins}{133}
+\newcommand{\xTunedMinusPcTwentyCobreCx}{-0.0013}
+\newcommand{\xTunedMinusPcTwentyCobreCxLo}{-0.0040}
+\newcommand{\xTunedMinusPcTwentyCobreCxHi}{0.0015}
+\newcommand{\xTunedMinusPcTwentyCobreCxWins}{41}
+\newcommand{\xFcastAdjTransfer}{-0.068}
+\newcommand{\xFcastAdjTransferP}{0.002}
+\newcommand{\xFcastAdjGsTransfer}{-0.043}
+\newcommand{\xFcastAdjGsTransferP}{0.024}
+\newcommand{\xFcastLowMotionTransfer}{-0.088}
+\newcommand{\xFcastLowMotionTransferP}{0.020}
+\newcommand{\xFcastScanATransfer}{-0.046}
+\newcommand{\xFcastScanATransferP}{0.077}
+\newcommand{\xFcastScanBTransfer}{-0.112}
+\newcommand{\xFcastScanBTransferP}{0.011}
+\newcommand{\xRsqVarAdjTransfer}{-0.058}
+\newcommand{\xRsqVarAdjTransferP}{0.005}
+\newcommand{\xRsqVarAdjGsTransfer}{-0.035}
+\newcommand{\xRsqVarAdjGsTransferP}{0.042}
+\newcommand{\xRsqVarLowMotionTransfer}{-0.079}
+\newcommand{\xRsqVarLowMotionTransferP}{0.028}
+\newcommand{\xRsqVarScanATransfer}{-0.045}
+\newcommand{\xRsqVarScanATransferP}{0.072}
+\newcommand{\xRsqVarScanBTransfer}{-0.080}
+\newcommand{\xRsqVarScanBTransferP}{0.039}
+\newcommand{\xVarGainAdjTransfer}{0.0096}
+\newcommand{\xVarGainAdjTransferP}{0.093}
+\newcommand{\xVarGainAdjGsTransfer}{0.0076}
+\newcommand{\xVarGainAdjGsTransferP}{0.18}
+\newcommand{\xVarGainLowMotionTransfer}{0.0085}
+\newcommand{\xVarGainLowMotionTransferP}{0.45}
+\newcommand{\xVarGainScanATransfer}{0.0015}
+\newcommand{\xVarGainScanATransferP}{0.81}
+\newcommand{\xVarGainScanBTransfer}{0.0327}
+\newcommand{\xVarGainScanBTransferP}{0.009}
+\newcommand{\xTunedGainAdjTransfer}{0.0130}
+\newcommand{\xTunedGainAdjTransferP}{0.035}
+\newcommand{\xTunedGainAdjGsTransfer}{0.0097}
+\newcommand{\xTunedGainAdjGsTransferP}{0.11}
+\newcommand{\xTunedGainLowMotionTransfer}{0.0131}
+\newcommand{\xTunedGainLowMotionTransferP}{0.25}
+\newcommand{\xTunedGainScanATransfer}{0.0047}
+\newcommand{\xTunedGainScanATransferP}{0.49}
+\newcommand{\xTunedGainScanBTransfer}{0.0367}
+\newcommand{\xTunedGainScanBTransferP}{0.005}
+\newcommand{\xPooledGainAdjTransfer}{0.0017}
+\newcommand{\xPooledGainAdjTransferP}{0.68}
+\newcommand{\xPooledGainAdjGsTransfer}{0.0018}
+\newcommand{\xPooledGainAdjGsTransferP}{0.67}
+\newcommand{\xPooledGainLowMotionTransfer}{-0.0002}
+\newcommand{\xPooledGainLowMotionTransferP}{0.98}
+\newcommand{\xPooledGainScanATransfer}{-0.0036}
+\newcommand{\xPooledGainScanATransferP}{0.44}
+\newcommand{\xPooledGainScanBTransfer}{0.0164}
+\newcommand{\xPooledGainScanBTransferP}{0.063}
+\newcommand{\xGhostPat}{16}
+\newcommand{\xGhostPatPct}{37}
+\newcommand{\xGhostCon}{14}
+\newcommand{\xGhostConPct}{12}
+\newcommand{\xFcastAdjGhostWithin}{-0.039}
+\newcommand{\xFcastAdjGhostWithinP}{0.014}
+\newcommand{\xLowAcN}{7}
+\newcommand{\xLowAcPat}{5}
+\newcommand{\xLowAcCon}{2}
+\newcommand{\xGainTransferNoLowAc}{0.0379}
+\newcommand{\xGainTransferNoLowAcLo}{0.0339}
+\newcommand{\xGainTransferNoLowAcHi}{0.0417}
+\newcommand{\xGainTransferNoLowAcWins}{147}
+\newcommand{\xGainTransferNoLowAcN}{155}
+\newcommand{\xFcastAdjNoLowAcWithin}{-0.033}
+\newcommand{\xFcastAdjNoLowAcWithinP}{0.020}
+\newcommand{\xFcastAdjNoLowAcTransfer}{-0.050}
+\newcommand{\xFcastAdjNoLowAcTransferP}{0.012}
+\newcommand{\xLookaheadAr}{0.014}
+\newcommand{\xLookaheadGain}{-0.001}
+\newcommand{\xMedPat}{39}
+\newcommand{\xMedCon}{0}
+\newcommand{\xVarMinusPooledLowMotionWithin}{0.0124}
+\newcommand{\xVarMinusPooledLowMotionWithinP}{0.005}
+\newcommand{\xRsqVarLowMotionWithin}{-0.042}
+\newcommand{\xRsqVarLowMotionWithinP}{0.11}
+\newcommand{\xRsqVarScanAWithin}{-0.032}
+\newcommand{\xRsqVarScanAWithinP}{0.10}
+\newcommand{\xRsqVarScanBWithin}{-0.054}
+\newcommand{\xRsqVarScanBWithinP}{0.074}
+\newcommand{\xFourSecVarPatCobre}{0.0045}
+\newcommand{\xFourSecVarPatCobreLo}{-0.0040}
+\newcommand{\xFourSecVarPatCobreHi}{0.0131}
+\newcommand{\xFourSecVarPatCobreWins}{24}
+\newcommand{\xFourSecVarConCobre}{0.0137}
+\newcommand{\xFourSecVarConCobreLo}{0.0061}
+\newcommand{\xFourSecVarConCobreHi}{0.0211}
+\newcommand{\xFourSecVarConCobreWins}{37}
+\newcommand{\xFourSecVarPatCobreCx}{0.0043}
+\newcommand{\xFourSecVarPatCobreCxLo}{-0.0045}
+\newcommand{\xFourSecVarPatCobreCxHi}{0.0132}
+\newcommand{\xFourSecVarPatCobreCxWins}{22}
+\newcommand{\xFourSecVarConCobreCx}{0.0135}
+\newcommand{\xFourSecVarConCobreCxLo}{0.0058}
+\newcommand{\xFourSecVarConCobreCxHi}{0.0211}
+\newcommand{\xFourSecVarConCobreCxWins}{38}
+\newcommand{\xFourSecVarPatWithin}{0.0285}
+\newcommand{\xFourSecVarPatWithinLo}{0.0190}
+\newcommand{\xFourSecVarPatWithinHi}{0.0374}
+\newcommand{\xFourSecVarPatWithinWins}{37}
+\newcommand{\xFourSecVarConWithin}{0.0328}
+\newcommand{\xFourSecVarConWithinLo}{0.0274}
+\newcommand{\xFourSecVarConWithinHi}{0.0381}
+\newcommand{\xFourSecVarConWithinWins}{108}
+\newcommand{\xMechArPar}{228}
+\newcommand{\xMechArRsq}{0.245}
+\newcommand{\xMechArVsVar}{-0.0287}
+\newcommand{\xMechArVsVarLo}{-0.0342}
+\newcommand{\xMechArVsVarHi}{-0.0234}
+\newcommand{\xMechArVsVarWins}{14}
+\newcommand{\xMechVarPar}{25992}
+\newcommand{\xMechVarRsq}{0.274}
+\newcommand{\xMechVarVsAr}{0.0287}
+\newcommand{\xMechVarVsArLo}{0.0234}
+\newcommand{\xMechVarVsArHi}{0.0342}
+\newcommand{\xMechVarVsArWins}{83}
+\newcommand{\xMechGsPar}{456}
+\newcommand{\xMechGsRsq}{0.250}
+\newcommand{\xMechGsVsAr}{0.0046}
+\newcommand{\xMechGsVsArLo}{0.0031}
+\newcommand{\xMechGsVsArHi}{0.0061}
+\newcommand{\xMechGsVsArWins}{72}
+\newcommand{\xMechGsVsVar}{-0.0241}
+\newcommand{\xMechGsVsVarLo}{-0.0290}
+\newcommand{\xMechGsVsVarHi}{-0.0192}
+\newcommand{\xMechGsVsVarWins}{18}
+\newcommand{\xMechBoneRawPar}{230}
+\newcommand{\xMechBoneRawRsq}{0.248}
+\newcommand{\xMechBoneRawVsAr}{0.0031}
+\newcommand{\xMechBoneRawVsArLo}{0.0015}
+\newcommand{\xMechBoneRawVsArHi}{0.0045}
+\newcommand{\xMechBoneRawVsArWins}{64}
+\newcommand{\xMechBoneRawVsVar}{-0.0257}
+\newcommand{\xMechBoneRawVsVarLo}{-0.0307}
+\newcommand{\xMechBoneRawVsVarHi}{-0.0207}
+\newcommand{\xMechBoneRawVsVarWins}{16}
+\newcommand{\xMechBtwoRawPar}{456}
+\newcommand{\xMechBtwoRawRsq}{0.250}
+\newcommand{\xMechBtwoRawVsAr}{0.0052}
+\newcommand{\xMechBtwoRawVsArLo}{0.0035}
+\newcommand{\xMechBtwoRawVsArHi}{0.0068}
+\newcommand{\xMechBtwoRawVsArWins}{73}
+\newcommand{\xMechBtwoRawVsVar}{-0.0235}
+\newcommand{\xMechBtwoRawVsVarLo}{-0.0285}
+\newcommand{\xMechBtwoRawVsVarHi}{-0.0187}
+\newcommand{\xMechBtwoRawVsVarWins}{19}
+\newcommand{\xMechBoneNormPar}{230}
+\newcommand{\xMechBoneNormRsq}{0.249}
+\newcommand{\xMechBoneNormVsAr}{0.0036}
+\newcommand{\xMechBoneNormVsArLo}{0.0019}
+\newcommand{\xMechBoneNormVsArHi}{0.0053}
+\newcommand{\xMechBoneNormVsArWins}{67}
+\newcommand{\xMechBoneNormVsVar}{-0.0251}
+\newcommand{\xMechBoneNormVsVarLo}{-0.0302}
+\newcommand{\xMechBoneNormVsVarHi}{-0.0201}
+\newcommand{\xMechBoneNormVsVarWins}{16}
+\newcommand{\xMechBtwoNormPar}{456}
+\newcommand{\xMechBtwoNormRsq}{0.250}
+\newcommand{\xMechBtwoNormVsAr}{0.0056}
+\newcommand{\xMechBtwoNormVsArLo}{0.0038}
+\newcommand{\xMechBtwoNormVsArHi}{0.0072}
+\newcommand{\xMechBtwoNormVsArWins}{73}
+\newcommand{\xMechBtwoNormVsVar}{-0.0231}
+\newcommand{\xMechBtwoNormVsVarLo}{-0.0281}
+\newcommand{\xMechBtwoNormVsVarHi}{-0.0183}
+\newcommand{\xMechBtwoNormVsVarWins}{21}
+\newcommand{\xMechBthreePar}{6952}
+\newcommand{\xMechBthreeRsq}{0.272}
+\newcommand{\xMechBthreeVsAr}{0.0269}
+\newcommand{\xMechBthreeVsArLo}{0.0229}
+\newcommand{\xMechBthreeVsArHi}{0.0310}
+\newcommand{\xMechBthreeVsArWins}{90}
+\newcommand{\xMechBthreeVsVar}{-0.0019}
+\newcommand{\xMechBthreeVsVarLo}{-0.0043}
+\newcommand{\xMechBthreeVsVarHi}{0.0006}
+\newcommand{\xMechBthreeVsVarWins}{39}
+\newcommand{\xMechBthreePermPar}{6952}
+\newcommand{\xMechBthreePermRsq}{0.267}
+\newcommand{\xMechBthreePermVsAr}{0.0216}
+\newcommand{\xMechBthreePermVsArLo}{0.0180}
+\newcommand{\xMechBthreePermVsArHi}{0.0254}
+\newcommand{\xMechBthreePermVsArWins}{87}
+\newcommand{\xMechBthreePermVsVar}{-0.0071}
+\newcommand{\xMechBthreePermVsVarLo}{-0.0095}
+\newcommand{\xMechBthreePermVsVarHi}{-0.0047}
+\newcommand{\xMechBthreePermVsVarWins}{29}
+\newcommand{\xMechBthreeRandPar}{6952}
+\newcommand{\xMechBthreeRandRsq}{0.267}
+\newcommand{\xMechBthreeRandVsAr}{0.0220}
+\newcommand{\xMechBthreeRandVsArLo}{0.0183}
+\newcommand{\xMechBthreeRandVsArHi}{0.0258}
+\newcommand{\xMechBthreeRandVsArWins}{88}
+\newcommand{\xMechBthreeRandVsVar}{-0.0067}
+\newcommand{\xMechBthreeRandVsVarLo}{-0.0091}
+\newcommand{\xMechBthreeRandVsVarHi}{-0.0043}
+\newcommand{\xMechBthreeRandVsVarWins}{27}
+\newcommand{\xMechBthreeDistPar}{6952}
+\newcommand{\xMechBthreeDistRsq}{0.270}
+\newcommand{\xMechBthreeDistVsAr}{0.0252}
+\newcommand{\xMechBthreeDistVsArLo}{0.0215}
+\newcommand{\xMechBthreeDistVsArHi}{0.0291}
+\newcommand{\xMechBthreeDistVsArWins}{90}
+\newcommand{\xMechBthreeDistVsVar}{-0.0035}
+\newcommand{\xMechBthreeDistVsVarLo}{-0.0057}
+\newcommand{\xMechBthreeDistVsVarHi}{-0.0012}
+\newcommand{\xMechBthreeDistVsVarWins}{37}
+\newcommand{\xMechDmfPar}{8}
+\newcommand{\xMechDmfRsq}{0.201}
+\newcommand{\xMechDmfVsAr}{-0.0444}
+\newcommand{\xMechDmfVsArLo}{-0.0547}
+\newcommand{\xMechDmfVsArHi}{-0.0349}
+\newcommand{\xMechDmfVsArWins}{17}
+\newcommand{\xMechDmfVsVar}{-0.0731}
+\newcommand{\xMechDmfVsVarLo}{-0.0841}
+\newcommand{\xMechDmfVsVarHi}{-0.0626}
+\newcommand{\xMechDmfVsVarWins}{4}
+\newcommand{\xMechDmfOwnPar}{8}
+\newcommand{\xMechDmfOwnRsq}{0.236}
+\newcommand{\xMechDmfOwnVsAr}{-0.0086}
+\newcommand{\xMechDmfOwnVsArLo}{-0.0098}
+\newcommand{\xMechDmfOwnVsArHi}{-0.0074}
+\newcommand{\xMechDmfOwnVsArWins}{6}
+\newcommand{\xMechDmfOwnVsVar}{-0.0373}
+\newcommand{\xMechDmfOwnVsVarLo}{-0.0429}
+\newcommand{\xMechDmfOwnVsVarHi}{-0.0318}
+\newcommand{\xMechDmfOwnVsVarWins}{7}
+\newcommand{\xMechDmfPermPar}{8}
+\newcommand{\xMechDmfPermRsq}{0.209}
+\newcommand{\xMechDmfPermVsAr}{-0.0355}
+\newcommand{\xMechDmfPermVsArLo}{-0.0451}
+\newcommand{\xMechDmfPermVsArHi}{-0.0267}
+\newcommand{\xMechDmfPermVsArWins}{19}
+\newcommand{\xMechDmfPermVsVar}{-0.0643}
+\newcommand{\xMechDmfPermVsVarLo}{-0.0740}
+\newcommand{\xMechDmfPermVsVarHi}{-0.0553}
+\newcommand{\xMechDmfPermVsVarWins}{6}
+\newcommand{\xEdgeDensity}{26}
+\newcommand{\xMechBthreeShare}{93}
+\newcommand{\xMechBthreeRandShare}{77}
+\newcommand{\xMechBthreeDistShare}{88}
+\newcommand{\xNullBoneRawPermN}{200}
+\newcommand{\xNullBoneRawPermP}{0.005}
+\newcommand{\xNullBoneRawPermDiff}{0.0012}
+\newcommand{\xNullBoneRawPermDiffLo}{0.0008}
+\newcommand{\xNullBoneRawPermDiffHi}{0.0016}
+\newcommand{\xNullBoneRawPermDiffWins}{69}
+\newcommand{\xNullBoneRawDistDiff}{0.0008}
+\newcommand{\xNullBoneRawDistDiffLo}{0.0004}
+\newcommand{\xNullBoneRawDistDiffHi}{0.0013}
+\newcommand{\xNullBoneRawDistDiffWins}{68}
+\newcommand{\xNullBtwoRawPermN}{200}
+\newcommand{\xNullBtwoRawPermP}{0.005}
+\newcommand{\xNullBtwoRawPermDiff}{0.0009}
+\newcommand{\xNullBtwoRawPermDiffLo}{0.0004}
+\newcommand{\xNullBtwoRawPermDiffHi}{0.0014}
+\newcommand{\xNullBtwoRawPermDiffWins}{60}
+\newcommand{\xNullBtwoRawDistDiff}{0.0005}
+\newcommand{\xNullBtwoRawDistDiffLo}{0.0001}
+\newcommand{\xNullBtwoRawDistDiffHi}{0.0009}
+\newcommand{\xNullBtwoRawDistDiffWins}{58}
+\newcommand{\xNullBoneNormPermN}{200}
+\newcommand{\xNullBoneNormPermP}{0.005}
+\newcommand{\xNullBoneNormPermDiff}{0.0017}
+\newcommand{\xNullBoneNormPermDiffLo}{0.0011}
+\newcommand{\xNullBoneNormPermDiffHi}{0.0022}
+\newcommand{\xNullBoneNormPermDiffWins}{70}
+\newcommand{\xNullBoneNormDistDiff}{0.0014}
+\newcommand{\xNullBoneNormDistDiffLo}{0.0008}
+\newcommand{\xNullBoneNormDistDiffHi}{0.0019}
+\newcommand{\xNullBoneNormDistDiffWins}{69}
+\newcommand{\xNullBtwoNormPermN}{200}
+\newcommand{\xNullBtwoNormPermP}{0.005}
+\newcommand{\xNullBtwoNormPermDiff}{0.0015}
+\newcommand{\xNullBtwoNormPermDiffLo}{0.0008}
+\newcommand{\xNullBtwoNormPermDiffHi}{0.0021}
+\newcommand{\xNullBtwoNormPermDiffWins}{61}
+\newcommand{\xNullBtwoNormDistDiff}{0.0007}
+\newcommand{\xNullBtwoNormDistDiffLo}{0.0001}
+\newcommand{\xNullBtwoNormDistDiffHi}{0.0012}
+\newcommand{\xNullBtwoNormDistDiffWins}{59}
+\newcommand{\xNullBthreePermN}{100}
+\newcommand{\xNullBthreePermP}{0.010}
+\newcommand{\xNullBthreePermDiff}{0.0052}
+\newcommand{\xNullBthreePermDiffLo}{0.0042}
+\newcommand{\xNullBthreePermDiffHi}{0.0062}
+\newcommand{\xNullBthreePermDiffWins}{84}
+\newcommand{\xNullBthreeRandN}{100}
+\newcommand{\xNullBthreeRandP}{0.010}
+\newcommand{\xNullBthreeRandDiff}{0.0048}
+\newcommand{\xNullBthreeRandDiffLo}{0.0039}
+\newcommand{\xNullBthreeRandDiffHi}{0.0058}
+\newcommand{\xNullBthreeRandDiffWins}{81}
+\newcommand{\xNullBthreeDistN}{100}
+\newcommand{\xNullBthreeDistP}{0.010}
+\newcommand{\xNullBthreeDistDiff}{0.0016}
+\newcommand{\xNullBthreeDistDiffLo}{0.0009}
+\newcommand{\xNullBthreeDistDiffHi}{0.0023}
+\newcommand{\xNullBthreeDistDiffWins}{66}
+\newcommand{\xNullDmfPermN}{9}
+\newcommand{\xNullDmfPermP}{1.00}
+\newcommand{\xNullDmfPermDiff}{-0.0089}
+\newcommand{\xNullDmfPermDiffLo}{-0.0126}
+\newcommand{\xNullDmfPermDiffHi}{-0.0054}
+\newcommand{\xNullDmfPermDiffWins}{30}
+\newcommand{\xAnatomyShare}{6}
+\newcommand{\xDmfLossReal}{0.030}
+\newcommand{\xDmfLossNullLo}{0.034}
+\newcommand{\xDmfLossNullHi}{0.035}
+\newcommand{\xDmfNullRsqLo}{0.207}
+\newcommand{\xDmfNullRsqHi}{0.211}
+\newcommand{\xDmfNullBetter}{9}
+\newcommand{\xDmfPar}{8}
+\newcommand{\xDmfRLagZero}{0.49}
+\newcommand{\xDmfRLagOne}{0.39}
+\newcommand{\xDmfAcOneModel}{0.49}
+\newcommand{\xDmfAcOneData}{0.49}
+\newcommand{\xDmfAcTwoModel}{0.12}
+\newcommand{\xDmfAcTwoData}{0.13}
+\newcommand{\xDmfSlowLo}{0.54}
+\newcommand{\xDmfSlowHi}{0.69}
+\newcommand{\xDmfEtaCortex}{0.34}
+\newcommand{\xDmfEtaDeep}{0.89}
+\newcommand{\xDmfStretch}{0.77}
+\newcommand{\xDmfGLo}{1.36}
+\newcommand{\xDmfGHi}{1.49}
+\newcommand{\xDmfGControls}{1.65}
+\newcommand{\xSimAr}{0.268}
+\newcommand{\xSimVar}{0.316}
+\newcommand{\xSimGain}{0.0485}
+\newcommand{\xSimArNoNoise}{0.600}
+\newcommand{\xSimVarNoNoise}{0.600}
+\newcommand{\xSimGainNoNoise}{0.0002}
+\newcommand{\xSimNotSeparable}{1.3}
+\newcommand{\xSimAsymmetry}{0.4}
+\newcommand{\xObsArCon}{0.275}
+\newcommand{\xObsVarCon}{0.302}
+\newcommand{\xObsGainCon}{0.027}
+\newcommand{\xObsDAr}{-0.0696}
+\newcommand{\xObsDVar}{-0.0662}
+\newcommand{\xObsDGain}{0.0033}
+\newcommand{\xObsPatShare}{38}
+\newcommand{\xObsFcMean}{-0.058}
+\newcommand{\xObsFcPairs}{55}
+\newcommand{\xObsThalSmn}{0.087}
+\newcommand{\xObsThalSmnLo}{-0.007}
+\newcommand{\xObsThalSmnHi}{0.181}
+\newcommand{\xObsThalSmnAdj}{0.099}
+\newcommand{\xPcGFactor}{0.90}
+\newcommand{\xPcGDAr}{-0.0482}
+\newcommand{\xPcGDVar}{-0.0789}
+\newcommand{\xPcGDGain}{-0.0307}
+\newcommand{\xPcGErr}{0.025}
+\newcommand{\xPcGFcR}{0.05}
+\newcommand{\xPcGFcRLo}{-0.16}
+\newcommand{\xPcGFcRHi}{0.24}
+\newcommand{\xPcGFcP}{0.43}
+\newcommand{\xPcGFcMean}{-0.188}
+\newcommand{\xPcGThalSmn}{-0.201}
+\newcommand{\xPcExcFactor}{0.76}
+\newcommand{\xPcExcDAr}{-0.0573}
+\newcommand{\xPcExcDVar}{-0.0801}
+\newcommand{\xPcExcDGain}{-0.0228}
+\newcommand{\xPcExcErr}{0.019}
+\newcommand{\xPcExcFcR}{0.07}
+\newcommand{\xPcExcFcRLo}{-0.15}
+\newcommand{\xPcExcFcRHi}{0.26}
+\newcommand{\xPcExcFcP}{0.40}
+\newcommand{\xPcExcFcMean}{-0.163}
+\newcommand{\xPcExcThalSmn}{-0.176}
+\newcommand{\xPcExcAssocFactor}{0.41}
+\newcommand{\xPcExcAssocDAr}{-0.0553}
+\newcommand{\xPcExcAssocDVar}{-0.0770}
+\newcommand{\xPcExcAssocDGain}{-0.0217}
+\newcommand{\xPcExcAssocErr}{0.018}
+\newcommand{\xPcExcAssocFcR}{0.10}
+\newcommand{\xPcExcAssocFcRLo}{-0.10}
+\newcommand{\xPcExcAssocFcRHi}{0.27}
+\newcommand{\xPcExcAssocFcP}{0.34}
+\newcommand{\xPcExcAssocFcMean}{-0.153}
+\newcommand{\xPcExcAssocThalSmn}{-0.154}
+\newcommand{\xPcInhFactor}{1.09}
+\newcommand{\xPcInhDAr}{-0.0466}
+\newcommand{\xPcInhDVar}{-0.0768}
+\newcommand{\xPcInhDGain}{-0.0303}
+\newcommand{\xPcInhErr}{0.025}
+\newcommand{\xPcInhFcR}{0.05}
+\newcommand{\xPcInhFcRLo}{-0.16}
+\newcommand{\xPcInhFcRHi}{0.25}
+\newcommand{\xPcInhFcP}{0.43}
+\newcommand{\xPcInhFcMean}{-0.185}
+\newcommand{\xPcInhThalSmn}{-0.199}
+\newcommand{\xPcDriveInhFactor}{1.11}
+\newcommand{\xPcDriveInhDAr}{-0.0527}
+\newcommand{\xPcDriveInhDVar}{-0.0730}
+\newcommand{\xPcDriveInhDGain}{-0.0203}
+\newcommand{\xPcDriveInhErr}{0.018}
+\newcommand{\xPcDriveInhFcR}{0.03}
+\newcommand{\xPcDriveInhFcRLo}{-0.19}
+\newcommand{\xPcDriveInhFcRHi}{0.24}
+\newcommand{\xPcDriveInhFcP}{0.47}
+\newcommand{\xPcDriveInhFcMean}{-0.149}
+\newcommand{\xPcDriveInhThalSmn}{-0.161}
+\newcommand{\xPcLocalNoiseFactor}{0.71}
+\newcommand{\xPcLocalNoiseDAr}{-0.0791}
+\newcommand{\xPcLocalNoiseDVar}{-0.0501}
+\newcommand{\xPcLocalNoiseDGain}{0.0290}
+\newcommand{\xPcLocalNoiseErr}{0.019}
+\newcommand{\xPcLocalNoiseFcR}{-0.43}
+\newcommand{\xPcLocalNoiseFcRLo}{-0.58}
+\newcommand{\xPcLocalNoiseFcRHi}{-0.16}
+\newcommand{\xPcLocalNoiseFcP}{0.90}
+\newcommand{\xPcLocalNoiseFcMean}{0.024}
+\newcommand{\xPcLocalNoiseThalSmn}{0.017}
+\newcommand{\xPcKappaFactor}{0.10}
+\newcommand{\xPcKappaDAr}{-0.0354}
+\newcommand{\xPcKappaDVar}{-0.0489}
+\newcommand{\xPcKappaDGain}{-0.0134}
+\newcommand{\xPcKappaErr}{0.038}
+\newcommand{\xPcKappaFcR}{0.21}
+\newcommand{\xPcKappaFcRLo}{-0.01}
+\newcommand{\xPcKappaFcRHi}{0.40}
+\newcommand{\xPcKappaFcP}{0.22}
+\newcommand{\xPcKappaFcMean}{-0.122}
+\newcommand{\xPcKappaThalSmn}{-0.128}
+\newcommand{\xPcEtaFactor}{1.55}
+\newcommand{\xPcEtaDAr}{-0.0702}
+\newcommand{\xPcEtaDVar}{-0.0586}
+\newcommand{\xPcEtaDGain}{0.0116}
+\newcommand{\xPcEtaErr}{0.008}
+\newcommand{\xPcEtaFcR}{-0.41}
+\newcommand{\xPcEtaFcRLo}{-0.56}
+\newcommand{\xPcEtaFcRHi}{-0.13}
+\newcommand{\xPcEtaFcP}{0.89}
+\newcommand{\xPcEtaFcMean}{-0.040}
+\newcommand{\xPcEtaThalSmn}{-0.046}
+\newcommand{\xPcNoiseFactor}{1.13}
+\newcommand{\xPcNoiseDAr}{-0.0707}
+\newcommand{\xPcNoiseDVar}{-0.0694}
+\newcommand{\xPcNoiseDGain}{0.0013}
+\newcommand{\xPcNoiseErr}{0.003}
+\newcommand{\xPcNoiseFcR}{0.33}
+\newcommand{\xPcNoiseFcRLo}{0.06}
+\newcommand{\xPcNoiseFcRHi}{0.49}
+\newcommand{\xPcNoiseFcP}{0.14}
+\newcommand{\xPcNoiseFcMean}{-0.042}
+\newcommand{\xPcNoiseThalSmn}{-0.025}
+\newcommand{\xPcModelErrLo}{0.008}
+\newcommand{\xPcModelErrHi}{0.038}
+\newcommand{\xPcBioErrLo}{0.018}
+\newcommand{\xPcBioErrHi}{0.038}
+\newcommand{\xMechArParCx}{200}
+\newcommand{\xMechArRsqCx}{0.256}
+\newcommand{\xMechArVsVarCx}{-0.0295}
+\newcommand{\xMechArVsVarCxLo}{-0.0350}
+\newcommand{\xMechArVsVarCxHi}{-0.0241}
+\newcommand{\xMechArVsVarCxWins}{13}
+\newcommand{\xMechVarParCx}{20000}
+\newcommand{\xMechVarRsqCx}{0.285}
+\newcommand{\xMechVarVsArCx}{0.0295}
+\newcommand{\xMechVarVsArCxLo}{0.0241}
+\newcommand{\xMechVarVsArCxHi}{0.0350}
+\newcommand{\xMechVarVsArCxWins}{84}
+\newcommand{\xMechGsParCx}{400}
+\newcommand{\xMechGsRsqCx}{0.260}
+\newcommand{\xMechGsVsArCx}{0.0044}
+\newcommand{\xMechGsVsArCxLo}{0.0029}
+\newcommand{\xMechGsVsArCxHi}{0.0058}
+\newcommand{\xMechGsVsArCxWins}{71}
+\newcommand{\xMechGsVsVarCx}{-0.0251}
+\newcommand{\xMechGsVsVarCxLo}{-0.0300}
+\newcommand{\xMechGsVsVarCxHi}{-0.0202}
+\newcommand{\xMechGsVsVarCxWins}{14}
+\newcommand{\xMechBoneRawParCx}{202}
+\newcommand{\xMechBoneRawRsqCx}{0.258}
+\newcommand{\xMechBoneRawVsArCx}{0.0026}
+\newcommand{\xMechBoneRawVsArCxLo}{0.0011}
+\newcommand{\xMechBoneRawVsArCxHi}{0.0040}
+\newcommand{\xMechBoneRawVsArCxWins}{62}
+\newcommand{\xMechBoneRawVsVarCx}{-0.0269}
+\newcommand{\xMechBoneRawVsVarCxLo}{-0.0319}
+\newcommand{\xMechBoneRawVsVarCxHi}{-0.0218}
+\newcommand{\xMechBoneRawVsVarCxWins}{15}
+\newcommand{\xMechBtwoRawParCx}{400}
+\newcommand{\xMechBtwoRawRsqCx}{0.260}
+\newcommand{\xMechBtwoRawVsArCx}{0.0047}
+\newcommand{\xMechBtwoRawVsArCxLo}{0.0032}
+\newcommand{\xMechBtwoRawVsArCxHi}{0.0061}
+\newcommand{\xMechBtwoRawVsArCxWins}{72}
+\newcommand{\xMechBtwoRawVsVarCx}{-0.0248}
+\newcommand{\xMechBtwoRawVsVarCxLo}{-0.0297}
+\newcommand{\xMechBtwoRawVsVarCxHi}{-0.0199}
+\newcommand{\xMechBtwoRawVsVarCxWins}{18}
+\newcommand{\xMechBoneNormParCx}{202}
+\newcommand{\xMechBoneNormRsqCx}{0.259}
+\newcommand{\xMechBoneNormVsArCx}{0.0031}
+\newcommand{\xMechBoneNormVsArCxLo}{0.0014}
+\newcommand{\xMechBoneNormVsArCxHi}{0.0046}
+\newcommand{\xMechBoneNormVsArCxWins}{63}
+\newcommand{\xMechBoneNormVsVarCx}{-0.0264}
+\newcommand{\xMechBoneNormVsVarCxLo}{-0.0315}
+\newcommand{\xMechBoneNormVsVarCxHi}{-0.0214}
+\newcommand{\xMechBoneNormVsVarCxWins}{16}
+\newcommand{\xMechBtwoNormParCx}{400}
+\newcommand{\xMechBtwoNormRsqCx}{0.261}
+\newcommand{\xMechBtwoNormVsArCx}{0.0050}
+\newcommand{\xMechBtwoNormVsArCxLo}{0.0034}
+\newcommand{\xMechBtwoNormVsArCxHi}{0.0065}
+\newcommand{\xMechBtwoNormVsArCxWins}{73}
+\newcommand{\xMechBtwoNormVsVarCx}{-0.0244}
+\newcommand{\xMechBtwoNormVsVarCxLo}{-0.0294}
+\newcommand{\xMechBtwoNormVsVarCxHi}{-0.0195}
+\newcommand{\xMechBtwoNormVsVarCxWins}{18}
+\newcommand{\xMechBthreeParCx}{4628}
+\newcommand{\xMechBthreeRsqCx}{0.281}
+\newcommand{\xMechBthreeVsArCx}{0.0257}
+\newcommand{\xMechBthreeVsArCxLo}{0.0218}
+\newcommand{\xMechBthreeVsArCxHi}{0.0297}
+\newcommand{\xMechBthreeVsArCxWins}{90}
+\newcommand{\xMechBthreeVsVarCx}{-0.0038}
+\newcommand{\xMechBthreeVsVarCxLo}{-0.0063}
+\newcommand{\xMechBthreeVsVarCxHi}{-0.0013}
+\newcommand{\xMechBthreeVsVarCxWins}{35}
+\newcommand{\xMechBthreePermParCx}{4628}
+\newcommand{\xMechBthreePermRsqCx}{0.276}
+\newcommand{\xMechBthreePermVsArCx}{0.0200}
+\newcommand{\xMechBthreePermVsArCxLo}{0.0164}
+\newcommand{\xMechBthreePermVsArCxHi}{0.0239}
+\newcommand{\xMechBthreePermVsArCxWins}{87}
+\newcommand{\xMechBthreePermVsVarCx}{-0.0094}
+\newcommand{\xMechBthreePermVsVarCxLo}{-0.0119}
+\newcommand{\xMechBthreePermVsVarCxHi}{-0.0069}
+\newcommand{\xMechBthreePermVsVarCxWins}{23}
+\newcommand{\xMechBthreeRandParCx}{4628}
+\newcommand{\xMechBthreeRandRsqCx}{0.276}
+\newcommand{\xMechBthreeRandVsArCx}{0.0203}
+\newcommand{\xMechBthreeRandVsArCxLo}{0.0166}
+\newcommand{\xMechBthreeRandVsArCxHi}{0.0241}
+\newcommand{\xMechBthreeRandVsArCxWins}{87}
+\newcommand{\xMechBthreeRandVsVarCx}{-0.0092}
+\newcommand{\xMechBthreeRandVsVarCxLo}{-0.0116}
+\newcommand{\xMechBthreeRandVsVarCxHi}{-0.0067}
+\newcommand{\xMechBthreeRandVsVarCxWins}{21}
+\newcommand{\xMechBthreeDistParCx}{4628}
+\newcommand{\xMechBthreeDistRsqCx}{0.279}
+\newcommand{\xMechBthreeDistVsArCx}{0.0238}
+\newcommand{\xMechBthreeDistVsArCxLo}{0.0201}
+\newcommand{\xMechBthreeDistVsArCxHi}{0.0277}
+\newcommand{\xMechBthreeDistVsArCxWins}{89}
+\newcommand{\xMechBthreeDistVsVarCx}{-0.0056}
+\newcommand{\xMechBthreeDistVsVarCxLo}{-0.0080}
+\newcommand{\xMechBthreeDistVsVarCxHi}{-0.0032}
+\newcommand{\xMechBthreeDistVsVarCxWins}{31}
+\newcommand{\xMechDmfParCx}{7}
+\newcommand{\xMechDmfRsqCx}{0.211}
+\newcommand{\xMechDmfVsArCx}{-0.0450}
+\newcommand{\xMechDmfVsArCxLo}{-0.0557}
+\newcommand{\xMechDmfVsArCxHi}{-0.0353}
+\newcommand{\xMechDmfVsArCxWins}{16}
+\newcommand{\xMechDmfVsVarCx}{-0.0745}
+\newcommand{\xMechDmfVsVarCxLo}{-0.0857}
+\newcommand{\xMechDmfVsVarCxHi}{-0.0639}
+\newcommand{\xMechDmfVsVarCxWins}{5}
+\newcommand{\xMechDmfOwnParCx}{7}
+\newcommand{\xMechDmfOwnRsqCx}{0.249}
+\newcommand{\xMechDmfOwnVsArCx}{-0.0067}
+\newcommand{\xMechDmfOwnVsArCxLo}{-0.0079}
+\newcommand{\xMechDmfOwnVsArCxHi}{-0.0054}
+\newcommand{\xMechDmfOwnVsArCxWins}{15}
+\newcommand{\xMechDmfOwnVsVarCx}{-0.0361}
+\newcommand{\xMechDmfOwnVsVarCxLo}{-0.0417}
+\newcommand{\xMechDmfOwnVsVarCxHi}{-0.0306}
+\newcommand{\xMechDmfOwnVsVarCxWins}{10}
+\newcommand{\xMechDmfPermParCx}{7}
+\newcommand{\xMechDmfPermRsqCx}{0.217}
+\newcommand{\xMechDmfPermVsArCx}{-0.0389}
+\newcommand{\xMechDmfPermVsArCxLo}{-0.0491}
+\newcommand{\xMechDmfPermVsArCxHi}{-0.0294}
+\newcommand{\xMechDmfPermVsArCxWins}{19}
+\newcommand{\xMechDmfPermVsVarCx}{-0.0683}
+\newcommand{\xMechDmfPermVsVarCxLo}{-0.0784}
+\newcommand{\xMechDmfPermVsVarCxHi}{-0.0589}
+\newcommand{\xMechDmfPermVsVarCxWins}{6}
+\newcommand{\xEdgeDensityCx}{23}
+\newcommand{\xMechBthreeShareCx}{87}
+\newcommand{\xMechBthreeRandShareCx}{69}
+\newcommand{\xMechBthreeDistShareCx}{81}
+\newcommand{\xNullBoneRawPermNCx}{200}
+\newcommand{\xNullBoneRawPermPCx}{0.005}
+\newcommand{\xNullBoneRawPermDiffCx}{0.0010}
+\newcommand{\xNullBoneRawPermDiffCxLo}{0.0006}
+\newcommand{\xNullBoneRawPermDiffCxHi}{0.0014}
+\newcommand{\xNullBoneRawPermDiffCxWins}{63}
+\newcommand{\xNullBoneRawDistDiffCx}{0.0009}
+\newcommand{\xNullBoneRawDistDiffCxLo}{0.0005}
+\newcommand{\xNullBoneRawDistDiffCxHi}{0.0015}
+\newcommand{\xNullBoneRawDistDiffCxWins}{65}
+\newcommand{\xNullBtwoRawPermNCx}{200}
+\newcommand{\xNullBtwoRawPermPCx}{0.005}
+\newcommand{\xNullBtwoRawPermDiffCx}{0.0006}
+\newcommand{\xNullBtwoRawPermDiffCxLo}{0.0001}
+\newcommand{\xNullBtwoRawPermDiffCxHi}{0.0012}
+\newcommand{\xNullBtwoRawPermDiffCxWins}{55}
+\newcommand{\xNullBtwoRawDistDiffCx}{0.0006}
+\newcommand{\xNullBtwoRawDistDiffCxLo}{0.0001}
+\newcommand{\xNullBtwoRawDistDiffCxHi}{0.0011}
+\newcommand{\xNullBtwoRawDistDiffCxWins}{58}
+\newcommand{\xNullBoneNormPermNCx}{200}
+\newcommand{\xNullBoneNormPermPCx}{0.005}
+\newcommand{\xNullBoneNormPermDiffCx}{0.0015}
+\newcommand{\xNullBoneNormPermDiffCxLo}{0.0009}
+\newcommand{\xNullBoneNormPermDiffCxHi}{0.0020}
+\newcommand{\xNullBoneNormPermDiffCxWins}{70}
+\newcommand{\xNullBoneNormDistDiffCx}{0.0014}
+\newcommand{\xNullBoneNormDistDiffCxLo}{0.0008}
+\newcommand{\xNullBoneNormDistDiffCxHi}{0.0020}
+\newcommand{\xNullBoneNormDistDiffCxWins}{69}
+\newcommand{\xNullBtwoNormPermNCx}{200}
+\newcommand{\xNullBtwoNormPermPCx}{0.005}
+\newcommand{\xNullBtwoNormPermDiffCx}{0.0011}
+\newcommand{\xNullBtwoNormPermDiffCxLo}{0.0004}
+\newcommand{\xNullBtwoNormPermDiffCxHi}{0.0018}
+\newcommand{\xNullBtwoNormPermDiffCxWins}{55}
+\newcommand{\xNullBtwoNormDistDiffCx}{0.0008}
+\newcommand{\xNullBtwoNormDistDiffCxLo}{0.0002}
+\newcommand{\xNullBtwoNormDistDiffCxHi}{0.0014}
+\newcommand{\xNullBtwoNormDistDiffCxWins}{58}
+\newcommand{\xNullBthreePermNCx}{100}
+\newcommand{\xNullBthreePermPCx}{0.010}
+\newcommand{\xNullBthreePermDiffCx}{0.0056}
+\newcommand{\xNullBthreePermDiffCxLo}{0.0046}
+\newcommand{\xNullBthreePermDiffCxHi}{0.0066}
+\newcommand{\xNullBthreePermDiffCxWins}{82}
+\newcommand{\xNullBthreeRandNCx}{100}
+\newcommand{\xNullBthreeRandPCx}{0.010}
+\newcommand{\xNullBthreeRandDiffCx}{0.0054}
+\newcommand{\xNullBthreeRandDiffCxLo}{0.0044}
+\newcommand{\xNullBthreeRandDiffCxHi}{0.0063}
+\newcommand{\xNullBthreeRandDiffCxWins}{81}
+\newcommand{\xNullBthreeDistNCx}{100}
+\newcommand{\xNullBthreeDistPCx}{0.010}
+\newcommand{\xNullBthreeDistDiffCx}{0.0018}
+\newcommand{\xNullBthreeDistDiffCxLo}{0.0011}
+\newcommand{\xNullBthreeDistDiffCxHi}{0.0026}
+\newcommand{\xNullBthreeDistDiffCxWins}{72}
+\newcommand{\xNullDmfPermNCx}{9}
+\newcommand{\xNullDmfPermPCx}{1.00}
+\newcommand{\xNullDmfPermDiffCx}{-0.0062}
+\newcommand{\xNullDmfPermDiffCxLo}{-0.0102}
+\newcommand{\xNullDmfPermDiffCxHi}{-0.0025}
+\newcommand{\xNullDmfPermDiffCxWins}{45}
+\newcommand{\xAnatomyShareCx}{6}
+\newcommand{\xDmfLossRealCx}{0.032}
+\newcommand{\xDmfLossNullLoCx}{0.037}
+\newcommand{\xDmfLossNullHiCx}{0.038}
+\newcommand{\xDmfNullRsqLoCx}{0.215}
+\newcommand{\xDmfNullRsqHiCx}{0.219}
+\newcommand{\xDmfNullBetterCx}{9}
+\newcommand{\xDmfParCx}{7}
+\newcommand{\xDmfRLagZeroCx}{0.47}
+\newcommand{\xDmfRLagOneCx}{0.37}
+\newcommand{\xDmfAcOneModelCx}{0.51}
+\newcommand{\xDmfAcOneDataCx}{0.50}
+\newcommand{\xDmfAcTwoModelCx}{0.12}
+\newcommand{\xDmfAcTwoDataCx}{0.14}
+\newcommand{\xDmfSlowLoCx}{0.47}
+\newcommand{\xDmfSlowHiCx}{0.55}
+\newcommand{\xDmfEtaCortexCx}{0.36}
+\newcommand{\xDmfStretchCx}{0.78}
+\newcommand{\xDmfGLoCx}{1.85}
+\newcommand{\xDmfGHiCx}{1.97}
+\newcommand{\xDmfGControlsCx}{2.22}
+\newcommand{\xSimArCx}{0.282}
+\newcommand{\xSimVarCx}{0.335}
+\newcommand{\xSimGainCx}{0.0530}
+\newcommand{\xSimArNoNoiseCx}{0.604}
+\newcommand{\xSimVarNoNoiseCx}{0.605}
+\newcommand{\xSimGainNoNoiseCx}{0.0003}
+\newcommand{\xSimNotSeparableCx}{1.5}
+\newcommand{\xSimAsymmetryCx}{0.2}
+\newcommand{\xObsArConCx}{0.287}
+\newcommand{\xObsVarConCx}{0.315}
+\newcommand{\xObsGainConCx}{0.028}
+\newcommand{\xObsDArCx}{-0.0714}
+\newcommand{\xObsDVarCx}{-0.0685}
+\newcommand{\xObsDGainCx}{0.0029}
+\newcommand{\xObsPatShareCx}{38}
+\newcommand{\xObsFcMeanCx}{-0.083}
+\newcommand{\xObsFcPairsCx}{28}
+\newcommand{\xPcGFactorCx}{0.94}
+\newcommand{\xPcGDArCx}{-0.0486}
+\newcommand{\xPcGDVarCx}{-0.0801}
+\newcommand{\xPcGDGainCx}{-0.0315}
+\newcommand{\xPcGErrCx}{0.026}
+\newcommand{\xPcGFcRCx}{-0.15}
+\newcommand{\xPcGFcRLoCx}{-0.44}
+\newcommand{\xPcGFcRHiCx}{0.15}
+\newcommand{\xPcGFcPCx}{0.70}
+\newcommand{\xPcGFcMeanCx}{-0.207}
+\newcommand{\xPcExcFactorCx}{1.19}
+\newcommand{\xPcExcDArCx}{-0.0007}
+\newcommand{\xPcExcDVarCx}{-0.0014}
+\newcommand{\xPcExcDGainCx}{-0.0007}
+\newcommand{\xPcExcErrCx}{0.097}
+\newcommand{\xPcExcFcRCx}{-0.40}
+\newcommand{\xPcExcFcRLoCx}{-0.65}
+\newcommand{\xPcExcFcRHiCx}{0.13}
+\newcommand{\xPcExcFcPCx}{0.80}
+\newcommand{\xPcExcFcMeanCx}{-0.004}
+\newcommand{\xPcExcAssocFactorCx}{6.15}
+\newcommand{\xPcExcAssocDArCx}{-0.0552}
+\newcommand{\xPcExcAssocDVarCx}{-0.0817}
+\newcommand{\xPcExcAssocDGainCx}{-0.0265}
+\newcommand{\xPcExcAssocErrCx}{0.021}
+\newcommand{\xPcExcAssocFcRCx}{-0.56}
+\newcommand{\xPcExcAssocFcRLoCx}{-0.76}
+\newcommand{\xPcExcAssocFcRHiCx}{-0.04}
+\newcommand{\xPcExcAssocFcPCx}{0.88}
+\newcommand{\xPcExcAssocFcMeanCx}{-0.185}
+\newcommand{\xPcInhFactorCx}{1.07}
+\newcommand{\xPcInhDArCx}{-0.0430}
+\newcommand{\xPcInhDVarCx}{-0.0745}
+\newcommand{\xPcInhDGainCx}{-0.0315}
+\newcommand{\xPcInhErrCx}{0.029}
+\newcommand{\xPcInhFcRCx}{-0.07}
+\newcommand{\xPcInhFcRLoCx}{-0.41}
+\newcommand{\xPcInhFcRHiCx}{0.23}
+\newcommand{\xPcInhFcPCx}{0.60}
+\newcommand{\xPcInhFcMeanCx}{-0.203}
+\newcommand{\xPcDriveInhFactorCx}{1.11}
+\newcommand{\xPcDriveInhDArCx}{-0.0551}
+\newcommand{\xPcDriveInhDVarCx}{-0.0788}
+\newcommand{\xPcDriveInhDGainCx}{-0.0237}
+\newcommand{\xPcDriveInhErrCx}{0.019}
+\newcommand{\xPcDriveInhFcRCx}{-0.11}
+\newcommand{\xPcDriveInhFcRLoCx}{-0.43}
+\newcommand{\xPcDriveInhFcRHiCx}{0.20}
+\newcommand{\xPcDriveInhFcPCx}{0.65}
+\newcommand{\xPcDriveInhFcMeanCx}{-0.179}
+\newcommand{\xPcLocalNoiseFactorCx}{0.76}
+\newcommand{\xPcLocalNoiseDArCx}{-0.0780}
+\newcommand{\xPcLocalNoiseDVarCx}{-0.0578}
+\newcommand{\xPcLocalNoiseDGainCx}{0.0202}
+\newcommand{\xPcLocalNoiseErrCx}{0.013}
+\newcommand{\xPcLocalNoiseFcRCx}{-0.52}
+\newcommand{\xPcLocalNoiseFcRLoCx}{-0.64}
+\newcommand{\xPcLocalNoiseFcRHiCx}{-0.19}
+\newcommand{\xPcLocalNoiseFcPCx}{0.97}
+\newcommand{\xPcLocalNoiseFcMeanCx}{-0.009}
+\newcommand{\xPcKappaFactorCx}{0.10}
+\newcommand{\xPcKappaDArCx}{-0.0176}
+\newcommand{\xPcKappaDVarCx}{-0.0227}
+\newcommand{\xPcKappaDGainCx}{-0.0052}
+\newcommand{\xPcKappaErrCx}{0.071}
+\newcommand{\xPcKappaFcRCx}{-0.12}
+\newcommand{\xPcKappaFcRLoCx}{-0.33}
+\newcommand{\xPcKappaFcRHiCx}{0.15}
+\newcommand{\xPcKappaFcPCx}{0.69}
+\newcommand{\xPcKappaFcMeanCx}{-0.060}
+\newcommand{\xPcEtaFactorCx}{1.55}
+\newcommand{\xPcEtaDArCx}{-0.0730}
+\newcommand{\xPcEtaDVarCx}{-0.0599}
+\newcommand{\xPcEtaDGainCx}{0.0131}
+\newcommand{\xPcEtaErrCx}{0.009}
+\newcommand{\xPcEtaFcRCx}{-0.57}
+\newcommand{\xPcEtaFcRLoCx}{-0.68}
+\newcommand{\xPcEtaFcRHiCx}{-0.24}
+\newcommand{\xPcEtaFcPCx}{0.98}
+\newcommand{\xPcEtaFcMeanCx}{-0.038}
+\newcommand{\xPcNoiseFactorCx}{1.13}
+\newcommand{\xPcNoiseDArCx}{-0.0736}
+\newcommand{\xPcNoiseDVarCx}{-0.0701}
+\newcommand{\xPcNoiseDGainCx}{0.0035}
+\newcommand{\xPcNoiseErrCx}{0.003}
+\newcommand{\xPcNoiseFcRCx}{0.10}
+\newcommand{\xPcNoiseFcRLoCx}{-0.27}
+\newcommand{\xPcNoiseFcRHiCx}{0.36}
+\newcommand{\xPcNoiseFcPCx}{0.38}
+\newcommand{\xPcNoiseFcMeanCx}{-0.046}
+\newcommand{\xPcModelErrLoCx}{0.009}
+\newcommand{\xPcModelErrHiCx}{0.097}
+\newcommand{\xPcBioErrLoCx}{0.013}
+\newcommand{\xPcBioErrHiCx}{0.097}
+\newcommand{\xThalNThCobre}{2}
+\newcommand{\xThalNSmCobre}{14}
+\newcommand{\xThalRzPRawCobre}{0.045}
+\newcommand{\xThalRzGsPRawCobre}{0.002}
+\newcommand{\xThalOccPatRawCobre}{9.4}
+\newcommand{\xThalOccConRawCobre}{12.1}
+\newcommand{\xThalOccDiffRawCobre}{-2.6}
+\newcommand{\xThalOccSurrPatRawCobre}{9.4}
+\newcommand{\xThalOccSurrConRawCobre}{12.4}
+\newcommand{\xThalOccSurrDiffRawCobre}{-3.0}
+\newcommand{\xThalOccExcessDiffRawCobre}{0.32}
+\newcommand{\xThalOccExcessDiffLoRawCobre}{-0.57}
+\newcommand{\xThalOccExcessDiffHiRawCobre}{1.25}
+\newcommand{\xThalOccExcessAllRawCobre}{-0.16}
+\newcommand{\xThalOccExcessAllPRawCobre}{0.49}
+\newcommand{\xThalDwellPatRawCobre}{1.18}
+\newcommand{\xThalDwellConRawCobre}{1.33}
+\newcommand{\xThalDwellDiffRawCobre}{-0.16}
+\newcommand{\xThalDwellSurrPatRawCobre}{1.18}
+\newcommand{\xThalDwellSurrConRawCobre}{1.27}
+\newcommand{\xThalDwellSurrDiffRawCobre}{-0.10}
+\newcommand{\xThalDwellExcessDiffRawCobre}{-0.058}
+\newcommand{\xThalDwellExcessDiffLoRawCobre}{-0.124}
+\newcommand{\xThalDwellExcessDiffHiRawCobre}{0.005}
+\newcommand{\xThalDwellExcessAllRawCobre}{0.032}
+\newcommand{\xThalDwellExcessAllPRawCobre}{0.080}
+\newcommand{\xThalOccGaussDiffRawCobre}{-2.9}
+\newcommand{\xThalFirstHalfDRawCobre}{0.28}
+\newcommand{\xThalFirstHalfPRawCobre}{0.092}
+\newcommand{\xThalDriftGroupPRawCobre}{0.67}
+\newcommand{\xThalSplitRRawCobre}{96}
+\newcommand{\xThalSplitOccExcessRawCobre}{30}
+\newcommand{\xThalRzGsCorrRawCobre}{0.21}
+\newcommand{\xThalRzPCenCobre}{0.002}
+\newcommand{\xThalRzGsPCenCobre}{0.011}
+\newcommand{\xThalOccPatCenCobre}{20.7}
+\newcommand{\xThalOccConCenCobre}{24.9}
+\newcommand{\xThalOccDiffCenCobre}{-4.2}
+\newcommand{\xThalOccSurrPatCenCobre}{21.2}
+\newcommand{\xThalOccSurrConCenCobre}{25.9}
+\newcommand{\xThalOccSurrDiffCenCobre}{-4.7}
+\newcommand{\xThalOccExcessDiffCenCobre}{0.48}
+\newcommand{\xThalOccExcessDiffLoCenCobre}{-0.90}
+\newcommand{\xThalOccExcessDiffHiCenCobre}{1.86}
+\newcommand{\xThalOccExcessAllCenCobre}{-0.77}
+\newcommand{\xThalOccExcessAllPCenCobre}{0.034}
+\newcommand{\xThalDwellPatCenCobre}{1.40}
+\newcommand{\xThalDwellConCenCobre}{1.61}
+\newcommand{\xThalDwellDiffCenCobre}{-0.21}
+\newcommand{\xThalDwellSurrPatCenCobre}{1.37}
+\newcommand{\xThalDwellSurrConCenCobre}{1.55}
+\newcommand{\xThalDwellSurrDiffCenCobre}{-0.18}
+\newcommand{\xThalDwellExcessDiffCenCobre}{-0.033}
+\newcommand{\xThalDwellExcessDiffLoCenCobre}{-0.096}
+\newcommand{\xThalDwellExcessDiffHiCenCobre}{0.030}
+\newcommand{\xThalDwellExcessAllCenCobre}{0.047}
+\newcommand{\xThalDwellExcessAllPCenCobre}{0.005}
+\newcommand{\xThalOccGaussDiffCenCobre}{-4.7}
+\newcommand{\xThalFirstHalfDCenCobre}{0.66}
+\newcommand{\xThalFirstHalfPCenCobre}{0.0008}
+\newcommand{\xThalDriftGroupPCenCobre}{0.53}
+\newcommand{\xThalSplitRCenCobre}{100}
+\newcommand{\xThalSplitOccExcessCenCobre}{36}
+\newcommand{\xThalRzGsCorrCenCobre}{-0.21}
+\newcommand{\xThalRPatNetCobre}{-0.17}
+\newcommand{\xThalRConNetCobre}{-0.34}
+\newcommand{\xThalDNetCobre}{0.69}
+\newcommand{\xThalPNetCobre}{0.0008}
+\newcommand{\xThalOccExcessPNetCobre}{0.80}
+\newcommand{\xThalDwellExcessPNetCobre}{0.41}
+\newcommand{\xThalGsAmpPatCobre}{0.48}
+\newcommand{\xThalGsAmpConCobre}{0.55}
+\newcommand{\xThalRuleOneCobre}{yes}
+\newcommand{\xThalRuleTwoCobre}{no}
+\newcommand{\xThalNThUcla}{2}
+\newcommand{\xThalNSmUcla}{6}
+\newcommand{\xThalRzPRawUcla}{0.069}
+\newcommand{\xThalRzGsPRawUcla}{0.064}
+\newcommand{\xThalOccPatRawUcla}{19.8}
+\newcommand{\xThalOccConRawUcla}{22.4}
+\newcommand{\xThalOccDiffRawUcla}{-2.6}
+\newcommand{\xThalOccSurrPatRawUcla}{20.4}
+\newcommand{\xThalOccSurrConRawUcla}{22.7}
+\newcommand{\xThalOccSurrDiffRawUcla}{-2.3}
+\newcommand{\xThalOccExcessDiffRawUcla}{-0.28}
+\newcommand{\xThalOccExcessDiffLoRawUcla}{-1.10}
+\newcommand{\xThalOccExcessDiffHiRawUcla}{0.51}
+\newcommand{\xThalOccExcessAllRawUcla}{-0.40}
+\newcommand{\xThalOccExcessAllPRawUcla}{0.052}
+\newcommand{\xThalDwellPatRawUcla}{1.39}
+\newcommand{\xThalDwellConRawUcla}{1.56}
+\newcommand{\xThalDwellDiffRawUcla}{-0.17}
+\newcommand{\xThalDwellSurrPatRawUcla}{1.37}
+\newcommand{\xThalDwellSurrConRawUcla}{1.52}
+\newcommand{\xThalDwellSurrDiffRawUcla}{-0.16}
+\newcommand{\xThalDwellExcessDiffRawUcla}{-0.011}
+\newcommand{\xThalDwellExcessDiffLoRawUcla}{-0.078}
+\newcommand{\xThalDwellExcessDiffHiRawUcla}{0.062}
+\newcommand{\xThalDwellExcessAllRawUcla}{0.028}
+\newcommand{\xThalDwellExcessAllPRawUcla}{0.051}
+\newcommand{\xThalOccGaussDiffRawUcla}{-2.3}
+\newcommand{\xThalFirstHalfDRawUcla}{0.33}
+\newcommand{\xThalFirstHalfPRawUcla}{0.037}
+\newcommand{\xThalDriftGroupPRawUcla}{0.41}
+\newcommand{\xThalSplitRRawUcla}{96}
+\newcommand{\xThalSplitOccExcessRawUcla}{22}
+\newcommand{\xThalRzGsCorrRawUcla}{0.06}
+\newcommand{\xThalRzPCenUcla}{0.14}
+\newcommand{\xThalRzGsPCenUcla}{0.14}
+\newcommand{\xThalOccPatCenUcla}{22.3}
+\newcommand{\xThalOccConCenUcla}{24.1}
+\newcommand{\xThalOccDiffCenUcla}{-1.8}
+\newcommand{\xThalOccSurrPatCenUcla}{22.8}
+\newcommand{\xThalOccSurrConCenUcla}{24.5}
+\newcommand{\xThalOccSurrDiffCenUcla}{-1.7}
+\newcommand{\xThalOccExcessDiffCenUcla}{-0.04}
+\newcommand{\xThalOccExcessDiffLoCenUcla}{-0.91}
+\newcommand{\xThalOccExcessDiffHiCenUcla}{0.81}
+\newcommand{\xThalOccExcessAllCenUcla}{-0.47}
+\newcommand{\xThalOccExcessAllPCenUcla}{0.032}
+\newcommand{\xThalDwellPatCenUcla}{1.41}
+\newcommand{\xThalDwellConCenUcla}{1.56}
+\newcommand{\xThalDwellDiffCenUcla}{-0.15}
+\newcommand{\xThalDwellSurrPatCenUcla}{1.41}
+\newcommand{\xThalDwellSurrConCenUcla}{1.56}
+\newcommand{\xThalDwellSurrDiffCenUcla}{-0.15}
+\newcommand{\xThalDwellExcessDiffCenUcla}{-0.008}
+\newcommand{\xThalDwellExcessDiffLoCenUcla}{-0.076}
+\newcommand{\xThalDwellExcessDiffHiCenUcla}{0.073}
+\newcommand{\xThalDwellExcessAllCenUcla}{0.005}
+\newcommand{\xThalDwellExcessAllPCenUcla}{0.77}
+\newcommand{\xThalOccGaussDiffCenUcla}{-1.7}
+\newcommand{\xThalFirstHalfDCenUcla}{0.25}
+\newcommand{\xThalFirstHalfPCenUcla}{0.090}
+\newcommand{\xThalDriftGroupPCenUcla}{0.57}
+\newcommand{\xThalSplitRCenUcla}{92}
+\newcommand{\xThalSplitOccExcessCenUcla}{36}
+\newcommand{\xThalRzGsCorrCenUcla}{-0.08}
+\newcommand{\xThalGsAmpPatUcla}{0.15}
+\newcommand{\xThalGsAmpConUcla}{0.15}
+\newcommand{\xThalRuleOneUcla}{yes}
+\newcommand{\xThalRuleTwoUcla}{no}

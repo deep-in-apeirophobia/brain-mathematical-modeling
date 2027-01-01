@@ -1,0 +1,101 @@
+% ====================================================================
+\section{Limits and conclusion}
+\label{sec:limits}
+
+\subsection{Limits}
+\label{sec:limits-list}
+The limits below apply to every claim of the report.
+Numbers called post hoc were computed after the UCLA outcomes were seen, in answer to an independent review, and are not part of the frozen plan.
+
+\paragraph{What the signal is.}
+A 2~s forecast of the blood-oxygen signal mixes neural activity, haemodynamic delay, motion and arousal.
+A lead of one region over another can come from neural propagation~\cite{mitra2014lag}, from waves tied to arousal~\cite{raut2021waves}, from blood that reaches regions at different times~\cite{tong2019systemic}, or from residual offsets of slice timing.
+These data cannot separate the four.
+The gain is therefore a statement about shared and lagged signal, and it is not a measure of directed coupling between regions.
+
+\paragraph{Medication.}
+No medication data entered any model.
+In UCLA, \num{\suppMedPat} of the \num{\nPatUcla} patients analysed have at least one named medication (\num{\suppAntipsyPat} a named antipsychotic) and \num{\suppMedCon} of the \num{\nConUcla} controls do (post hoc count; current use and dose were not considered).
+Medication therefore almost coincides with diagnosis, and an effect of illness cannot be separated from an effect of treatment there.
+The COBRE table used here has no medication column.
+A review of task studies found no general effect of antipsychotics on the blood-oxygen signal but suggests that some drugs lower it~\cite{roder2010antipsychotics}, so medication may contribute to any patient--control difference reported here.
+
+\paragraph{Motion.}
+Patients move more and keep fewer frames than controls in both cohorts (Table~\ref{tab:cohorts}), and motion changes correlations between regions in a systematic way~\cite{power2012motion}.
+High-motion frames are removed and the group tests adjust for mean displacement and kept frames, but the adjustment is linear and residual effects are likely.
+The quieter half of UCLA holds only \num{\nPatLowMotionWithin} patients against \num{\nConLowMotionWithin} controls.
+The size of the VAR gain goes weakly with data quality (correlation \num{\varGainCorrFdCobre} with motion and \num{\varGainCorrFramesCobre} with kept frames on COBRE; \num{\varGainCorrFdWithin} and \num{\varGainCorrFramesWithin} in UCLA), so data quality may affect its size, though not its existence.
+
+\paragraph{Vascular differences.}
+Haemodynamic responses may be delayed in schizophrenia: one task study with 12 people per group reported delays in basal ganglia, thalamus and anterior cingulate~\cite{ford2005delayed}.
+A group difference in delay would change forecastability, zero-lag correlations and lead--lag measures without any change in neural activity.
+No measurement of vascular reactivity or blood arrival time was used.
+UCLA also ran a breath-holding task~\cite{bilder2020ucla}, which could be used to estimate vascular reactivity; that was not done here.
+
+\paragraph{Sleepiness.}
+About a third of participants in typical resting scans lose wakefulness within three minutes~\cite{tagliazucchi2014wakefulness}, and the amplitude of the global signal is related to vigilance~\cite{wong2013vigilance}.
+No eye tracking or EEG from the resting scans was available.
+Forecastability by own history goes with global-signal amplitude (correlation \num{\fcastCorrGsCobre} in COBRE and \num{\fcastCorrGsWithin} in UCLA), which is also mean connectivity.
+When the amplitude is added as a covariate, the patient--control difference in forecastability shrinks to \num{\fcastAdjGsWithin} ($p=\num{\fcastAdjGsWithinP}$) in UCLA and \num{\fcastAdjGsCobreCx} ($p=\num{\fcastAdjGsCobreCxP}$) in COBRE.
+A constant difference in alertness between the groups cannot be ruled out.
+
+\paragraph{\Rsq{} is not real-time skill.}
+Confounds were regressed out over each whole scan, so a frame's cleaned value depends on later frames.
+In a post hoc simulation of white noise cleaned in the same way, own history reaches an \Rsq{} of \num{\suppSimArRsq} where the true value is zero, and the gain of all regions stays negative (\num{\suppSimGain}, against \num{\suppSimGainNoReg} without the regression).
+The regression thus inflates absolute \Rsq{} slightly and creates no gain.
+
+\paragraph{The two cohorts differ.}
+UCLA differs from COBRE in pipeline, in sampling (surface, unsmoothed) and in coverage (cortex only).
+The larger gain in UCLA may reflect its noisier regional signals; this reading was not tested.
+Part of the transfer gain comes from a weak baseline: own history fitted on COBRE scores \num{\rsqArTransfer} on UCLA people, against \num{\rsqArWithin} for own history fitted on UCLA.
+Post hoc, the COBRE-fitted VAR(2) still beats the UCLA-fitted own history by \num{\suppHardGain} \num{[\suppHardGainLo, \suppHardGainHi]} (\num{\suppHardGainWins} of \num{\suppHardGainN} people), but in patients alone the interval includes zero (\num{[\suppHardGainPatLo, \suppHardGainPatHi]}).
+The UCLA thalamus data come from a different release, with a global signal regressed out~\cite{murphy2009global} and no frames removed for motion.
+
+\paragraph{Quality flags in UCLA.}
+The ghosting flag is more frequent in patients (\num{\suppGhostPctPat\%} against \num{\suppGhostPctCon\%}), and \num{\suppLowAcN} scans have abnormally low autocorrelation.
+All were kept, as the plan fixed.
+Post hoc checks change no verdict: without the \num{\suppLowAcN} scans the transfer gain is \num{\suppGainNoLowAc} \num{[\suppGainNoLowAcLo, \suppGainNoLowAcHi]} and the adjusted patient--control difference in forecastability within UCLA is \num{\suppFcastAdjNoLowAc} ($p=\num{\suppFcastAdjNoLowAcP}$); with the ghosting flag as a covariate that difference is \num{\suppFcastAdjGhost} ($p=\num{\suppFcastAdjGhostP}$).
+
+\paragraph{Statistics.}
+Only H1 in the transfer test is a primary outcome; every other test is secondary and uncorrected.
+The transfer intervals hold the COBRE fit fixed and leave out the uncertainty of the COBRE sample.
+The permutation test of the lead--lag pattern shuffles regions freely and ignores spatial smoothness, so its $p$ value is probably too small; the correlation itself is the result.
+The order of events around the freeze of the plan rests on file times, because the project folder was not under version control at that time.
+
+\paragraph{Mechanistic models.}
+The mechanistic models were fitted and scored on COBRE only.
+The mean field model has eight fitted parameters that are not well identified, and one haemodynamic filter for all regions.
+Its comparison of patients with controls has no covariates and is not cross-validated.
+
+\subsection{What would change the conclusions}
+\label{sec:limits-change}
+\begin{itemize}
+\item \textbf{The gain.} The claim that other regions improve the forecast would be withdrawn if the transfer gain had an interval including zero in a further cohort processed by a third pipeline.
+\item \textbf{Directed coupling.} The gain could be read as coupling only if its lead--lag part survived direct measurement of the alternatives: arousal recorded by EEG or pupil, a map of blood arrival times, and a check of slice-timing offsets. None of these exists here.
+\item \textbf{Simpler models.} The claim that a pooled or low-rank model is enough was dropped in transfer. It would return if such a model tied the unconstrained one on a second cohort sampled and smoothed like the first.
+\item \textbf{Patients less forecastable.} This would count as related to illness if it held in unmedicated patients, at matched motion and with vigilance measured. It would be dropped if it disappeared under any of the three.
+\item \textbf{Gain equal in both groups.} This is unresolved. It needs a cohort in which scanner and group are balanced.
+\item \textbf{Thalamic state.} The claim would return if the excess of opposition over surrogates differed between groups in uncentred data in two cohorts. The connectivity difference needs a second cohort with scrubbed thalamic data and no global signal regression.
+\item \textbf{Mean field model.} The claim that such a model forecasts the signal would return if a version fitted only on training people beat own history on held-out people and beat its own permuted-connectome null.
+\end{itemize}
+
+\subsection{Conclusion}
+\label{sec:conclusion}
+Other regions carry information about a region's next 2~s that its own past does not.
+The gain is small, it is present in most people, and it replicated on a second cohort with models fitted only on the first (\num{\gainTransfer} \num{[\gainTransferLo, \gainTransferHi]}, \num{\gainTransferWins} of \num{\gainTransferN} people).
+It is not the global signal, not spatial blur and not short memory of the own-history model.
+
+It cannot be called directed coupling.
+Most of it is the same in both directions of time, which is what shared slow signals with independent noise produce.
+The rest is a lead--lag pattern that is stable across people and across the two cohorts (correlation \num{\patternR} over \num{\nPairs} region pairs), and whose origin, neural, arousal-related or vascular, these data cannot tell.
+
+Three results are negative.
+The claim that a simpler model is as good as the unconstrained one did not replicate: it was dropped in the transfer test by the rule written in advance.
+The mean field model forecasts worse than own history, and no single change of its parameters is supported as the reason why patients are less forecastable; added measurement noise accounts for that difference better than any of them.
+The thalamic state claim is dropped, and the thalamic connectivity difference found in COBRE did not replicate in UCLA.
+
+Patients are less forecastable than controls in both cohorts after adjustment for age, sex, motion, kept frames and scanner.
+This difference cannot be separated from medication, residual motion, vascular differences or sleepiness, and it shrinks when global-signal amplitude is taken into account.
+Whether the gain differs between the groups is unresolved.
+
+Nothing in this report is clinical advice, and none of these measures is a diagnostic tool.

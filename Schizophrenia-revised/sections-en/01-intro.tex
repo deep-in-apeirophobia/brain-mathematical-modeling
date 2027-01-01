@@ -1,0 +1,53 @@
+% ====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{The question}
+Resting-state fMRI records a slow blood-oxygen signal from every brain region, here one value every 2~s.
+This report asks three things about that signal.
+First, whether the next 2~s of a region can be forecast better from the past of all regions than from the region's own past.
+Second, whether such a gain means that regions drive one another, or whether simpler explanations produce it.
+Third, whether forecasts differ between people with schizophrenia and healthy controls once data quality is taken into account.
+
+The questions have a known background.
+First-order autoregressive models explain the temporal fluctuations of functional connectivity better than static connectivity does~\cite{liegeois2017interpreting}.
+Resting fMRI also has a lag structure on a time scale of about 1~s, which its authors attribute to neuronal processes~\cite{mitra2014lag}.
+Slow waves tied to arousal propagate from somatomotor and visual cortex towards association cortex~\cite{raut2021waves}, and activity waves run along the cortical hierarchy~\cite{gu2021waves}.
+A systemic low-frequency signal also moves through the brain with the blood and takes several seconds to cross it~\cite{tong2019systemic}.
+A lead of one region over another in fMRI can therefore have a neural, an arousal-related or a vascular origin.
+In schizophrenia, the thalamus has been reported to be more strongly connected with sensorimotor cortex and less with prefrontal cortex~\cite{woodward2012thalamocortical,anticevic2014thalamocortical}.
+Group comparisons of resting fMRI are exposed to head motion~\cite{power2012motion} and to drifts of wakefulness during the scan~\cite{tagliazucchi2014wakefulness}.
+
+\subsection{The earlier report and its review}
+An earlier report of this project analysed the COBRE cohort.
+It forecast regional signals on held-out people, found that a model using all regions beats each region's own history by a small margin, and described a thalamic state in patients.
+A review of that report on 1 January 2027 reproduced its central numbers: \Rsq{} is \num{\rsqArCobre} for own history and \num{\rsqVarCobre} for all regions, a gain of \num{\gainCobre} \num{[\gainCobreLo, \gainCobreHi]}, present in \num{\gainCobreWins} of \num{\gainCobreN} people.
+That analysis left four questions open, and this report takes them up:
+\begin{itemize}
+\item The gain was measured against a short own history. A shared signal, spatial blur or a longer memory might explain it.
+\item Everything came from one cohort and one scanner, and the analysis choices were made on the same people.
+\item A gain from other regions invites a reading as coupling between regions, and that reading needs a test of its own.
+\item The thalamic state was found with data-driven definitions and was not compared with what ordinary connectivity predicts.
+\end{itemize}
+
+\subsection{What this report adds}
+\begin{itemize}
+\item \textbf{Controls on the gain} (Section~\ref{sec:gain}). The gain is tested against the global signal, a few shared components, a pooled model, longer own history, near and far regions, and the direction of time.
+\item \textbf{Replication} (Section~\ref{sec:replication}). A plan with drop rules was frozen before any outcome was computed on a second cohort, UCLA CNP. The models fitted on COBRE were then scored on UCLA people without refitting.
+\item \textbf{Mechanistic models} (Section~\ref{sec:mechanistic}). Connectome-constrained linear models and a dynamic mean field model are scored on the same held-out people.
+\item \textbf{Thalamus} (Section~\ref{sec:thalamus}). One signed contrast, fixed in advance, is compared with surrogates that keep each person's connectivity.
+\end{itemize}
+
+The outcome in brief is as follows.
+The gain is real and replicates: it survives every control and appears in the second cohort with models that never saw it.
+It cannot be called directed coupling.
+The claim that a simpler model forecasts as well as the unconstrained one held on COBRE at 2~s and was dropped in the transfer test by the rule stated in advance.
+The mean field model forecasts worse than own history, and the mechanistic models were not run on the second cohort.
+The thalamic state claim is dropped, because the state is what connectivity alone predicts, and the thalamic connectivity difference seen in COBRE did not replicate in UCLA.
+Patients are less forecastable than controls in both cohorts, and the data cannot separate this from medication, motion, vascular differences or sleepiness.
+Whether the gain itself differs between patients and controls is unresolved.
+
+Section~\ref{sec:data} describes the two cohorts and Section~\ref{sec:methods} the models, the scoring and the frozen plan.
+Section~\ref{sec:limits} lists the limits and states what would change the conclusions.
+The appendix lists every parameter, separates real-data results from simulation, and records the deviations from the plan.
+Nothing in this report is clinical advice.

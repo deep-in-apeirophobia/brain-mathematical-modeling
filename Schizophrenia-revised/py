@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Run a script with the pinned scientific Python stack, without installing anything into the repo.
+# Usage: ./py script.py [args]      (from Schizophrenia-revised/)
+export OMP_NUM_THREADS=${OMP_NUM_THREADS:-2} OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-2} MKL_NUM_THREADS=${MKL_NUM_THREADS:-2}
+exec uv run --no-project --with numpy==2.6.0,scipy==1.18.1,scikit-learn==1.10.0,pandas,matplotlib,pytest python "$@"

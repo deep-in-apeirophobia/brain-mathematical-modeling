@@ -1,0 +1,10 @@
+# Participant-level records stay out of git. Rebuild them with data/README.md.
+data/*.npz
+!data/connectome.npz
+!data/surface.npz
+data/*.csv
+data/ucla/
+data/raw/
+results/per_subject/
+__pycache__/
+.pytest_cache/
