@@ -1,0 +1,23 @@
+{
+  "doi": "10.1016/j.biopsych.2006.05.048",
+  "pdf": "https://www.psychiatry.wisc.edu/courses/Nitschke/seminar/Siegle%20GJ%2C%20et%20al%2C%20Thase%20ME%2C%20Biol%20Psychiatry%2C%202007.pdf",
+  "sha256": "95f0411263e90bdd9cea10ec659c7a895aa8d393a4c5562aee4c186dec3bc2ac",
+  "page": 4,
+  "figure": "1B, anatomic amygdala, negative words. Manual central pixel reads from the 917 by 462 embedded JPEG. Upper left origin, y increases downwards. Scan offsets use 1A.",
+  "n_control": 21, "n_depressed": 19,
+  "seconds": [0,1.5,3,4.5,6,7.5,9,10.5],
+  "left": {
+    "x": [141,165,188,211,235,258,281,305],
+    "control": [312,337,354,354,342,318,298,305],
+    "depressed": [312,337,328,281,247,244,262,294],
+    "zero": 312, "tick": 245, "value": 0.06,
+    "table2_window": [6,9], "table2_difference": 0.06
+  },
+  "right": {
+    "x": [551,574,598,621,645,668,691,715],
+    "control": [293,310,331,344,330,303,284,284],
+    "depressed": [293,302,289,256,238,236,241,249],
+    "zero": 293, "tick": 258, "value": 0.05,
+    "table2_window": [4.5,10.5], "table2_difference": 0.10
+  }
+}

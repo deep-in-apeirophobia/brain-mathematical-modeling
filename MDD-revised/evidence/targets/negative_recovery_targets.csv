@@ -1,0 +1,161 @@
+series_id,role,study,region,group,n,condition,scan,scan_start_s,scan_end_s,s_after_stimulus_onset_at_scan_mid,value_pct,digitization_sd,sem_window_mean,noise_sd_heuristic
+siegle2007_amygdala_left_depressed_negative,calibration,siegle2007,left amygdala (traced),depressed,19,negative words,1,0.0,1.5,-0.25,-0.0002,0.0018,0.0199,
+siegle2007_amygdala_left_depressed_negative,calibration,siegle2007,left amygdala (traced),depressed,19,negative words,2,1.5,3.0,1.25,-0.0233,0.0022,0.0199,
+siegle2007_amygdala_left_depressed_negative,calibration,siegle2007,left amygdala (traced),depressed,19,negative words,3,3.0,4.5,2.75,-0.0143,0.0019,0.0199,
+siegle2007_amygdala_left_depressed_negative,calibration,siegle2007,left amygdala (traced),depressed,19,negative words,4,4.5,6.0,4.25,0.0265,0.0022,0.0199,
+siegle2007_amygdala_left_depressed_negative,calibration,siegle2007,left amygdala (traced),depressed,19,negative words,5,6.0,7.5,5.75,0.0586,0.0034,0.0199,
+siegle2007_amygdala_left_depressed_negative,calibration,siegle2007,left amygdala (traced),depressed,19,negative words,6,7.5,9.0,7.25,0.0609,0.0035,0.0199,
+siegle2007_amygdala_left_depressed_negative,calibration,siegle2007,left amygdala (traced),depressed,19,negative words,7,9.0,10.5,8.75,0.0446,0.0029,0.0199,
+siegle2007_amygdala_left_depressed_negative,calibration,siegle2007,left amygdala (traced),depressed,19,negative words,8,10.5,12.0,10.25,0.017,0.002,0.0199,
+siegle2007_amygdala_left_control_negative,calibration,siegle2007,left amygdala (traced),control,21,negative words,1,0.0,1.5,-0.25,-0.0002,0.0018,0.019,
+siegle2007_amygdala_left_control_negative,calibration,siegle2007,left amygdala (traced),control,21,negative words,2,1.5,3.0,1.25,-0.0222,0.0021,0.019,
+siegle2007_amygdala_left_control_negative,calibration,siegle2007,left amygdala (traced),control,21,negative words,3,3.0,4.5,2.75,-0.038,0.0026,0.019,
+siegle2007_amygdala_left_control_negative,calibration,siegle2007,left amygdala (traced),control,21,negative words,4,4.5,6.0,4.25,-0.0369,0.0026,0.019,
+siegle2007_amygdala_left_control_negative,calibration,siegle2007,left amygdala (traced),control,21,negative words,5,6.0,7.5,5.75,-0.021,0.0021,0.019,
+siegle2007_amygdala_left_control_negative,calibration,siegle2007,left amygdala (traced),control,21,negative words,6,7.5,9.0,7.25,0.0061,0.0018,0.019,
+siegle2007_amygdala_left_control_negative,calibration,siegle2007,left amygdala (traced),control,21,negative words,7,9.0,10.5,8.75,0.0129,0.0019,0.019,
+siegle2007_amygdala_left_control_negative,calibration,siegle2007,left amygdala (traced),control,21,negative words,8,10.5,12.0,10.25,0.005,0.0018,0.019,
+siegle2007_amygdala_right_depressed_negative,calibration,siegle2007,right amygdala (traced),depressed,19,negative words,1,0.0,1.5,-0.25,0.0,0.0029,0.0267,
+siegle2007_amygdala_right_depressed_negative,calibration,siegle2007,right amygdala (traced),depressed,19,negative words,2,1.5,3.0,1.25,-0.0142,0.003,0.0267,
+siegle2007_amygdala_right_depressed_negative,calibration,siegle2007,right amygdala (traced),depressed,19,negative words,3,3.0,4.5,2.75,0.0095,0.0029,0.0267,
+siegle2007_amygdala_right_depressed_negative,calibration,siegle2007,right amygdala (traced),depressed,19,negative words,4,4.5,6.0,4.25,0.0567,0.0041,0.0267,
+siegle2007_amygdala_right_depressed_negative,calibration,siegle2007,right amygdala (traced),depressed,19,negative words,5,6.0,7.5,5.75,0.0822,0.005,0.0267,
+siegle2007_amygdala_right_depressed_negative,calibration,siegle2007,right amygdala (traced),depressed,19,negative words,6,7.5,9.0,7.25,0.0851,0.0052,0.0267,
+siegle2007_amygdala_right_depressed_negative,calibration,siegle2007,right amygdala (traced),depressed,19,negative words,7,9.0,10.5,8.75,0.0785,0.0049,0.0267,
+siegle2007_amygdala_right_depressed_negative,calibration,siegle2007,right amygdala (traced),depressed,19,negative words,8,10.5,12.0,10.25,0.0658,0.0044,0.0267,
+siegle2007_amygdala_right_control_negative,calibration,siegle2007,right amygdala (traced),control,21,negative words,1,0.0,1.5,-0.25,0.0,0.0029,0.0254,
+siegle2007_amygdala_right_control_negative,calibration,siegle2007,right amygdala (traced),control,21,negative words,2,1.5,3.0,1.25,-0.0305,0.0033,0.0254,
+siegle2007_amygdala_right_control_negative,calibration,siegle2007,right amygdala (traced),control,21,negative words,3,3.0,4.5,2.75,-0.056,0.004,0.0254,
+siegle2007_amygdala_right_control_negative,calibration,siegle2007,right amygdala (traced),control,21,negative words,4,4.5,6.0,4.25,-0.0742,0.0047,0.0254,
+siegle2007_amygdala_right_control_negative,calibration,siegle2007,right amygdala (traced),control,21,negative words,5,6.0,7.5,5.75,-0.0531,0.0039,0.0254,
+siegle2007_amygdala_right_control_negative,calibration,siegle2007,right amygdala (traced),control,21,negative words,6,7.5,9.0,7.25,-0.0124,0.003,0.0254,
+siegle2007_amygdala_right_control_negative,calibration,siegle2007,right amygdala (traced),control,21,negative words,7,9.0,10.5,8.75,0.0149,0.003,0.0254,
+siegle2007_amygdala_right_control_negative,calibration,siegle2007,right amygdala (traced),control,21,negative words,8,10.5,12.0,10.25,0.0149,0.003,0.0254,
+siegle2002_amygdala_left_depressed_negative,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,negative words,1,0.0,4.0,-1.0,0.0144,0.0069,,0.058
+siegle2002_amygdala_left_depressed_negative,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,negative words,2,4.0,8.0,3.0,0.125,0.0054,,0.058
+siegle2002_amygdala_left_depressed_negative,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,negative words,3,8.0,12.0,7.0,0.1646,0.0058,,0.058
+siegle2002_amygdala_left_depressed_negative,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,negative words,4,12.0,16.0,11.0,0.1093,0.0053,,0.058
+siegle2002_amygdala_left_depressed_negative,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,negative words,5,16.0,20.0,15.0,0.1484,0.0056,,0.058
+siegle2002_amygdala_left_depressed_negative,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,negative words,6,20.0,24.0,19.0,0.2577,0.007,,0.058
+siegle2002_amygdala_left_depressed_negative,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,negative words,7,24.0,28.0,23.0,0.3749,0.0093,,0.058
+siegle2002_amygdala_left_depressed_negative,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,negative words,8,28.0,32.0,27.0,0.1869,0.0079,,0.058
+siegle2002_amygdala_left_depressed_positive,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,positive words,1,0.0,4.0,-1.0,0.0009,0.0069,,0.1142
+siegle2002_amygdala_left_depressed_positive,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,positive words,2,4.0,8.0,3.0,0.0288,0.0052,,0.1142
+siegle2002_amygdala_left_depressed_positive,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,positive words,3,8.0,12.0,7.0,0.2492,0.0146,,0.1142
+siegle2002_amygdala_left_depressed_positive,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,positive words,4,12.0,16.0,11.0,-0.0213,0.0072,,0.1142
+siegle2002_amygdala_left_depressed_positive,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,positive words,5,16.0,20.0,15.0,0.0931,0.0052,,0.1142
+siegle2002_amygdala_left_depressed_positive,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,positive words,6,20.0,24.0,19.0,0.0655,0.005,,0.1142
+siegle2002_amygdala_left_depressed_positive,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,positive words,7,24.0,28.0,23.0,0.1674,0.0059,,0.1142
+siegle2002_amygdala_left_depressed_positive,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,positive words,8,28.0,32.0,27.0,0.1901,0.0079,,0.1142
+siegle2002_amygdala_left_depressed_neutral,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,neutral words,1,0.0,4.0,-1.0,0.0189,0.0069,,0.0867
+siegle2002_amygdala_left_depressed_neutral,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,neutral words,2,4.0,8.0,3.0,0.0957,0.0061,,0.0867
+siegle2002_amygdala_left_depressed_neutral,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,neutral words,3,8.0,12.0,7.0,0.2078,0.0119,,0.0867
+siegle2002_amygdala_left_depressed_neutral,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,neutral words,4,12.0,16.0,11.0,0.1388,0.0056,,0.0867
+siegle2002_amygdala_left_depressed_neutral,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,neutral words,5,16.0,20.0,15.0,0.1967,0.0106,,0.0867
+siegle2002_amygdala_left_depressed_neutral,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,neutral words,6,20.0,24.0,19.0,-0.0096,0.0119,,0.0867
+siegle2002_amygdala_left_depressed_neutral,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,neutral words,7,24.0,28.0,23.0,0.1521,0.0057,,0.0867
+siegle2002_amygdala_left_depressed_neutral,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,neutral words,8,28.0,32.0,27.0,0.1906,0.0079,,0.0867
+siegle2002_amygdala_left_control_negative,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,negative words,1,0.0,4.0,-1.0,0.0019,0.0063,,0.067
+siegle2002_amygdala_left_control_negative,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,negative words,2,4.0,8.0,3.0,0.207,0.006,,0.067
+siegle2002_amygdala_left_control_negative,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,negative words,3,8.0,12.0,7.0,0.0925,0.0048,,0.067
+siegle2002_amygdala_left_control_negative,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,negative words,4,12.0,16.0,11.0,0.1275,0.0053,,0.067
+siegle2002_amygdala_left_control_negative,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,negative words,5,16.0,20.0,15.0,0.055,0.0083,,0.067
+siegle2002_amygdala_left_control_negative,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,negative words,6,20.0,24.0,19.0,0.1138,0.0055,,0.067
+siegle2002_amygdala_left_control_negative,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,negative words,7,24.0,28.0,23.0,0.0856,0.0047,,0.067
+siegle2002_amygdala_left_control_negative,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,negative words,8,28.0,32.0,27.0,0.0329,0.0064,,0.067
+siegle2002_amygdala_left_control_positive,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,positive words,1,0.0,4.0,-1.0,0.0012,0.0063,,0.0371
+siegle2002_amygdala_left_control_positive,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,positive words,2,4.0,8.0,3.0,0.0251,0.0044,,0.0371
+siegle2002_amygdala_left_control_positive,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,positive words,3,8.0,12.0,7.0,0.1551,0.0054,,0.0371
+siegle2002_amygdala_left_control_positive,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,positive words,4,12.0,16.0,11.0,0.097,0.0048,,0.0371
+siegle2002_amygdala_left_control_positive,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,positive words,5,16.0,20.0,15.0,0.0785,0.0047,,0.0371
+siegle2002_amygdala_left_control_positive,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,positive words,6,20.0,24.0,19.0,0.063,0.0046,,0.0371
+siegle2002_amygdala_left_control_positive,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,positive words,7,24.0,28.0,23.0,0.0382,0.0045,,0.0371
+siegle2002_amygdala_left_control_positive,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,positive words,8,28.0,32.0,27.0,-0.0229,0.0063,,0.0371
+siegle2002_amygdala_left_control_neutral,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,neutral words,1,0.0,4.0,-1.0,-0.0023,0.0063,,0.0435
+siegle2002_amygdala_left_control_neutral,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,neutral words,2,4.0,8.0,3.0,-0.0311,0.0044,,0.0435
+siegle2002_amygdala_left_control_neutral,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,neutral words,3,8.0,12.0,7.0,0.1483,0.0053,,0.0435
+siegle2002_amygdala_left_control_neutral,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,neutral words,4,12.0,16.0,11.0,0.2307,0.0064,,0.0435
+siegle2002_amygdala_left_control_neutral,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,neutral words,5,16.0,20.0,15.0,0.2104,0.0061,,0.0435
+siegle2002_amygdala_left_control_neutral,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,neutral words,6,20.0,24.0,19.0,0.2178,0.0064,,0.0435
+siegle2002_amygdala_left_control_neutral,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,neutral words,7,24.0,28.0,23.0,0.1969,0.0059,,0.0435
+siegle2002_amygdala_left_control_neutral,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,neutral words,8,28.0,32.0,27.0,0.2334,0.0079,,0.0435
+siegle2002_amygdala_right_depressed_negative,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,negative words,1,0.0,4.0,-1.0,0.0014,0.0132,,0.0945
+siegle2002_amygdala_right_depressed_negative,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,negative words,2,4.0,8.0,3.0,0.2547,0.0105,,0.0945
+siegle2002_amygdala_right_depressed_negative,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,negative words,3,8.0,12.0,7.0,0.3701,0.0118,,0.0945
+siegle2002_amygdala_right_depressed_negative,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,negative words,4,12.0,16.0,11.0,0.3763,0.0118,,0.0945
+siegle2002_amygdala_right_depressed_negative,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,negative words,5,16.0,20.0,15.0,0.2728,0.0106,,0.0945
+siegle2002_amygdala_right_depressed_negative,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,negative words,6,20.0,24.0,19.0,0.4079,0.0123,,0.0945
+siegle2002_amygdala_right_depressed_negative,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,negative words,7,24.0,28.0,23.0,0.5812,0.0162,,0.0945
+siegle2002_amygdala_right_depressed_negative,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,negative words,8,28.0,32.0,27.0,0.2858,0.0144,,0.0945
+siegle2002_amygdala_right_depressed_positive,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,positive words,1,0.0,4.0,-1.0,-0.0,0.0132,,0.0941
+siegle2002_amygdala_right_depressed_positive,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,positive words,2,4.0,8.0,3.0,0.0561,0.0092,,0.0941
+siegle2002_amygdala_right_depressed_positive,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,positive words,3,8.0,12.0,7.0,0.2927,0.0109,,0.0941
+siegle2002_amygdala_right_depressed_positive,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,positive words,4,12.0,16.0,11.0,0.1195,0.0095,,0.0941
+siegle2002_amygdala_right_depressed_positive,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,positive words,5,16.0,20.0,15.0,0.0862,0.0093,,0.0941
+siegle2002_amygdala_right_depressed_positive,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,positive words,6,20.0,24.0,19.0,-0.0433,0.0092,,0.0941
+siegle2002_amygdala_right_depressed_positive,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,positive words,7,24.0,28.0,23.0,0.1171,0.0094,,0.0941
+siegle2002_amygdala_right_depressed_positive,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,positive words,8,28.0,32.0,27.0,0.2052,0.0138,,0.0941
+siegle2002_amygdala_right_depressed_neutral,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,neutral words,1,0.0,4.0,-1.0,0.0053,0.0132,,0.0985
+siegle2002_amygdala_right_depressed_neutral,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,neutral words,2,4.0,8.0,3.0,0.0775,0.0133,,0.0985
+siegle2002_amygdala_right_depressed_neutral,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,neutral words,3,8.0,12.0,7.0,0.2297,0.014,,0.0985
+siegle2002_amygdala_right_depressed_neutral,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,neutral words,4,12.0,16.0,11.0,0.1748,0.0098,,0.0985
+siegle2002_amygdala_right_depressed_neutral,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,neutral words,5,16.0,20.0,15.0,0.1888,0.0106,,0.0985
+siegle2002_amygdala_right_depressed_neutral,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,neutral words,6,20.0,24.0,19.0,-0.0506,0.0155,,0.0985
+siegle2002_amygdala_right_depressed_neutral,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,neutral words,7,24.0,28.0,23.0,0.1214,0.0095,,0.0985
+siegle2002_amygdala_right_depressed_neutral,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,neutral words,8,28.0,32.0,27.0,0.0451,0.0132,,0.0985
+siegle2002_amygdala_right_control_negative,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,negative words,1,0.0,4.0,-1.0,-0.0143,0.0132,,0.103
+siegle2002_amygdala_right_control_negative,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,negative words,2,4.0,8.0,3.0,0.3051,0.011,,0.103
+siegle2002_amygdala_right_control_negative,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,negative words,3,8.0,12.0,7.0,0.1938,0.0099,,0.103
+siegle2002_amygdala_right_control_negative,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,negative words,4,12.0,16.0,11.0,0.2462,0.0113,,0.103
+siegle2002_amygdala_right_control_negative,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,negative words,5,16.0,20.0,15.0,0.0704,0.0093,,0.103
+siegle2002_amygdala_right_control_negative,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,negative words,6,20.0,24.0,19.0,0.0522,0.0092,,0.103
+siegle2002_amygdala_right_control_negative,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,negative words,7,24.0,28.0,23.0,0.197,0.01,,0.103
+siegle2002_amygdala_right_control_negative,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,negative words,8,28.0,32.0,27.0,0.0844,0.0133,,0.103
+siegle2002_amygdala_right_control_positive,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,positive words,1,0.0,4.0,-1.0,-0.0076,0.0132,,0.0594
+siegle2002_amygdala_right_control_positive,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,positive words,2,4.0,8.0,3.0,-0.1252,0.0095,,0.0594
+siegle2002_amygdala_right_control_positive,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,positive words,3,8.0,12.0,7.0,0.0048,0.0091,,0.0594
+siegle2002_amygdala_right_control_positive,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,positive words,4,12.0,16.0,11.0,-0.0091,0.0091,,0.0594
+siegle2002_amygdala_right_control_positive,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,positive words,5,16.0,20.0,15.0,0.0778,0.0093,,0.0594
+siegle2002_amygdala_right_control_positive,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,positive words,6,20.0,24.0,19.0,0.0165,0.0092,,0.0594
+siegle2002_amygdala_right_control_positive,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,positive words,7,24.0,28.0,23.0,-0.1258,0.0095,,0.0594
+siegle2002_amygdala_right_control_positive,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,positive words,8,28.0,32.0,27.0,-0.1889,0.0137,,0.0594
+siegle2002_amygdala_right_control_neutral,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,neutral words,1,0.0,4.0,-1.0,-0.0008,0.0132,,0.0632
+siegle2002_amygdala_right_control_neutral,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,neutral words,2,4.0,8.0,3.0,0.0269,0.01,,0.0632
+siegle2002_amygdala_right_control_neutral,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,neutral words,3,8.0,12.0,7.0,0.2694,0.0106,,0.0632
+siegle2002_amygdala_right_control_neutral,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,neutral words,4,12.0,16.0,11.0,0.2468,0.0104,,0.0632
+siegle2002_amygdala_right_control_neutral,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,neutral words,5,16.0,20.0,15.0,0.1241,0.0095,,0.0632
+siegle2002_amygdala_right_control_neutral,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,neutral words,6,20.0,24.0,19.0,0.0205,0.0092,,0.0632
+siegle2002_amygdala_right_control_neutral,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,neutral words,7,24.0,28.0,23.0,0.0396,0.0092,,0.0632
+siegle2002_amygdala_right_control_neutral,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,neutral words,8,28.0,32.0,27.0,0.101,0.0133,,0.0632
+siegle2002_amygdala_left_depressed_overall,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,all valences (overall mean),1,0.0,4.0,-1.0,0.013,0.0079,,0.0698
+siegle2002_amygdala_left_depressed_overall,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,all valences (overall mean),2,4.0,8.0,3.0,0.0873,0.007,,0.0698
+siegle2002_amygdala_left_depressed_overall,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,all valences (overall mean),3,8.0,12.0,7.0,0.2036,0.0121,,0.0698
+siegle2002_amygdala_left_depressed_overall,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,all valences (overall mean),4,12.0,16.0,11.0,0.0768,0.0098,,0.0698
+siegle2002_amygdala_left_depressed_overall,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,all valences (overall mean),5,16.0,20.0,15.0,0.151,0.0101,,0.0698
+siegle2002_amygdala_left_depressed_overall,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,all valences (overall mean),6,20.0,24.0,19.0,0.1041,0.0076,,0.0698
+siegle2002_amygdala_left_depressed_overall,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,all valences (overall mean),7,24.0,28.0,23.0,0.2327,0.0131,,0.0698
+siegle2002_amygdala_left_depressed_overall,heldout_delayed_test,siegle2002,left amygdala (traced),depressed,7,all valences (overall mean),8,28.0,32.0,27.0,0.193,0.0125,,0.0698
+siegle2002_amygdala_left_control_overall,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,all valences (overall mean),1,0.0,4.0,-1.0,0.0,0.0139,,0.0182
+siegle2002_amygdala_left_control_overall,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,all valences (overall mean),2,4.0,8.0,3.0,0.0683,0.0086,,0.0182
+siegle2002_amygdala_left_control_overall,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,all valences (overall mean),3,8.0,12.0,7.0,0.1363,0.0087,,0.0182
+siegle2002_amygdala_left_control_overall,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,all valences (overall mean),4,12.0,16.0,11.0,0.1568,0.0096,,0.0182
+siegle2002_amygdala_left_control_overall,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,all valences (overall mean),5,16.0,20.0,15.0,0.1123,0.0078,,0.0182
+siegle2002_amygdala_left_control_overall,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,all valences (overall mean),6,20.0,24.0,19.0,0.1302,0.0085,,0.0182
+siegle2002_amygdala_left_control_overall,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,all valences (overall mean),7,24.0,28.0,23.0,0.1103,0.0078,,0.0182
+siegle2002_amygdala_left_control_overall,heldout_delayed_test,siegle2002,left amygdala (traced),control,10,all valences (overall mean),8,28.0,32.0,27.0,0.0817,0.0089,,0.0182
+siegle2002_amygdala_right_depressed_overall,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,all valences (overall mean),1,0.0,4.0,-1.0,0.0096,0.0073,,0.0521
+siegle2002_amygdala_right_depressed_overall,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,all valences (overall mean),2,4.0,8.0,3.0,0.105,0.0073,,0.0521
+siegle2002_amygdala_right_depressed_overall,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,all valences (overall mean),3,8.0,12.0,7.0,0.2269,0.016,,0.0521
+siegle2002_amygdala_right_depressed_overall,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,all valences (overall mean),4,12.0,16.0,11.0,0.132,0.0091,,0.0521
+siegle2002_amygdala_right_depressed_overall,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,all valences (overall mean),5,16.0,20.0,15.0,0.1284,0.0082,,0.0521
+siegle2002_amygdala_right_depressed_overall,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,all valences (overall mean),6,20.0,24.0,19.0,0.1153,0.0088,,0.0521
+siegle2002_amygdala_right_depressed_overall,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,all valences (overall mean),7,24.0,28.0,23.0,0.2065,0.0115,,0.0521
+siegle2002_amygdala_right_depressed_overall,heldout_delayed_test,siegle2002,right amygdala (traced),depressed,7,all valences (overall mean),8,28.0,32.0,27.0,0.1232,0.0096,,0.0521
+siegle2002_amygdala_right_control_overall,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,all valences (overall mean),1,0.0,4.0,-1.0,0.0016,0.0073,,0.0242
+siegle2002_amygdala_right_control_overall,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,all valences (overall mean),2,4.0,8.0,3.0,0.0292,0.0075,,0.0242
+siegle2002_amygdala_right_control_overall,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,all valences (overall mean),3,8.0,12.0,7.0,0.0796,0.0083,,0.0242
+siegle2002_amygdala_right_control_overall,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,all valences (overall mean),4,12.0,16.0,11.0,0.1178,0.0093,,0.0242
+siegle2002_amygdala_right_control_overall,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,all valences (overall mean),5,16.0,20.0,15.0,0.06,0.0062,,0.0242
+siegle2002_amygdala_right_control_overall,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,all valences (overall mean),6,20.0,24.0,19.0,0.0182,0.0051,,0.0242
+siegle2002_amygdala_right_control_overall,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,all valences (overall mean),7,24.0,28.0,23.0,0.0518,0.0057,,0.0242
+siegle2002_amygdala_right_control_overall,heldout_delayed_test,siegle2002,right amygdala (traced),control,10,all valences (overall mean),8,28.0,32.0,27.0,0.013,0.0073,,0.0242
