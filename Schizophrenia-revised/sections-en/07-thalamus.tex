@@ -1,0 +1,137 @@
+% ====================================================================
+\section{Thalamus and sensorimotor cortex}
+\label{sec:thalamus}
+
+The analysis under review reported that patients spend less time in configurations in which the thalamus opposes sensory and motor cortex.
+Such a finding can mean two things.
+It can be a brain state that patients enter less often, or it can restate a difference in ordinary connectivity: two signals that correlate more positively are less often in opposition.
+This section separates the two with one signed contrast, fixed before any group difference was computed.
+Everything here is real data, except the surrogates, which are made from each person's real series.
+
+\subsection{Definitions}
+$T(t)$ is the mean signal of the two thalamic regions and $S(t)$ the mean signal of the sensorimotor regions (\num{\xThalNSmCobre} somatomotor parcels in COBRE, \num{\xThalNSmUcla} pre-, post- and paracentral regions in UCLA), each z-scored over a person's frames.
+Three measures are taken per person, with a threshold $c=\num{\thalThreshold}$:
+\begin{itemize}
+\item the continuous measure, the correlation $r=\mathrm{corr}(T,S)$, which is the baseline that every state claim must beat;
+\item occupancy, the share of frames in opposition, $(T>c,\ S<-c)$ or $(T<-c,\ S>c)$;
+\item dwell, the mean length of an episode of consecutive opposition frames, in frames of 2~s.
+\end{itemize}
+Each measure is computed on the signals as they are (raw) and after subtracting the mean over all regions at each frame (centred).
+
+Occupancy and dwell expected from connectivity alone come from \num{\thalSurrogates} phase-randomised surrogates per person~\cite{prichard1994surrogate}.
+The same random phases are added to $T$ and $S$, which keeps both power spectra and the correlation exactly.
+The excess is the observed value minus the surrogate mean.
+For occupancy, a bivariate Gaussian with the person's own $r$ gives a second expectation.
+A state claim needs a group difference in the excess.
+The four primary tests are the excess of occupancy and of dwell, raw and centred, with a Bonferroni threshold of 0.0125.
+Group tests are adjusted for age, sex, motion and number of frames, with \num{\thalPerms} permutations (Section~\ref{sec:methods-groups}).
+
+\textbf{Drop rule, stated in advance.}
+The state claim is dropped if any of these holds:
+(i) the excess of occupancy and of dwell shows no group difference in the raw version;
+(ii) a group difference in the excess appears only after centring;
+(iii) the second cohort does not show a same-sign difference within scanner.
+
+\subsection{COBRE: a difference in connectivity}
+Patients have a more positive thalamus--sensorimotor correlation than controls (Table~\ref{tab:thalamus}).
+In the raw signals $r$ is \num{\thalRPatRawCobre} in patients and \num{\thalRConRawCobre} in controls ($d=\num{\thalDRawCobre}$ [\num{\thalDLoRawCobre}, \num{\thalDHiRawCobre}], $p=\num{\thalPRawCobre}$).
+After centring it is \num{\thalRPatCenCobre} against \num{\thalRConCenCobre} ($d=\num{\thalDCenCobre}$ [\num{\thalDLoCenCobre}, \num{\thalDHiCenCobre}], $p=\num{\thalPCenCobre}$).
+More positive connectivity between the thalamus and sensorimotor cortex in schizophrenia is a published finding~\cite{woodward2012thalamocortical,anticevic2014thalamocortical}, and the direction here is the same.
+
+Centring changes the level of the correlation, from positive to negative.
+This is expected, because removing a global mean forces correlations toward negative values~\cite{murphy2009global}.
+The group difference does not depend on centring, but it is weaker without it, and the raw $p$ value is not corrected for the number of measures.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Thalamus against sensorimotor cortex. Expected values are means over surrogates that keep each person's correlation. The $p$ values of COBRE are adjusted for age, sex, motion and number of frames; those of UCLA also for scanner. The UCLA release has the global grey-matter signal already regressed out, so its ``as released'' columns are comparable with the centred COBRE columns, not with the raw ones. P: patients; C: controls.}
+\label{tab:thalamus}
+\begin{tabularx}{\linewidth}{@{}Lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{COBRE (\num{\nPatCobre} P, \num{\nConCobre} C)} & \multicolumn{4}{c}{UCLA (\num{\nPatThalUcla} P, \num{\nConThalUcla} C)}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+ & \multicolumn{2}{c}{Raw} & \multicolumn{2}{c}{Centred} & \multicolumn{2}{c}{As released} & \multicolumn{2}{c}{Centred again}\\
+Measure & P & C & P & C & P & C & P & C\\
+\midrule
+Correlation $r$ & \num{\thalRPatRawCobre} & \num{\thalRConRawCobre} & \num{\thalRPatCenCobre} & \num{\thalRConCenCobre} & \num{\thalRPatRawUcla} & \num{\thalRConRawUcla} & \num{\thalRPatCenUcla} & \num{\thalRConCenUcla}\\
+\quad Cohen's $d$ & \multicolumn{2}{c}{\num{\thalDRawCobre}} & \multicolumn{2}{c}{\num{\thalDCenCobre}} & \multicolumn{2}{c}{\num{\thalDRawUcla}} & \multicolumn{2}{c}{\num{\thalDCenUcla}}\\
+\quad $p$ & \multicolumn{2}{c}{\num{\thalPRawCobre}} & \multicolumn{2}{c}{\num{\thalPCenCobre}} & \multicolumn{2}{c}{\num{\thalPScannerRawUcla}} & \multicolumn{2}{c}{\num{\thalPScannerCenUcla}}\\
+\addlinespace
+Occupancy, \% of frames & \num{\xThalOccPatRawCobre} & \num{\xThalOccConRawCobre} & \num{\xThalOccPatCenCobre} & \num{\xThalOccConCenCobre} & \num{\xThalOccPatRawUcla} & \num{\xThalOccConRawUcla} & \num{\xThalOccPatCenUcla} & \num{\xThalOccConCenUcla}\\
+\quad expected & \num{\xThalOccSurrPatRawCobre} & \num{\xThalOccSurrConRawCobre} & \num{\xThalOccSurrPatCenCobre} & \num{\xThalOccSurrConCenCobre} & \num{\xThalOccSurrPatRawUcla} & \num{\xThalOccSurrConRawUcla} & \num{\xThalOccSurrPatCenUcla} & \num{\xThalOccSurrConCenUcla}\\
+\quad $p$ of the excess & \multicolumn{2}{c}{\num{\thalOccExcessPRawCobre}} & \multicolumn{2}{c}{\num{\thalOccExcessPCenCobre}} & \multicolumn{2}{c}{\num{\thalOccExcessPScannerRawUcla}} & \multicolumn{2}{c}{\num{\thalOccExcessPScannerCenUcla}}\\
+\addlinespace
+Dwell, frames & \num{\xThalDwellPatRawCobre} & \num{\xThalDwellConRawCobre} & \num{\xThalDwellPatCenCobre} & \num{\xThalDwellConCenCobre} & \num{\xThalDwellPatRawUcla} & \num{\xThalDwellConRawUcla} & \num{\xThalDwellPatCenUcla} & \num{\xThalDwellConCenUcla}\\
+\quad expected & \num{\xThalDwellSurrPatRawCobre} & \num{\xThalDwellSurrConRawCobre} & \num{\xThalDwellSurrPatCenCobre} & \num{\xThalDwellSurrConCenCobre} & \num{\xThalDwellSurrPatRawUcla} & \num{\xThalDwellSurrConRawUcla} & \num{\xThalDwellSurrPatCenUcla} & \num{\xThalDwellSurrConCenUcla}\\
+\quad $p$ of the excess & \multicolumn{2}{c}{\num{\thalDwellExcessPRawCobre}} & \multicolumn{2}{c}{\num{\thalDwellExcessPCenCobre}} & \multicolumn{2}{c}{\num{\thalDwellExcessPScannerRawUcla}} & \multicolumn{2}{c}{\num{\thalDwellExcessPScannerCenUcla}}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{COBRE: no state beyond connectivity}
+Patients do spend less time in opposition.
+In the raw signals occupancy is \num{\xThalOccPatRawCobre}\% in patients and \num{\xThalOccConRawCobre}\% in controls ($p=\num{\thalOccPRawCobre}$), and dwell is \num{\thalDwellPatRawCobre} against \num{\thalDwellConRawCobre} frames ($p=\num{\thalDwellPRawCobre}$).
+The correlation alone predicts this (Fig.~\ref{fig:thalamus}).
+The group difference in occupancy is \num{\xThalOccDiffRawCobre} percentage points; the surrogates predict \num{\xThalOccSurrDiffRawCobre} and the Gaussian \num{\xThalOccGaussDiffRawCobre}.
+
+The excess shows no group difference.
+For occupancy the difference in the excess is \num{\xThalOccExcessDiffRawCobre} points [\num{\xThalOccExcessDiffLoRawCobre}, \num{\xThalOccExcessDiffHiRawCobre}] ($p=\num{\thalOccExcessPRawCobre}$) in the raw version, and $p=\num{\thalOccExcessPCenCobre}$ after centring.
+For dwell it is \num{\xThalDwellExcessDiffRawCobre} frames [\num{\xThalDwellExcessDiffLoRawCobre}, \num{\xThalDwellExcessDiffHiRawCobre}] ($p=\num{\thalDwellExcessPRawCobre}$), and $p=\num{\thalDwellExcessPCenCobre}$ after centring.
+None of the four primary tests is near its threshold.
+Centring over the ten networks instead of the regions, as the analysis under review did, gives the same answer ($p=\num{\xThalOccExcessPNetCobre}$ and \num{\xThalDwellExcessPNetCobre}).
+The dwell result is the weaker part of this negative finding, because the upper end of its raw interval lies just above zero.
+A small effect on dwell is not excluded; it is not supported.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{thalamus_cobre_observed_expected.png}
+\caption{Opposition of thalamus and sensorimotor cortex in COBRE: observed values, and values expected from each person's correlation alone (a Gaussian with the same $r$, and phase-randomised surrogates). Top: occupancy. Bottom: dwell; its axis starts at 1 frame, the shortest possible episode. The expected occupancy shows the same group difference as the observed one; the expected dwell shows most of it, and the remainder is not significant. Real data and surrogates made from them.}
+\label{fig:thalamus}
+\end{figure}
+
+\subsection{UCLA: the connectivity difference did not replicate}
+The UCLA test used the release of Bryant et al.~\cite{bryant2023data,bryant2024signatures}, the only one with the thalamus that could be obtained (Section~\ref{sec:data-thalamus-release}).
+Two properties of this release limit the test.
+Its authors had already regressed the global grey-matter signal out of the series.
+A raw version therefore does not exist for UCLA, and the release is comparable only with the centred version of COBRE.
+It was also not scrubbed for motion, and the 60-frame rule was not applied.
+
+The correlation is \num{\thalRPatRawUcla} in patients and \num{\thalRConRawUcla} in controls.
+The sign is that of COBRE, but the effect is smaller and not significant: $d=\num{\thalDRawUcla}$ [\num{\thalDLoRawUcla}, \num{\thalDHiRawUcla}], $p=\num{\thalPRawUcla}$ without scanner as a covariate and $p=\num{\thalPScannerRawUcla}$ with it.
+Inside the scanners $d$ is \num{\thalDScanARawUcla} (\num{\scanA}) and \num{\thalDScanBRawUcla} (\num{\scanB}).
+Centring these series again gives \num{\thalRPatCenUcla} against \num{\thalRConCenUcla}, $d=\num{\thalDCenUcla}$, $p=\num{\thalPScannerCenUcla}$ with scanner, and $d=\num{\thalDScanACenUcla}$ and \num{\thalDScanBCenUcla} inside the scanners.
+The connectivity difference did not replicate.
+The test does not show that the difference is absent in UCLA either: its interval for $d$ reaches \num{\thalDHiRawUcla} and overlaps the interval of the centred COBRE version.
+
+The excess over surrogates again shows no group difference, with $p=\num{\thalOccExcessPScannerRawUcla}$ for occupancy and $p=\num{\thalDwellExcessPScannerRawUcla}$ for dwell, scanner included.
+
+\subsection{Outcome of the drop rule}
+Rule (i) is triggered in COBRE and again in UCLA, so the state claim is dropped.
+Rule (ii) is not triggered, because the excess shows no group difference after centring either.
+Rule (iii) has nothing to test for the excess, since COBRE gave no difference whose sign UCLA could match.
+What remains is a difference in ordinary connectivity that is present in COBRE and did not replicate in UCLA.
+
+\subsection{Vigilance as a competing explanation}
+Drowsiness changes the resting signal, and many people do not stay awake: a loss of wakefulness has been reported in a third of participants within 3 minutes~\cite{tagliazucchi2014wakefulness}.
+No eye tracking or EEG was available for this analysis, so only proxies could be examined, and only in COBRE are they informative, because the UCLA release has its global signal removed.
+
+The first proxy is the amplitude of the global signal, which has been found to fall as EEG vigilance rises across people~\cite{wong2013vigilance}.
+It is lower in patients (\num{\xThalGsAmpPatCobre} against \num{\xThalGsAmpConCobre}, $d=\num{\thalGsAmpD}$, $p=\num{\thalGsAmpP}$).
+Read as vigilance, this would make the controls the drowsier group.
+With the amplitude as a covariate the connectivity difference (Fisher $z$) remains, with $p=\num{\xThalRzGsPRawCobre}$ raw and $p=\num{\xThalRzGsPCenCobre}$ centred.
+
+The second proxy is time in the scan.
+The group difference has the same sign in the first half alone ($d=\num{\xThalFirstHalfDRawCobre}$, $p=\num{\xThalFirstHalfPRawCobre}$ raw; $d=\num{\xThalFirstHalfDCenCobre}$, $p=\num{\xThalFirstHalfPCenCobre}$ centred), and the change from the first to the second half does not differ between groups ($p=\num{\xThalDriftGroupPRawCobre}$ and \num{\xThalDriftGroupPCenCobre}).
+
+These proxies do not explain the COBRE difference, but they cannot rule vigilance out.
+Global-signal amplitude is also mean connectivity, and diagnosis, medication, breathing and motion change it as well.
+A half scan lasts 2.5 minutes, so the first half is not a guaranteed waking period.
+A constant difference in alertness over the whole scan would leave no trace in the change between halves.
+Only a recorded vigilance signal could settle the question.
+
+\subsection{Limits of this analysis}
+Medication was not modelled, and it nearly coincides with diagnosis in UCLA (Section~\ref{sec:limits}).
+The thalamus is treated as one region per side, although the published findings differ between its connections with prefrontal and with sensorimotor cortex~\cite{woodward2012thalamocortical}.
+A difference in haemodynamic delay between groups would change a zero-lag correlation without any change in neural coupling; delayed responses in the thalamus of patients have been reported in a small task study~\cite{ford2005delayed}, so this may contribute.
+One threshold was fixed in advance and no other was tried, so a state visible only at extreme amplitudes would be missed.
+The surrogates keep the linear structure of the pair $(T,S)$, and a state defined by other regions would not appear here.

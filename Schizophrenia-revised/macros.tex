@@ -1,0 +1,1941 @@
+% Written by tools/make_macros.py from results/*.json. Do not edit: re-run the script.
+% Values are plain number text (ASCII minus, leading zero). Wrap them in \num{} in running text.
+%
+% \nPatCobre                                42  COBRE patients
+% \nConCobre                                55  COBRE controls
+% \nCobre                                   97  COBRE people
+% \nPatUcla                                 43  UCLA patients (60-frame rule)
+% \nConUcla                                119  UCLA controls
+% \nUcla                                   162  UCLA people
+% \scanA                                 35343  serial number of UCLA scanner A
+% \scanB                                 35426  serial number of UCLA scanner B
+% \nPatScanA                                19  UCLA patients on scanner 35343
+% \nConScanA                                97  UCLA controls on scanner 35343
+% \nScanA                                  116  UCLA people on scanner 35343
+% \nPatScanB                                24  UCLA patients on scanner 35426
+% \nConScanB                                22  UCLA controls on scanner 35426
+% \nScanB                                   46  UCLA people on scanner 35426
+% \nRegCobre                               114  regions in COBRE (cortex + deep)
+% \nRegCx                                  100  cortical regions
+% \nRegDeep                                 14  deep structures in COBRE
+% \nPairs                                 4950  cortical region pairs
+% \radiusMm                                 40  near/far radius in mm
+% \tieMargin                             0.005  tie margin of the frozen plan (R2)
+% \framesPatCobre                          105  mean kept frames, patients
+% \framesConCobre                          124  mean kept frames, controls
+% \fdPatCobre                             0.23  mean framewise displacement (mm), patients
+% \fdConCobre                             0.21  mean framewise displacement (mm), controls
+% \gsAmpPatCobre                          0.48  global-signal amplitude, patients
+% \gsAmpConCobre                          0.55  global-signal amplitude, controls
+% \framesPatUcla                           132  mean kept frames, patients
+% \framesConUcla                           140  mean kept frames, controls
+% \fdPatUcla                              0.14  mean framewise displacement (mm), patients
+% \fdConUcla                              0.11  mean framewise displacement (mm), controls
+% \gsAmpPatUcla                           0.59  global-signal amplitude, patients
+% \gsAmpConUcla                           0.62  global-signal amplitude, controls
+% \agePatUcla                             36.0  mean age, UCLA patients
+% \ageConUcla                             31.3  mean age, UCLA controls
+% \rsqArCobre                            0.245  AR(2) R2, COBRE 114 regions
+% \rsqVarCobre                           0.274  VAR(2) R2, COBRE 114 regions
+% \rsqArPatCobre                         0.205  AR(2) R2 of patients, COBRE 114 regions
+% \rsqArConCobre                         0.275  AR(2) R2 of controls, COBRE 114 regions
+% \gainCobre                            0.0287  gain over AR(2): VAR(2), ridge .05, COBRE 114 regions
+% \gainCobreLo                          0.0234  lower bound
+% \gainCobreHi                          0.0342  upper bound
+% \gainCobreWins                            83  people in whom it is positive
+% \gainCobreN                               97  people scored
+% \gainTunedCobre                       0.0298  gain over AR(2): tuned VAR(2), COBRE 114 regions
+% \gainTunedCobreLo                     0.0240  lower bound
+% \gainTunedCobreHi                     0.0357  upper bound
+% \gainTunedCobreWins                       84  people in whom it is positive
+% \gainTunedCobreN                          97  people scored
+% \gainGsCobre                          0.0046  gain over AR(2): AR(2) + global signal, COBRE 114 regions
+% \gainGsCobreLo                        0.0031  lower bound
+% \gainGsCobreHi                        0.0061  upper bound
+% \gainGsCobreWins                          72  people in whom it is positive
+% \gainGsCobreN                             97  people scored
+% \gainPcOneCobre                       0.0047  gain over AR(2): AR(2) + 1 component, COBRE 114 regions
+% \gainPcOneCobreLo                     0.0031  lower bound
+% \gainPcOneCobreHi                     0.0061  upper bound
+% \gainPcOneCobreWins                       72  people in whom it is positive
+% \gainPcOneCobreN                          97  people scored
+% \gainPcThreeCobre                     0.0096  gain over AR(2): AR(2) + 3 components, COBRE 114 regions
+% \gainPcThreeCobreLo                   0.0077  lower bound
+% \gainPcThreeCobreHi                   0.0115  upper bound
+% \gainPcThreeCobreWins                     79  people in whom it is positive
+% \gainPcThreeCobreN                        97  people scored
+% \gainPcFiveCobre                      0.0174  gain over AR(2): AR(2) + 5 components, COBRE 114 regions
+% \gainPcFiveCobreLo                    0.0146  lower bound
+% \gainPcFiveCobreHi                    0.0203  upper bound
+% \gainPcFiveCobreWins                      86  people in whom it is positive
+% \gainPcFiveCobreN                         97  people scored
+% \gainPcTenCobre                       0.0237  gain over AR(2): AR(2) + 10 components, COBRE 114 regions
+% \gainPcTenCobreLo                     0.0207  lower bound
+% \gainPcTenCobreHi                     0.0269  upper bound
+% \gainPcTenCobreWins                       93  people in whom it is positive
+% \gainPcTenCobreN                          97  people scored
+% \gainPcTwentyCobre                    0.0304  gain over AR(2): AR(2) + 20 components, COBRE 114 regions
+% \gainPcTwentyCobreLo                  0.0268  lower bound
+% \gainPcTwentyCobreHi                  0.0340  upper bound
+% \gainPcTwentyCobreWins                    94  people in whom it is positive
+% \gainPcTwentyCobreN                       97  people scored
+% \gainPcFortyCobre                     0.0340  gain over AR(2): AR(2) + 40 components, COBRE 114 regions
+% \gainPcFortyCobreLo                   0.0297  lower bound
+% \gainPcFortyCobreHi                   0.0382  upper bound
+% \gainPcFortyCobreWins                     91  people in whom it is positive
+% \gainPcFortyCobreN                        97  people scored
+% \gainSepCobre                         0.0366  gain over AR(2): tuned pooled (separable) model, COBRE 114 regions
+% \gainSepCobreLo                       0.0333  lower bound
+% \gainSepCobreHi                       0.0398  upper bound
+% \gainSepCobreWins                         93  people in whom it is positive
+% \gainSepCobreN                            97  people scored
+% \gainNearCobre                        0.0170  gain over AR(2): AR(2) + regions nearer than 40 mm, COBRE 114 regions
+% \gainNearCobreLo                      0.0142  lower bound
+% \gainNearCobreHi                      0.0199  upper bound
+% \gainNearCobreWins                        88  people in whom it is positive
+% \gainNearCobreN                           97  people scored
+% \gainFarCobre                         0.0273  gain over AR(2): AR(2) + regions farther than 40 mm, COBRE 114 regions
+% \gainFarCobreLo                       0.0221  lower bound
+% \gainFarCobreHi                       0.0326  upper bound
+% \gainFarCobreWins                         83  people in whom it is positive
+% \gainFarCobreN                            97  people scored
+% \gsShareCobre                           15.6  global-signal gain as % of the tuned VAR gain, COBRE 114 regions
+% \tunedMinusPcCobre                   -0.0042  tuned VAR minus tuned components, COBRE 114 regions
+% \tunedMinusPcCobreLo                 -0.0070  lower bound
+% \tunedMinusPcCobreHi                 -0.0014  upper bound
+% \tunedMinusPcCobreWins                    31  people in whom it is positive
+% \tunedMinusPcCobreN                       97  people scored
+% \tunedMinusSepCobre                  -0.0068  tuned VAR minus tuned pooled model, COBRE 114 regions
+% \tunedMinusSepCobreLo                -0.0107  lower bound
+% \tunedMinusSepCobreHi                -0.0029  upper bound
+% \tunedMinusSepCobreWins                   32  people in whom it is positive
+% \tunedMinusSepCobreN                      97  people scored
+% \gainPatCobre                         0.0306  VAR(2) gain in patients, COBRE 114 regions
+% \gainPatCobreLo                       0.0215  lower bound
+% \gainPatCobreHi                       0.0400  upper bound
+% \gainPatCobreWins                         34  people in whom it is positive
+% \gainPatCobreN                            42  people scored
+% \gainConCobre                         0.0273  VAR(2) gain in controls, COBRE 114 regions
+% \gainConCobreLo                       0.0211  lower bound
+% \gainConCobreHi                       0.0333  upper bound
+% \gainConCobreWins                         49  people in whom it is positive
+% \gainConCobreN                            55  people scored
+% \rsqArSixCobre                         0.265  AR(6) R2 on the long-history frames, COBRE 114 regions
+% \rsqArTwoLongCobre                     0.252  AR(2) R2 on the same frames, COBRE 114 regions
+% \sharedOverArSixCobre                 0.0264  20 components added to AR(6), COBRE 114 regions
+% \sharedOverArSixCobreLo               0.0228  lower bound
+% \sharedOverArSixCobreHi               0.0301  upper bound
+% \sharedOverArSixCobreWins                 88  people in whom it is positive
+% \sharedOverArSixCobreN                    95  people scored
+% \sharedOverArTwoCobre                 0.0285  20 components added to AR(2), COBRE 114 regions
+% \sharedOverArTwoCobreLo               0.0247  lower bound
+% \sharedOverArTwoCobreHi               0.0324  upper bound
+% \sharedOverArTwoCobreWins                 90  people in whom it is positive
+% \sharedOverArTwoCobreN                    95  people scored
+% \varMinusArSixCobre                   0.0131  VAR(2) minus tuned AR (order 6), COBRE 114 regions
+% \varMinusArSixCobreLo                 0.0072  lower bound
+% \varMinusArSixCobreHi                 0.0191  upper bound
+% \varMinusArSixCobreWins                   67  people in whom it is positive
+% \varMinusArSixCobreN                      95  people scored
+% \gainGsrCobre                         0.0208  VAR(2) gain after global signal regression, COBRE 114 regions
+% \gainGsrCobreLo                       0.0165  lower bound
+% \gainGsrCobreHi                       0.0252  upper bound
+% \gainGsrCobreWins                         80  people in whom it is positive
+% \gainGsrCobreN                            97  people scored
+% \gainSepGsrCobre                      0.0326  pooled-model gain after global signal regression, COBRE 114 regions
+% \gainSepGsrCobreLo                    0.0299  lower bound
+% \gainSepGsrCobreHi                    0.0353  upper bound
+% \gainSepGsrCobreWins                      96  people in whom it is positive
+% \gainSepGsrCobreN                         97  people scored
+% \fwdGainCobre                         0.0306  forward fit minus AR(2), COBRE 114 regions
+% \revGainCobre                         -0.039  fit on time-reversed scans minus AR(2), COBRE 114 regions
+% \symGainCobre                         0.0211  direction-blind fit minus AR(2), COBRE 114 regions
+% \symGainCobreLo                       0.0160  lower bound
+% \symGainCobreHi                       0.0263  upper bound
+% \symGainCobreWins                         77  people in whom it is positive
+% \symGainCobreN                            97  people scored
+% \leadLagCobre                         0.0095  forward minus direction-blind fit, COBRE 114 regions
+% \leadLagCobreLo                       0.0069  lower bound
+% \leadLagCobreHi                       0.0122  upper bound
+% \leadLagCobreWins                         75  people in whom it is positive
+% \leadLagCobreN                            97  people scored
+% \symShareCobre                            69  % of the forward gain that is direction-blind, COBRE 114 regions
+% \leadLagShareCobre                        31  % that needs the direction of time, COBRE 114 regions
+% \leadLagGroupPCobre                     0.72  p of the group difference in lead-lag gain, COBRE 114 regions
+% \firstPairShareCobre                      79  % of lead-lag in the first singular pair, COBRE 114 regions
+% \splitHalfRCobre                        0.87  split-half r of the lead-lag matrix, COBRE 114 regions
+% \patConRCobre                           0.83  patient v control r of the lead-lag matrix, COBRE 114 regions
+% \lagScoreVisCobre                      0.015  mean lag score of block VIS (negative = leads), COBRE 114 regions
+% \lagScoreSmnCobre                     -0.019  mean lag score of block SMN (negative = leads), COBRE 114 regions
+% \lagScoreDanCobre                      0.000  mean lag score of block DAN (negative = leads), COBRE 114 regions
+% \lagScoreSalCobre                     -0.011  mean lag score of block SAL (negative = leads), COBRE 114 regions
+% \lagScoreLimCobre                      0.008  mean lag score of block LIM (negative = leads), COBRE 114 regions
+% \lagScoreFpnCobre                      0.006  mean lag score of block FPN (negative = leads), COBRE 114 regions
+% \lagScoreDmnCobre                      0.002  mean lag score of block DMN (negative = leads), COBRE 114 regions
+% \lagScoreStrCobre                     -0.001  mean lag score of block STR (negative = leads), COBRE 114 regions
+% \lagScoreMtlCobre                     -0.008  mean lag score of block MTL (negative = leads), COBRE 114 regions
+% \lagScoreThaCobre                      0.010  mean lag score of block THA (negative = leads), COBRE 114 regions
+% \rsqArFourSecCobre                     0.039  AR(2) R2 4 s ahead, COBRE 114 regions
+% \gainFourSecCobre                     0.0235  tuned VAR gain 4 s ahead, COBRE 114 regions
+% \gainFourSecCobreLo                   0.0190  lower bound
+% \gainFourSecCobreHi                   0.0280  upper bound
+% \gainFourSecCobreWins                     85  people in whom it is positive
+% \gainFourSecCobreN                        97  people scored
+% \fcastDCobre                           -0.70  Cohen d, patient v control AR(2) R2, COBRE 114 regions
+% \fcastUnadjCobre                      -0.070  unadjusted patient-control difference in AR(2) R2, COBRE 114 regions
+% \fcastUnadjCobreP                      0.002  permutation p
+% \fcastAdjCobre                        -0.041  the same adjusted for age, sex, motion, frames (and scanner), COBRE 114 regions
+% \fcastAdjCobreP                        0.017  permutation p
+% \fcastAdjGsCobre                      -0.031  the same with global-signal amplitude added, COBRE 114 regions
+% \fcastAdjGsCobreP                      0.099  permutation p
+% \fcastLowMotionCobre                  -0.063  adjusted difference in the quieter half, COBRE 114 regions
+% \fcastLowMotionCobreP                  0.009  permutation p
+% \nPatLowMotionCobre                       18  patients in the quieter half
+% \nConLowMotionCobre                       31  controls in the quieter half
+% \fcastMotionShareCobre                    41  % of the unadjusted difference removed by adjustment, COBRE 114 regions
+% \fcastCorrGsCobre                       0.29  r of AR(2) R2 with global-signal amplitude, COBRE 114 regions
+% \fcastCorrFdCobre                      -0.54  r of AR(2) R2 with motion, COBRE 114 regions
+% \fcastCorrFramesCobre                   0.61  r of AR(2) R2 with kept frames, COBRE 114 regions
+% \pooledGainDCobre                       0.04  Cohen d of the pooled gain, COBRE 114 regions
+% \pooledGainAdjCobre                   0.0001  adjusted group difference in pooled gain, COBRE 114 regions
+% \pooledGainAdjCobreP                    0.99  permutation p
+% \varGainUnadjCobre                    0.0033  unadjusted group difference in VAR gain, COBRE 114 regions
+% \varGainUnadjCobreP                     0.54  permutation p
+% \varGainAdjCobre                     -0.0005  adjusted group difference in VAR gain, COBRE 114 regions
+% \varGainAdjCobreP                       0.93  permutation p
+% \pooledGainCorrFdCobre                  0.05  r of pooled gain with motion, COBRE 114 regions
+% \pooledGainCorrFramesCobre             -0.03  r of pooled gain with frames, COBRE 114 regions
+% \rsqArCobreCx                          0.256  AR(2) R2, COBRE cortex
+% \rsqVarCobreCx                         0.285  VAR(2) R2, COBRE cortex
+% \rsqArPatCobreCx                       0.215  AR(2) R2 of patients, COBRE cortex
+% \rsqArConCobreCx                       0.287  AR(2) R2 of controls, COBRE cortex
+% \gainCobreCx                          0.0295  gain over AR(2): VAR(2), ridge .05, COBRE cortex
+% \gainCobreCxLo                        0.0241  lower bound
+% \gainCobreCxHi                        0.0350  upper bound
+% \gainCobreCxWins                          84  people in whom it is positive
+% \gainCobreCxN                             97  people scored
+% \gainTunedCobreCx                     0.0307  gain over AR(2): tuned VAR(2), COBRE cortex
+% \gainTunedCobreCxLo                   0.0250  lower bound
+% \gainTunedCobreCxHi                   0.0365  upper bound
+% \gainTunedCobreCxWins                     83  people in whom it is positive
+% \gainTunedCobreCxN                        97  people scored
+% \gainGsCobreCx                        0.0044  gain over AR(2): AR(2) + global signal, COBRE cortex
+% \gainGsCobreCxLo                      0.0029  lower bound
+% \gainGsCobreCxHi                      0.0058  upper bound
+% \gainGsCobreCxWins                        71  people in whom it is positive
+% \gainGsCobreCxN                           97  people scored
+% \gainPcOneCobreCx                     0.0044  gain over AR(2): AR(2) + 1 component, COBRE cortex
+% \gainPcOneCobreCxLo                   0.0029  lower bound
+% \gainPcOneCobreCxHi                   0.0058  upper bound
+% \gainPcOneCobreCxWins                     70  people in whom it is positive
+% \gainPcOneCobreCxN                        97  people scored
+% \gainPcThreeCobreCx                   0.0103  gain over AR(2): AR(2) + 3 components, COBRE cortex
+% \gainPcThreeCobreCxLo                 0.0083  lower bound
+% \gainPcThreeCobreCxHi                 0.0123  upper bound
+% \gainPcThreeCobreCxWins                   83  people in whom it is positive
+% \gainPcThreeCobreCxN                      97  people scored
+% \gainPcFiveCobreCx                    0.0176  gain over AR(2): AR(2) + 5 components, COBRE cortex
+% \gainPcFiveCobreCxLo                  0.0147  lower bound
+% \gainPcFiveCobreCxHi                  0.0205  upper bound
+% \gainPcFiveCobreCxWins                    89  people in whom it is positive
+% \gainPcFiveCobreCxN                       97  people scored
+% \gainPcTenCobreCx                     0.0234  gain over AR(2): AR(2) + 10 components, COBRE cortex
+% \gainPcTenCobreCxLo                   0.0201  lower bound
+% \gainPcTenCobreCxHi                   0.0269  upper bound
+% \gainPcTenCobreCxWins                     92  people in whom it is positive
+% \gainPcTenCobreCxN                        97  people scored
+% \gainPcTwentyCobreCx                  0.0320  gain over AR(2): AR(2) + 20 components, COBRE cortex
+% \gainPcTwentyCobreCxLo                0.0281  lower bound
+% \gainPcTwentyCobreCxHi                0.0359  upper bound
+% \gainPcTwentyCobreCxWins                  94  people in whom it is positive
+% \gainPcTwentyCobreCxN                     97  people scored
+% \gainPcFortyCobreCx                   0.0335  gain over AR(2): AR(2) + 40 components, COBRE cortex
+% \gainPcFortyCobreCxLo                 0.0289  lower bound
+% \gainPcFortyCobreCxHi                 0.0381  upper bound
+% \gainPcFortyCobreCxWins                   90  people in whom it is positive
+% \gainPcFortyCobreCxN                      97  people scored
+% \gainSepCobreCx                       0.0369  gain over AR(2): tuned pooled (separable) model, COBRE cortex
+% \gainSepCobreCxLo                     0.0336  lower bound
+% \gainSepCobreCxHi                     0.0402  upper bound
+% \gainSepCobreCxWins                       94  people in whom it is positive
+% \gainSepCobreCxN                          97  people scored
+% \gainNearCobreCx                      0.0164  gain over AR(2): AR(2) + regions nearer than 40 mm, COBRE cortex
+% \gainNearCobreCxLo                    0.0136  lower bound
+% \gainNearCobreCxHi                    0.0193  upper bound
+% \gainNearCobreCxWins                      88  people in whom it is positive
+% \gainNearCobreCxN                         97  people scored
+% \gainFarCobreCx                       0.0278  gain over AR(2): AR(2) + regions farther than 40 mm, COBRE cortex
+% \gainFarCobreCxLo                     0.0225  lower bound
+% \gainFarCobreCxHi                     0.0332  upper bound
+% \gainFarCobreCxWins                       83  people in whom it is positive
+% \gainFarCobreCxN                          97  people scored
+% \gsShareCobreCx                         14.3  global-signal gain as % of the tuned VAR gain, COBRE cortex
+% \tunedMinusPcCobreCx                 -0.0020  tuned VAR minus tuned components, COBRE cortex
+% \tunedMinusPcCobreCxLo               -0.0046  lower bound
+% \tunedMinusPcCobreCxHi                0.0008  upper bound
+% \tunedMinusPcCobreCxWins                  37  people in whom it is positive
+% \tunedMinusPcCobreCxN                     97  people scored
+% \tunedMinusSepCobreCx                -0.0062  tuned VAR minus tuned pooled model, COBRE cortex
+% \tunedMinusSepCobreCxLo              -0.0097  lower bound
+% \tunedMinusSepCobreCxHi              -0.0026  upper bound
+% \tunedMinusSepCobreCxWins                 32  people in whom it is positive
+% \tunedMinusSepCobreCxN                    97  people scored
+% \gainPatCobreCx                       0.0311  VAR(2) gain in patients, COBRE cortex
+% \gainPatCobreCxLo                     0.0219  lower bound
+% \gainPatCobreCxHi                     0.0406  upper bound
+% \gainPatCobreCxWins                       35  people in whom it is positive
+% \gainPatCobreCxN                          42  people scored
+% \gainConCobreCx                       0.0282  VAR(2) gain in controls, COBRE cortex
+% \gainConCobreCxLo                     0.0217  lower bound
+% \gainConCobreCxHi                     0.0346  upper bound
+% \gainConCobreCxWins                       49  people in whom it is positive
+% \gainConCobreCxN                          55  people scored
+% \rsqArSixCobreCx                       0.276  AR(6) R2 on the long-history frames, COBRE cortex
+% \rsqArTwoLongCobreCx                   0.263  AR(2) R2 on the same frames, COBRE cortex
+% \sharedOverArSixCobreCx               0.0279  20 components added to AR(6), COBRE cortex
+% \sharedOverArSixCobreCxLo             0.0238  lower bound
+% \sharedOverArSixCobreCxHi             0.0320  upper bound
+% \sharedOverArSixCobreCxWins               88  people in whom it is positive
+% \sharedOverArSixCobreCxN                  95  people scored
+% \sharedOverArTwoCobreCx               0.0301  20 components added to AR(2), COBRE cortex
+% \sharedOverArTwoCobreCxLo             0.0258  lower bound
+% \sharedOverArTwoCobreCxHi             0.0344  upper bound
+% \sharedOverArTwoCobreCxWins               89  people in whom it is positive
+% \sharedOverArTwoCobreCxN                  95  people scored
+% \varMinusArSixCobreCx                 0.0140  VAR(2) minus tuned AR (order 6), COBRE cortex
+% \varMinusArSixCobreCxLo               0.0080  lower bound
+% \varMinusArSixCobreCxHi               0.0200  upper bound
+% \varMinusArSixCobreCxWins                 64  people in whom it is positive
+% \varMinusArSixCobreCxN                    95  people scored
+% \gainGsrCobreCx                       0.0240  VAR(2) gain after global signal regression, COBRE cortex
+% \gainGsrCobreCxLo                     0.0197  lower bound
+% \gainGsrCobreCxHi                     0.0285  upper bound
+% \gainGsrCobreCxWins                       84  people in whom it is positive
+% \gainGsrCobreCxN                          97  people scored
+% \gainSepGsrCobreCx                    0.0342  pooled-model gain after global signal regression, COBRE cortex
+% \gainSepGsrCobreCxLo                  0.0315  lower bound
+% \gainSepGsrCobreCxHi                  0.0370  upper bound
+% \gainSepGsrCobreCxWins                    97  people in whom it is positive
+% \gainSepGsrCobreCxN                       97  people scored
+% \fwdGainCobreCx                       0.0307  forward fit minus AR(2), COBRE cortex
+% \revGainCobreCx                       -0.037  fit on time-reversed scans minus AR(2), COBRE cortex
+% \symGainCobreCx                       0.0203  direction-blind fit minus AR(2), COBRE cortex
+% \symGainCobreCxLo                     0.0150  lower bound
+% \symGainCobreCxHi                     0.0259  upper bound
+% \symGainCobreCxWins                       76  people in whom it is positive
+% \symGainCobreCxN                          97  people scored
+% \leadLagCobreCx                       0.0103  forward minus direction-blind fit, COBRE cortex
+% \leadLagCobreCxLo                     0.0077  lower bound
+% \leadLagCobreCxHi                     0.0130  upper bound
+% \leadLagCobreCxWins                       74  people in whom it is positive
+% \leadLagCobreCxN                          97  people scored
+% \symShareCobreCx                          66  % of the forward gain that is direction-blind, COBRE cortex
+% \leadLagShareCobreCx                      34  % that needs the direction of time, COBRE cortex
+% \leadLagGroupPCobreCx                   0.48  p of the group difference in lead-lag gain, COBRE cortex
+% \firstPairShareCobreCx                    82  % of lead-lag in the first singular pair, COBRE cortex
+% \splitHalfRCobreCx                      0.88  split-half r of the lead-lag matrix, COBRE cortex
+% \patConRCobreCx                         0.85  patient v control r of the lead-lag matrix, COBRE cortex
+% \lagScoreVisCobreCx                    0.015  mean lag score of block VIS (negative = leads), COBRE cortex
+% \lagScoreSmnCobreCx                   -0.020  mean lag score of block SMN (negative = leads), COBRE cortex
+% \lagScoreDanCobreCx                   -0.002  mean lag score of block DAN (negative = leads), COBRE cortex
+% \lagScoreSalCobreCx                   -0.012  mean lag score of block SAL (negative = leads), COBRE cortex
+% \lagScoreLimCobreCx                    0.010  mean lag score of block LIM (negative = leads), COBRE cortex
+% \lagScoreFpnCobreCx                    0.006  mean lag score of block FPN (negative = leads), COBRE cortex
+% \lagScoreDmnCobreCx                    0.002  mean lag score of block DMN (negative = leads), COBRE cortex
+% \rsqArFourSecCobreCx                   0.041  AR(2) R2 4 s ahead, COBRE cortex
+% \gainFourSecCobreCx                   0.0214  tuned VAR gain 4 s ahead, COBRE cortex
+% \gainFourSecCobreCxLo                 0.0167  lower bound
+% \gainFourSecCobreCxHi                 0.0260  upper bound
+% \gainFourSecCobreCxWins                   80  people in whom it is positive
+% \gainFourSecCobreCxN                      97  people scored
+% \fcastDCobreCx                         -0.69  Cohen d, patient v control AR(2) R2, COBRE cortex
+% \fcastUnadjCobreCx                    -0.071  unadjusted patient-control difference in AR(2) R2, COBRE cortex
+% \fcastUnadjCobreCxP                    0.002  permutation p
+% \fcastAdjCobreCx                      -0.041  the same adjusted for age, sex, motion, frames (and scanner), COBRE cortex
+% \fcastAdjCobreCxP                      0.024  permutation p
+% \fcastAdjGsCobreCx                    -0.030  the same with global-signal amplitude added, COBRE cortex
+% \fcastAdjGsCobreCxP                     0.12  permutation p
+% \fcastLowMotionCobreCx                -0.063  adjusted difference in the quieter half, COBRE cortex
+% \fcastLowMotionCobreCxP                0.011  permutation p
+% \nPatLowMotionCobreCx                     18  patients in the quieter half
+% \nConLowMotionCobreCx                     31  controls in the quieter half
+% \fcastMotionShareCobreCx                  43  % of the unadjusted difference removed by adjustment, COBRE cortex
+% \fcastCorrGsCobreCx                     0.27  r of AR(2) R2 with global-signal amplitude, COBRE cortex
+% \fcastCorrFdCobreCx                    -0.54  r of AR(2) R2 with motion, COBRE cortex
+% \fcastCorrFramesCobreCx                 0.61  r of AR(2) R2 with kept frames, COBRE cortex
+% \pooledGainDCobreCx                     0.05  Cohen d of the pooled gain, COBRE cortex
+% \pooledGainAdjCobreCx                 0.0003  adjusted group difference in pooled gain, COBRE cortex
+% \pooledGainAdjCobreCxP                  0.94  permutation p
+% \varGainUnadjCobreCx                  0.0029  unadjusted group difference in VAR gain, COBRE cortex
+% \varGainUnadjCobreCxP                   0.61  permutation p
+% \varGainAdjCobreCx                   -0.0004  adjusted group difference in VAR gain, COBRE cortex
+% \varGainAdjCobreCxP                     0.94  permutation p
+% \pooledGainCorrFdCobreCx                0.05  r of pooled gain with motion, COBRE cortex
+% \pooledGainCorrFramesCobreCx           -0.04  r of pooled gain with frames, COBRE cortex
+% \rsqArWithin                           0.180  AR(2) R2, UCLA within
+% \rsqVarWithin                          0.260  VAR(2) R2, UCLA within
+% \rsqArPatWithin                        0.132  AR(2) R2 of patients, UCLA within
+% \rsqArConWithin                        0.197  AR(2) R2 of controls, UCLA within
+% \gainWithin                           0.0800  gain over AR(2): VAR(2), ridge .05, UCLA within
+% \gainWithinLo                         0.0750  lower bound
+% \gainWithinHi                         0.0851  upper bound
+% \gainWithinWins                          162  people in whom it is positive
+% \gainWithinN                             162  people scored
+% \gainTunedWithin                      0.0803  gain over AR(2): tuned VAR(2), UCLA within
+% \gainTunedWithinLo                    0.0753  lower bound
+% \gainTunedWithinHi                    0.0855  upper bound
+% \gainTunedWithinWins                     162  people in whom it is positive
+% \gainTunedWithinN                        162  people scored
+% \gainGsWithin                         0.0123  gain over AR(2): AR(2) + global signal, UCLA within
+% \gainGsWithinLo                       0.0098  lower bound
+% \gainGsWithinHi                       0.0149  upper bound
+% \gainGsWithinWins                        125  people in whom it is positive
+% \gainGsWithinN                           162  people scored
+% \gainPcOneWithin                      0.0124  gain over AR(2): AR(2) + 1 component, UCLA within
+% \gainPcOneWithinLo                    0.0099  lower bound
+% \gainPcOneWithinHi                    0.0149  upper bound
+% \gainPcOneWithinWins                     125  people in whom it is positive
+% \gainPcOneWithinN                        162  people scored
+% \gainPcThreeWithin                    0.0235  gain over AR(2): AR(2) + 3 components, UCLA within
+% \gainPcThreeWithinLo                  0.0208  lower bound
+% \gainPcThreeWithinHi                  0.0262  upper bound
+% \gainPcThreeWithinWins                   149  people in whom it is positive
+% \gainPcThreeWithinN                      162  people scored
+% \gainPcFiveWithin                     0.0354  gain over AR(2): AR(2) + 5 components, UCLA within
+% \gainPcFiveWithinLo                   0.0321  lower bound
+% \gainPcFiveWithinHi                   0.0386  upper bound
+% \gainPcFiveWithinWins                    153  people in whom it is positive
+% \gainPcFiveWithinN                       162  people scored
+% \gainPcTenWithin                      0.0508  gain over AR(2): AR(2) + 10 components, UCLA within
+% \gainPcTenWithinLo                    0.0470  lower bound
+% \gainPcTenWithinHi                    0.0546  upper bound
+% \gainPcTenWithinWins                     157  people in whom it is positive
+% \gainPcTenWithinN                        162  people scored
+% \gainPcTwentyWithin                   0.0692  gain over AR(2): AR(2) + 20 components, UCLA within
+% \gainPcTwentyWithinLo                 0.0648  lower bound
+% \gainPcTwentyWithinHi                 0.0736  upper bound
+% \gainPcTwentyWithinWins                  162  people in whom it is positive
+% \gainPcTwentyWithinN                     162  people scored
+% \gainPcFortyWithin                    0.0773  gain over AR(2): AR(2) + 40 components, UCLA within
+% \gainPcFortyWithinLo                  0.0724  lower bound
+% \gainPcFortyWithinHi                  0.0822  upper bound
+% \gainPcFortyWithinWins                   162  people in whom it is positive
+% \gainPcFortyWithinN                      162  people scored
+% \gainSepWithin                        0.0746  gain over AR(2): tuned pooled (separable) model, UCLA within
+% \gainSepWithinLo                      0.0702  lower bound
+% \gainSepWithinHi                      0.0791  upper bound
+% \gainSepWithinWins                       162  people in whom it is positive
+% \gainSepWithinN                          162  people scored
+% \gainNearWithin                       0.0293  gain over AR(2): AR(2) + regions nearer than 40 mm, UCLA within
+% \gainNearWithinLo                     0.0270  lower bound
+% \gainNearWithinHi                     0.0317  upper bound
+% \gainNearWithinWins                      160  people in whom it is positive
+% \gainNearWithinN                         162  people scored
+% \gainFarWithin                        0.0750  gain over AR(2): AR(2) + regions farther than 40 mm, UCLA within
+% \gainFarWithinLo                      0.0700  lower bound
+% \gainFarWithinHi                      0.0800  upper bound
+% \gainFarWithinWins                       162  people in whom it is positive
+% \gainFarWithinN                          162  people scored
+% \gsShareWithin                          15.4  global-signal gain as % of the tuned VAR gain, UCLA within
+% \tunedMinusPcWithin                   0.0030  tuned VAR minus tuned components, UCLA within
+% \tunedMinusPcWithinLo                 0.0017  lower bound
+% \tunedMinusPcWithinHi                 0.0044  upper bound
+% \tunedMinusPcWithinWins                  103  people in whom it is positive
+% \tunedMinusPcWithinN                     162  people scored
+% \tunedMinusSepWithin                  0.0058  tuned VAR minus tuned pooled model, UCLA within
+% \tunedMinusSepWithinLo                0.0038  lower bound
+% \tunedMinusSepWithinHi                0.0078  upper bound
+% \tunedMinusSepWithinWins                 105  people in whom it is positive
+% \tunedMinusSepWithinN                    162  people scored
+% \gainPatWithin                        0.0876  VAR(2) gain in patients, UCLA within
+% \gainPatWithinLo                      0.0783  lower bound
+% \gainPatWithinHi                      0.0971  upper bound
+% \gainPatWithinWins                        43  people in whom it is positive
+% \gainPatWithinN                           43  people scored
+% \gainConWithin                        0.0773  VAR(2) gain in controls, UCLA within
+% \gainConWithinLo                      0.0714  lower bound
+% \gainConWithinHi                      0.0834  upper bound
+% \gainConWithinWins                       119  people in whom it is positive
+% \gainConWithinN                          119  people scored
+% \rsqArSixWithin                        0.193  AR(6) R2 on the long-history frames, UCLA within
+% \rsqArTwoLongWithin                    0.184  AR(2) R2 on the same frames, UCLA within
+% \sharedOverArSixWithin                0.0648  20 components added to AR(6), UCLA within
+% \sharedOverArSixWithinLo              0.0604  lower bound
+% \sharedOverArSixWithinHi              0.0694  upper bound
+% \sharedOverArSixWithinWins               161  people in whom it is positive
+% \sharedOverArSixWithinN                  162  people scored
+% \sharedOverArTwoWithin                0.0685  20 components added to AR(2), UCLA within
+% \sharedOverArTwoWithinLo              0.0639  lower bound
+% \sharedOverArTwoWithinHi              0.0733  upper bound
+% \sharedOverArTwoWithinWins               161  people in whom it is positive
+% \sharedOverArTwoWithinN                  162  people scored
+% \varMinusArSixWithin                  0.0694  VAR(2) minus tuned AR (order 6), UCLA within
+% \varMinusArSixWithinLo                0.0640  lower bound
+% \varMinusArSixWithinHi                0.0748  upper bound
+% \varMinusArSixWithinWins                 159  people in whom it is positive
+% \varMinusArSixWithinN                    162  people scored
+% \gainGsrWithin                        0.0705  VAR(2) gain after global signal regression, UCLA within
+% \gainGsrWithinLo                      0.0663  lower bound
+% \gainGsrWithinHi                      0.0748  upper bound
+% \gainGsrWithinWins                       161  people in whom it is positive
+% \gainGsrWithinN                          162  people scored
+% \gainSepGsrWithin                     0.0685  pooled-model gain after global signal regression, UCLA within
+% \gainSepGsrWithinLo                   0.0650  lower bound
+% \gainSepGsrWithinHi                   0.0720  upper bound
+% \gainSepGsrWithinWins                    162  people in whom it is positive
+% \gainSepGsrWithinN                       162  people scored
+% \fwdGainWithin                        0.0803  forward fit minus AR(2), UCLA within
+% \revGainWithin                        -0.022  fit on time-reversed scans minus AR(2), UCLA within
+% \symGainWithin                        0.0573  direction-blind fit minus AR(2), UCLA within
+% \symGainWithinLo                      0.0528  lower bound
+% \symGainWithinHi                      0.0620  upper bound
+% \symGainWithinWins                       158  people in whom it is positive
+% \symGainWithinN                          162  people scored
+% \leadLagWithin                        0.0230  forward minus direction-blind fit, UCLA within
+% \leadLagWithinLo                      0.0201  lower bound
+% \leadLagWithinHi                      0.0258  upper bound
+% \leadLagWithinWins                       146  people in whom it is positive
+% \leadLagWithinN                          162  people scored
+% \symShareWithin                           71  % of the forward gain that is direction-blind, UCLA within
+% \leadLagShareWithin                       29  % that needs the direction of time, UCLA within
+% \leadLagGroupPWithin                    0.68  p of the group difference in lead-lag gain, UCLA within
+% \firstPairShareWithin                     87  % of lead-lag in the first singular pair, UCLA within
+% \splitHalfRWithin                       0.94  split-half r of the lead-lag matrix, UCLA within
+% \patConRWithin                          0.86  patient v control r of the lead-lag matrix, UCLA within
+% \lagScoreVisWithin                     0.018  mean lag score of block VIS (negative = leads), UCLA within
+% \lagScoreSmnWithin                    -0.022  mean lag score of block SMN (negative = leads), UCLA within
+% \lagScoreDanWithin                    -0.006  mean lag score of block DAN (negative = leads), UCLA within
+% \lagScoreSalWithin                    -0.012  mean lag score of block SAL (negative = leads), UCLA within
+% \lagScoreLimWithin                     0.007  mean lag score of block LIM (negative = leads), UCLA within
+% \lagScoreFpnWithin                     0.012  mean lag score of block FPN (negative = leads), UCLA within
+% \lagScoreDmnWithin                     0.002  mean lag score of block DMN (negative = leads), UCLA within
+% \rsqArFourSecWithin                    0.028  AR(2) R2 4 s ahead, UCLA within
+% \gainFourSecWithin                    0.0345  tuned VAR gain 4 s ahead, UCLA within
+% \gainFourSecWithinLo                  0.0306  lower bound
+% \gainFourSecWithinHi                  0.0385  upper bound
+% \gainFourSecWithinWins                   150  people in whom it is positive
+% \gainFourSecWithinN                      162  people scored
+% \fcastDWithin                          -0.81  Cohen d, patient v control AR(2) R2, UCLA within
+% \fcastUnadjWithin                     -0.066  unadjusted patient-control difference in AR(2) R2, UCLA within
+% \fcastUnadjWithinP                    0.0002  permutation p
+% \fcastAdjWithin                       -0.047  the same adjusted for age, sex, motion, frames (and scanner), UCLA within
+% \fcastAdjWithinP                       0.003  permutation p
+% \fcastAdjGsWithin                     -0.029  the same with global-signal amplitude added, UCLA within
+% \fcastAdjGsWithinP                     0.029  permutation p
+% \fcastLowMotionWithin                 -0.051  adjusted difference in the quieter half, UCLA within
+% \fcastLowMotionWithinP                 0.046  permutation p
+% \nPatLowMotionWithin                      11  patients in the quieter half
+% \nConLowMotionWithin                      70  controls in the quieter half
+% \fcastMotionShareWithin                   29  % of the unadjusted difference removed by adjustment, UCLA within
+% \fcastCorrGsWithin                      0.45  r of AR(2) R2 with global-signal amplitude, UCLA within
+% \fcastCorrFdWithin                     -0.32  r of AR(2) R2 with motion, UCLA within
+% \fcastCorrFramesWithin                  0.34  r of AR(2) R2 with kept frames, UCLA within
+% \pooledGainDWithin                      0.16  Cohen d of the pooled gain, UCLA within
+% \pooledGainAdjWithin                  0.0027  adjusted group difference in pooled gain, UCLA within
+% \pooledGainAdjWithinP                   0.65  permutation p
+% \varGainUnadjWithin                   0.0103  unadjusted group difference in VAR gain, UCLA within
+% \varGainUnadjWithinP                   0.083  permutation p
+% \varGainAdjWithin                     0.0064  adjusted group difference in VAR gain, UCLA within
+% \varGainAdjWithinP                      0.33  permutation p
+% \pooledGainCorrFdWithin                 0.10  r of pooled gain with motion, UCLA within
+% \pooledGainCorrFramesWithin            -0.15  r of pooled gain with frames, UCLA within
+% \fcastScanA                           -0.033  adjusted patient-control difference in AR(2) R2 inside scanner 35343
+% \fcastScanAP                           0.074  permutation p
+% \rsqArPatScanA                         0.160  AR(2) R2 of patients on scanner 35343
+% \rsqArConScanA                         0.197  AR(2) R2 of controls on scanner 35343
+% \fcastScanB                           -0.075  adjusted patient-control difference in AR(2) R2 inside scanner 35426
+% \fcastScanBP                           0.019  permutation p
+% \rsqArPatScanB                         0.109  AR(2) R2 of patients on scanner 35426
+% \rsqArConScanB                         0.199  AR(2) R2 of controls on scanner 35426
+% \rsqArTransfer                         0.155  AR(2) R2, COBRE model on UCLA people
+% \rsqVarTransfer                        0.196  VAR(2) R2, COBRE model on UCLA people
+% \gainTransfer                         0.0408  gain over AR(2): VAR(2), ridge .05, transfer
+% \gainTransferLo                       0.0365  lower bound
+% \gainTransferHi                       0.0455  upper bound
+% \gainTransferWins                        154  people in whom it is positive
+% \gainTransferN                           162  people scored
+% \gainTunedTransfer                    0.0497  gain over AR(2): tuned VAR(2), transfer
+% \gainTunedTransferLo                  0.0449  lower bound
+% \gainTunedTransferHi                  0.0548  upper bound
+% \gainTunedTransferWins                   159  people in whom it is positive
+% \gainTunedTransferN                      162  people scored
+% \gainGsTransfer                       0.0075  gain over AR(2): AR(2) + global signal, transfer
+% \gainGsTransferLo                     0.0061  lower bound
+% \gainGsTransferHi                     0.0088  upper bound
+% \gainGsTransferWins                      126  people in whom it is positive
+% \gainGsTransferN                         162  people scored
+% \gainPcTwentyTransfer                 0.0372  gain over AR(2): AR(2) + 20 components, transfer
+% \gainPcTwentyTransferLo               0.0341  lower bound
+% \gainPcTwentyTransferHi               0.0404  upper bound
+% \gainPcTwentyTransferWins                161  people in whom it is positive
+% \gainPcTwentyTransferN                   162  people scored
+% \gainSepTransfer                      0.0301  gain over AR(2): tuned pooled (separable) model, transfer
+% \gainSepTransferLo                    0.0271  lower bound
+% \gainSepTransferHi                    0.0333  upper bound
+% \gainSepTransferWins                     153  people in whom it is positive
+% \gainSepTransferN                        162  people scored
+% \gainTransferScanA                    0.0366  VAR(2) gain, transfer, scanner 35343
+% \gainTransferScanALo                  0.0320  lower bound
+% \gainTransferScanAHi                  0.0411  upper bound
+% \gainTransferScanAWins                   109  people in whom it is positive
+% \gainTransferScanAN                      116  people scored
+% \gainTransferScanB                    0.0515  VAR(2) gain, transfer, scanner 35426
+% \gainTransferScanBLo                  0.0417  lower bound
+% \gainTransferScanBHi                  0.0617  upper bound
+% \gainTransferScanBWins                    45  people in whom it is positive
+% \gainTransferScanBN                       46  people scored
+% \gainPatTransfer                      0.0531  VAR(2) gain, transfer, patients
+% \gainPatTransferLo                    0.0429  lower bound
+% \gainPatTransferHi                    0.0641  upper bound
+% \gainPatTransferWins                      42  people in whom it is positive
+% \gainPatTransferN                         43  people scored
+% \gainConTransfer                      0.0364  VAR(2) gain, transfer, controls
+% \gainConTransferLo                    0.0319  lower bound
+% \gainConTransferHi                    0.0411  upper bound
+% \gainConTransferWins                     112  people in whom it is positive
+% \gainConTransferN                        119  people scored
+% \gsShareTransfer                        15.0  global-signal gain as % of the tuned VAR gain, transfer
+% \tunedMinusSepTransfer                0.0196  tuned VAR minus pooled model, transfer
+% \tunedMinusSepTransferLo              0.0165  lower bound
+% \tunedMinusSepTransferHi              0.0228  upper bound
+% \tunedMinusSepTransferWins               132  people in whom it is positive
+% \tunedMinusSepTransferN                  162  people scored
+% \tunedMinusPcTransfer                 0.0125  tuned VAR minus 20 components, transfer
+% \tunedMinusPcTransferLo               0.0100  lower bound
+% \tunedMinusPcTransferHi               0.0151  upper bound
+% \tunedMinusPcTransferWins                131  people in whom it is positive
+% \tunedMinusPcTransferN                   162  people scored
+% \leadLagTransfer                      0.0093  forward minus direction-blind fit, transfer
+% \leadLagTransferLo                    0.0076  lower bound
+% \leadLagTransferHi                    0.0109  upper bound
+% \leadLagTransferWins                     130  people in whom it is positive
+% \leadLagTransferN                        162  people scored
+% \symGainTransfer                      0.0404  direction-blind fit minus AR(2), transfer
+% \symGainTransferLo                    0.0357  lower bound
+% \symGainTransferHi                    0.0453  upper bound
+% \symGainTransferWins                     152  people in whom it is positive
+% \symGainTransferN                        162  people scored
+% \fcastDTransfer                        -0.83  Cohen d, patient v control AR(2) R2, transfer
+% \fcastUnadjTransfer                   -0.095  unadjusted patient-control difference in AR(2) R2, transfer
+% \fcastUnadjTransferP                  0.0002  permutation p
+% \fcastAdjTransfer                     -0.068  adjusted (age, sex, motion, frames, scanner), transfer
+% \fcastAdjTransferP                     0.002  permutation p
+% \pooledGainAdjTransfer                0.0017  adjusted group difference in pooled gain, transfer
+% \pooledGainAdjTransferP                 0.68  permutation p
+% \varGainUnadjTransfer                  0.017  unadjusted group difference in VAR gain, transfer
+% \varGainUnadjTransferP                 0.001  permutation p
+% \varGainAdjTransfer                   0.0096  adjusted group difference in VAR gain, transfer
+% \varGainAdjTransferP                   0.093  permutation p
+% \leadLagGroupAdjTransfer              0.0003  adjusted group difference in lead-lag gain, transfer
+% \leadLagGroupAdjTransferP               0.88  permutation p
+% \patternR                               0.81  r of COBRE and UCLA lead-lag matrices over region pairs
+% \patternP                             0.0002  its region-permutation p
+% \patternNull                            0.13  95th percentile of the permutation null
+% \patternRScanA                          0.80  the same r, UCLA scanner 35343 only
+% \patternRScanB                          0.77  the same r, UCLA scanner 35426 only
+% \patternRPat                            0.73  the same r, UCLA patients only
+% \patternRCon                            0.80  the same r, UCLA controls only
+% \lagScoreR                              0.84  r of the 100 regional lag scores, COBRE v UCLA
+% \nPatThalUcla                             48  patients in the UCLA release with the thalamus
+% \nConThalUcla                            118  controls in that release
+% \nRegThalUcla                             82  regions in that release
+% \thalThreshold                           0.5  z threshold of the opposition state
+% \thalSurrogates                          500  surrogates per person
+% \thalPerms                              5000  permutations per test
+% \thalRPatRawCobre                       0.42  thalamus-sensorimotor r, patients, Cobre raw
+% \thalRConRawCobre                       0.30  thalamus-sensorimotor r, controls, Cobre raw
+% \thalDRawCobre                          0.43  Cohen d of r, Cobre raw
+% \thalDLoRawCobre                        0.05  lower bound of d
+% \thalDHiRawCobre                        0.82  upper bound of d
+% \thalPRawCobre                         0.033  permutation p of the group difference in r, Cobre raw
+% \thalOccPatRawCobre                    0.094  occ of the opposition state, patients, Cobre raw
+% \thalOccConRawCobre                    0.121  occ, controls, Cobre raw
+% \thalOccPRawCobre                      0.048  p of the group difference in occ, Cobre raw
+% \thalOccExcessPRawCobre                 0.73  p of the group difference in occ excess over surrogates, Cobre raw
+% \thalOccExcessDRawCobre                 0.14  d of that difference, Cobre raw
+% \thalDwellPatRawCobre                   1.18  dwell of the opposition state, patients, Cobre raw
+% \thalDwellConRawCobre                   1.33  dwell, controls, Cobre raw
+% \thalDwellPRawCobre                    0.046  p of the group difference in dwell, Cobre raw
+% \thalDwellExcessPRawCobre               0.31  p of the group difference in dwell excess over surrogates, Cobre raw
+% \thalDwellExcessDRawCobre              -0.34  d of that difference, Cobre raw
+% \thalRPatCenCobre                      -0.06  thalamus-sensorimotor r, patients, Cobre centred
+% \thalRConCenCobre                      -0.24  thalamus-sensorimotor r, controls, Cobre centred
+% \thalDCenCobre                          0.67  Cohen d of r, Cobre centred
+% \thalDLoCenCobre                        0.28  lower bound of d
+% \thalDHiCenCobre                        1.10  upper bound of d
+% \thalPCenCobre                         0.002  permutation p of the group difference in r, Cobre centred
+% \thalOccPatCenCobre                    0.207  occ of the opposition state, patients, Cobre centred
+% \thalOccConCenCobre                    0.249  occ, controls, Cobre centred
+% \thalOccPCenCobre                      0.009  p of the group difference in occ, Cobre centred
+% \thalOccExcessPCenCobre                 0.58  p of the group difference in occ excess over surrogates, Cobre centred
+% \thalOccExcessDCenCobre                 0.14  d of that difference, Cobre centred
+% \thalDwellPatCenCobre                   1.40  dwell of the opposition state, patients, Cobre centred
+% \thalDwellConCenCobre                   1.61  dwell, controls, Cobre centred
+% \thalDwellPCenCobre                    0.006  p of the group difference in dwell, Cobre centred
+% \thalDwellExcessPCenCobre               0.29  p of the group difference in dwell excess over surrogates, Cobre centred
+% \thalDwellExcessDCenCobre              -0.21  d of that difference, Cobre centred
+% \thalRPatRawUcla                       -0.04  thalamus-sensorimotor r, patients, Ucla raw
+% \thalRConRawUcla                       -0.12  thalamus-sensorimotor r, controls, Ucla raw
+% \thalDRawUcla                           0.29  Cohen d of r, Ucla raw
+% \thalDLoRawUcla                        -0.01  lower bound of d
+% \thalDHiRawUcla                         0.60  upper bound of d
+% \thalPRawUcla                          0.078  permutation p of the group difference in r, Ucla raw
+% \thalOccPatRawUcla                     0.198  occ of the opposition state, patients, Ucla raw
+% \thalOccConRawUcla                     0.224  occ, controls, Ucla raw
+% \thalOccPRawUcla                       0.074  p of the group difference in occ, Ucla raw
+% \thalOccExcessPRawUcla                  0.71  p of the group difference in occ excess over surrogates, Ucla raw
+% \thalOccExcessDRawUcla                 -0.11  d of that difference, Ucla raw
+% \thalDwellPatRawUcla                    1.39  dwell of the opposition state, patients, Ucla raw
+% \thalDwellConRawUcla                    1.56  dwell, controls, Ucla raw
+% \thalDwellPRawUcla                     0.007  p of the group difference in dwell, Ucla raw
+% \thalDwellExcessPRawUcla                0.65  p of the group difference in dwell excess over surrogates, Ucla raw
+% \thalDwellExcessDRawUcla               -0.06  d of that difference, Ucla raw
+% \thalRPatCenUcla                       -0.13  thalamus-sensorimotor r, patients, Ucla centred
+% \thalRConCenUcla                       -0.19  thalamus-sensorimotor r, controls, Ucla centred
+% \thalDCenUcla                           0.22  Cohen d of r, Ucla centred
+% \thalDLoCenUcla                        -0.10  lower bound of d
+% \thalDHiCenUcla                         0.54  upper bound of d
+% \thalPCenUcla                           0.15  permutation p of the group difference in r, Ucla centred
+% \thalOccPatCenUcla                     0.223  occ of the opposition state, patients, Ucla centred
+% \thalOccConCenUcla                     0.241  occ, controls, Ucla centred
+% \thalOccPCenUcla                        0.20  p of the group difference in occ, Ucla centred
+% \thalOccExcessPCenUcla                  0.65  p of the group difference in occ excess over surrogates, Ucla centred
+% \thalOccExcessDCenUcla                 -0.02  d of that difference, Ucla centred
+% \thalDwellPatCenUcla                    1.41  dwell of the opposition state, patients, Ucla centred
+% \thalDwellConCenUcla                    1.56  dwell, controls, Ucla centred
+% \thalDwellPCenUcla                     0.012  p of the group difference in dwell, Ucla centred
+% \thalDwellExcessPCenUcla                0.60  p of the group difference in dwell excess over surrogates, Ucla centred
+% \thalDwellExcessDCenUcla               -0.04  d of that difference, Ucla centred
+% \thalPScannerRawUcla                    0.26  p of r with scanner as covariate, UCLA raw
+% \thalDScanARawUcla                      0.27  d of r inside scanner 35343, UCLA raw
+% \thalDScanBRawUcla                      0.07  d of r inside scanner 35426, UCLA raw
+% \thalOccExcessPScannerRawUcla           0.45  p of occupancy excess with scanner, UCLA raw
+% \thalDwellExcessPScannerRawUcla         0.23  p of dwell excess with scanner, UCLA raw
+% \thalPScannerCenUcla                    0.43  p of r with scanner as covariate, UCLA centred
+% \thalDScanACenUcla                      0.18  d of r inside scanner 35343, UCLA centred
+% \thalDScanBCenUcla                     -0.03  d of r inside scanner 35426, UCLA centred
+% \thalOccExcessPScannerCenUcla           0.73  p of occupancy excess with scanner, UCLA centred
+% \thalDwellExcessPScannerCenUcla         0.49  p of dwell excess with scanner, UCLA centred
+% \nPatThalScanA                            24  thalamus release: patients on scanner 35343
+% \nConThalScanA                            96  thalamus release: controls on scanner 35343
+% \nPatThalScanB                            24  thalamus release: patients on scanner 35426
+% \nConThalScanB                            22  thalamus release: controls on scanner 35426
+% \thalGsAmpD                            -0.72  Cohen d of global-signal amplitude, patients v controls, COBRE
+% \thalGsAmpP                           0.0006  its permutation p
+% \gainVarFourSecCobre                  0.0097  VAR(2) gain 4 s ahead, COBRE 114 regions
+% \gainVarFourSecCobreLo                0.0039  lower bound
+% \gainVarFourSecCobreHi                0.0156  upper bound
+% \gainVarFourSecCobreWins                  61  people in whom it is positive
+% \gainVarFourSecCobreN                     97  people scored
+% \gainPatFourSecCobre                  0.0045  VAR(2) gain 4 s ahead, patients, COBRE 114 regions
+% \gainPatFourSecCobreLo               -0.0040  lower bound
+% \gainPatFourSecCobreHi                0.0131  upper bound
+% \gainPatFourSecCobreWins                  24  people in whom it is positive
+% \gainPatFourSecCobreN                     42  people scored
+% \gainConFourSecCobre                  0.0137  VAR(2) gain 4 s ahead, controls, COBRE 114 regions
+% \gainConFourSecCobreLo                0.0061  lower bound
+% \gainConFourSecCobreHi                0.0211  upper bound
+% \gainConFourSecCobreWins                  37  people in whom it is positive
+% \gainConFourSecCobreN                     55  people scored
+% \tunedMinusSepFourSecCobre            0.0083  tuned VAR minus pooled model 4 s ahead, COBRE 114 regions
+% \tunedMinusSepFourSecCobreLo          0.0045  lower bound
+% \tunedMinusSepFourSecCobreHi          0.0122  upper bound
+% \tunedMinusSepFourSecCobreWins            59  people in whom it is positive
+% \tunedMinusSepFourSecCobreN               97  people scored
+% \tunedMinusPcFourSecCobre             0.0027  tuned VAR minus tuned components 4 s ahead, COBRE 114 regions
+% \tunedMinusPcFourSecCobreLo           0.0002  lower bound
+% \tunedMinusPcFourSecCobreHi           0.0053  upper bound
+% \tunedMinusPcFourSecCobreWins             53  people in whom it is positive
+% \tunedMinusPcFourSecCobreN                97  people scored
+% \nLongHistoryCobre                        95  people scored in the long-history analysis, COBRE 114 regions
+% \varGainCorrFdCobre                     0.20  r of VAR gain with motion, COBRE 114 regions
+% \varGainCorrFramesCobre                -0.19  r of VAR gain with kept frames, COBRE 114 regions
+% \vmpAdjCobre                          0.0012  adjusted group difference in tuned VAR minus pooled, COBRE 114 regions
+% \vmpAdjCobreP                           0.75  permutation p
+% \vmpLowMotionCobre                    0.0025  the same in the quieter half, COBRE 114 regions
+% \vmpLowMotionCobreP                     0.60  permutation p
+% \fcastVarDCobre                        -0.73  Cohen d, patient v control VAR(2) R2, COBRE 114 regions
+% \fcastVarAdjCobre                     -0.041  adjusted patient-control difference in VAR(2) R2, COBRE 114 regions
+% \fcastVarAdjCobreP                     0.010  permutation p
+% \fcastVarAdjGsCobre                   -0.029  the same with global-signal amplitude added, COBRE 114 regions
+% \fcastVarAdjGsCobreP                   0.098  permutation p
+% \fcastVarLowMotionCobre               -0.070  the same in the quieter half, COBRE 114 regions
+% \fcastVarLowMotionCobreP               0.003  permutation p
+% \gainVarFourSecCobreCx                0.0095  VAR(2) gain 4 s ahead, COBRE cortex
+% \gainVarFourSecCobreCxLo              0.0035  lower bound
+% \gainVarFourSecCobreCxHi              0.0156  upper bound
+% \gainVarFourSecCobreCxWins                60  people in whom it is positive
+% \gainVarFourSecCobreCxN                   97  people scored
+% \gainPatFourSecCobreCx                0.0043  VAR(2) gain 4 s ahead, patients, COBRE cortex
+% \gainPatFourSecCobreCxLo             -0.0045  lower bound
+% \gainPatFourSecCobreCxHi              0.0132  upper bound
+% \gainPatFourSecCobreCxWins                22  people in whom it is positive
+% \gainPatFourSecCobreCxN                   42  people scored
+% \gainConFourSecCobreCx                0.0135  VAR(2) gain 4 s ahead, controls, COBRE cortex
+% \gainConFourSecCobreCxLo              0.0058  lower bound
+% \gainConFourSecCobreCxHi              0.0211  upper bound
+% \gainConFourSecCobreCxWins                38  people in whom it is positive
+% \gainConFourSecCobreCxN                   55  people scored
+% \tunedMinusSepFourSecCobreCx          0.0056  tuned VAR minus pooled model 4 s ahead, COBRE cortex
+% \tunedMinusSepFourSecCobreCxLo        0.0016  lower bound
+% \tunedMinusSepFourSecCobreCxHi        0.0097  upper bound
+% \tunedMinusSepFourSecCobreCxWins          54  people in whom it is positive
+% \tunedMinusSepFourSecCobreCxN             97  people scored
+% \tunedMinusPcFourSecCobreCx           0.0009  tuned VAR minus tuned components 4 s ahead, COBRE cortex
+% \tunedMinusPcFourSecCobreCxLo        -0.0016  lower bound
+% \tunedMinusPcFourSecCobreCxHi         0.0033  upper bound
+% \tunedMinusPcFourSecCobreCxWins           55  people in whom it is positive
+% \tunedMinusPcFourSecCobreCxN              97  people scored
+% \nLongHistoryCobreCx                      95  people scored in the long-history analysis, COBRE cortex
+% \varGainCorrFdCobreCx                   0.21  r of VAR gain with motion, COBRE cortex
+% \varGainCorrFramesCobreCx              -0.18  r of VAR gain with kept frames, COBRE cortex
+% \vmpAdjCobreCx                        0.0009  adjusted group difference in tuned VAR minus pooled, COBRE cortex
+% \vmpAdjCobreCxP                         0.80  permutation p
+% \vmpLowMotionCobreCx                 -0.0005  the same in the quieter half, COBRE cortex
+% \vmpLowMotionCobreCxP                   0.91  permutation p
+% \fcastVarDCobreCx                      -0.72  Cohen d, patient v control VAR(2) R2, COBRE cortex
+% \fcastVarAdjCobreCx                   -0.041  adjusted patient-control difference in VAR(2) R2, COBRE cortex
+% \fcastVarAdjCobreCxP                   0.014  permutation p
+% \fcastVarAdjGsCobreCx                 -0.029  the same with global-signal amplitude added, COBRE cortex
+% \fcastVarAdjGsCobreCxP                  0.11  permutation p
+% \fcastVarLowMotionCobreCx             -0.072  the same in the quieter half, COBRE cortex
+% \fcastVarLowMotionCobreCxP             0.003  permutation p
+% \gainVarFourSecWithin                 0.0316  VAR(2) gain 4 s ahead, UCLA within
+% \gainVarFourSecWithinLo               0.0270  lower bound
+% \gainVarFourSecWithinHi               0.0363  upper bound
+% \gainVarFourSecWithinWins                145  people in whom it is positive
+% \gainVarFourSecWithinN                   162  people scored
+% \gainPatFourSecWithin                 0.0285  VAR(2) gain 4 s ahead, patients, UCLA within
+% \gainPatFourSecWithinLo               0.0190  lower bound
+% \gainPatFourSecWithinHi               0.0374  upper bound
+% \gainPatFourSecWithinWins                 37  people in whom it is positive
+% \gainPatFourSecWithinN                    43  people scored
+% \gainConFourSecWithin                 0.0328  VAR(2) gain 4 s ahead, controls, UCLA within
+% \gainConFourSecWithinLo               0.0274  lower bound
+% \gainConFourSecWithinHi               0.0381  upper bound
+% \gainConFourSecWithinWins                108  people in whom it is positive
+% \gainConFourSecWithinN                   119  people scored
+% \tunedMinusSepFourSecWithin           0.0062  tuned VAR minus pooled model 4 s ahead, UCLA within
+% \tunedMinusSepFourSecWithinLo         0.0042  lower bound
+% \tunedMinusSepFourSecWithinHi         0.0083  upper bound
+% \tunedMinusSepFourSecWithinWins          110  people in whom it is positive
+% \tunedMinusSepFourSecWithinN             162  people scored
+% \tunedMinusPcFourSecWithin            0.0022  tuned VAR minus tuned components 4 s ahead, UCLA within
+% \tunedMinusPcFourSecWithinLo          0.0008  lower bound
+% \tunedMinusPcFourSecWithinHi          0.0035  upper bound
+% \tunedMinusPcFourSecWithinWins            90  people in whom it is positive
+% \tunedMinusPcFourSecWithinN              162  people scored
+% \nLongHistoryWithin                      162  people scored in the long-history analysis, UCLA within
+% \varGainCorrFdWithin                    0.15  r of VAR gain with motion, UCLA within
+% \varGainCorrFramesWithin               -0.22  r of VAR gain with kept frames, UCLA within
+% \vmpAdjWithin                         0.0055  adjusted group difference in tuned VAR minus pooled, UCLA within
+% \vmpAdjWithinP                         0.026  permutation p
+% \vmpLowMotionWithin                   0.0124  the same in the quieter half, UCLA within
+% \vmpLowMotionWithinP                   0.005  permutation p
+% \fcastVarDWithin                       -0.70  Cohen d, patient v control VAR(2) R2, UCLA within
+% \fcastVarAdjWithin                    -0.040  adjusted patient-control difference in VAR(2) R2, UCLA within
+% \fcastVarAdjWithinP                    0.010  permutation p
+% \fcastVarAdjGsWithin                  -0.021  the same with global-signal amplitude added, UCLA within
+% \fcastVarAdjGsWithinP                   0.10  permutation p
+% \fcastVarLowMotionWithin              -0.042  the same in the quieter half, UCLA within
+% \fcastVarLowMotionWithinP               0.11  permutation p
+% \fcastVarScanA                        -0.032  adjusted patient-control difference in VAR(2) R2 inside scanner 35343
+% \fcastVarScanAP                         0.10  permutation p
+% \fcastVarScanB                        -0.054  adjusted patient-control difference in VAR(2) R2 inside scanner 35426
+% \fcastVarScanBP                        0.074  permutation p
+% \leadLagShareTransfer                     19  % of the transfer gain (tuned VAR) that needs the direction of time
+% \suppFcastDTransfer                    -0.83  post hoc: Cohen d, AR(2) R2, transfer
+% \suppFcastUnadjTransfer               -0.095  post hoc: patient minus control, AR(2) R2, transfer, unadjusted
+% \suppFcastUnadjTransferP              0.0002  permutation p
+% \suppFcastAdjTransfer                 -0.068  post hoc: patient minus control, AR(2) R2, transfer, adjusted
+% \suppFcastAdjTransferP                 0.002  permutation p
+% \suppFcastAdjGsTransfer               -0.043  post hoc: patient minus control, AR(2) R2, transfer, adjusted + global-signal amplitude
+% \suppFcastAdjGsTransferP               0.024  permutation p
+% \suppFcastLowMotionTransfer           -0.088  post hoc: patient minus control, AR(2) R2, transfer, quieter half
+% \suppFcastLowMotionTransferP           0.020  permutation p
+% \suppFcastScanATransfer               -0.046  post hoc: patient minus control, AR(2) R2, transfer, inside scanner 35343
+% \suppFcastScanATransferP               0.077  permutation p
+% \suppFcastScanBTransfer               -0.112  post hoc: patient minus control, AR(2) R2, transfer, inside scanner 35426
+% \suppFcastScanBTransferP               0.011  permutation p
+% \suppFcastVarDTransfer                 -0.74  post hoc: Cohen d, VAR(2) R2, transfer
+% \suppFcastVarUnadjTransfer            -0.078  post hoc: patient minus control, VAR(2) R2, transfer, unadjusted
+% \suppFcastVarUnadjTransferP           0.0002  permutation p
+% \suppFcastVarAdjTransfer              -0.058  post hoc: patient minus control, VAR(2) R2, transfer, adjusted
+% \suppFcastVarAdjTransferP              0.005  permutation p
+% \suppFcastVarAdjGsTransfer            -0.035  post hoc: patient minus control, VAR(2) R2, transfer, adjusted + global-signal amplitude
+% \suppFcastVarAdjGsTransferP            0.042  permutation p
+% \suppFcastVarLowMotionTransfer        -0.079  post hoc: patient minus control, VAR(2) R2, transfer, quieter half
+% \suppFcastVarLowMotionTransferP        0.028  permutation p
+% \suppFcastVarScanATransfer            -0.045  post hoc: patient minus control, VAR(2) R2, transfer, inside scanner 35343
+% \suppFcastVarScanATransferP            0.072  permutation p
+% \suppFcastVarScanBTransfer            -0.080  post hoc: patient minus control, VAR(2) R2, transfer, inside scanner 35426
+% \suppFcastVarScanBTransferP            0.039  permutation p
+% \suppVarGainDTransfer                   0.59  post hoc: Cohen d, VAR(2) gain, transfer
+% \suppVarGainUnadjTransfer             0.0167  post hoc: patient minus control, VAR(2) gain, transfer, unadjusted
+% \suppVarGainUnadjTransferP             0.001  permutation p
+% \suppVarGainAdjTransfer               0.0096  post hoc: patient minus control, VAR(2) gain, transfer, adjusted
+% \suppVarGainAdjTransferP               0.093  permutation p
+% \suppVarGainAdjGsTransfer             0.0076  post hoc: patient minus control, VAR(2) gain, transfer, adjusted + global-signal amplitude
+% \suppVarGainAdjGsTransferP              0.18  permutation p
+% \suppVarGainLowMotionTransfer         0.0085  post hoc: patient minus control, VAR(2) gain, transfer, quieter half
+% \suppVarGainLowMotionTransferP          0.45  permutation p
+% \suppVarGainScanATransfer             0.0015  post hoc: patient minus control, VAR(2) gain, transfer, inside scanner 35343
+% \suppVarGainScanATransferP              0.81  permutation p
+% \suppVarGainScanBTransfer             0.0327  post hoc: patient minus control, VAR(2) gain, transfer, inside scanner 35426
+% \suppVarGainScanBTransferP             0.009  permutation p
+% \suppTunedGainDTransfer                 0.70  post hoc: Cohen d, tuned VAR gain, transfer
+% \suppTunedGainUnadjTransfer           0.0217  post hoc: patient minus control, tuned VAR gain, transfer, unadjusted
+% \suppTunedGainUnadjTransferP          0.0002  permutation p
+% \suppTunedGainAdjTransfer             0.0130  post hoc: patient minus control, tuned VAR gain, transfer, adjusted
+% \suppTunedGainAdjTransferP             0.035  permutation p
+% \suppTunedGainAdjGsTransfer           0.0097  post hoc: patient minus control, tuned VAR gain, transfer, adjusted + global-signal amplitude
+% \suppTunedGainAdjGsTransferP            0.11  permutation p
+% \suppTunedGainLowMotionTransfer       0.0131  post hoc: patient minus control, tuned VAR gain, transfer, quieter half
+% \suppTunedGainLowMotionTransferP        0.25  permutation p
+% \suppTunedGainScanATransfer           0.0047  post hoc: patient minus control, tuned VAR gain, transfer, inside scanner 35343
+% \suppTunedGainScanATransferP            0.49  permutation p
+% \suppTunedGainScanBTransfer           0.0367  post hoc: patient minus control, tuned VAR gain, transfer, inside scanner 35426
+% \suppTunedGainScanBTransferP           0.005  permutation p
+% \suppPooledGainDTransfer                0.25  post hoc: Cohen d, pooled gain, transfer
+% \suppPooledGainUnadjTransfer          0.0050  post hoc: patient minus control, pooled gain, transfer, unadjusted
+% \suppPooledGainUnadjTransferP           0.17  permutation p
+% \suppPooledGainAdjTransfer            0.0017  post hoc: patient minus control, pooled gain, transfer, adjusted
+% \suppPooledGainAdjTransferP             0.68  permutation p
+% \suppPooledGainAdjGsTransfer          0.0018  post hoc: patient minus control, pooled gain, transfer, adjusted + global-signal amplitude
+% \suppPooledGainAdjGsTransferP           0.67  permutation p
+% \suppPooledGainLowMotionTransfer     -0.0002  post hoc: patient minus control, pooled gain, transfer, quieter half
+% \suppPooledGainLowMotionTransferP       0.98  permutation p
+% \suppPooledGainScanATransfer         -0.0036  post hoc: patient minus control, pooled gain, transfer, inside scanner 35343
+% \suppPooledGainScanATransferP           0.44  permutation p
+% \suppPooledGainScanBTransfer          0.0164  post hoc: patient minus control, pooled gain, transfer, inside scanner 35426
+% \suppPooledGainScanBTransferP          0.063  permutation p
+% \suppHardGain                         0.0157  post hoc: COBRE-fitted VAR(2) minus UCLA-fitted AR(2)
+% \suppHardGainLo                       0.0103  lower bound
+% \suppHardGainHi                       0.0211  upper bound
+% \suppHardGainWins                        116  people in whom it is positive
+% \suppHardGainN                           162  people scored
+% \suppHardGainPat                      0.0068  post hoc: the same, patients
+% \suppHardGainPatLo                   -0.0027  lower bound
+% \suppHardGainPatHi                    0.0157  upper bound
+% \suppHardGainPatWins                      29  people in whom it is positive
+% \suppHardGainPatN                         43  people scored
+% \suppHardGainCon                      0.0189  post hoc: the same, controls
+% \suppHardGainConLo                    0.0124  lower bound
+% \suppHardGainConHi                    0.0254  upper bound
+% \suppHardGainConWins                      87  people in whom it is positive
+% \suppHardGainConN                        119  people scored
+% \suppHardGainTuned                    0.0246  post hoc: COBRE-fitted tuned VAR minus UCLA-fitted AR(2)
+% \suppHardGainTunedLo                  0.0197  lower bound
+% \suppHardGainTunedHi                  0.0293  upper bound
+% \suppHardGainTunedWins                   128  people in whom it is positive
+% \suppHardGainTunedN                      162  people scored
+% \suppTunedMinusPcTwentyWithin         0.0112  post hoc: tuned VAR minus the pre-specified 20 components, UCLA within
+% \suppTunedMinusPcTwentyWithinLo       0.0092  lower bound
+% \suppTunedMinusPcTwentyWithinHi       0.0131  upper bound
+% \suppTunedMinusPcTwentyWithinWins        133  people in whom it is positive
+% \suppTunedMinusPcTwentyWithinN           162  people scored
+% \suppTunedMinusPcTwentyCobreCx       -0.0013  post hoc: tuned VAR minus 20 components, COBRE cortex
+% \suppTunedMinusPcTwentyCobreCxLo     -0.0040  lower bound
+% \suppTunedMinusPcTwentyCobreCxHi      0.0015  upper bound
+% \suppTunedMinusPcTwentyCobreCxWins        41  people in whom it is positive
+% \suppTunedMinusPcTwentyCobreCxN           97  people scored
+% \suppGhostPat                             16  post hoc: analysed UCLA patients with the ghost flag
+% \suppGhostPctPat                          37  as % of the group
+% \suppGhostCon                             14  post hoc: analysed UCLA controls with the ghost flag
+% \suppGhostPctCon                          12  as % of the group
+% \suppFcastAdjGhost                    -0.039  post hoc: adjusted AR(2) R2 difference with the ghost flag as covariate, UCLA within
+% \suppFcastAdjGhostP                    0.014  permutation p
+% \suppVarGainAdjGhostTransfer          0.0077  post hoc: adjusted VAR gain difference with the ghost flag as covariate, transfer
+% \suppVarGainAdjGhostTransferP           0.19  permutation p
+% \suppMedPat                               39  post hoc: analysed UCLA patients with a named medication
+% \suppMedCon                                0  post hoc: analysed UCLA controls with a named medication
+% \suppAntipsyPat                           38  post hoc: analysed UCLA patients with a named antipsychotic
+% \suppAntipsyCon                            0  post hoc: analysed UCLA controls with a named antipsychotic
+% \suppLowAcN                                7  post hoc: UCLA scans with median lag-1 autocorrelation below .2
+% \suppLowAcPat                              5  of them patients
+% \suppLowAcCon                              2  of them controls
+% \suppGainNoLowAc                      0.0379  post hoc: transfer VAR(2) gain without those scans
+% \suppGainNoLowAcLo                    0.0339  lower bound
+% \suppGainNoLowAcHi                    0.0417  upper bound
+% \suppGainNoLowAcWins                     147  people in whom it is positive
+% \suppGainNoLowAcN                        155  people scored
+% \suppFcastAdjNoLowAc                  -0.033  post hoc: adjusted AR(2) R2 difference without those scans, UCLA within
+% \suppFcastAdjNoLowAcP                  0.020  permutation p
+% \suppFcastAdjNoLowAcTransfer          -0.050  post hoc: adjusted AR(2) R2 difference without those scans, transfer
+% \suppFcastAdjNoLowAcTransferP          0.012  permutation p
+% \suppVarGainAdjNoLowAcTransfer        0.0059  post hoc: adjusted VAR gain difference without those scans, transfer
+% \suppVarGainAdjNoLowAcTransferP         0.26  permutation p
+% \suppSimArRsq                          0.014  simulation: AR(2) R2 on white noise after whole-scan confound regression
+% \suppSimArRsqNoReg                     0.000  simulation: the same without regression
+% \suppSimGain                          -0.017  simulation: VAR(2) minus AR(2) on white noise after regression
+% \suppSimGainNoReg                     -0.016  simulation: the same without regression
+%
+
+\newcommand{\nPatCobre}{42}
+\newcommand{\nConCobre}{55}
+\newcommand{\nCobre}{97}
+\newcommand{\nPatUcla}{43}
+\newcommand{\nConUcla}{119}
+\newcommand{\nUcla}{162}
+\newcommand{\scanA}{35343}
+\newcommand{\scanB}{35426}
+\newcommand{\nPatScanA}{19}
+\newcommand{\nConScanA}{97}
+\newcommand{\nScanA}{116}
+\newcommand{\nPatScanB}{24}
+\newcommand{\nConScanB}{22}
+\newcommand{\nScanB}{46}
+\newcommand{\nRegCobre}{114}
+\newcommand{\nRegCx}{100}
+\newcommand{\nRegDeep}{14}
+\newcommand{\nPairs}{4950}
+\newcommand{\radiusMm}{40}
+\newcommand{\tieMargin}{0.005}
+\newcommand{\framesPatCobre}{105}
+\newcommand{\framesConCobre}{124}
+\newcommand{\fdPatCobre}{0.23}
+\newcommand{\fdConCobre}{0.21}
+\newcommand{\gsAmpPatCobre}{0.48}
+\newcommand{\gsAmpConCobre}{0.55}
+\newcommand{\framesPatUcla}{132}
+\newcommand{\framesConUcla}{140}
+\newcommand{\fdPatUcla}{0.14}
+\newcommand{\fdConUcla}{0.11}
+\newcommand{\gsAmpPatUcla}{0.59}
+\newcommand{\gsAmpConUcla}{0.62}
+\newcommand{\agePatUcla}{36.0}
+\newcommand{\ageConUcla}{31.3}
+\newcommand{\rsqArCobre}{0.245}
+\newcommand{\rsqVarCobre}{0.274}
+\newcommand{\rsqArPatCobre}{0.205}
+\newcommand{\rsqArConCobre}{0.275}
+\newcommand{\gainCobre}{0.0287}
+\newcommand{\gainCobreLo}{0.0234}
+\newcommand{\gainCobreHi}{0.0342}
+\newcommand{\gainCobreWins}{83}
+\newcommand{\gainCobreN}{97}
+\newcommand{\gainTunedCobre}{0.0298}
+\newcommand{\gainTunedCobreLo}{0.0240}
+\newcommand{\gainTunedCobreHi}{0.0357}
+\newcommand{\gainTunedCobreWins}{84}
+\newcommand{\gainTunedCobreN}{97}
+\newcommand{\gainGsCobre}{0.0046}
+\newcommand{\gainGsCobreLo}{0.0031}
+\newcommand{\gainGsCobreHi}{0.0061}
+\newcommand{\gainGsCobreWins}{72}
+\newcommand{\gainGsCobreN}{97}
+\newcommand{\gainPcOneCobre}{0.0047}
+\newcommand{\gainPcOneCobreLo}{0.0031}
+\newcommand{\gainPcOneCobreHi}{0.0061}
+\newcommand{\gainPcOneCobreWins}{72}
+\newcommand{\gainPcOneCobreN}{97}
+\newcommand{\gainPcThreeCobre}{0.0096}
+\newcommand{\gainPcThreeCobreLo}{0.0077}
+\newcommand{\gainPcThreeCobreHi}{0.0115}
+\newcommand{\gainPcThreeCobreWins}{79}
+\newcommand{\gainPcThreeCobreN}{97}
+\newcommand{\gainPcFiveCobre}{0.0174}
+\newcommand{\gainPcFiveCobreLo}{0.0146}
+\newcommand{\gainPcFiveCobreHi}{0.0203}
+\newcommand{\gainPcFiveCobreWins}{86}
+\newcommand{\gainPcFiveCobreN}{97}
+\newcommand{\gainPcTenCobre}{0.0237}
+\newcommand{\gainPcTenCobreLo}{0.0207}
+\newcommand{\gainPcTenCobreHi}{0.0269}
+\newcommand{\gainPcTenCobreWins}{93}
+\newcommand{\gainPcTenCobreN}{97}
+\newcommand{\gainPcTwentyCobre}{0.0304}
+\newcommand{\gainPcTwentyCobreLo}{0.0268}
+\newcommand{\gainPcTwentyCobreHi}{0.0340}
+\newcommand{\gainPcTwentyCobreWins}{94}
+\newcommand{\gainPcTwentyCobreN}{97}
+\newcommand{\gainPcFortyCobre}{0.0340}
+\newcommand{\gainPcFortyCobreLo}{0.0297}
+\newcommand{\gainPcFortyCobreHi}{0.0382}
+\newcommand{\gainPcFortyCobreWins}{91}
+\newcommand{\gainPcFortyCobreN}{97}
+\newcommand{\gainSepCobre}{0.0366}
+\newcommand{\gainSepCobreLo}{0.0333}
+\newcommand{\gainSepCobreHi}{0.0398}
+\newcommand{\gainSepCobreWins}{93}
+\newcommand{\gainSepCobreN}{97}
+\newcommand{\gainNearCobre}{0.0170}
+\newcommand{\gainNearCobreLo}{0.0142}
+\newcommand{\gainNearCobreHi}{0.0199}
+\newcommand{\gainNearCobreWins}{88}
+\newcommand{\gainNearCobreN}{97}
+\newcommand{\gainFarCobre}{0.0273}
+\newcommand{\gainFarCobreLo}{0.0221}
+\newcommand{\gainFarCobreHi}{0.0326}
+\newcommand{\gainFarCobreWins}{83}
+\newcommand{\gainFarCobreN}{97}
+\newcommand{\gsShareCobre}{15.6}
+\newcommand{\tunedMinusPcCobre}{-0.0042}
+\newcommand{\tunedMinusPcCobreLo}{-0.0070}
+\newcommand{\tunedMinusPcCobreHi}{-0.0014}
+\newcommand{\tunedMinusPcCobreWins}{31}
+\newcommand{\tunedMinusPcCobreN}{97}
+\newcommand{\tunedMinusSepCobre}{-0.0068}
+\newcommand{\tunedMinusSepCobreLo}{-0.0107}
+\newcommand{\tunedMinusSepCobreHi}{-0.0029}
+\newcommand{\tunedMinusSepCobreWins}{32}
+\newcommand{\tunedMinusSepCobreN}{97}
+\newcommand{\gainPatCobre}{0.0306}
+\newcommand{\gainPatCobreLo}{0.0215}
+\newcommand{\gainPatCobreHi}{0.0400}
+\newcommand{\gainPatCobreWins}{34}
+\newcommand{\gainPatCobreN}{42}
+\newcommand{\gainConCobre}{0.0273}
+\newcommand{\gainConCobreLo}{0.0211}
+\newcommand{\gainConCobreHi}{0.0333}
+\newcommand{\gainConCobreWins}{49}
+\newcommand{\gainConCobreN}{55}
+\newcommand{\rsqArSixCobre}{0.265}
+\newcommand{\rsqArTwoLongCobre}{0.252}
+\newcommand{\sharedOverArSixCobre}{0.0264}
+\newcommand{\sharedOverArSixCobreLo}{0.0228}
+\newcommand{\sharedOverArSixCobreHi}{0.0301}
+\newcommand{\sharedOverArSixCobreWins}{88}
+\newcommand{\sharedOverArSixCobreN}{95}
+\newcommand{\sharedOverArTwoCobre}{0.0285}
+\newcommand{\sharedOverArTwoCobreLo}{0.0247}
+\newcommand{\sharedOverArTwoCobreHi}{0.0324}
+\newcommand{\sharedOverArTwoCobreWins}{90}
+\newcommand{\sharedOverArTwoCobreN}{95}
+\newcommand{\varMinusArSixCobre}{0.0131}
+\newcommand{\varMinusArSixCobreLo}{0.0072}
+\newcommand{\varMinusArSixCobreHi}{0.0191}
+\newcommand{\varMinusArSixCobreWins}{67}
+\newcommand{\varMinusArSixCobreN}{95}
+\newcommand{\gainGsrCobre}{0.0208}
+\newcommand{\gainGsrCobreLo}{0.0165}
+\newcommand{\gainGsrCobreHi}{0.0252}
+\newcommand{\gainGsrCobreWins}{80}
+\newcommand{\gainGsrCobreN}{97}
+\newcommand{\gainSepGsrCobre}{0.0326}
+\newcommand{\gainSepGsrCobreLo}{0.0299}
+\newcommand{\gainSepGsrCobreHi}{0.0353}
+\newcommand{\gainSepGsrCobreWins}{96}
+\newcommand{\gainSepGsrCobreN}{97}
+\newcommand{\fwdGainCobre}{0.0306}
+\newcommand{\revGainCobre}{-0.039}
+\newcommand{\symGainCobre}{0.0211}
+\newcommand{\symGainCobreLo}{0.0160}
+\newcommand{\symGainCobreHi}{0.0263}
+\newcommand{\symGainCobreWins}{77}
+\newcommand{\symGainCobreN}{97}
+\newcommand{\leadLagCobre}{0.0095}
+\newcommand{\leadLagCobreLo}{0.0069}
+\newcommand{\leadLagCobreHi}{0.0122}
+\newcommand{\leadLagCobreWins}{75}
+\newcommand{\leadLagCobreN}{97}
+\newcommand{\symShareCobre}{69}
+\newcommand{\leadLagShareCobre}{31}
+\newcommand{\leadLagGroupPCobre}{0.72}
+\newcommand{\firstPairShareCobre}{79}
+\newcommand{\splitHalfRCobre}{0.87}
+\newcommand{\patConRCobre}{0.83}
+\newcommand{\lagScoreVisCobre}{0.015}
+\newcommand{\lagScoreSmnCobre}{-0.019}
+\newcommand{\lagScoreDanCobre}{0.000}
+\newcommand{\lagScoreSalCobre}{-0.011}
+\newcommand{\lagScoreLimCobre}{0.008}
+\newcommand{\lagScoreFpnCobre}{0.006}
+\newcommand{\lagScoreDmnCobre}{0.002}
+\newcommand{\lagScoreStrCobre}{-0.001}
+\newcommand{\lagScoreMtlCobre}{-0.008}
+\newcommand{\lagScoreThaCobre}{0.010}
+\newcommand{\rsqArFourSecCobre}{0.039}
+\newcommand{\gainFourSecCobre}{0.0235}
+\newcommand{\gainFourSecCobreLo}{0.0190}
+\newcommand{\gainFourSecCobreHi}{0.0280}
+\newcommand{\gainFourSecCobreWins}{85}
+\newcommand{\gainFourSecCobreN}{97}
+\newcommand{\fcastDCobre}{-0.70}
+\newcommand{\fcastUnadjCobre}{-0.070}
+\newcommand{\fcastUnadjCobreP}{0.002}
+\newcommand{\fcastAdjCobre}{-0.041}
+\newcommand{\fcastAdjCobreP}{0.017}
+\newcommand{\fcastAdjGsCobre}{-0.031}
+\newcommand{\fcastAdjGsCobreP}{0.099}
+\newcommand{\fcastLowMotionCobre}{-0.063}
+\newcommand{\fcastLowMotionCobreP}{0.009}
+\newcommand{\nPatLowMotionCobre}{18}
+\newcommand{\nConLowMotionCobre}{31}
+\newcommand{\fcastMotionShareCobre}{41}
+\newcommand{\fcastCorrGsCobre}{0.29}
+\newcommand{\fcastCorrFdCobre}{-0.54}
+\newcommand{\fcastCorrFramesCobre}{0.61}
+\newcommand{\pooledGainDCobre}{0.04}
+\newcommand{\pooledGainAdjCobre}{0.0001}
+\newcommand{\pooledGainAdjCobreP}{0.99}
+\newcommand{\varGainUnadjCobre}{0.0033}
+\newcommand{\varGainUnadjCobreP}{0.54}
+\newcommand{\varGainAdjCobre}{-0.0005}
+\newcommand{\varGainAdjCobreP}{0.93}
+\newcommand{\pooledGainCorrFdCobre}{0.05}
+\newcommand{\pooledGainCorrFramesCobre}{-0.03}
+\newcommand{\rsqArCobreCx}{0.256}
+\newcommand{\rsqVarCobreCx}{0.285}
+\newcommand{\rsqArPatCobreCx}{0.215}
+\newcommand{\rsqArConCobreCx}{0.287}
+\newcommand{\gainCobreCx}{0.0295}
+\newcommand{\gainCobreCxLo}{0.0241}
+\newcommand{\gainCobreCxHi}{0.0350}
+\newcommand{\gainCobreCxWins}{84}
+\newcommand{\gainCobreCxN}{97}
+\newcommand{\gainTunedCobreCx}{0.0307}
+\newcommand{\gainTunedCobreCxLo}{0.0250}
+\newcommand{\gainTunedCobreCxHi}{0.0365}
+\newcommand{\gainTunedCobreCxWins}{83}
+\newcommand{\gainTunedCobreCxN}{97}
+\newcommand{\gainGsCobreCx}{0.0044}
+\newcommand{\gainGsCobreCxLo}{0.0029}
+\newcommand{\gainGsCobreCxHi}{0.0058}
+\newcommand{\gainGsCobreCxWins}{71}
+\newcommand{\gainGsCobreCxN}{97}
+\newcommand{\gainPcOneCobreCx}{0.0044}
+\newcommand{\gainPcOneCobreCxLo}{0.0029}
+\newcommand{\gainPcOneCobreCxHi}{0.0058}
+\newcommand{\gainPcOneCobreCxWins}{70}
+\newcommand{\gainPcOneCobreCxN}{97}
+\newcommand{\gainPcThreeCobreCx}{0.0103}
+\newcommand{\gainPcThreeCobreCxLo}{0.0083}
+\newcommand{\gainPcThreeCobreCxHi}{0.0123}
+\newcommand{\gainPcThreeCobreCxWins}{83}
+\newcommand{\gainPcThreeCobreCxN}{97}
+\newcommand{\gainPcFiveCobreCx}{0.0176}
+\newcommand{\gainPcFiveCobreCxLo}{0.0147}
+\newcommand{\gainPcFiveCobreCxHi}{0.0205}
+\newcommand{\gainPcFiveCobreCxWins}{89}
+\newcommand{\gainPcFiveCobreCxN}{97}
+\newcommand{\gainPcTenCobreCx}{0.0234}
+\newcommand{\gainPcTenCobreCxLo}{0.0201}
+\newcommand{\gainPcTenCobreCxHi}{0.0269}
+\newcommand{\gainPcTenCobreCxWins}{92}
+\newcommand{\gainPcTenCobreCxN}{97}
+\newcommand{\gainPcTwentyCobreCx}{0.0320}
+\newcommand{\gainPcTwentyCobreCxLo}{0.0281}
+\newcommand{\gainPcTwentyCobreCxHi}{0.0359}
+\newcommand{\gainPcTwentyCobreCxWins}{94}
+\newcommand{\gainPcTwentyCobreCxN}{97}
+\newcommand{\gainPcFortyCobreCx}{0.0335}
+\newcommand{\gainPcFortyCobreCxLo}{0.0289}
+\newcommand{\gainPcFortyCobreCxHi}{0.0381}
+\newcommand{\gainPcFortyCobreCxWins}{90}
+\newcommand{\gainPcFortyCobreCxN}{97}
+\newcommand{\gainSepCobreCx}{0.0369}
+\newcommand{\gainSepCobreCxLo}{0.0336}
+\newcommand{\gainSepCobreCxHi}{0.0402}
+\newcommand{\gainSepCobreCxWins}{94}
+\newcommand{\gainSepCobreCxN}{97}
+\newcommand{\gainNearCobreCx}{0.0164}
+\newcommand{\gainNearCobreCxLo}{0.0136}
+\newcommand{\gainNearCobreCxHi}{0.0193}
+\newcommand{\gainNearCobreCxWins}{88}
+\newcommand{\gainNearCobreCxN}{97}
+\newcommand{\gainFarCobreCx}{0.0278}
+\newcommand{\gainFarCobreCxLo}{0.0225}
+\newcommand{\gainFarCobreCxHi}{0.0332}
+\newcommand{\gainFarCobreCxWins}{83}
+\newcommand{\gainFarCobreCxN}{97}
+\newcommand{\gsShareCobreCx}{14.3}
+\newcommand{\tunedMinusPcCobreCx}{-0.0020}
+\newcommand{\tunedMinusPcCobreCxLo}{-0.0046}
+\newcommand{\tunedMinusPcCobreCxHi}{0.0008}
+\newcommand{\tunedMinusPcCobreCxWins}{37}
+\newcommand{\tunedMinusPcCobreCxN}{97}
+\newcommand{\tunedMinusSepCobreCx}{-0.0062}
+\newcommand{\tunedMinusSepCobreCxLo}{-0.0097}
+\newcommand{\tunedMinusSepCobreCxHi}{-0.0026}
+\newcommand{\tunedMinusSepCobreCxWins}{32}
+\newcommand{\tunedMinusSepCobreCxN}{97}
+\newcommand{\gainPatCobreCx}{0.0311}
+\newcommand{\gainPatCobreCxLo}{0.0219}
+\newcommand{\gainPatCobreCxHi}{0.0406}
+\newcommand{\gainPatCobreCxWins}{35}
+\newcommand{\gainPatCobreCxN}{42}
+\newcommand{\gainConCobreCx}{0.0282}
+\newcommand{\gainConCobreCxLo}{0.0217}
+\newcommand{\gainConCobreCxHi}{0.0346}
+\newcommand{\gainConCobreCxWins}{49}
+\newcommand{\gainConCobreCxN}{55}
+\newcommand{\rsqArSixCobreCx}{0.276}
+\newcommand{\rsqArTwoLongCobreCx}{0.263}
+\newcommand{\sharedOverArSixCobreCx}{0.0279}
+\newcommand{\sharedOverArSixCobreCxLo}{0.0238}
+\newcommand{\sharedOverArSixCobreCxHi}{0.0320}
+\newcommand{\sharedOverArSixCobreCxWins}{88}
+\newcommand{\sharedOverArSixCobreCxN}{95}
+\newcommand{\sharedOverArTwoCobreCx}{0.0301}
+\newcommand{\sharedOverArTwoCobreCxLo}{0.0258}
+\newcommand{\sharedOverArTwoCobreCxHi}{0.0344}
+\newcommand{\sharedOverArTwoCobreCxWins}{89}
+\newcommand{\sharedOverArTwoCobreCxN}{95}
+\newcommand{\varMinusArSixCobreCx}{0.0140}
+\newcommand{\varMinusArSixCobreCxLo}{0.0080}
+\newcommand{\varMinusArSixCobreCxHi}{0.0200}
+\newcommand{\varMinusArSixCobreCxWins}{64}
+\newcommand{\varMinusArSixCobreCxN}{95}
+\newcommand{\gainGsrCobreCx}{0.0240}
+\newcommand{\gainGsrCobreCxLo}{0.0197}
+\newcommand{\gainGsrCobreCxHi}{0.0285}
+\newcommand{\gainGsrCobreCxWins}{84}
+\newcommand{\gainGsrCobreCxN}{97}
+\newcommand{\gainSepGsrCobreCx}{0.0342}
+\newcommand{\gainSepGsrCobreCxLo}{0.0315}
+\newcommand{\gainSepGsrCobreCxHi}{0.0370}
+\newcommand{\gainSepGsrCobreCxWins}{97}
+\newcommand{\gainSepGsrCobreCxN}{97}
+\newcommand{\fwdGainCobreCx}{0.0307}
+\newcommand{\revGainCobreCx}{-0.037}
+\newcommand{\symGainCobreCx}{0.0203}
+\newcommand{\symGainCobreCxLo}{0.0150}
+\newcommand{\symGainCobreCxHi}{0.0259}
+\newcommand{\symGainCobreCxWins}{76}
+\newcommand{\symGainCobreCxN}{97}
+\newcommand{\leadLagCobreCx}{0.0103}
+\newcommand{\leadLagCobreCxLo}{0.0077}
+\newcommand{\leadLagCobreCxHi}{0.0130}
+\newcommand{\leadLagCobreCxWins}{74}
+\newcommand{\leadLagCobreCxN}{97}
+\newcommand{\symShareCobreCx}{66}
+\newcommand{\leadLagShareCobreCx}{34}
+\newcommand{\leadLagGroupPCobreCx}{0.48}
+\newcommand{\firstPairShareCobreCx}{82}
+\newcommand{\splitHalfRCobreCx}{0.88}
+\newcommand{\patConRCobreCx}{0.85}
+\newcommand{\lagScoreVisCobreCx}{0.015}
+\newcommand{\lagScoreSmnCobreCx}{-0.020}
+\newcommand{\lagScoreDanCobreCx}{-0.002}
+\newcommand{\lagScoreSalCobreCx}{-0.012}
+\newcommand{\lagScoreLimCobreCx}{0.010}
+\newcommand{\lagScoreFpnCobreCx}{0.006}
+\newcommand{\lagScoreDmnCobreCx}{0.002}
+\newcommand{\rsqArFourSecCobreCx}{0.041}
+\newcommand{\gainFourSecCobreCx}{0.0214}
+\newcommand{\gainFourSecCobreCxLo}{0.0167}
+\newcommand{\gainFourSecCobreCxHi}{0.0260}
+\newcommand{\gainFourSecCobreCxWins}{80}
+\newcommand{\gainFourSecCobreCxN}{97}
+\newcommand{\fcastDCobreCx}{-0.69}
+\newcommand{\fcastUnadjCobreCx}{-0.071}
+\newcommand{\fcastUnadjCobreCxP}{0.002}
+\newcommand{\fcastAdjCobreCx}{-0.041}
+\newcommand{\fcastAdjCobreCxP}{0.024}
+\newcommand{\fcastAdjGsCobreCx}{-0.030}
+\newcommand{\fcastAdjGsCobreCxP}{0.12}
+\newcommand{\fcastLowMotionCobreCx}{-0.063}
+\newcommand{\fcastLowMotionCobreCxP}{0.011}
+\newcommand{\nPatLowMotionCobreCx}{18}
+\newcommand{\nConLowMotionCobreCx}{31}
+\newcommand{\fcastMotionShareCobreCx}{43}
+\newcommand{\fcastCorrGsCobreCx}{0.27}
+\newcommand{\fcastCorrFdCobreCx}{-0.54}
+\newcommand{\fcastCorrFramesCobreCx}{0.61}
+\newcommand{\pooledGainDCobreCx}{0.05}
+\newcommand{\pooledGainAdjCobreCx}{0.0003}
+\newcommand{\pooledGainAdjCobreCxP}{0.94}
+\newcommand{\varGainUnadjCobreCx}{0.0029}
+\newcommand{\varGainUnadjCobreCxP}{0.61}
+\newcommand{\varGainAdjCobreCx}{-0.0004}
+\newcommand{\varGainAdjCobreCxP}{0.94}
+\newcommand{\pooledGainCorrFdCobreCx}{0.05}
+\newcommand{\pooledGainCorrFramesCobreCx}{-0.04}
+\newcommand{\rsqArWithin}{0.180}
+\newcommand{\rsqVarWithin}{0.260}
+\newcommand{\rsqArPatWithin}{0.132}
+\newcommand{\rsqArConWithin}{0.197}
+\newcommand{\gainWithin}{0.0800}
+\newcommand{\gainWithinLo}{0.0750}
+\newcommand{\gainWithinHi}{0.0851}
+\newcommand{\gainWithinWins}{162}
+\newcommand{\gainWithinN}{162}
+\newcommand{\gainTunedWithin}{0.0803}
+\newcommand{\gainTunedWithinLo}{0.0753}
+\newcommand{\gainTunedWithinHi}{0.0855}
+\newcommand{\gainTunedWithinWins}{162}
+\newcommand{\gainTunedWithinN}{162}
+\newcommand{\gainGsWithin}{0.0123}
+\newcommand{\gainGsWithinLo}{0.0098}
+\newcommand{\gainGsWithinHi}{0.0149}
+\newcommand{\gainGsWithinWins}{125}
+\newcommand{\gainGsWithinN}{162}
+\newcommand{\gainPcOneWithin}{0.0124}
+\newcommand{\gainPcOneWithinLo}{0.0099}
+\newcommand{\gainPcOneWithinHi}{0.0149}
+\newcommand{\gainPcOneWithinWins}{125}
+\newcommand{\gainPcOneWithinN}{162}
+\newcommand{\gainPcThreeWithin}{0.0235}
+\newcommand{\gainPcThreeWithinLo}{0.0208}
+\newcommand{\gainPcThreeWithinHi}{0.0262}
+\newcommand{\gainPcThreeWithinWins}{149}
+\newcommand{\gainPcThreeWithinN}{162}
+\newcommand{\gainPcFiveWithin}{0.0354}
+\newcommand{\gainPcFiveWithinLo}{0.0321}
+\newcommand{\gainPcFiveWithinHi}{0.0386}
+\newcommand{\gainPcFiveWithinWins}{153}
+\newcommand{\gainPcFiveWithinN}{162}
+\newcommand{\gainPcTenWithin}{0.0508}
+\newcommand{\gainPcTenWithinLo}{0.0470}
+\newcommand{\gainPcTenWithinHi}{0.0546}
+\newcommand{\gainPcTenWithinWins}{157}
+\newcommand{\gainPcTenWithinN}{162}
+\newcommand{\gainPcTwentyWithin}{0.0692}
+\newcommand{\gainPcTwentyWithinLo}{0.0648}
+\newcommand{\gainPcTwentyWithinHi}{0.0736}
+\newcommand{\gainPcTwentyWithinWins}{162}
+\newcommand{\gainPcTwentyWithinN}{162}
+\newcommand{\gainPcFortyWithin}{0.0773}
+\newcommand{\gainPcFortyWithinLo}{0.0724}
+\newcommand{\gainPcFortyWithinHi}{0.0822}
+\newcommand{\gainPcFortyWithinWins}{162}
+\newcommand{\gainPcFortyWithinN}{162}
+\newcommand{\gainSepWithin}{0.0746}
+\newcommand{\gainSepWithinLo}{0.0702}
+\newcommand{\gainSepWithinHi}{0.0791}
+\newcommand{\gainSepWithinWins}{162}
+\newcommand{\gainSepWithinN}{162}
+\newcommand{\gainNearWithin}{0.0293}
+\newcommand{\gainNearWithinLo}{0.0270}
+\newcommand{\gainNearWithinHi}{0.0317}
+\newcommand{\gainNearWithinWins}{160}
+\newcommand{\gainNearWithinN}{162}
+\newcommand{\gainFarWithin}{0.0750}
+\newcommand{\gainFarWithinLo}{0.0700}
+\newcommand{\gainFarWithinHi}{0.0800}
+\newcommand{\gainFarWithinWins}{162}
+\newcommand{\gainFarWithinN}{162}
+\newcommand{\gsShareWithin}{15.4}
+\newcommand{\tunedMinusPcWithin}{0.0030}
+\newcommand{\tunedMinusPcWithinLo}{0.0017}
+\newcommand{\tunedMinusPcWithinHi}{0.0044}
+\newcommand{\tunedMinusPcWithinWins}{103}
+\newcommand{\tunedMinusPcWithinN}{162}
+\newcommand{\tunedMinusSepWithin}{0.0058}
+\newcommand{\tunedMinusSepWithinLo}{0.0038}
+\newcommand{\tunedMinusSepWithinHi}{0.0078}
+\newcommand{\tunedMinusSepWithinWins}{105}
+\newcommand{\tunedMinusSepWithinN}{162}
+\newcommand{\gainPatWithin}{0.0876}
+\newcommand{\gainPatWithinLo}{0.0783}
+\newcommand{\gainPatWithinHi}{0.0971}
+\newcommand{\gainPatWithinWins}{43}
+\newcommand{\gainPatWithinN}{43}
+\newcommand{\gainConWithin}{0.0773}
+\newcommand{\gainConWithinLo}{0.0714}
+\newcommand{\gainConWithinHi}{0.0834}
+\newcommand{\gainConWithinWins}{119}
+\newcommand{\gainConWithinN}{119}
+\newcommand{\rsqArSixWithin}{0.193}
+\newcommand{\rsqArTwoLongWithin}{0.184}
+\newcommand{\sharedOverArSixWithin}{0.0648}
+\newcommand{\sharedOverArSixWithinLo}{0.0604}
+\newcommand{\sharedOverArSixWithinHi}{0.0694}
+\newcommand{\sharedOverArSixWithinWins}{161}
+\newcommand{\sharedOverArSixWithinN}{162}
+\newcommand{\sharedOverArTwoWithin}{0.0685}
+\newcommand{\sharedOverArTwoWithinLo}{0.0639}
+\newcommand{\sharedOverArTwoWithinHi}{0.0733}
+\newcommand{\sharedOverArTwoWithinWins}{161}
+\newcommand{\sharedOverArTwoWithinN}{162}
+\newcommand{\varMinusArSixWithin}{0.0694}
+\newcommand{\varMinusArSixWithinLo}{0.0640}
+\newcommand{\varMinusArSixWithinHi}{0.0748}
+\newcommand{\varMinusArSixWithinWins}{159}
+\newcommand{\varMinusArSixWithinN}{162}
+\newcommand{\gainGsrWithin}{0.0705}
+\newcommand{\gainGsrWithinLo}{0.0663}
+\newcommand{\gainGsrWithinHi}{0.0748}
+\newcommand{\gainGsrWithinWins}{161}
+\newcommand{\gainGsrWithinN}{162}
+\newcommand{\gainSepGsrWithin}{0.0685}
+\newcommand{\gainSepGsrWithinLo}{0.0650}
+\newcommand{\gainSepGsrWithinHi}{0.0720}
+\newcommand{\gainSepGsrWithinWins}{162}
+\newcommand{\gainSepGsrWithinN}{162}
+\newcommand{\fwdGainWithin}{0.0803}
+\newcommand{\revGainWithin}{-0.022}
+\newcommand{\symGainWithin}{0.0573}
+\newcommand{\symGainWithinLo}{0.0528}
+\newcommand{\symGainWithinHi}{0.0620}
+\newcommand{\symGainWithinWins}{158}
+\newcommand{\symGainWithinN}{162}
+\newcommand{\leadLagWithin}{0.0230}
+\newcommand{\leadLagWithinLo}{0.0201}
+\newcommand{\leadLagWithinHi}{0.0258}
+\newcommand{\leadLagWithinWins}{146}
+\newcommand{\leadLagWithinN}{162}
+\newcommand{\symShareWithin}{71}
+\newcommand{\leadLagShareWithin}{29}
+\newcommand{\leadLagGroupPWithin}{0.68}
+\newcommand{\firstPairShareWithin}{87}
+\newcommand{\splitHalfRWithin}{0.94}
+\newcommand{\patConRWithin}{0.86}
+\newcommand{\lagScoreVisWithin}{0.018}
+\newcommand{\lagScoreSmnWithin}{-0.022}
+\newcommand{\lagScoreDanWithin}{-0.006}
+\newcommand{\lagScoreSalWithin}{-0.012}
+\newcommand{\lagScoreLimWithin}{0.007}
+\newcommand{\lagScoreFpnWithin}{0.012}
+\newcommand{\lagScoreDmnWithin}{0.002}
+\newcommand{\rsqArFourSecWithin}{0.028}
+\newcommand{\gainFourSecWithin}{0.0345}
+\newcommand{\gainFourSecWithinLo}{0.0306}
+\newcommand{\gainFourSecWithinHi}{0.0385}
+\newcommand{\gainFourSecWithinWins}{150}
+\newcommand{\gainFourSecWithinN}{162}
+\newcommand{\fcastDWithin}{-0.81}
+\newcommand{\fcastUnadjWithin}{-0.066}
+\newcommand{\fcastUnadjWithinP}{0.0002}
+\newcommand{\fcastAdjWithin}{-0.047}
+\newcommand{\fcastAdjWithinP}{0.003}
+\newcommand{\fcastAdjGsWithin}{-0.029}
+\newcommand{\fcastAdjGsWithinP}{0.029}
+\newcommand{\fcastLowMotionWithin}{-0.051}
+\newcommand{\fcastLowMotionWithinP}{0.046}
+\newcommand{\nPatLowMotionWithin}{11}
+\newcommand{\nConLowMotionWithin}{70}
+\newcommand{\fcastMotionShareWithin}{29}
+\newcommand{\fcastCorrGsWithin}{0.45}
+\newcommand{\fcastCorrFdWithin}{-0.32}
+\newcommand{\fcastCorrFramesWithin}{0.34}
+\newcommand{\pooledGainDWithin}{0.16}
+\newcommand{\pooledGainAdjWithin}{0.0027}
+\newcommand{\pooledGainAdjWithinP}{0.65}
+\newcommand{\varGainUnadjWithin}{0.0103}
+\newcommand{\varGainUnadjWithinP}{0.083}
+\newcommand{\varGainAdjWithin}{0.0064}
+\newcommand{\varGainAdjWithinP}{0.33}
+\newcommand{\pooledGainCorrFdWithin}{0.10}
+\newcommand{\pooledGainCorrFramesWithin}{-0.15}
+\newcommand{\fcastScanA}{-0.033}
+\newcommand{\fcastScanAP}{0.074}
+\newcommand{\rsqArPatScanA}{0.160}
+\newcommand{\rsqArConScanA}{0.197}
+\newcommand{\fcastScanB}{-0.075}
+\newcommand{\fcastScanBP}{0.019}
+\newcommand{\rsqArPatScanB}{0.109}
+\newcommand{\rsqArConScanB}{0.199}
+\newcommand{\rsqArTransfer}{0.155}
+\newcommand{\rsqVarTransfer}{0.196}
+\newcommand{\gainTransfer}{0.0408}
+\newcommand{\gainTransferLo}{0.0365}
+\newcommand{\gainTransferHi}{0.0455}
+\newcommand{\gainTransferWins}{154}
+\newcommand{\gainTransferN}{162}
+\newcommand{\gainTunedTransfer}{0.0497}
+\newcommand{\gainTunedTransferLo}{0.0449}
+\newcommand{\gainTunedTransferHi}{0.0548}
+\newcommand{\gainTunedTransferWins}{159}
+\newcommand{\gainTunedTransferN}{162}
+\newcommand{\gainGsTransfer}{0.0075}
+\newcommand{\gainGsTransferLo}{0.0061}
+\newcommand{\gainGsTransferHi}{0.0088}
+\newcommand{\gainGsTransferWins}{126}
+\newcommand{\gainGsTransferN}{162}
+\newcommand{\gainPcTwentyTransfer}{0.0372}
+\newcommand{\gainPcTwentyTransferLo}{0.0341}
+\newcommand{\gainPcTwentyTransferHi}{0.0404}
+\newcommand{\gainPcTwentyTransferWins}{161}
+\newcommand{\gainPcTwentyTransferN}{162}
+\newcommand{\gainSepTransfer}{0.0301}
+\newcommand{\gainSepTransferLo}{0.0271}
+\newcommand{\gainSepTransferHi}{0.0333}
+\newcommand{\gainSepTransferWins}{153}
+\newcommand{\gainSepTransferN}{162}
+\newcommand{\gainTransferScanA}{0.0366}
+\newcommand{\gainTransferScanALo}{0.0320}
+\newcommand{\gainTransferScanAHi}{0.0411}
+\newcommand{\gainTransferScanAWins}{109}
+\newcommand{\gainTransferScanAN}{116}
+\newcommand{\gainTransferScanB}{0.0515}
+\newcommand{\gainTransferScanBLo}{0.0417}
+\newcommand{\gainTransferScanBHi}{0.0617}
+\newcommand{\gainTransferScanBWins}{45}
+\newcommand{\gainTransferScanBN}{46}
+\newcommand{\gainPatTransfer}{0.0531}
+\newcommand{\gainPatTransferLo}{0.0429}
+\newcommand{\gainPatTransferHi}{0.0641}
+\newcommand{\gainPatTransferWins}{42}
+\newcommand{\gainPatTransferN}{43}
+\newcommand{\gainConTransfer}{0.0364}
+\newcommand{\gainConTransferLo}{0.0319}
+\newcommand{\gainConTransferHi}{0.0411}
+\newcommand{\gainConTransferWins}{112}
+\newcommand{\gainConTransferN}{119}
+\newcommand{\gsShareTransfer}{15.0}
+\newcommand{\tunedMinusSepTransfer}{0.0196}
+\newcommand{\tunedMinusSepTransferLo}{0.0165}
+\newcommand{\tunedMinusSepTransferHi}{0.0228}
+\newcommand{\tunedMinusSepTransferWins}{132}
+\newcommand{\tunedMinusSepTransferN}{162}
+\newcommand{\tunedMinusPcTransfer}{0.0125}
+\newcommand{\tunedMinusPcTransferLo}{0.0100}
+\newcommand{\tunedMinusPcTransferHi}{0.0151}
+\newcommand{\tunedMinusPcTransferWins}{131}
+\newcommand{\tunedMinusPcTransferN}{162}
+\newcommand{\leadLagTransfer}{0.0093}
+\newcommand{\leadLagTransferLo}{0.0076}
+\newcommand{\leadLagTransferHi}{0.0109}
+\newcommand{\leadLagTransferWins}{130}
+\newcommand{\leadLagTransferN}{162}
+\newcommand{\symGainTransfer}{0.0404}
+\newcommand{\symGainTransferLo}{0.0357}
+\newcommand{\symGainTransferHi}{0.0453}
+\newcommand{\symGainTransferWins}{152}
+\newcommand{\symGainTransferN}{162}
+\newcommand{\fcastDTransfer}{-0.83}
+\newcommand{\fcastUnadjTransfer}{-0.095}
+\newcommand{\fcastUnadjTransferP}{0.0002}
+\newcommand{\fcastAdjTransfer}{-0.068}
+\newcommand{\fcastAdjTransferP}{0.002}
+\newcommand{\pooledGainAdjTransfer}{0.0017}
+\newcommand{\pooledGainAdjTransferP}{0.68}
+\newcommand{\varGainUnadjTransfer}{0.017}
+\newcommand{\varGainUnadjTransferP}{0.001}
+\newcommand{\varGainAdjTransfer}{0.0096}
+\newcommand{\varGainAdjTransferP}{0.093}
+\newcommand{\leadLagGroupAdjTransfer}{0.0003}
+\newcommand{\leadLagGroupAdjTransferP}{0.88}
+\newcommand{\patternR}{0.81}
+\newcommand{\patternP}{0.0002}
+\newcommand{\patternNull}{0.13}
+\newcommand{\patternRScanA}{0.80}
+\newcommand{\patternRScanB}{0.77}
+\newcommand{\patternRPat}{0.73}
+\newcommand{\patternRCon}{0.80}
+\newcommand{\lagScoreR}{0.84}
+\newcommand{\nPatThalUcla}{48}
+\newcommand{\nConThalUcla}{118}
+\newcommand{\nRegThalUcla}{82}
+\newcommand{\thalThreshold}{0.5}
+\newcommand{\thalSurrogates}{500}
+\newcommand{\thalPerms}{5000}
+\newcommand{\thalRPatRawCobre}{0.42}
+\newcommand{\thalRConRawCobre}{0.30}
+\newcommand{\thalDRawCobre}{0.43}
+\newcommand{\thalDLoRawCobre}{0.05}
+\newcommand{\thalDHiRawCobre}{0.82}
+\newcommand{\thalPRawCobre}{0.033}
+\newcommand{\thalOccPatRawCobre}{0.094}
+\newcommand{\thalOccConRawCobre}{0.121}
+\newcommand{\thalOccPRawCobre}{0.048}
+\newcommand{\thalOccExcessPRawCobre}{0.73}
+\newcommand{\thalOccExcessDRawCobre}{0.14}
+\newcommand{\thalDwellPatRawCobre}{1.18}
+\newcommand{\thalDwellConRawCobre}{1.33}
+\newcommand{\thalDwellPRawCobre}{0.046}
+\newcommand{\thalDwellExcessPRawCobre}{0.31}
+\newcommand{\thalDwellExcessDRawCobre}{-0.34}
+\newcommand{\thalRPatCenCobre}{-0.06}
+\newcommand{\thalRConCenCobre}{-0.24}
+\newcommand{\thalDCenCobre}{0.67}
+\newcommand{\thalDLoCenCobre}{0.28}
+\newcommand{\thalDHiCenCobre}{1.10}
+\newcommand{\thalPCenCobre}{0.002}
+\newcommand{\thalOccPatCenCobre}{0.207}
+\newcommand{\thalOccConCenCobre}{0.249}
+\newcommand{\thalOccPCenCobre}{0.009}
+\newcommand{\thalOccExcessPCenCobre}{0.58}
+\newcommand{\thalOccExcessDCenCobre}{0.14}
+\newcommand{\thalDwellPatCenCobre}{1.40}
+\newcommand{\thalDwellConCenCobre}{1.61}
+\newcommand{\thalDwellPCenCobre}{0.006}
+\newcommand{\thalDwellExcessPCenCobre}{0.29}
+\newcommand{\thalDwellExcessDCenCobre}{-0.21}
+\newcommand{\thalRPatRawUcla}{-0.04}
+\newcommand{\thalRConRawUcla}{-0.12}
+\newcommand{\thalDRawUcla}{0.29}
+\newcommand{\thalDLoRawUcla}{-0.01}
+\newcommand{\thalDHiRawUcla}{0.60}
+\newcommand{\thalPRawUcla}{0.078}
+\newcommand{\thalOccPatRawUcla}{0.198}
+\newcommand{\thalOccConRawUcla}{0.224}
+\newcommand{\thalOccPRawUcla}{0.074}
+\newcommand{\thalOccExcessPRawUcla}{0.71}
+\newcommand{\thalOccExcessDRawUcla}{-0.11}
+\newcommand{\thalDwellPatRawUcla}{1.39}
+\newcommand{\thalDwellConRawUcla}{1.56}
+\newcommand{\thalDwellPRawUcla}{0.007}
+\newcommand{\thalDwellExcessPRawUcla}{0.65}
+\newcommand{\thalDwellExcessDRawUcla}{-0.06}
+\newcommand{\thalRPatCenUcla}{-0.13}
+\newcommand{\thalRConCenUcla}{-0.19}
+\newcommand{\thalDCenUcla}{0.22}
+\newcommand{\thalDLoCenUcla}{-0.10}
+\newcommand{\thalDHiCenUcla}{0.54}
+\newcommand{\thalPCenUcla}{0.15}
+\newcommand{\thalOccPatCenUcla}{0.223}
+\newcommand{\thalOccConCenUcla}{0.241}
+\newcommand{\thalOccPCenUcla}{0.20}
+\newcommand{\thalOccExcessPCenUcla}{0.65}
+\newcommand{\thalOccExcessDCenUcla}{-0.02}
+\newcommand{\thalDwellPatCenUcla}{1.41}
+\newcommand{\thalDwellConCenUcla}{1.56}
+\newcommand{\thalDwellPCenUcla}{0.012}
+\newcommand{\thalDwellExcessPCenUcla}{0.60}
+\newcommand{\thalDwellExcessDCenUcla}{-0.04}
+\newcommand{\thalPScannerRawUcla}{0.26}
+\newcommand{\thalDScanARawUcla}{0.27}
+\newcommand{\thalDScanBRawUcla}{0.07}
+\newcommand{\thalOccExcessPScannerRawUcla}{0.45}
+\newcommand{\thalDwellExcessPScannerRawUcla}{0.23}
+\newcommand{\thalPScannerCenUcla}{0.43}
+\newcommand{\thalDScanACenUcla}{0.18}
+\newcommand{\thalDScanBCenUcla}{-0.03}
+\newcommand{\thalOccExcessPScannerCenUcla}{0.73}
+\newcommand{\thalDwellExcessPScannerCenUcla}{0.49}
+\newcommand{\nPatThalScanA}{24}
+\newcommand{\nConThalScanA}{96}
+\newcommand{\nPatThalScanB}{24}
+\newcommand{\nConThalScanB}{22}
+\newcommand{\thalGsAmpD}{-0.72}
+\newcommand{\thalGsAmpP}{0.0006}
+\newcommand{\gainVarFourSecCobre}{0.0097}
+\newcommand{\gainVarFourSecCobreLo}{0.0039}
+\newcommand{\gainVarFourSecCobreHi}{0.0156}
+\newcommand{\gainVarFourSecCobreWins}{61}
+\newcommand{\gainVarFourSecCobreN}{97}
+\newcommand{\gainPatFourSecCobre}{0.0045}
+\newcommand{\gainPatFourSecCobreLo}{-0.0040}
+\newcommand{\gainPatFourSecCobreHi}{0.0131}
+\newcommand{\gainPatFourSecCobreWins}{24}
+\newcommand{\gainPatFourSecCobreN}{42}
+\newcommand{\gainConFourSecCobre}{0.0137}
+\newcommand{\gainConFourSecCobreLo}{0.0061}
+\newcommand{\gainConFourSecCobreHi}{0.0211}
+\newcommand{\gainConFourSecCobreWins}{37}
+\newcommand{\gainConFourSecCobreN}{55}
+\newcommand{\tunedMinusSepFourSecCobre}{0.0083}
+\newcommand{\tunedMinusSepFourSecCobreLo}{0.0045}
+\newcommand{\tunedMinusSepFourSecCobreHi}{0.0122}
+\newcommand{\tunedMinusSepFourSecCobreWins}{59}
+\newcommand{\tunedMinusSepFourSecCobreN}{97}
+\newcommand{\tunedMinusPcFourSecCobre}{0.0027}
+\newcommand{\tunedMinusPcFourSecCobreLo}{0.0002}
+\newcommand{\tunedMinusPcFourSecCobreHi}{0.0053}
+\newcommand{\tunedMinusPcFourSecCobreWins}{53}
+\newcommand{\tunedMinusPcFourSecCobreN}{97}
+\newcommand{\nLongHistoryCobre}{95}
+\newcommand{\varGainCorrFdCobre}{0.20}
+\newcommand{\varGainCorrFramesCobre}{-0.19}
+\newcommand{\vmpAdjCobre}{0.0012}
+\newcommand{\vmpAdjCobreP}{0.75}
+\newcommand{\vmpLowMotionCobre}{0.0025}
+\newcommand{\vmpLowMotionCobreP}{0.60}
+\newcommand{\fcastVarDCobre}{-0.73}
+\newcommand{\fcastVarAdjCobre}{-0.041}
+\newcommand{\fcastVarAdjCobreP}{0.010}
+\newcommand{\fcastVarAdjGsCobre}{-0.029}
+\newcommand{\fcastVarAdjGsCobreP}{0.098}
+\newcommand{\fcastVarLowMotionCobre}{-0.070}
+\newcommand{\fcastVarLowMotionCobreP}{0.003}
+\newcommand{\gainVarFourSecCobreCx}{0.0095}
+\newcommand{\gainVarFourSecCobreCxLo}{0.0035}
+\newcommand{\gainVarFourSecCobreCxHi}{0.0156}
+\newcommand{\gainVarFourSecCobreCxWins}{60}
+\newcommand{\gainVarFourSecCobreCxN}{97}
+\newcommand{\gainPatFourSecCobreCx}{0.0043}
+\newcommand{\gainPatFourSecCobreCxLo}{-0.0045}
+\newcommand{\gainPatFourSecCobreCxHi}{0.0132}
+\newcommand{\gainPatFourSecCobreCxWins}{22}
+\newcommand{\gainPatFourSecCobreCxN}{42}
+\newcommand{\gainConFourSecCobreCx}{0.0135}
+\newcommand{\gainConFourSecCobreCxLo}{0.0058}
+\newcommand{\gainConFourSecCobreCxHi}{0.0211}
+\newcommand{\gainConFourSecCobreCxWins}{38}
+\newcommand{\gainConFourSecCobreCxN}{55}
+\newcommand{\tunedMinusSepFourSecCobreCx}{0.0056}
+\newcommand{\tunedMinusSepFourSecCobreCxLo}{0.0016}
+\newcommand{\tunedMinusSepFourSecCobreCxHi}{0.0097}
+\newcommand{\tunedMinusSepFourSecCobreCxWins}{54}
+\newcommand{\tunedMinusSepFourSecCobreCxN}{97}
+\newcommand{\tunedMinusPcFourSecCobreCx}{0.0009}
+\newcommand{\tunedMinusPcFourSecCobreCxLo}{-0.0016}
+\newcommand{\tunedMinusPcFourSecCobreCxHi}{0.0033}
+\newcommand{\tunedMinusPcFourSecCobreCxWins}{55}
+\newcommand{\tunedMinusPcFourSecCobreCxN}{97}
+\newcommand{\nLongHistoryCobreCx}{95}
+\newcommand{\varGainCorrFdCobreCx}{0.21}
+\newcommand{\varGainCorrFramesCobreCx}{-0.18}
+\newcommand{\vmpAdjCobreCx}{0.0009}
+\newcommand{\vmpAdjCobreCxP}{0.80}
+\newcommand{\vmpLowMotionCobreCx}{-0.0005}
+\newcommand{\vmpLowMotionCobreCxP}{0.91}
+\newcommand{\fcastVarDCobreCx}{-0.72}
+\newcommand{\fcastVarAdjCobreCx}{-0.041}
+\newcommand{\fcastVarAdjCobreCxP}{0.014}
+\newcommand{\fcastVarAdjGsCobreCx}{-0.029}
+\newcommand{\fcastVarAdjGsCobreCxP}{0.11}
+\newcommand{\fcastVarLowMotionCobreCx}{-0.072}
+\newcommand{\fcastVarLowMotionCobreCxP}{0.003}
+\newcommand{\gainVarFourSecWithin}{0.0316}
+\newcommand{\gainVarFourSecWithinLo}{0.0270}
+\newcommand{\gainVarFourSecWithinHi}{0.0363}
+\newcommand{\gainVarFourSecWithinWins}{145}
+\newcommand{\gainVarFourSecWithinN}{162}
+\newcommand{\gainPatFourSecWithin}{0.0285}
+\newcommand{\gainPatFourSecWithinLo}{0.0190}
+\newcommand{\gainPatFourSecWithinHi}{0.0374}
+\newcommand{\gainPatFourSecWithinWins}{37}
+\newcommand{\gainPatFourSecWithinN}{43}
+\newcommand{\gainConFourSecWithin}{0.0328}
+\newcommand{\gainConFourSecWithinLo}{0.0274}
+\newcommand{\gainConFourSecWithinHi}{0.0381}
+\newcommand{\gainConFourSecWithinWins}{108}
+\newcommand{\gainConFourSecWithinN}{119}
+\newcommand{\tunedMinusSepFourSecWithin}{0.0062}
+\newcommand{\tunedMinusSepFourSecWithinLo}{0.0042}
+\newcommand{\tunedMinusSepFourSecWithinHi}{0.0083}
+\newcommand{\tunedMinusSepFourSecWithinWins}{110}
+\newcommand{\tunedMinusSepFourSecWithinN}{162}
+\newcommand{\tunedMinusPcFourSecWithin}{0.0022}
+\newcommand{\tunedMinusPcFourSecWithinLo}{0.0008}
+\newcommand{\tunedMinusPcFourSecWithinHi}{0.0035}
+\newcommand{\tunedMinusPcFourSecWithinWins}{90}
+\newcommand{\tunedMinusPcFourSecWithinN}{162}
+\newcommand{\nLongHistoryWithin}{162}
+\newcommand{\varGainCorrFdWithin}{0.15}
+\newcommand{\varGainCorrFramesWithin}{-0.22}
+\newcommand{\vmpAdjWithin}{0.0055}
+\newcommand{\vmpAdjWithinP}{0.026}
+\newcommand{\vmpLowMotionWithin}{0.0124}
+\newcommand{\vmpLowMotionWithinP}{0.005}
+\newcommand{\fcastVarDWithin}{-0.70}
+\newcommand{\fcastVarAdjWithin}{-0.040}
+\newcommand{\fcastVarAdjWithinP}{0.010}
+\newcommand{\fcastVarAdjGsWithin}{-0.021}
+\newcommand{\fcastVarAdjGsWithinP}{0.10}
+\newcommand{\fcastVarLowMotionWithin}{-0.042}
+\newcommand{\fcastVarLowMotionWithinP}{0.11}
+\newcommand{\fcastVarScanA}{-0.032}
+\newcommand{\fcastVarScanAP}{0.10}
+\newcommand{\fcastVarScanB}{-0.054}
+\newcommand{\fcastVarScanBP}{0.074}
+\newcommand{\leadLagShareTransfer}{19}
+\newcommand{\suppFcastDTransfer}{-0.83}
+\newcommand{\suppFcastUnadjTransfer}{-0.095}
+\newcommand{\suppFcastUnadjTransferP}{0.0002}
+\newcommand{\suppFcastAdjTransfer}{-0.068}
+\newcommand{\suppFcastAdjTransferP}{0.002}
+\newcommand{\suppFcastAdjGsTransfer}{-0.043}
+\newcommand{\suppFcastAdjGsTransferP}{0.024}
+\newcommand{\suppFcastLowMotionTransfer}{-0.088}
+\newcommand{\suppFcastLowMotionTransferP}{0.020}
+\newcommand{\suppFcastScanATransfer}{-0.046}
+\newcommand{\suppFcastScanATransferP}{0.077}
+\newcommand{\suppFcastScanBTransfer}{-0.112}
+\newcommand{\suppFcastScanBTransferP}{0.011}
+\newcommand{\suppFcastVarDTransfer}{-0.74}
+\newcommand{\suppFcastVarUnadjTransfer}{-0.078}
+\newcommand{\suppFcastVarUnadjTransferP}{0.0002}
+\newcommand{\suppFcastVarAdjTransfer}{-0.058}
+\newcommand{\suppFcastVarAdjTransferP}{0.005}
+\newcommand{\suppFcastVarAdjGsTransfer}{-0.035}
+\newcommand{\suppFcastVarAdjGsTransferP}{0.042}
+\newcommand{\suppFcastVarLowMotionTransfer}{-0.079}
+\newcommand{\suppFcastVarLowMotionTransferP}{0.028}
+\newcommand{\suppFcastVarScanATransfer}{-0.045}
+\newcommand{\suppFcastVarScanATransferP}{0.072}
+\newcommand{\suppFcastVarScanBTransfer}{-0.080}
+\newcommand{\suppFcastVarScanBTransferP}{0.039}
+\newcommand{\suppVarGainDTransfer}{0.59}
+\newcommand{\suppVarGainUnadjTransfer}{0.0167}
+\newcommand{\suppVarGainUnadjTransferP}{0.001}
+\newcommand{\suppVarGainAdjTransfer}{0.0096}
+\newcommand{\suppVarGainAdjTransferP}{0.093}
+\newcommand{\suppVarGainAdjGsTransfer}{0.0076}
+\newcommand{\suppVarGainAdjGsTransferP}{0.18}
+\newcommand{\suppVarGainLowMotionTransfer}{0.0085}
+\newcommand{\suppVarGainLowMotionTransferP}{0.45}
+\newcommand{\suppVarGainScanATransfer}{0.0015}
+\newcommand{\suppVarGainScanATransferP}{0.81}
+\newcommand{\suppVarGainScanBTransfer}{0.0327}
+\newcommand{\suppVarGainScanBTransferP}{0.009}
+\newcommand{\suppTunedGainDTransfer}{0.70}
+\newcommand{\suppTunedGainUnadjTransfer}{0.0217}
+\newcommand{\suppTunedGainUnadjTransferP}{0.0002}
+\newcommand{\suppTunedGainAdjTransfer}{0.0130}
+\newcommand{\suppTunedGainAdjTransferP}{0.035}
+\newcommand{\suppTunedGainAdjGsTransfer}{0.0097}
+\newcommand{\suppTunedGainAdjGsTransferP}{0.11}
+\newcommand{\suppTunedGainLowMotionTransfer}{0.0131}
+\newcommand{\suppTunedGainLowMotionTransferP}{0.25}
+\newcommand{\suppTunedGainScanATransfer}{0.0047}
+\newcommand{\suppTunedGainScanATransferP}{0.49}
+\newcommand{\suppTunedGainScanBTransfer}{0.0367}
+\newcommand{\suppTunedGainScanBTransferP}{0.005}
+\newcommand{\suppPooledGainDTransfer}{0.25}
+\newcommand{\suppPooledGainUnadjTransfer}{0.0050}
+\newcommand{\suppPooledGainUnadjTransferP}{0.17}
+\newcommand{\suppPooledGainAdjTransfer}{0.0017}
+\newcommand{\suppPooledGainAdjTransferP}{0.68}
+\newcommand{\suppPooledGainAdjGsTransfer}{0.0018}
+\newcommand{\suppPooledGainAdjGsTransferP}{0.67}
+\newcommand{\suppPooledGainLowMotionTransfer}{-0.0002}
+\newcommand{\suppPooledGainLowMotionTransferP}{0.98}
+\newcommand{\suppPooledGainScanATransfer}{-0.0036}
+\newcommand{\suppPooledGainScanATransferP}{0.44}
+\newcommand{\suppPooledGainScanBTransfer}{0.0164}
+\newcommand{\suppPooledGainScanBTransferP}{0.063}
+\newcommand{\suppHardGain}{0.0157}
+\newcommand{\suppHardGainLo}{0.0103}
+\newcommand{\suppHardGainHi}{0.0211}
+\newcommand{\suppHardGainWins}{116}
+\newcommand{\suppHardGainN}{162}
+\newcommand{\suppHardGainPat}{0.0068}
+\newcommand{\suppHardGainPatLo}{-0.0027}
+\newcommand{\suppHardGainPatHi}{0.0157}
+\newcommand{\suppHardGainPatWins}{29}
+\newcommand{\suppHardGainPatN}{43}
+\newcommand{\suppHardGainCon}{0.0189}
+\newcommand{\suppHardGainConLo}{0.0124}
+\newcommand{\suppHardGainConHi}{0.0254}
+\newcommand{\suppHardGainConWins}{87}
+\newcommand{\suppHardGainConN}{119}
+\newcommand{\suppHardGainTuned}{0.0246}
+\newcommand{\suppHardGainTunedLo}{0.0197}
+\newcommand{\suppHardGainTunedHi}{0.0293}
+\newcommand{\suppHardGainTunedWins}{128}
+\newcommand{\suppHardGainTunedN}{162}
+\newcommand{\suppTunedMinusPcTwentyWithin}{0.0112}
+\newcommand{\suppTunedMinusPcTwentyWithinLo}{0.0092}
+\newcommand{\suppTunedMinusPcTwentyWithinHi}{0.0131}
+\newcommand{\suppTunedMinusPcTwentyWithinWins}{133}
+\newcommand{\suppTunedMinusPcTwentyWithinN}{162}
+\newcommand{\suppTunedMinusPcTwentyCobreCx}{-0.0013}
+\newcommand{\suppTunedMinusPcTwentyCobreCxLo}{-0.0040}
+\newcommand{\suppTunedMinusPcTwentyCobreCxHi}{0.0015}
+\newcommand{\suppTunedMinusPcTwentyCobreCxWins}{41}
+\newcommand{\suppTunedMinusPcTwentyCobreCxN}{97}
+\newcommand{\suppGhostPat}{16}
+\newcommand{\suppGhostPctPat}{37}
+\newcommand{\suppGhostCon}{14}
+\newcommand{\suppGhostPctCon}{12}
+\newcommand{\suppFcastAdjGhost}{-0.039}
+\newcommand{\suppFcastAdjGhostP}{0.014}
+\newcommand{\suppVarGainAdjGhostTransfer}{0.0077}
+\newcommand{\suppVarGainAdjGhostTransferP}{0.19}
+\newcommand{\suppMedPat}{39}
+\newcommand{\suppMedCon}{0}
+\newcommand{\suppAntipsyPat}{38}
+\newcommand{\suppAntipsyCon}{0}
+\newcommand{\suppLowAcN}{7}
+\newcommand{\suppLowAcPat}{5}
+\newcommand{\suppLowAcCon}{2}
+\newcommand{\suppGainNoLowAc}{0.0379}
+\newcommand{\suppGainNoLowAcLo}{0.0339}
+\newcommand{\suppGainNoLowAcHi}{0.0417}
+\newcommand{\suppGainNoLowAcWins}{147}
+\newcommand{\suppGainNoLowAcN}{155}
+\newcommand{\suppFcastAdjNoLowAc}{-0.033}
+\newcommand{\suppFcastAdjNoLowAcP}{0.020}
+\newcommand{\suppFcastAdjNoLowAcTransfer}{-0.050}
+\newcommand{\suppFcastAdjNoLowAcTransferP}{0.012}
+\newcommand{\suppVarGainAdjNoLowAcTransfer}{0.0059}
+\newcommand{\suppVarGainAdjNoLowAcTransferP}{0.26}
+\newcommand{\suppSimArRsq}{0.014}
+\newcommand{\suppSimArRsqNoReg}{0.000}
+\newcommand{\suppSimGain}{-0.017}
+\newcommand{\suppSimGainNoReg}{-0.016}

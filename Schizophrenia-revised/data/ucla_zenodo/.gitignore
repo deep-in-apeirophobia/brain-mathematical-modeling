@@ -1,0 +1,5 @@
+raw/
+*.npz
+ucla_zenodo_subjects.csv
+ucla_zenodo_qc.json
+__pycache__/

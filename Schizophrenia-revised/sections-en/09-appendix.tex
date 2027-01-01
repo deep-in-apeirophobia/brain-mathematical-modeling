@@ -1,0 +1,149 @@
+% ====================================================================
+\section{Parameters, provenance and reproduction}
+\label{sec:appendix}
+
+\subsection{Every parameter: hand-set or fitted}
+\label{sec:app-params}
+Tables~\ref{tab:params-hand} and~\ref{tab:params-hand-mech} list the values that were set by hand and not tuned on any forecast.
+Those of the forecasting analysis were fixed on COBRE and are part of the frozen plan, so none of them was changed after UCLA was opened.
+Table~\ref{tab:params-fitted} lists everything that was fitted and the data it was fitted on.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Hand-set values of the data preparation, the forecasting analysis and the thalamic analysis. None was tuned on a forecast score.}
+\label{tab:params-hand}
+\begin{tabularx}{\linewidth}{@{}P{5.6cm} L@{}}
+\toprule
+Setting & Value\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Data}}\\
+Motion threshold for removing frames & 0.5~mm of framewise displacement\\
+Frames removed around a flagged frame & COBRE: the release's flags; UCLA: one before, two after\\
+Inclusion & at least 60 kept frames\\
+Confounds regressed & slow drifts, six motion parameters, white matter (and ventricles in COBRE)\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Forecasting (Section~\ref{sec:methods})}}\\
+Horizon & one frame (2~s); two frames (4~s) as secondary\\
+Lags of all main models & two\\
+Ridge penalty $\lambda$ & 0.05 for the fixed VAR and the near and far models; 0.1 for the three direction-of-time fits\\
+Candidate grids & $\lambda$: 0.005, 0.02, 0.05, 0.1, 0.2, 0.5; components: 1, 3, 5, 10, 20, 40; own-history order: 1 to 6\\
+Folds & five outer folds of people, stratified by diagnosis, seed 0; four inner folds for tuning\\
+Pooled model & four sweeps of alternating least squares, started at AR(2) and $K=I$\\
+Near and far radius & \num{\radiusMm}~mm between parcel centroids\\
+Matched-length test & 20 shared components with two lags added to AR($p$)\\
+Minimum held-out windows to score a person & 20\\
+Tie margin & \num{\tieMargin} in \Rsq\\
+Bootstrap & \num{10000} resamples of people, seed 2027\\
+Permutations & \num{5000} for group tests and for the lead--lag pattern; 50 random halves for the split-half correlation\\
+Covariates of group tests & age, sex, mean framewise displacement, kept frames; scanner in UCLA\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Thalamus (Section~\ref{sec:thalamus})}}\\
+Opposition threshold & \num{\thalThreshold} standard deviations\\
+Surrogates per person & \num{\thalSurrogates}, phase-randomised\\
+Permutations per test & \num{\thalPerms}\\
+Primary tests & four, Bonferroni threshold 0.0125\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Hand-set values of the mechanistic models (Section~\ref{sec:mechanistic}). None was tuned on a forecast score.}
+\label{tab:params-hand-mech}
+\begin{tabularx}{\linewidth}{@{}P{5.6cm} L@{}}
+\toprule
+Setting & Value\\
+\midrule
+Local constants of the mean field model & $I_0=0.382$~nA, $J_N=0.15$~nA, $W_E=1$, $W_I=0.7$; $a_E=310$~/nC, $b_E=125$~Hz, $d_E=0.16$~s; $a_I=615$~/nC, $b_I=177$~Hz, $d_I=0.087$~s; $\tau_E=0.1$~s, $\tau_I=0.01$~s, $\gamma=0.641$; values of~\cite{deco2014local}\\
+Inhibition control & each excitatory pool held near 3~Hz~\cite{deco2014local}\\
+Noise amplitude $\sigma$ & 0.01~nA; it cancels because the data are z-scored\\
+Haemodynamic response & canonical double gamma (shapes 6 and 16, scale 1~s, ratio 1/6), the same in every region\\
+High-pass in the model & 0.01~Hz, order 4 (the order is an approximation of the preprocessing)\\
+Callosal completion for the linear connectome models & 4.0, not tuned\\
+Loss of the mean field fit & five equally weighted mean squared errors on lagged correlations\\
+Distance classes of the matched mask & 8\\
+Nulls & 200 label permutations for b1 and b2; 100 permutations and 100 masks of each kind for b3; 9 for the mean field model\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Fitted quantities and the data each was fitted on. ``Training people'' are the four folds that do not contain the person being scored; in the transfer analysis they are all COBRE people.}
+\label{tab:params-fitted}
+\begin{tabularx}{\linewidth}{@{}P{5.6cm} L@{}}
+\toprule
+Fitted quantity & Fitted on\\
+\midrule
+Confound regression coefficients and z-score of each region & each person's own whole scan, kept frames only\\
+Coefficients of AR, VAR, shared-signal, pooled, near and far models & windows of the training people, with the forecast target\\
+Principal components of the shared-signal models & frames of the training people\\
+Tuned $\lambda$, number of components, own-history order & inner folds of the training people\\
+Coefficients of the connectome models b1, b2, b3 & windows of the training people, with the forecast target\\
+Eight parameters of the mean field model: global coupling $G$, recurrent excitation $w_0$ and its slope $w_1$ along the cortical hierarchy, shared drive $\kappa$, measurement noise of cortex and of deep structures, stretch of the haemodynamic response, callosal completion & lagged correlation matrices (lags 0, 1, 2) of the training people; no coefficient is fitted to the forecast target\\
+One factor per candidate mechanism in the patient--control comparison of the mean field model & two real numbers: the patient minus control difference in held-out \Rsq{} of AR(2) and of VAR(2)\\
+Group regression coefficients & all included people of the cohort\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Real data and simulation}
+\label{sec:app-real-sim}
+Table~\ref{tab:real-sim} separates the two kinds of result.
+All forecast scores, including those of the mean field model, are computed on real held-out people.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Which results are real data and which are simulation.}
+\label{tab:real-sim}
+\begin{tabularx}{\linewidth}{@{}P{6.2cm} L@{}}
+\toprule
+Result & Kind\\
+\midrule
+Forecast scores and gains of all linear models, every control, the lead--lag pattern, all group tests (Sections~\ref{sec:gain} and~\ref{sec:replication}) & real data\\
+Connectome models b1, b2, b3 and their nulls & real data; the nulls permute or replace the connectome, not the fMRI data\\
+Forecast score of the mean field model & coefficients from a simulation model whose eight parameters were fitted to real training people; scored on real held-out people\\
+Where the gain comes from inside the mean field model, with and without measurement noise & simulation only\\
+One-parameter changes of the mean field model as accounts of the patient--control difference & simulation, compared with real differences\\
+Thalamus--sensorimotor correlation, occupancy and dwell & real data\\
+Expected occupancy and dwell from surrogates & surrogate series made from each person's real data\\
+\Rsq{} that whole-scan confound regression creates on white noise & simulation only, post hoc\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Deviations from the frozen plan}
+\label{sec:app-deviations}
+\begin{itemize}
+\item \textbf{H3.} The claim was judged separately for the transfer and the within-cohort analysis because they disagree. The first within-cohort comparison used the tuned number of components, which was 40 in every fold, in place of the 20 named in the plan; both are reported.
+\item \textbf{H9.} The mechanistic models were not run on UCLA, although the plan said they would be. No mechanistic claim has been tested on the second cohort. The file \texttt{mechanistic.py} has no hash in the plan.
+\item \textbf{Group tests inside scanners.} The plan asks for every UCLA group comparison inside each scanner. For the transfer scores this was not part of \texttt{replicate.py} and was added post hoc in \texttt{supplement.py}.
+\item \textbf{Forecasts 4~s ahead.} The transfer analysis was not scored at 4~s; the 4~s results exist for COBRE and within UCLA only.
+\item \textbf{Post hoc supplement.} \texttt{supplement.py} was written after the UCLA outcomes were seen, in answer to an independent review. Its numbers are marked post hoc wherever they are quoted: the tests inside scanners on transfer scores, the comparison with own history fitted on UCLA, the comparison with 20 components within UCLA, the counts of medication, ghosting flag and low-autocorrelation scans with their sensitivity checks, and the white-noise simulation.
+\item \textbf{Thalamus.} The frozen thalamic analysis ran on the release of Bryant et al.~\cite{bryant2023data}, the only one with the thalamus that could be obtained. Its ``raw'' version there already has a global signal removed, and its frames are not scrubbed.
+\item \textbf{Pattern correlation.} The bootstrap interval computed for the cross-cohort pattern correlation resamples people with replacement and is biased low. The report gives the correlation, its permutation $p$ value and the 95th percentile of the null instead.
+\item \textbf{Freeze time.} The plan file was last saved shortly before the first UCLA run. The folder was not under version control, so this order rests on file times. The four hashed code files are unchanged since the freeze.
+\end{itemize}
+
+\subsection{How to reproduce}
+\label{sec:app-reproduce}
+All commands run from the project folder \texttt{Schizophrenia-revised/}.
+The wrapper \texttt{./py} runs Python with pinned versions of the numerical libraries and installs nothing into the repository.
+Participant-level files are not in the repository; the first step rebuilds them from the public sources.
+\begin{enumerate}
+\item \textbf{Data.} \path{data/prepare.py} builds the COBRE files from the figshare release, \path{data/prepare_ucla.py} builds the UCLA cortical series from the OpenNeuro derivatives, and \path{data/ucla_zenodo/prepare_ucla_zenodo.py} builds the UCLA series with the thalamus. The steps are in \path{data/README_ucla.md} and \path{data/README_ucla_zenodo.md}.
+\item \textbf{Tests.} \texttt{./py -m pytest tests}
+\item \textbf{COBRE.} \texttt{./py controls.py cobre} and \texttt{./py controls.py cobre100} (cortex only).
+\item \textbf{UCLA.} \texttt{./py replicate.py} (transfer and pattern; it refuses to run without \texttt{PLAN\_FROZEN.md}) and \texttt{./py controls.py ucla} (within).
+\item \textbf{Thalamus.} \texttt{./py thalamus.py} and \texttt{./py thalamus\_ucla.py}
+\item \textbf{Mechanistic models.} \texttt{./py mechanistic.py} and \texttt{./py mechanistic.py --cortex}
+\item \textbf{Post hoc supplement.} \texttt{./py supplement.py}
+\item \textbf{Report.} The scripts \path{tools/make_macros.py}, \path{tools/make_macros_results.py} and \path{tools/make_figures.py}, each run with \texttt{./py}, write the numbers and figures; \texttt{latexmk} then builds each of the two main files.
+\end{enumerate}
+Every number in the text is a macro written by step 8 from the result files of steps 3 to 7, so a rerun updates the report.
+
+\subsection{Computing}
+\label{sec:app-machine}
+No cloud machine was used.
+A rented machine was planned for the downloads, but the command-line access to the cloud account returned an authentication error (HTTP 401).
+All downloads and all computations therefore ran on one laptop.

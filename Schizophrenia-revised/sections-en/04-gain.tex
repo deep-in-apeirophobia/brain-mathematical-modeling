@@ -1,0 +1,158 @@
+% ====================================================================
+\section{Is the gain on COBRE real coupling?}
+\label{sec:gain}
+
+The analysis under review reported that a model of all regions, VAR(2), forecasts the next frame better than each region's own history, AR(2).
+This was reproduced on the \num{\nCobre} COBRE people and all \num{\nRegCobre} regions: held-out \Rsq{} is \num{\rsqArCobre} for AR(2) and \num{\rsqVarCobre} for VAR(2).
+The gain of Eq.~\eqref{eq:gain} is \num{\gainCobre} [\num{\gainCobreLo}, \num{\gainCobreHi}], and it is positive in \num{\gainCobreWins} of \num{\gainCobreN} people.
+A gain of this kind is often read as coupling between regions.
+This section tests simpler explanations one by one.
+Each is a model that sees less than VAR(2), scored on the same held-out people and frames (Table~\ref{tab:gain}, Fig.~\ref{fig:gain}).
+All numbers in this section are real data.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Gain in held-out \Rsq{} over own history on COBRE, \num{2}~s ahead, with 95\% bootstrap intervals over people. Wins: people with a positive gain, out of \num{\gainCobreN} (\num{\sharedOverArSixCobreN} in the last row, which needs longer windows). The first block is relative to AR(2), Eq.~\eqref{eq:gain}.}
+\label{tab:gain}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\num{\nRegCobre} regions} & \multicolumn{2}{c}{\num{\nRegCx} cortical regions}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Model & Gain & Wins & Gain & Wins\\
+\midrule
+VAR(2), ridge 0.05 & \num{\gainCobre} [\num{\gainCobreLo}, \num{\gainCobreHi}] & \num{\gainCobreWins} & \num{\gainCobreCx} [\num{\gainCobreCxLo}, \num{\gainCobreCxHi}] & \num{\gainCobreCxWins}\\
+VAR(2), tuned & \num{\gainTunedCobre} [\num{\gainTunedCobreLo}, \num{\gainTunedCobreHi}] & \num{\gainTunedCobreWins} & \num{\gainTunedCobreCx} [\num{\gainTunedCobreCxLo}, \num{\gainTunedCobreCxHi}] & \num{\gainTunedCobreCxWins}\\
+AR(2) + global signal & \num{\gainGsCobre} [\num{\gainGsCobreLo}, \num{\gainGsCobreHi}] & \num{\gainGsCobreWins} & \num{\gainGsCobreCx} [\num{\gainGsCobreCxLo}, \num{\gainGsCobreCxHi}] & \num{\gainGsCobreCxWins}\\
+AR(2) + 1 component & \num{\gainPcOneCobre} [\num{\gainPcOneCobreLo}, \num{\gainPcOneCobreHi}] & \num{\gainPcOneCobreWins} & \num{\gainPcOneCobreCx} [\num{\gainPcOneCobreCxLo}, \num{\gainPcOneCobreCxHi}] & \num{\gainPcOneCobreCxWins}\\
+AR(2) + 3 components & \num{\gainPcThreeCobre} [\num{\gainPcThreeCobreLo}, \num{\gainPcThreeCobreHi}] & \num{\gainPcThreeCobreWins} & \num{\gainPcThreeCobreCx} [\num{\gainPcThreeCobreCxLo}, \num{\gainPcThreeCobreCxHi}] & \num{\gainPcThreeCobreCxWins}\\
+AR(2) + 5 components & \num{\gainPcFiveCobre} [\num{\gainPcFiveCobreLo}, \num{\gainPcFiveCobreHi}] & \num{\gainPcFiveCobreWins} & \num{\gainPcFiveCobreCx} [\num{\gainPcFiveCobreCxLo}, \num{\gainPcFiveCobreCxHi}] & \num{\gainPcFiveCobreCxWins}\\
+AR(2) + 10 components & \num{\gainPcTenCobre} [\num{\gainPcTenCobreLo}, \num{\gainPcTenCobreHi}] & \num{\gainPcTenCobreWins} & \num{\gainPcTenCobreCx} [\num{\gainPcTenCobreCxLo}, \num{\gainPcTenCobreCxHi}] & \num{\gainPcTenCobreCxWins}\\
+AR(2) + 20 components & \num{\gainPcTwentyCobre} [\num{\gainPcTwentyCobreLo}, \num{\gainPcTwentyCobreHi}] & \num{\gainPcTwentyCobreWins} & \num{\gainPcTwentyCobreCx} [\num{\gainPcTwentyCobreCxLo}, \num{\gainPcTwentyCobreCxHi}] & \num{\gainPcTwentyCobreCxWins}\\
+AR(2) + 40 components & \num{\gainPcFortyCobre} [\num{\gainPcFortyCobreLo}, \num{\gainPcFortyCobreHi}] & \num{\gainPcFortyCobreWins} & \num{\gainPcFortyCobreCx} [\num{\gainPcFortyCobreCxLo}, \num{\gainPcFortyCobreCxHi}] & \num{\gainPcFortyCobreCxWins}\\
+Pooled (separable), tuned & \num{\gainSepCobre} [\num{\gainSepCobreLo}, \num{\gainSepCobreHi}] & \num{\gainSepCobreWins} & \num{\gainSepCobreCx} [\num{\gainSepCobreCxLo}, \num{\gainSepCobreCxHi}] & \num{\gainSepCobreCxWins}\\
+AR(2) + regions nearer than \num{\radiusMm}~mm & \num{\gainNearCobre} [\num{\gainNearCobreLo}, \num{\gainNearCobreHi}] & \num{\gainNearCobreWins} & \num{\gainNearCobreCx} [\num{\gainNearCobreCxLo}, \num{\gainNearCobreCxHi}] & \num{\gainNearCobreCxWins}\\
+AR(2) + regions farther than \num{\radiusMm}~mm & \num{\gainFarCobre} [\num{\gainFarCobreLo}, \num{\gainFarCobreHi}] & \num{\gainFarCobreWins} & \num{\gainFarCobreCx} [\num{\gainFarCobreCxLo}, \num{\gainFarCobreCxHi}] & \num{\gainFarCobreCxWins}\\
+Direction-blind VAR(2) & \num{\symGainCobre} [\num{\symGainCobreLo}, \num{\symGainCobreHi}] & \num{\symGainCobreWins} & \num{\symGainCobreCx} [\num{\symGainCobreCxLo}, \num{\symGainCobreCxHi}] & \num{\symGainCobreCxWins}\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{After global signal regression, relative to AR(2) on the regressed signals}}\\
+VAR(2), ridge 0.05 & \num{\gainGsrCobre} [\num{\gainGsrCobreLo}, \num{\gainGsrCobreHi}] & \num{\gainGsrCobreWins} & \num{\gainGsrCobreCx} [\num{\gainGsrCobreCxLo}, \num{\gainGsrCobreCxHi}] & \num{\gainGsrCobreCxWins}\\
+Pooled (separable), tuned & \num{\gainSepGsrCobre} [\num{\gainSepGsrCobreLo}, \num{\gainSepGsrCobreHi}] & \num{\gainSepGsrCobreWins} & \num{\gainSepGsrCobreCx} [\num{\gainSepGsrCobreCxLo}, \num{\gainSepGsrCobreCxHi}] & \num{\gainSepGsrCobreCxWins}\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Relative to own history of six lags, AR(6)}}\\
+AR(6) + 20 components & \num{\sharedOverArSixCobre} [\num{\sharedOverArSixCobreLo}, \num{\sharedOverArSixCobreHi}] & \num{\sharedOverArSixCobreWins} & \num{\sharedOverArSixCobreCx} [\num{\sharedOverArSixCobreCxLo}, \num{\sharedOverArSixCobreCxHi}] & \num{\sharedOverArSixCobreCxWins}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{report_gain}
+\caption{Gain in held-out \Rsq{} over AR(2) for every model, \num{2}~s ahead, with 95\% bootstrap intervals over people. Left: COBRE with the \num{\nRegCx} cortical regions (filled) and with all \num{\nRegCobre} regions (open). Right: UCLA, fitted within the cohort (filled) and transferred from COBRE without refitting (open); Section~\ref{sec:replication} discusses this panel. Real data.}
+\label{fig:gain}
+\end{figure}
+
+\subsection{The global signal}
+The first candidate is one signal shared by the whole brain.
+Own history plus the mean over regions, Eq.~\eqref{eq:shared}, gains \num{\gainGsCobre} [\num{\gainGsCobreLo}, \num{\gainGsCobreHi}].
+That is \num{\gsShareCobre}\% of the gain of the tuned VAR(2), which is \num{\gainTunedCobre}.
+The global signal does not explain the gain.
+
+\subsection{A few shared components}
+The second candidate is a small number of shared signals.
+Own history plus the first 1, 3, 5, 10, 20 and 40 principal components gains \num{\gainPcOneCobre}, \num{\gainPcThreeCobre}, \num{\gainPcFiveCobre}, \num{\gainPcTenCobre}, \num{\gainPcTwentyCobre} and \num{\gainPcFortyCobre}.
+About 20 components are needed to match VAR(2), so the gain is not carried by one or a few signals.
+With the number of components tuned on inner folds (\num{\xPcRankCobre} in every fold), the component model is ahead of the tuned VAR(2): the difference is \num{\tunedMinusPcCobre} [\num{\tunedMinusPcCobreLo}, \num{\tunedMinusPcCobreHi}].
+On the cortical regions alone the two tie (\num{\tunedMinusPcCobreCx} [\num{\tunedMinusPcCobreCxLo}, \num{\tunedMinusPcCobreCxHi}]).
+A low-rank description is therefore as good as the unconstrained model on COBRE.
+
+\subsection{The pooled (separable) model}
+In the pooled model of Eq.~\eqref{eq:sep}, every source region acts on a target with the target's own lag profile.
+It has no coefficient that is specific to a source and a lag.
+Its gain is \num{\gainSepCobre} [\num{\gainSepCobreLo}, \num{\gainSepCobreHi}], positive in \num{\gainSepCobreWins} of \num{\gainSepCobreN} people, and it beats the tuned VAR(2): the tuned VAR(2) minus the pooled model is \num{\tunedMinusSepCobre} [\num{\tunedMinusSepCobreLo}, \num{\tunedMinusSepCobreHi}].
+On COBRE, \num{2}~s ahead, no source-specific lag profile is needed.
+This result does not show that delayed influence is absent.
+The spatial weights of the pooled model multiply past frames, so they can carry a delayed effect of one region on another.
+
+\subsection{Longer own history}
+The gain could also be memory that AR(2) lacks.
+On the frames that allow six lags (\num{\sharedOverArSixCobreN} people), AR(6) reaches \num{\rsqArSixCobre} against \num{\rsqArTwoLongCobre} for AR(2).
+Twenty shared components add \num{\sharedOverArSixCobre} [\num{\sharedOverArSixCobreLo}, \num{\sharedOverArSixCobreHi}] to AR(6) and \num{\sharedOverArTwoCobre} to AR(2) on the same frames.
+VAR(2) still beats the tuned own-history model by \num{\varMinusArSixCobre} [\num{\varMinusArSixCobreLo}, \num{\varMinusArSixCobreHi}].
+The information from other regions adds to own history of matched length.
+
+\subsection{Global signal regression}
+Regressing the global signal out of every region before forecasting, Eq.~\eqref{eq:gsr}, leaves a VAR(2) gain of \num{\gainGsrCobre} [\num{\gainGsrCobreLo}, \num{\gainGsrCobreHi}] and a pooled gain of \num{\gainSepGsrCobre}.
+The gain survives this step.
+
+\subsection{Near and far regions}
+Neighbouring parcels share signal through smoothing and parcel borders.
+With only the regions nearer than \num{\radiusMm}~mm, Eq.~\eqref{eq:subset}, the gain is \num{\gainNearCobre} [\num{\gainNearCobreLo}, \num{\gainNearCobreHi}].
+With only the regions farther away it is \num{\gainFarCobre} [\num{\gainFarCobreLo}, \num{\gainFarCobreHi}].
+Distant regions are sufficient for most of the gain, so it is not spatial blur.
+Near regions alone give more than half of it.
+The far set holds more regions than the near set, so the comparison does not show that distance itself helps.
+
+\subsection{Direction of time}
+\label{sec:gain-time}
+Three fits of the same model were scored on the same forward windows: fitted forwards, fitted on time-reversed training scans, and fitted on both directions at once (direction-blind).
+The forward fit gains \num{\fwdGainCobre} over AR(2).
+The fit on reversed scans falls below AR(2), at \num{\revGainCobre}.
+The direction-blind fit gains \num{\symGainCobre} [\num{\symGainCobreLo}, \num{\symGainCobreHi}], Eq.~\eqref{eq:symgain}.
+The forward fit is better than the direction-blind fit by \num{\leadLagCobre} [\num{\leadLagCobreLo}, \num{\leadLagCobreHi}], in \num{\leadLagCobreWins} of \num{\leadLagCobreN} people, Eq.~\eqref{eq:laggain}.
+So \num{\symShareCobre}\% of the forward gain is the same in both directions of time, and \num{\leadLagShareCobre}\% needs to know which region leads.
+
+The direction-blind part is what shared slow signals with independent noise produce: other regions help to estimate a region's present state.
+The remaining part is a lead-lag pattern, described by the matrix of Eq.~\eqref{eq:leadlag}.
+One mode dominates it: the first singular pair holds \num{\firstPairShareCobre}\% of the antisymmetric lag-1 covariance (\num{\firstPairShareCobreCx}\% on cortex).
+By the lag score of Eq.~\eqref{eq:lagscore}, somatomotor (\num{\lagScoreSmnCobre}) and salience regions (\num{\lagScoreSalCobre}) lead, and visual (\num{\lagScoreVisCobre}), limbic (\num{\lagScoreLimCobre}), thalamic (\num{\lagScoreThaCobre}) and frontoparietal regions (\num{\lagScoreFpnCobre}) follow.
+The pattern is stable: its correlation between two halves of the people is \num{\splitHalfRCobre}, and between patients and controls \num{\patConRCobre}.
+The lead-lag gain does not differ between groups ($p=\num{\leadLagGroupPCobre}$; cortex $p=\num{\leadLagGroupPCobreCx}$).
+
+A lead-lag pattern in the BOLD signal has several possible sources.
+Lags of about \num{1}~s between regions have been described and attributed to neuronal processes~\cite{mitra2014lag}.
+Global waves tied to arousal travel from somatomotor and visual cortex toward association cortex~\cite{raut2021waves}, and activity waves along the cortical hierarchy have been reported~\cite{gu2021waves}.
+A systemic low-frequency signal also moves through the brain with the blood, with delays of seconds~\cite{tong2019systemic}.
+Regional differences in haemodynamic delay and in slice acquisition time are further candidates.
+These data cannot separate the sources.
+
+\subsection{Motion and retained frames}
+Patients keep fewer frames than controls (\num{\framesPatCobre} against \num{\framesConCobre}) and move slightly more (mean framewise displacement \num{\fdPatCobre} against \num{\fdConCobre}~mm).
+Across people, the pooled gain is unrelated to motion ($r=\num{\pooledGainCorrFdCobre}$) and to the number of kept frames ($r=\num{\pooledGainCorrFramesCobre}$).
+The VAR(2) gain is weakly larger in people with more motion ($r=\num{\xVarGainCorrFdCobre}$) and fewer frames ($r=\num{\xVarGainCorrFramesCobre}$), and unrelated to global-signal amplitude ($r=\num{\xVarGainCorrGsCobre}$).
+Data quality may therefore affect the size of the VAR(2) gain, but these correlations are too small to account for a gain seen in \num{\gainCobreWins} of \num{\gainCobreN} people.
+
+No group difference in the gain was found on COBRE: it is \num{\gainPatCobre} in patients and \num{\gainConCobre} in controls.
+Adjusted for age, sex, motion and kept frames (Eq.~\eqref{eq:design}), the difference is \num{\varGainAdjCobre} ($p=\num{\varGainAdjCobreP}$) for VAR(2) and \num{\pooledGainAdjCobre} ($p=\num{\pooledGainAdjCobreP}$) for the pooled model.
+Forecastability itself differs.
+AR(2) reaches \num{\rsqArPatCobre} in patients and \num{\rsqArConCobre} in controls, a difference of \num{\fcastUnadjCobre} ($d=\num{\fcastDCobre}$, $p=\num{\fcastUnadjCobreP}$).
+Adjustment removes \num{\fcastMotionShareCobre}\% of it and leaves \num{\fcastAdjCobre} ($p=\num{\fcastAdjCobreP}$).
+In the quieter half of the cohort (\num{\nPatLowMotionCobre} patients, \num{\nConLowMotionCobre} controls) the adjusted difference is \num{\fcastLowMotionCobre} ($p=\num{\fcastLowMotionCobreP}$).
+Forecastability is lower in people with more motion ($r=\num{\fcastCorrFdCobre}$) and higher in people with more kept frames ($r=\num{\fcastCorrFramesCobre}$) and a larger global-signal amplitude ($r=\num{\fcastCorrGsCobre}$).
+With global-signal amplitude added as a covariate the group difference shrinks to \num{\fcastAdjGsCobre} ($p=\num{\fcastAdjGsCobreP}$).
+
+\subsection{Four seconds ahead}
+The secondary horizon gives a different ranking.
+At \num{4}~s, AR(2) reaches only \num{\rsqArFourSecCobre}, and the VAR(2) gain is \num{\xFourSecVarCobre} [\num{\xFourSecVarCobreLo}, \num{\xFourSecVarCobreHi}], positive in \num{\xFourSecVarCobreWins} of \num{\gainCobreN} people.
+The tuned VAR(2) gains \num{\gainFourSecCobre} [\num{\gainFourSecCobreLo}, \num{\gainFourSecCobreHi}].
+It now beats the pooled model by \num{\xFourSecTunedMinusSepCobre} [\num{\xFourSecTunedMinusSepCobreLo}, \num{\xFourSecTunedMinusSepCobreHi}].
+The advantage of the pooled model is therefore specific to the \num{2}~s forecast.
+In patients alone the gain of the fixed VAR(2) at \num{4}~s cannot be told from zero: \num{\xFourSecVarPatCobre} [\num{\xFourSecVarPatCobreLo}, \num{\xFourSecVarPatCobreHi}], against \num{\xFourSecVarConCobre} [\num{\xFourSecVarConCobreLo}, \num{\xFourSecVarConCobreHi}] in controls.
+
+\subsection{Reading, and what was frozen}
+Other regions carry information about a region's next \num{2}~s that its own past does not.
+It is not the global signal, not spatial blur and not the short memory of AR(2).
+It cannot be called directed coupling, for three reasons.
+First, on COBRE at \num{2}~s a low-rank or pooled description forecasts as well as the unconstrained model or better.
+This reason did not hold at \num{4}~s, and it did not hold on UCLA (Section~\ref{sec:replication}), so the argument rests on the other two.
+Second, most of the gain is symmetric in time: about two thirds on COBRE, which is what shared slow signals with independent noise produce.
+Third, the rest is a real lead-lag pattern, and these data cannot identify its source.
+
+One limit applies to every \Rsq{} here.
+Confound regression and normalisation used each person's whole scan, so the absolute values are not real-time forecast skill.
+In a post hoc simulation on white noise, added in answer to the review, this step alone gave AR(2) an \Rsq{} of \num{\xLookaheadAr} and changed the VAR(2) gain by \num{\xLookaheadGain}.
+It raises the \Rsq{} of own history slightly and does not create a gain from other regions.
+
+These results were turned into the claims H1 to H7 of Table~\ref{tab:plan}, in the cortex-only form that UCLA allows (right half of Table~\ref{tab:gain}).
+On cortex the VAR(2) gain is \num{\gainCobreCx} [\num{\gainCobreCxLo}, \num{\gainCobreCxHi}], the global signal gives \num{\gsShareCobreCx}\% of the tuned gain, the tuned VAR(2) minus the pooled model is \num{\tunedMinusSepCobreCx} [\num{\tunedMinusSepCobreCxLo}, \num{\tunedMinusSepCobreCxHi}], twenty components add \num{\sharedOverArSixCobreCx} to AR(6), far regions gain \num{\gainFarCobreCx}, and the lead-lag gain is \num{\leadLagCobreCx} [\num{\leadLagCobreCxLo}, \num{\leadLagCobreCxHi}] with a split-half pattern correlation of \num{\splitHalfRCobreCx}.
+The plan fixed the models, their penalties and grids, the tests and the result that would make each claim fall (Section~\ref{sec:methods-plan}).
+The models for the transfer test were fitted on all \num{\nCobre} COBRE people.
+The plan and the code were frozen before any forecasting, connectivity or group outcome was computed on UCLA.

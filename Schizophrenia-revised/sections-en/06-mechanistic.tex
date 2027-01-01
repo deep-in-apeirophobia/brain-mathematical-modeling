@@ -1,0 +1,234 @@
+% ====================================================================
+\section{Mechanistic models}
+\label{sec:mechanistic}
+
+The unconstrained VAR(2) has \num{\xMechVarPar} free coefficients and no anatomy.
+This section asks whether anatomy or a biophysical model can account for its forecast, and whether a parameter of such a model explains why patients are less forecastable.
+All models are scored on the same held-out people and frames as in Section~\ref{sec:gain}, on the \num{\nCobre} COBRE people and \num{\nRegCobre} regions.
+The work was done on COBRE by a delegate who had no access to UCLA outcomes.
+The plan was to run the same code on UCLA; this was not done, so no mechanistic claim has been tested on the second cohort (Section~\ref{sec:app-deviations}).
+Forecast scores here are real data.
+The internal quantities of the mean field model are simulation, and each is marked as such (Section~\ref{sec:mech-kinds}).
+
+\subsection{Models}
+\textbf{Linear models constrained by the connectome.}
+$W$ is a group structural connectome from diffusion imaging of healthy adults, taken from the ENIGMA Toolbox~\cite{lariviere2021enigma}, with a zero diagonal.
+It is used raw, or normalised by the square root of the strengths of both regions after a completion of callosal connections.
+Three models use it:
+\begin{align}
+\text{b1}:\quad \hat x_i(t+1) &= a_{i1}x_i(t) + a_{i2}x_i(t-1) + g_1 u_i(t) + g_2 u_i(t-1), \qquad u_i(t)=\sum_j W_{ij}x_j(t), \label{eq:bone}\\
+\text{b2}:\quad \hat x_i(t+1) &= a_{i1}x_i(t) + a_{i2}x_i(t-1) + g_{i1} u_i(t) + g_{i2} u_i(t-1), \label{eq:btwo}\\
+\text{b3}:\quad \hat x_i(t+1) &= \sum_{k=0}^{1}\;\sum_{j\in\{i\}\cup\{j:\,W_{ij}>0\}} B_{ijk}\,x_j(t-k). \label{eq:bthree}
+\end{align}
+b1 adds to own history the connectome-weighted input with one gain per lag for the whole brain, and b2 with one gain per lag for each region.
+b3 is the VAR(2) of Eq.~\eqref{eq:var}, with the same ridge penalty, restricted to the pairs that have a connectome edge, which are \num{\xEdgeDensity}\% of all pairs.
+
+\textbf{Nulls for the connectome.}
+Each model is refitted with a connectome that keeps part of the structure.
+Permuting the region labels keeps every weight and the whole graph and breaks which region is which (200 permutations for b1 and b2, 100 for b3).
+The distance-rank surrogate for b1 and b2 lets every region keep its weights but gives the largest to its nearest region, the second largest to the second nearest, and so on.
+For b3, a random mask keeps the number of inputs of each region, and a distance-matched mask also keeps the number of edges in each of eight distance classes (100 masks each).
+The one-sided $p$ is the share of nulls, counting the real connectome as one, whose mean \Rsq{} is at least the real one.
+
+\textbf{Dynamic mean field model.}
+Each region has an excitatory and an inhibitory pool with synaptic gating variables $S^E_i$ and $S^I_i$, as in the dynamic mean field model of~\cite{deco2013resting}:
+\begin{align}
+I^E_i &= W_E I_0 + w_i J_N S^E_i + G J_N \sum_j C_{ij} S^E_j - J_i S^I_i, &
+I^I_i &= W_I I_0 + J_N S^E_i - S^I_i, \notag\\
+\frac{dS^E_i}{dt} &= -\frac{S^E_i}{\tau_E} + (1-S^E_i)\,\gamma\, r_E(I^E_i) + \sigma\nu_i(t) + \sigma\sqrt{\kappa}\,\xi(t), &
+\frac{dS^I_i}{dt} &= -\frac{S^I_i}{\tau_I} + r_I(I^I_i) + \sigma\nu'_i(t). \label{eq:dmf}
+\end{align}
+$C$ is the normalised connectome, $G$ the global coupling, $r_E$ and $r_I$ the firing-rate functions, $\nu_i$ and $\nu'_i$ independent noise, and $\xi$ one noise shared by all excitatory pools.
+The local inhibition $J_i$ is set once so that every excitatory pool fires near 3~Hz, following the large-scale model with regulated local feedback inhibition of~\cite{deco2014local}.
+Recurrent excitation varies along a sensory-to-association ranking $h_i$ of the regions, $w_i = w_0 + w_1 h_i$.
+The fixed constants are in Section~\ref{sec:app-params}.
+
+The model is turned into a forecast without simulating time series.
+It is linearised at its fixed point, and its cross-spectrum is passed through a linear haemodynamic filter (the canonical double-gamma response with a fitted stretch $s$ of its time axis, the same in every region) and the high-pass of the preprocessing.
+This gives the covariances of the measured signal at lags of 0, 2 and 4~s, to which white measurement noise is added, with variance $\eta$ for cortex and for deep structures separately.
+The forecast is the Gaussian conditional mean of the next frame given the last two frames under these covariances.
+Eight parameters are fitted: $G$, $w_0$, $w_1$, $\kappa$, the two $\eta$, $s$ and the strength of the callosal completion.
+They are fitted on training people only, to their lagged correlation matrices, and none is fitted to the forecast target.
+The mean field forecast is therefore a VAR(2) restricted to the covariances that an eight-parameter mean field model can produce.
+Its null is the same model and fit with the labels of the connectome permuted (\num{\xNullDmfPermN} permutations).
+
+\subsection{All models on the same held-out frames}
+Table~\ref{tab:mech} gives every model.
+Four results follow.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Mechanistic models on COBRE (\num{\nRegCobre} regions), scored on the same held-out people and frames. Differences are paired per person with 95\% bootstrap intervals; wins are people in whom the model beats AR(2), out of \num{\nCobre}. The free parameters of the linear models are fitted to the forecast target; the eight parameters of the mean field model are fitted to training covariances. Null rows are means over the nulls. Real data.}
+\label{tab:mech}
+\begin{tabularx}{\linewidth}{@{}Lrcccc@{}}
+\toprule
+Model & Parameters & \Rsq{} & Minus AR(2) & Wins & Minus VAR(2)\\
+\midrule
+AR(2), own history & \num{\xMechArPar} & \num{\xMechArRsq} & -- & -- & \num{\xMechArVsVar} [\num{\xMechArVsVarLo}, \num{\xMechArVsVarHi}]\\
+VAR(2), unconstrained & \num{\xMechVarPar} & \num{\xMechVarRsq} & \num{\xMechVarVsAr} [\num{\xMechVarVsArLo}, \num{\xMechVarVsArHi}] & \num{\xMechVarVsArWins} & --\\
+Own history + global signal & \num{\xMechGsPar} & \num{\xMechGsRsq} & \num{\xMechGsVsAr} [\num{\xMechGsVsArLo}, \num{\xMechGsVsArHi}] & \num{\xMechGsVsArWins} & \num{\xMechGsVsVar} [\num{\xMechGsVsVarLo}, \num{\xMechGsVsVarHi}]\\
+\addlinespace
+b1, raw connectome & \num{\xMechBoneRawPar} & \num{\xMechBoneRawRsq} & \num{\xMechBoneRawVsAr} [\num{\xMechBoneRawVsArLo}, \num{\xMechBoneRawVsArHi}] & \num{\xMechBoneRawVsArWins} & \num{\xMechBoneRawVsVar} [\num{\xMechBoneRawVsVarLo}, \num{\xMechBoneRawVsVarHi}]\\
+b2, raw connectome & \num{\xMechBtwoRawPar} & \num{\xMechBtwoRawRsq} & \num{\xMechBtwoRawVsAr} [\num{\xMechBtwoRawVsArLo}, \num{\xMechBtwoRawVsArHi}] & \num{\xMechBtwoRawVsArWins} & \num{\xMechBtwoRawVsVar} [\num{\xMechBtwoRawVsVarLo}, \num{\xMechBtwoRawVsVarHi}]\\
+b1, normalised connectome & \num{\xMechBoneNormPar} & \num{\xMechBoneNormRsq} & \num{\xMechBoneNormVsAr} [\num{\xMechBoneNormVsArLo}, \num{\xMechBoneNormVsArHi}] & \num{\xMechBoneNormVsArWins} & \num{\xMechBoneNormVsVar} [\num{\xMechBoneNormVsVarLo}, \num{\xMechBoneNormVsVarHi}]\\
+b2, normalised connectome & \num{\xMechBtwoNormPar} & \num{\xMechBtwoNormRsq} & \num{\xMechBtwoNormVsAr} [\num{\xMechBtwoNormVsArLo}, \num{\xMechBtwoNormVsArHi}] & \num{\xMechBtwoNormVsArWins} & \num{\xMechBtwoNormVsVar} [\num{\xMechBtwoNormVsVarLo}, \num{\xMechBtwoNormVsVarHi}]\\
+b3, connectome edges only & \num{\xMechBthreePar} & \num{\xMechBthreeRsq} & \num{\xMechBthreeVsAr} [\num{\xMechBthreeVsArLo}, \num{\xMechBthreeVsArHi}] & \num{\xMechBthreeVsArWins} & \num{\xMechBthreeVsVar} [\num{\xMechBthreeVsVarLo}, \num{\xMechBthreeVsVarHi}]\\
+b3 null: random mask & \num{\xMechBthreeRandPar} & \num{\xMechBthreeRandRsq} & \num{\xMechBthreeRandVsAr} [\num{\xMechBthreeRandVsArLo}, \num{\xMechBthreeRandVsArHi}] & \num{\xMechBthreeRandVsArWins} & \num{\xMechBthreeRandVsVar} [\num{\xMechBthreeRandVsVarLo}, \num{\xMechBthreeRandVsVarHi}]\\
+b3 null: distance-matched mask & \num{\xMechBthreeDistPar} & \num{\xMechBthreeDistRsq} & \num{\xMechBthreeDistVsAr} [\num{\xMechBthreeDistVsArLo}, \num{\xMechBthreeDistVsArHi}] & \num{\xMechBthreeDistVsArWins} & \num{\xMechBthreeDistVsVar} [\num{\xMechBthreeDistVsVarLo}, \num{\xMechBthreeDistVsVarHi}]\\
+\addlinespace
+Mean field model & \num{\xMechDmfPar} & \num{\xMechDmfRsq} & \num{\xMechDmfVsAr} [\num{\xMechDmfVsArLo}, \num{\xMechDmfVsArHi}] & \num{\xMechDmfVsArWins} & \num{\xMechDmfVsVar} [\num{\xMechDmfVsVarLo}, \num{\xMechDmfVsVarHi}]\\
+Mean field model, own history only & \num{\xMechDmfOwnPar} & \num{\xMechDmfOwnRsq} & \num{\xMechDmfOwnVsAr} [\num{\xMechDmfOwnVsArLo}, \num{\xMechDmfOwnVsArHi}] & \num{\xMechDmfOwnVsArWins} & \num{\xMechDmfOwnVsVar} [\num{\xMechDmfOwnVsVarLo}, \num{\xMechDmfOwnVsVarHi}]\\
+Mean field null: labels permuted & \num{\xMechDmfPermPar} & \num{\xMechDmfPermRsq} & \num{\xMechDmfPermVsAr} [\num{\xMechDmfPermVsArLo}, \num{\xMechDmfPermVsArHi}] & \num{\xMechDmfPermVsArWins} & \num{\xMechDmfPermVsVar} [\num{\xMechDmfPermVsVarLo}, \num{\xMechDmfPermVsVarHi}]\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{The unconstrained VAR(2) stays the best forecast.}
+No connectome-constrained model and no mean field model beats it.
+The closest is b3, with \num{\xMechBthreePar} coefficients: its \Rsq{} is \num{\xMechBthreeRsq} against \num{\xMechVarRsq}, a difference of \num{\xMechBthreeVsVar} [\num{\xMechBthreeVsVarLo}, \num{\xMechBthreeVsVarHi}].
+With the cortical regions alone b3 is reliably below VAR(2), at \num{\xMechBthreeVsVarCx} [\num{\xMechBthreeVsVarCxLo}, \num{\xMechBthreeVsVarCxHi}].
+
+\textbf{The connectome helps, by very little.}
+The real connectome beats every one of its nulls in b1, b2 and b3 (Fig.~\ref{fig:mech-nulls}).
+The $p$ values are the smallest that the number of nulls allows, \num{\xNullBoneRawPermP} for b1 and b2 and \num{\xNullBthreePermP} for b3, and every paired interval excludes zero.
+The size is small.
+Against permuted labels the real connectome adds \num{\xNullBoneRawPermDiff} to \num{\xNullBoneNormPermDiff} in b1 and \num{\xNullBtwoRawPermDiff} to \num{\xNullBtwoNormPermDiff} in b2.
+In b3 it adds \num{\xNullBthreeRandDiff} [\num{\xNullBthreeRandDiffLo}, \num{\xNullBthreeRandDiffHi}] over a random mask and \num{\xNullBthreeDistDiff} [\num{\xNullBthreeDistDiffLo}, \num{\xNullBthreeDistDiffHi}] over a distance-matched mask.
+A random \num{\xEdgeDensity}\% of the pairs already gives \num{\xMechBthreeRandShare}\% of the VAR(2) gain, and a distance-matched \num{\xEdgeDensity}\% gives \num{\xMechBthreeDistShare}\%.
+Anatomy beyond distance adds about \num{\xAnatomyShare}\% of the gain.
+
+\textbf{One or two gains on the connectome-weighted input recover little, and no more than the global signal.}
+b1 and b2 gain \num{\xMechBoneRawVsAr} to \num{\xMechBtwoNormVsAr} over AR(2), a tenth to a fifth of the VAR(2) gain of \num{\xMechVarVsAr}.
+Own history plus the global signal, with no anatomy and the same \num{\xMechGsPar} coefficients as b2, gains \num{\xMechGsVsAr}.
+Even a permuted connectome gives b1 a gain over AR(2), because any weighted average of other regions carries the shared signal.
+b1 and b2 therefore mostly measure a shared signal.
+
+\textbf{The mean field model does not forecast better than own history.}
+This is a negative result.
+Its \Rsq{} is \num{\xMechDmfRsq} against \num{\xMechArRsq} for AR(2): the difference is \num{\xMechDmfVsAr} [\num{\xMechDmfVsArLo}, \num{\xMechDmfVsArHi}], and it is better in \num{\xMechDmfVsArWins} of \num{\nCobre} people.
+Using only each region's own two frames, the same fitted model reaches \num{\xMechDmfOwnRsq} (\num{\xMechDmfOwnVsAr} [\num{\xMechDmfOwnVsArLo}, \num{\xMechDmfOwnVsArHi}] against AR(2)).
+Its autocorrelations are nearly right, and its structure between regions makes the forecast worse.
+With the labels of the connectome permuted the model fits the covariances worse (loss \num{\xDmfLossNullLo} to \num{\xDmfLossNullHi} against \num{\xDmfLossReal}) but forecasts slightly better (\num{\xDmfNullRsqLo} to \num{\xDmfNullRsqHi}) in all \num{\xDmfNullBetter} permutations.
+In this model the anatomy does not help the forecast.
+The fitted model reproduces the controls' connectivity only moderately: the correlation between model and data over region pairs is \num{\xDmfRLagZero} at lag 0 and \num{\xDmfRLagOne} at lag 1, and the mean lag-1 autocorrelation is \num{\xDmfAcOneModel} against \num{\xDmfAcOneData} in the data.
+The claim that a mean field model on the connectome forecasts the BOLD signal is dropped as it stands.
+It concerns this fit of this model, not mean field models in general.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{mechanistic_cobre_nulls.png}
+\caption{Mean held-out \Rsq{} with the real connectome (blue line) against its nulls (grey), for b1 and b2 with the raw and the normalised connectome, for b3 with its three null masks, and for the mean field model. The real connectome is above every null in the linear models and below every null in the mean field model. COBRE, \num{\nRegCobre} regions, real data.}
+\label{fig:mech-nulls}
+\end{figure}
+
+\subsection{Where the gain comes from inside the model}
+\label{sec:mech-gain}
+This subsection is simulation only.
+In the mean field model fitted to all controls, own history gives an expected \Rsq{} of \num{\xSimAr} and all regions give \num{\xSimVar}, a gain of \num{\xSimGain}.
+The controls' data give \num{\xObsArCon} and \num{\xObsVarCon}, a gain of \num{\xObsGainCon}.
+With the measurement noise removed from the model, the two values are \num{\xSimArNoNoise} and \num{\xSimVarNoNoise}, and the gain is \num{\xSimGainNoNoise}.
+Without measurement noise the lag-1 covariance between regions is a multiple of the lag-0 covariance to within \num{\xSimNotSeparable}\% and symmetric to within \num{\xSimAsymmetry}\%.
+Every region then has the same temporal profile, and another region can tell nothing about a region's future that its own past does not.
+The reason is the time scale: the slowest mode of the fitted network decays in \num{\xDmfSlowLo} to \num{\xDmfSlowHi}~s, and the haemodynamic response lasts several seconds.
+In this model the whole gain is the averaging out of independent measurement noise on shared slow signals.
+This does not prove that the gain in the data is denoising.
+It shows that a gain of the observed size needs no directed coupling, which agrees with the direction-blind part of the gain in Section~\ref{sec:gain-time}.
+
+\subsection{Which parameter change reproduces the patient--control difference}
+\label{sec:mech-patient}
+This subsection compares simulation with real data.
+The observed differences, patients minus controls, are \num{\xObsDAr} in the \Rsq{} of AR(2) and \num{\xObsDVar} in the \Rsq{} of VAR(2), so the gain is nearly unchanged (\num{\xObsDGain}).
+Starting from the model fitted to all \num{\nConCobre} controls, one parameter at a time was multiplied by a factor, and the factor was fitted to these two numbers only.
+The fit error is the root of the summed squared error on the two numbers.
+Each fitted change was then tested on something it was not fitted to: the change in connectivity (Fisher $z$) over the \num{\xObsFcPairs} pairs of network blocks, compared with the observed patient--control difference.
+One null explanation uses no brain model: white noise is added to the controls' measured covariances.
+Table~\ref{tab:mech-patient} and Fig.~\ref{fig:mech-patient} give the results.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{One-parameter changes as accounts of the lower forecastability of patients on COBRE. The factor multiplies the parameter (in the last row it is one plus the added noise variance as a share of the total variance) and is fitted to the first two columns; the connectivity columns were not fitted. Pattern $r$: correlation of the predicted with the observed connectivity change over network-block pairs, with a bootstrap interval and a one-sided permutation $p$. Model columns are simulation; the first row is real data. The factor of the shared drive lies at the edge of the scanned range.}
+\label{tab:mech-patient}
+\begin{tabularx}{\linewidth}{@{}Lccccccccc@{}}
+\toprule
+ & & \multicolumn{4}{c}{Fitted: forecastability} & \multicolumn{4}{c}{Not fitted: connectivity}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+Change & Factor & $\Delta$AR(2) & $\Delta$VAR(2) & $\Delta$gain & Error & Pattern $r$ & $p$ & Mean $\Delta z$ & Thal.--SMN\\
+\midrule
+Observed & -- & \num{\xObsDAr} & \num{\xObsDVar} & \num{\xObsDGain} & -- & -- & -- & \num{\xObsFcMean} & \num{\xObsThalSmn}\\
+\addlinespace
+Global coupling $G$ & \num{\xPcGFactor} & \num{\xPcGDAr} & \num{\xPcGDVar} & \num{\xPcGDGain} & \num{\xPcGErr} & \num{\xPcGFcR} [\num{\xPcGFcRLo}, \num{\xPcGFcRHi}] & \num{\xPcGFcP} & \num{\xPcGFcMean} & \num{\xPcGThalSmn}\\
+Recurrent excitation, all regions & \num{\xPcExcFactor} & \num{\xPcExcDAr} & \num{\xPcExcDVar} & \num{\xPcExcDGain} & \num{\xPcExcErr} & \num{\xPcExcFcR} [\num{\xPcExcFcRLo}, \num{\xPcExcFcRHi}] & \num{\xPcExcFcP} & \num{\xPcExcFcMean} & \num{\xPcExcThalSmn}\\
+Recurrent excitation, association areas & \num{\xPcExcAssocFactor} & \num{\xPcExcAssocDAr} & \num{\xPcExcAssocDVar} & \num{\xPcExcAssocDGain} & \num{\xPcExcAssocErr} & \num{\xPcExcAssocFcR} [\num{\xPcExcAssocFcRLo}, \num{\xPcExcAssocFcRHi}] & \num{\xPcExcAssocFcP} & \num{\xPcExcAssocFcMean} & \num{\xPcExcAssocThalSmn}\\
+Inhibition onto the excitatory pool & \num{\xPcInhFactor} & \num{\xPcInhDAr} & \num{\xPcInhDVar} & \num{\xPcInhDGain} & \num{\xPcInhErr} & \num{\xPcInhFcR} [\num{\xPcInhFcRLo}, \num{\xPcInhFcRHi}] & \num{\xPcInhFcP} & \num{\xPcInhFcMean} & \num{\xPcInhThalSmn}\\
+Excitatory drive to the inhibitory pool & \num{\xPcDriveInhFactor} & \num{\xPcDriveInhDAr} & \num{\xPcDriveInhDVar} & \num{\xPcDriveInhDGain} & \num{\xPcDriveInhErr} & \num{\xPcDriveInhFcR} [\num{\xPcDriveInhFcRLo}, \num{\xPcDriveInhFcRHi}] & \num{\xPcDriveInhFcP} & \num{\xPcDriveInhFcMean} & \num{\xPcDriveInhThalSmn}\\
+Local noise amplitude & \num{\xPcLocalNoiseFactor} & \num{\xPcLocalNoiseDAr} & \num{\xPcLocalNoiseDVar} & \num{\xPcLocalNoiseDGain} & \num{\xPcLocalNoiseErr} & \num{\xPcLocalNoiseFcR} [\num{\xPcLocalNoiseFcRLo}, \num{\xPcLocalNoiseFcRHi}] & \num{\xPcLocalNoiseFcP} & \num{\xPcLocalNoiseFcMean} & \num{\xPcLocalNoiseThalSmn}\\
+Shared drive $\kappa$ & \num{\xPcKappaFactor} & \num{\xPcKappaDAr} & \num{\xPcKappaDVar} & \num{\xPcKappaDGain} & \num{\xPcKappaErr} & \num{\xPcKappaFcR} [\num{\xPcKappaFcRLo}, \num{\xPcKappaFcRHi}] & \num{\xPcKappaFcP} & \num{\xPcKappaFcMean} & \num{\xPcKappaThalSmn}\\
+Measurement noise $\eta$ in the model & \num{\xPcEtaFactor} & \num{\xPcEtaDAr} & \num{\xPcEtaDVar} & \num{\xPcEtaDGain} & \num{\xPcEtaErr} & \num{\xPcEtaFcR} [\num{\xPcEtaFcRLo}, \num{\xPcEtaFcRHi}] & \num{\xPcEtaFcP} & \num{\xPcEtaFcMean} & \num{\xPcEtaThalSmn}\\
+\addlinespace
+Noise added to the controls' data, no brain model & \num{\xPcNoiseFactor} & \num{\xPcNoiseDAr} & \num{\xPcNoiseDVar} & \num{\xPcNoiseDGain} & \num{\xPcNoiseErr} & \num{\xPcNoiseFcR} [\num{\xPcNoiseFcRLo}, \num{\xPcNoiseFcRHi}] & \num{\xPcNoiseFcP} & \num{\xPcNoiseFcMean} & \num{\xPcNoiseThalSmn}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Nothing beats plain measurement noise.}
+White noise added to the controls' data reproduces the lower \Rsq{} of both AR(2) and VAR(2) and the unchanged gain, with a fit error of \num{\xPcNoiseErr}.
+Every biological one-parameter change fits worse, with errors from \num{\xPcBioErrLo} to \num{\xPcBioErrHi}.
+Lower global coupling, lower recurrent excitation, stronger inhibition and a stronger drive to the inhibitory pool all lower the shared signal.
+They lower the \Rsq{} of VAR(2) more than that of AR(2) and so predict a smaller gain in patients (\num{\xPcGDGain} to \num{\xPcDriveInhDGain}), which the data do not show.
+Less local noise predicts a larger gain (\num{\xPcLocalNoiseDGain}), which the data do not show either.
+The shared drive is close to zero in the fitted model, so scaling it cannot reach the target.
+
+\textbf{No change predicts the connectivity it was not fitted to.}
+No biological change has a pattern correlation with an interval above zero.
+The changes of coupling, excitation and inhibition also predict a drop in mean connectivity about three times the observed one (\num{\xPcDriveInhFcMean} to \num{\xPcGFcMean} against \num{\xObsFcMean}).
+Added noise does have an interval above zero, \num{\xPcNoiseFcR} [\num{\xPcNoiseFcRLo}, \num{\xPcNoiseFcRHi}], but its permutation $p$ is \num{\xPcNoiseFcP}, and the correlation falls to \num{\xPcNoiseFcRCx} with the cortical regions alone.
+Inside the mean field model, more measurement noise is anti-correlated with the observed pattern (\num{\xPcEtaFcR}).
+The observed change in thalamus--somatomotor connectivity is positive, \num{\xObsThalSmn} (interval \num{\xObsThalSmnLo} to \num{\xObsThalSmnHi}; \num{\xObsThalSmnAdj} after adjustment for age, sex, motion and kept frames), which is the published direction~\cite{woodward2012thalamocortical,anticevic2014thalamocortical}.
+All changes but local noise predict the opposite sign, and local noise predicts \num{\xPcLocalNoiseThalSmn} with an overall pattern that is anti-correlated with the data (\num{\xPcLocalNoiseFcR}).
+Added noise predicts a decrease (\num{\xPcNoiseThalSmn}).
+
+No parameter change is therefore supported as the reason why patients are less forecastable.
+Measurement noise, for example from head motion, which also changes connectivity~\cite{power2012motion}, is the simplest account of the forecastability difference.
+It is not confirmed by the connectivity test; it is only the candidate that fits the two forecastability numbers best.
+The connectivity difference holds something that neither noise nor a single parameter of this model explains.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{mechanistic_cobre_patient.png}
+\caption{One-parameter changes on COBRE. Left: predicted patient--control difference in the \Rsq{} of AR(2) and VAR(2), fitted to the observed differences (dashed). Middle: correlation of the predicted with the observed connectivity change, with 95\% bootstrap intervals; not fitted. Right: predicted change in thalamus--somatomotor connectivity against the observed change (dashed); not fitted. Model values are simulation; dashed lines are real data.}
+\label{fig:mech-patient}
+\end{figure}
+
+\subsection{Cortical regions only}
+The analysis was repeated with the \num{\nRegCx} cortical regions, the form that UCLA has.
+The conclusions hold.
+b3 is reliably below VAR(2), as stated above.
+The mean field forecast is below AR(2), at \num{\xMechDmfVsArCx} [\num{\xMechDmfVsArCxLo}, \num{\xMechDmfVsArCxHi}], and below its own permuted-connectome null (\num{\xNullDmfPermDiffCx} [\num{\xNullDmfPermDiffCxLo}, \num{\xNullDmfPermDiffCxHi}]).
+Added measurement noise again fits the forecastability difference best (error \num{\xPcNoiseErrCx}, against \num{\xPcModelErrLoCx} to \num{\xPcModelErrHiCx} for the changes inside the model).
+In the cortical fit to all controls the baseline recurrent excitation $w_0$ lies at its lower limit, so the two rows on recurrent excitation are not comparable with Table~\ref{tab:mech-patient}.
+The thalamus--somatomotor test does not exist for cortex.
+
+\subsection{What is real data and what is simulation}
+\label{sec:mech-kinds}
+\begin{itemize}
+\item AR(2), VAR(2), b1, b2, b3 and all their nulls: real data, fitted on training people and scored on held-out people.
+\item The mean field forecast: the coefficients come from a simulation model that is solved analytically, with no random numbers. Its eight parameters are fitted to the correlations of real training people. The score is on real held-out people.
+\item The gain inside the model (Section~\ref{sec:mech-gain}): simulation only.
+\item The patient--control changes in \Rsq{} (Section~\ref{sec:mech-patient}): simulation, as population values of the fitted model, compared with two real numbers.
+\item The connectivity predictions: simulation, compared with the real patient--control difference.
+\end{itemize}
+Table~\ref{tab:real-sim} gives the same separation for the whole report.
+
+\subsection{Criteria for a second cohort, and weak points}
+The criteria were written before UCLA was opened.
+The claim that the connectome helps would be dropped if the mean \Rsq{} with the real connectome were not above the 97.5\% point of the permuted nulls, or if the paired interval against the distance-matched mask (b3) or the distance-rank surrogate (b1, b2) included zero.
+The mean field claim would return if a version fitted on training people beat AR(2) on held-out people and beat its own permuted-connectome null.
+A biological reading of the forecastability difference would be supported if a parameter change fitted the two numbers at least as well as noise and also predicted the connectivity change with an interval above zero and the right thalamus--somatomotor sign.
+None of these was tested on UCLA.
+The code of this section was not among the files hashed in the frozen plan, so it could not be shown unchanged for a later UCLA run.
+
+Several weak points limit these results.
+The eight parameters are not well identified: the folds agree on the loss, but $G$ is \num{\xDmfGLo} to \num{\xDmfGHi} across folds and \num{\xDmfGControls} in the fit to all controls.
+The haemodynamic step is one linear filter for all regions.
+The patient--control part uses all controls for the base model, has no covariates and is not cross-validated.
+The null of the mean field model has \num{\xNullDmfPermN} permutations, so its smallest possible $p$ is 0.1.

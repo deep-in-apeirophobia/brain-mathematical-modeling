@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schizophrenia revised: forecasting resting fMRI two seconds ahead</title>
+<style>/*THEME*/</style>
+<style>
+h1{font-size:22px;line-height:1.25;margin:0 0 8px}
+h2{font-size:17px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--border)}
+h3{font-size:14px;margin:20px 0 6px}
+p{margin:8px 0;max-width:74ch}
+.lead{font-size:15px}
+.sub{color:var(--muted-foreground)}
+.small{font-size:12.5px;color:var(--muted-foreground)}
+.num{font-variant-numeric:tabular-nums}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+@media (min-width:480px) and (max-width:880px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seg button:disabled{color:var(--muted-foreground);cursor:default}
+.tile .big{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.tile .cap{font-size:12.5px;color:var(--muted-foreground);margin-top:2px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:var(--radius);border:1px solid var(--border);white-space:nowrap}
+.chip.ok{color:var(--success-foreground);border-color:var(--success)}
+.chip.no{color:var(--destructive-foreground);border-color:var(--destructive);background:var(--destructive-surface)}
+.chip.mix{color:var(--warning-foreground);border-color:var(--warning);background:var(--warning-surface)}
+details.claim{border-bottom:1px solid var(--border);padding:8px 0}
+details.claim summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;list-style:none}
+details.claim summary::-webkit-details-marker{display:none}
+details.claim summary .id{color:var(--muted-foreground);min-width:34px;font-variant-numeric:tabular-nums}
+details.claim summary .what{flex:1 1 260px}
+details.claim .body{padding:6px 0 4px 44px;font-size:13px}
+details.claim .body dt{color:var(--muted-foreground);float:left;clear:left;width:112px}
+details.claim .body dd{margin:0 0 4px 120px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin:4px 10px 6px 0}
+.seg button{font:inherit;font-size:12.5px;padding:5px 10px;border:0;background:transparent;color:var(--foreground);cursor:pointer}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}
+.seg button:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+.chart{width:100%;margin:6px 0 2px}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font:12px var(--font-sans);fill:var(--foreground)}
+.chart .mut{fill:var(--muted-foreground)}
+.chart .axis{stroke:var(--border)}
+.chart .zero{stroke:var(--muted-foreground);stroke-dasharray:3 3}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;margin:2px 0 6px}
+.legend span,.legend button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12.5px;background:none;border:0;color:var(--foreground);padding:2px 0;cursor:default}
+.legend button{cursor:pointer}
+.legend button[aria-pressed=false]{opacity:.4}
+.legend i{width:10px;height:10px;border-radius:calc(var(--radius) / 5);display:inline-block}
+#tip{position:fixed;pointer-events:none;z-index:10;max-width:280px;padding:6px 9px;font-size:12.5px;border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);background:var(--popover);color:var(--popover-foreground);display:none;box-shadow:0 2px 10px var(--border)}
+.scroll{overflow-x:auto}
+table{font-size:13px;width:100%}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll td:first-child{min-width:150px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+pre{font-size:12.5px;white-space:pre;margin:8px 0}
+ul{padding-left:20px;margin:6px 0;max-width:74ch}
+li{margin:3px 0}
+.eq{font-family:var(--font-mono);font-size:12.5px;white-space:pre;overflow-x:auto;padding:10px 12px;border-left:2px solid var(--border);margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Can other regions help forecast a brain signal two seconds ahead?</h1>
+<p class="sub">Resting fMRI in schizophrenia · 1 January 2027<br>COBRE development sample (<span data-v="cohorts.cobre.np" data-f="int"></span> patients, <span data-v="cohorts.cobre.nc" data-f="int"></span> controls) · UCLA CNP independent test (<span data-v="cohorts.ucla.n_patient" data-f="int"></span> patients, <span data-v="cohorts.ucla.n_control" data-f="int"></span> controls)</p>
+<!--PDFS-->
+<p class="lead"><b>Yes.</b> Both models learned from COBRE alone. Adding other regions to a region’s own history improved forecasts for <b><span data-v="transfer.h1.wins" data-f="int"></span> of <span data-v="transfer.h1.n" data-f="int"></span></b> UCLA participants. The average gain in R² was <b><span data-v="transfer.h1.mean" data-f="g4"></span></b> (95% interval <span data-v="transfer.h1" data-f="ci4"></span>).</p>
+<p class="lead">The baseline matters. In a post hoc check, training the own-history model on other UCLA participants reduced the advantage to <b><span data-v="supp.harder_baseline.cobre_var2_minus_ucla_ar2.all.mean" data-f="g4"></span></b>. In patients alone, that interval included zero.</p>
+<p>Most of the gain survived when the model could no longer distinguish forward from backward time. The remaining lead–lag pattern was similar across cohorts, but blood-flow delays could also produce it. The data cannot establish directed neural coupling.</p>
+<p>Patients’ signals were harder to forecast in both cohorts. Medication and diagnosis overlapped too closely to separate their effects. Whether patients benefited more from other regions depended on the model and scanner.</p>
+
+<nav aria-label="Sections"><a href="#claims">Claims</a><a href="#gain">Forecast gain</a><a href="#time">Direction of time</a><a href="#pattern">Lead-lag pattern</a><a href="#groups">Patients and controls</a><a href="#mech">Mechanistic models</a><a href="#thal">Thalamus</a><a href="#limits">Limits</a><a href="#methods">Methods</a><a href="#sources">Sources</a></nav>
+
+<div class="tiles">
+ <div class="tile card"><div class="big" data-v="transfer.h1.mean"></div><div class="cap">R² gained from other regions in UCLA, models fitted on COBRE only (primary test; COBRE cortex <span data-v="ladder.cobre100.h1.rows.10.mean"></span>)</div></div>
+ <div class="tile card"><div class="big">r = <span data-v="pattern.r" data-f="f2"></span></div><div class="cap">agreement of who-leads-whom between COBRE and UCLA over 4,950 region pairs (chance: below <span data-v="pattern.null_95" data-f="f2"></span>)</div></div>
+ <div class="tile card"><div class="big" id="t-share"></div><div class="cap">of the COBRE gain survives when the model may not know the direction of time</div></div>
+ <div class="tile card"><div class="big" data-v="group.ucla.r2_ar2.rows.1.mean"></div><div class="cap">patients minus controls, own-history R² in UCLA, adjusted (p = <span data-v="group.ucla.r2_ar2.rows.1.p" data-f="p"></span>); gain from other regions: no consistent difference</div></div>
+</div>
+
+<h2 id="claims">Claims, and what would have dropped each</h2>
+<p>The plan for UCLA was written to <code>PLAN_FROZEN.md</code> with code hashes before scoring the UCLA forecasts. Open a row for the baseline, the test and the numbers.</p>
+<div id="claimlist"></div>
+
+<h2 id="gain">Is the gain real? Simple explanations against the all-region model</h2>
+<p>Every bar is the held-out R² gained over own history with two lags, AR(2), on the same frames and the same held-out people. Whiskers are 95% bootstrap intervals over people.</p>
+<div><span class="seg" id="lad-cohort" role="group" aria-label="Cohort"></span><span class="seg" id="lad-h" role="group" aria-label="Horizon"></span></div>
+<div class="legend"><span><i style="background:var(--chart-2)"></i>shared signal</span><span><i style="background:var(--chart-3)"></i>by distance</span><span><i style="background:var(--chart-4)"></i>pooled</span><span><i style="background:var(--chart-1)"></i>all regions, free</span></div>
+<div class="chart" id="ladder"></div>
+<p class="small" id="lad-cap"></p>
+<ul>
+ <li><b>Global signal.</b> Own history plus the global mean reaches <span data-v="ladder.cobre114.h1.rows.0.mean"></span> of <span data-v="ladder.cobre114.h1.rows.11.mean"></span> on COBRE and <span data-v="ladder.ucla.h1.rows.0.mean"></span> of <span data-v="ladder.ucla.h1.rows.11.mean"></span> on UCLA: about a sixth in both. With the global signal regressed out of every region first, the all-region gain is still <span data-v="gsr.cobre114.var2.mean"></span> (COBRE) and <span data-v="gsr.ucla.var2.mean"></span> (UCLA).</li>
+ <li><b>Shared components.</b> It takes about 20 principal components to match the free model on COBRE, so "a low-rank shared signal" is true only if 20 of 100 dimensions counts as low.</li>
+ <li><b>Distance.</b> Regions farther than 40 mm are enough for nearly the whole gain; near neighbours alone give more than half of it on COBRE. Local blur alone cannot explain this result.</li>
+ <li><b>Longer own history.</b> Own history keeps improving up to six lags, but 20 shared components add <span data-v="long.cobre114.gain.6.mean"></span> to AR(6) on COBRE (interval <span data-v="long.cobre114.gain.6" data-f="ci3"></span>) and <span data-v="long.ucla.gain.6.mean"></span> on UCLA. The gain is additive to own history.</li>
+ <li><b>Simpler model preferred?</b> On COBRE the pooled model beat the free one by <span data-v="within.cobre_var_minus_sep.mean" data-f="abs3"></span>, so the plan said to prefer it. That did not survive: on UCLA the free model is ahead by <span data-v="within.var_minus_sep.mean"></span> when refitted and by <span data-v="transfer.var_minus_sep.mean"></span> when carried over from COBRE. It did not survive a longer horizon either: at 4 s the tuned free model beats the pooled one on COBRE too (<span data-v="h2.cobre114.var_minus_sep.mean"></span>, interval <span data-v="h2.cobre114.var_minus_sep" data-f="ci3"></span>).</li>
+ <li><b>4 s ahead.</b> The gain is smaller: <span data-v="h2.cobre114.var2.mean"></span> on COBRE (interval <span data-v="h2.cobre114.var2" data-f="ci3"></span>) and <span data-v="h2.ucla.var2.mean"></span> refitted on UCLA. The transfer test was scored at 2 s only.</li>
+ <li><b>Data quality.</b> The pooled gain is unrelated to head motion (r = <span data-v="person.cobre.gain_pooled.corr.fd" data-f="f2s"></span>) and kept frames (<span data-v="person.cobre.gain_pooled.corr.frames" data-f="f2s"></span>) on COBRE. The free-model gain is weakly larger in people who moved more (<span data-v="person.cobre.gain_var.corr.fd" data-f="f2s"></span>; UCLA <span data-v="person.ucla.gain_var.corr.fd" data-f="f2s"></span>), so motion may account for some of the gain.</li>
+</ul>
+
+<h2 id="time">How much of the gain needs the direction of time?</h2>
+<p>A process with no leads or lags looks the same run backwards. The same all-region model was fitted three ways and scored on the same forward held-out frames: forwards, on time-reversed training scans, and on both at once (direction-blind). The direction-blind fit can use patterns that persist under reversal. The advantage of the forward fit measures how much the order of the signals helps prediction.</p>
+<div class="legend"><span><i style="background:var(--chart-2)"></i>same in both time directions</span><span><i style="background:var(--chart-1)"></i>needs the direction of time (lead-lag)</span></div>
+<div class="chart" id="decomp"></div>
+<p class="small">A model fitted on reversed scans does worse than own history alone (COBRE: <span data-v="decomp.0.rev"></span>; UCLA: <span data-v="decomp.2.rev"></span>), so the lead-lag part is not noise. Own history is identical in both directions, as it must be. We found no clear group difference in the lead-lag gain (COBRE p = <span data-v="within.ll_group.cobre.p" data-f="p"></span>, UCLA p = <span data-v="within.ll_group.ucla.p" data-f="p"></span>).</p>
+
+<h2 id="pattern">Who leads whom: one pattern, the same in both cohorts</h2>
+<p>The lag score of a region is the average, over all other regions, of how much more the others' past predicts it than its past predicts them. Positive means the region follows. Each dot is one of the 100 cortical parcels, averaged over a whole cohort. Click a network to isolate it.</p>
+<div class="legend" id="net-legend"></div>
+<div class="two">
+ <div><div class="chart" id="scatter"></div><p class="small">Regional lag score ×1000, COBRE against UCLA. r = <span data-v="pattern.lag_score_r" data-f="f2"></span> over regions; r = <span data-v="pattern.r" data-f="f2"></span> over all region pairs (permutation p = <span data-v="pattern.p_perm" data-f="f4"></span>).</p></div>
+ <div><div class="chart" id="netbars"></div><p class="small">Mean lag score by network. Somatomotor and salience regions lead; visual regions follow most, then frontoparietal and limbic regions, in both cohorts.</p></div>
+</div>
+<p>One mode carries <span data-v="pattern.cobre.share_first_pair" data-f="pct"></span> of the lead-lag structure in COBRE and <span data-v="pattern.ucla.share_first_pair" data-f="pct"></span> in UCLA. The pattern is similar across groups (pattern correlation between the groups <span data-v="pattern.cobre.patient_control_r" data-f="f2"></span> and <span data-v="pattern.ucla.patient_control_r" data-f="f2"></span>) and on both UCLA scanners (<span id="scan-r"></span>). Lag structure of about a second in resting BOLD is known (<a href="https://doi.org/10.1152/jn.00804.2013">Mitra et al. 2014</a>), and so are arousal-linked waves that run between sensorimotor and association cortex (<a href="https://doi.org/10.1126/sciadv.abf2709">Raut et al. 2021</a>; <a href="https://doi.org/10.1093/cercor/bhab064">Gu et al. 2021</a>). Blood arriving in different regions at different times gives the same signature (<a href="https://doi.org/10.3389/fnins.2019.00787">Tong et al. 2019</a>). Residual slice-timing offsets are a fourth candidate. These data cannot tell them apart. The permutation null shuffles regions freely and ignores spatial smoothness, so its p value is probably too small; the correlation is the result.</p>
+
+<h2 id="groups">Patients and controls</h2>
+<p>Patient minus control, as a regression coefficient with its interval. "Forecastability" is own-history R². The gain is what other regions add.</p>
+<div><span class="seg" id="grp-out" role="group" aria-label="Outcome"></span><span class="seg" id="grp-cohort" role="group" aria-label="Cohort"></span></div>
+<div class="chart" id="groupchart"></div>
+<p class="small" id="grp-cap"></p>
+<ul>
+ <li>Patients are less forecastable: Cohen's d <span data-v="group.cobre.r2_ar2.d" data-f="f2s"></span> in COBRE and <span data-v="group.ucla.r2_ar2.d" data-f="f2s"></span> in UCLA. About 40% of the COBRE difference goes with motion and kept frames. What remains has the same sign inside each UCLA scanner.</li>
+ <li>Forecastability rises with global-signal amplitude (r = <span data-v="person.cobre.r2_ar2.corr.gs_amp" data-f="f2s"></span> and <span data-v="person.ucla.r2_ar2.corr.gs_amp" data-f="f2s"></span>), which is also mean connectivity and a rough marker of drowsiness (<a href="https://doi.org/10.1016/j.neuroimage.2013.07.057">Wong et al. 2013</a>). Adding it shrinks the patient difference, to p = <span data-v="group.cobre.r2_ar2.rows.2.p" data-f="p"></span> in COBRE.</li>
+ <li>The gain from other regions: no group difference for the pooled model in either cohort. For the free model the answer depends on model and scanner, so this is unresolved and not a clean null. <span id="supp-h7b"></span>Within UCLA the free model's advantage over the pooled one is larger in patients (<span data-v="person.ucla.var_minus_pooled.adjusted.beta"></span>, p = <span data-v="person.ucla.var_minus_pooled.adjusted.p" data-f="p"></span>); COBRE does not show it (p = <span data-v="person.cobre.var_minus_pooled.adjusted.p" data-f="p"></span>). These are uncorrected secondary tests, and a test that is not significant is not evidence of equality.</li>
+ <li>For the better model, free-model R², the UCLA difference is weaker: p = <span data-v="person.ucla.r2_var2.low_motion_half.p" data-f="p"></span> in the quieter half (which has only <span data-v="person.ucla.r2_var2.low_motion_half.n_patient" data-f="int"></span> patients) and p = <span data-v="person.ucla.r2_var2.adjusted_plus_gs.p" data-f="p"></span> with global-signal amplitude added.</li>
+ <li>Lower forecastability with a gain that is not smaller is what more noise in each region's signal would look like. It is not what weaker coupling would look like.</li>
+</ul>
+<div id="supp-table"></div>
+
+<h2 id="mech">Mechanistic models</h2>
+<div id="mechbox"><p class="sub">The mechanistic comparison had not finished when this page was built.</p></div>
+
+<h2 id="thal">Thalamus: a connectivity difference, not a state</h2>
+<p>One signed contrast was fixed in advance: T, the thalamus signal, against S, the sensorimotor signal. "Opposition" is a frame where they have opposite signs and both exceed half a standard deviation. Bars are Cohen's d, patients minus controls.</p>
+<div><span class="seg" id="th-cohort" role="group" aria-label="Cohort"></span><span class="seg" id="th-ver" role="group" aria-label="Version"></span></div>
+<div class="chart" id="thalchart"></div>
+<p class="small" id="th-cap"></p>
+<ul>
+ <li>COBRE: patients have a more positive thalamus-sensorimotor correlation, raw (<span data-v="thalamus.cobre.r.raw.patient" data-f="f2"></span> against <span data-v="thalamus.cobre.r.raw.control" data-f="f2"></span>) and after centring (<span data-v="thalamus.cobre.r.centred.patient" data-f="f2"></span> against <span data-v="thalamus.cobre.r.centred.control" data-f="f2"></span>). This is the published direction (<a href="https://doi.org/10.1176/appi.ajp.2012.12010056">Woodward et al. 2012</a>; <a href="https://doi.org/10.1093/cercor/bht165">Anticevic et al. 2014</a>). The review's "only after centring" was a property of the hidden Markov states, not of the contrast: the difference is there without centring, weaker.</li>
+ <li>Occupancy and dwell are lower in patients by exactly as much as each person's own correlation predicts. The excess over phase-randomised surrogates shows no group difference in either cohort. The state claim is dropped.</li>
+ <li>UCLA: the connectivity difference did not replicate. Same sign, smaller, p = <span data-v="thalamus.ucla.rcov.raw.p" data-f="p"></span> with scanner as covariate. The only UCLA release with the thalamus that could be fetched had the global grey-matter signal removed by its authors (<a href="https://doi.org/10.1371/journal.pcbi.1012692">Bryant et al. 2024</a>), so it compares with COBRE's centred version only. That release applied no scrubbing and no minimum number of kept frames.</li>
+ <li>Vigilance: global-signal amplitude and first-half against second-half comparisons do not explain the COBRE difference. They cannot rule out a constant difference in alertness, and neither cohort has eye tracking or EEG.</li>
+</ul>
+
+<h2 id="limits">Limits that travel with every claim</h2>
+<ul>
+ <li>A two-second forecast of the blood-oxygen signal mixes neural activity, haemodynamic delay, head motion and arousal. None of the results separates them.</li>
+ <li>Antipsychotic medication, vascular differences and sleepiness may differ between patients and controls, and no data on them entered the models. <span id="supp-med2">UCLA publishes a medication table in which medication nearly coincides with diagnosis, so an illness effect cannot be separated from a medication effect there.</span> The COBRE table used here has no medication column.</li>
+ <li>Patients move more and keep fewer frames in both cohorts (<a href="https://doi.org/10.1016/j.neuroimage.2011.10.018">Power et al. 2012</a> on what motion does to these signals). The adjustment is linear, so some motion effect probably remains.</li>
+ <li>Confound regression used each whole scan, future frames included. Absolute R² is therefore not real-time forecast skill. <span id="supp-sim">A check on white noise found that this inflates own-history R² slightly and creates no gain from other regions.</span></li>
+ <li>UCLA differs from COBRE in pipeline (fMRIPrep against NIAK), sampling (unsmoothed surface parcels against 6 mm volumes) and coverage (cortex only). Its larger gain is expected from noisier parcels and is not a stronger effect.</li>
+ <li>Scanner and diagnosis are confounded in UCLA: <span id="scan-n"></span>. Group comparisons include scanner and are repeated inside each scanner.</li>
+ <li>In UCLA 16 of 43 patients and 14 of 119 controls carry the dataset's ghosting flag, and seven scans have abnormally low autocorrelation. All were kept, as the plan fixed. <span id="supp-qc"></span></li>
+ <li>The transfer interval resamples UCLA people with the COBRE fit held fixed, so it leaves out the uncertainty of the COBRE sample. <span id="supp-h1"></span></li>
+ <li>This is research on group averages. It is not a diagnostic tool and not clinical advice.</li>
+</ul>
+
+<h2 id="methods">Methods</h2>
+<h3>Models</h3>
+<div class="eq">own history, AR(p)      x_i(t+1) = Σ_k a_ik x_i(t−k)
+all regions, VAR(2)      x_i(t+1) = Σ_k Σ_j B_ijk x_j(t−k)                      ridge λ·T on every coefficient
+shared signal, SH(q)     x_i(t+1) = Σ_k a_ik x_i(t−k) + Σ_k Σ_m c_imk z_m(t−k)   z = global mean, or q principal components
+pooled, SEP              x_i(t+1) = Σ_k a_ik s_i(t−k),  s_i(t) = Σ_j K_ij x_j(t) K shrunk towards the identity
+by distance, SUB         as VAR, region i sees itself and regions nearer (or farther) than 40 mm
+score                    R² = 1 − Σ (x − forecast)² / Σ x²   per held-out person, all regions and frames</div>
+<p>x is the z-scored signal of a region, one frame is 2 s in both cohorts, and a window never crosses a removed high-motion frame. Every model is fitted on some people and scored on others: five folds of people stratified by diagnosis within a cohort, or all of COBRE for the transfer test. Differences between models are paired per person with 10,000 bootstrap resamples of people. Group tests are regressions with age, sex, mean framewise displacement, kept frames (and scanner in UCLA), with Freedman-Lane permutation p values (<a href="https://doi.org/10.1016/j.neuroimage.2014.01.060">Winkler et al. 2014</a>).</p>
+<h3>Hand-set, fitted, simulated</h3>
+<div class="scroll"><table>
+<tr><th>Hand-set, never tuned on the outcome</th><td>two lags; one-frame horizon (4 s as secondary); ridge 0.05 for the fixed all-region model and 0.1 for the direction-of-time fits; 40 mm radius; candidate grids (ridge 0.005 to 0.5, ranks 1 to 40, orders 1 to 6; six candidates and four inner folds per tuned family); at least 20 held-out windows per scored person; tie margin 0.005; scrubbing at 0.5 mm; at least 60 kept frames.</td></tr>
+<tr><th>Fitted, on training people only</th><td>all regression coefficients, principal components, pooled weights, every tuned ridge, rank and order.</td></tr>
+<tr><th>Real data</th><td>everything on this page except the mean field model's internal quantities in the mechanistic section, which are marked there.</td></tr>
+<tr><th>Simulation</th><td>the dynamic mean field model (its forecast is scored on real held-out people); the synthetic checks in the tests.</td></tr>
+</table></div>
+<h3>Data</h3>
+<div class="scroll"><table>
+<tr><th></th><th>COBRE (developed on)</th><th>UCLA CNP (tested on)</th></tr>
+<tr><td>Source</td><td>NIAK-preprocessed release, <a href="https://doi.org/10.6084/m9.figshare.4197885.v1">figshare 4197885</a>, CC BY-NC</td><td>OpenNeuro ds000030 fMRIPrep derivatives (<a href="https://doi.org/10.1038/sdata.2016.110">Poldrack et al. 2016</a>; <a href="https://doi.org/10.12688/f1000research.11964.2">Gorgolewski et al. 2017</a>), CC0</td></tr>
+<tr><td>People analysed</td><td><span data-v="cohorts.cobre.np" data-f="int"></span> patients, <span data-v="cohorts.cobre.nc" data-f="int"></span> controls</td><td><span data-v="cohorts.ucla.n_patient" data-f="int"></span> patients, <span data-v="cohorts.ucla.n_control" data-f="int"></span> controls, of 50 and 122 with resting derivatives (the brief expected about 50 and 127)</td></tr>
+<tr><td>Regions</td><td>100 Schaefer parcels (<a href="https://doi.org/10.1093/cercor/bhx179">Schaefer et al. 2018</a>) and 14 deep structures, 6 mm volumes</td><td>the same 100 parcels on the fsaverage5 surface; cortex only</td></tr>
+<tr><td>Cleaning</td><td>drift, six motion parameters, white matter, ventricles; no global signal regression</td><td>matched with the fMRIPrep confounds; no global signal regression</td></tr>
+<tr><td>Thalamus</td><td>in the same files</td><td>separate release, 82 FreeSurfer regions, global grey-matter signal regressed (<a href="https://doi.org/10.5281/zenodo.10431855">Zenodo 10431855</a>, CC BY 4.0)</td></tr>
+</table></div>
+<p>The full volumes were out of reach: 100 MB per person on a link of about 1.4 MB/s, and the Cactus DigitalOcean context returned 401, so no droplet was created. Surface files (13 MB per person, 2.3 GB in all) gave the same cortical parcels as COBRE.</p>
+<h3>Deviations from the frozen plan</h3>
+<ul>
+ <li>The claim "a simpler model is as good" was judged separately for the transfer and the within-cohort test, because they disagree. The within-cohort comparison first used tuned components (40) in place of the pre-specified 20.</li>
+ <li>The mechanistic models were not run on UCLA, so no mechanistic claim has been tested on the second cohort. <code>mechanistic.py</code> has no hash in the plan.</li>
+ <li>Group tests on the transfer scores were not repeated inside each scanner by the frozen code. They were added afterwards in <code>supplement.py</code>, with the other checks an independent review asked for. Everything from that file is post hoc and marked so.</li>
+ <li>The transfer test was not scored at 4 s.</li>
+ <li>The freeze rests on file times (plan last saved 20:01:34 UTC, first UCLA run 20:02): the folder is not in git. The four hashed files are unchanged.</li>
+ <li>The thalamus contrast ran on a release in which a global signal was already removed.</li>
+ <li>The printed bootstrap interval for the cross-cohort pattern correlation resamples people and is biased low; the page gives the correlation, its permutation p and the null's 95th percentile.</li>
+ <li>The mechanistic code was finished on COBRE by a delegate with no access to UCLA outcomes, after the plan was frozen.</li>
+</ul>
+<h3>Reproduce</h3>
+<pre>cd Schizophrenia-revised
+./py -m pytest tests -q                 # synthetic-data tests of the models and statistics
+./py controls.py cobre                  # simple explanations on COBRE (114 regions)
+./py controls.py cobre100               # the same on cortex only: the anchor for UCLA
+./py replicate.py                       # UCLA: transfer, within-cohort, lead-lag pattern
+./py thalamus.py; ./py thalamus_ucla.py # thalamus-sensorimotor contrast, both cohorts
+./py mechanistic.py                     # connectome-constrained and mean field models
+./py supplement.py                      # post hoc checks asked for by the review
+./py report/build_report.py             # this page, from results/*.json</pre>
+<p class="small">Participant-level files are not in git and not on this page. <code>data/README.md</code> says how to rebuild them from the public sources.</p>
+
+<h2 id="sources">Sources</h2>
+<ul class="small" id="srclist">
+ <li>COBRE, NIAK-preprocessed: <a href="https://doi.org/10.6084/m9.figshare.4197885.v1">doi:10.6084/m9.figshare.4197885.v1</a></li>
+ <li>UCLA CNP data descriptor, Poldrack et al. 2016, Scientific Data: <a href="https://doi.org/10.1038/sdata.2016.110">doi:10.1038/sdata.2016.110</a>; dataset <a href="https://openneuro.org/datasets/ds000030">OpenNeuro ds000030</a></li>
+ <li>Preprocessed CNP derivatives, Gorgolewski et al. 2017, F1000Research: <a href="https://doi.org/10.12688/f1000research.11964.2">doi:10.12688/f1000research.11964.2</a></li>
+ <li>UCLA series with thalamus, Bryant et al. 2024, PLOS Comput Biol: <a href="https://doi.org/10.1371/journal.pcbi.1012692">doi:10.1371/journal.pcbi.1012692</a>; data <a href="https://doi.org/10.5281/zenodo.10431855">doi:10.5281/zenodo.10431855</a></li>
+ <li>Parcellation, Schaefer et al. 2018, Cerebral Cortex: <a href="https://doi.org/10.1093/cercor/bhx179">doi:10.1093/cercor/bhx179</a></li>
+ <li>Structural connectome and ENIGMA Toolbox, Larivière et al. 2021, Nature Methods: <a href="https://doi.org/10.1038/s41592-021-01186-4">doi:10.1038/s41592-021-01186-4</a></li>
+ <li>Dynamic mean field model, Deco et al. 2013 and 2014, J Neurosci: <a href="https://doi.org/10.1523/JNEUROSCI.1091-13.2013">doi:10.1523/JNEUROSCI.1091-13.2013</a>, <a href="https://doi.org/10.1523/JNEUROSCI.5068-13.2014">doi:10.1523/JNEUROSCI.5068-13.2014</a></li>
+ <li>Lag structure in resting fMRI, Mitra et al. 2014, J Neurophysiol: <a href="https://doi.org/10.1152/jn.00804.2013">doi:10.1152/jn.00804.2013</a></li>
+ <li>Arousal-linked global waves, Raut et al. 2021, Science Advances: <a href="https://doi.org/10.1126/sciadv.abf2709">doi:10.1126/sciadv.abf2709</a>; Gu et al. 2021, Cerebral Cortex: <a href="https://doi.org/10.1093/cercor/bhab064">doi:10.1093/cercor/bhab064</a></li>
+ <li>Systemic low-frequency oscillations and blood arrival time, Tong et al. 2019, Front Neurosci: <a href="https://doi.org/10.3389/fnins.2019.00787">doi:10.3389/fnins.2019.00787</a></li>
+ <li>Global signal regression and anticorrelations, Murphy et al. 2009, NeuroImage: <a href="https://doi.org/10.1016/j.neuroimage.2008.09.036">doi:10.1016/j.neuroimage.2008.09.036</a></li>
+ <li>Thalamus-sensorimotor connectivity in schizophrenia, Woodward et al. 2012, Am J Psychiatry: <a href="https://doi.org/10.1176/appi.ajp.2012.12010056">doi:10.1176/appi.ajp.2012.12010056</a>; Anticevic et al. 2014, Cerebral Cortex: <a href="https://doi.org/10.1093/cercor/bht165">doi:10.1093/cercor/bht165</a></li>
+ <li>Head motion and resting-state correlations, Power et al. 2012, NeuroImage: <a href="https://doi.org/10.1016/j.neuroimage.2011.10.018">doi:10.1016/j.neuroimage.2011.10.018</a></li>
+ <li>Global signal amplitude and vigilance, Wong et al. 2013, NeuroImage: <a href="https://doi.org/10.1016/j.neuroimage.2013.07.057">doi:10.1016/j.neuroimage.2013.07.057</a></li>
+ <li>Permutation inference, Winkler et al. 2014, NeuroImage: <a href="https://doi.org/10.1016/j.neuroimage.2014.01.060">doi:10.1016/j.neuroimage.2014.01.060</a></li>
+</ul>
+</main>
+<div id="tip" role="status"></div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const get = p => p.split('.').reduce((o, k) => o == null ? o : o[k], D);
+const sg = (v, k) => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(k);
+const F = {
+  g3: v => sg(v, Math.abs(v) < 0.01 ? 4 : 3), abs3: v => Math.abs(v).toFixed(3), f2: v => v.toFixed(2).replace('-', '−'), f2s: v => sg(v, 2), f3: v => v.toFixed(3),
+  int: v => String(v), pct: v => Math.round(v * 100) + '%', p: v => v < 0.001 ? '< 0.001' : v.toFixed(v < 0.01 ? 3 : 2),
+  f4: v => v.toFixed(4), g4: v => sg(v, 4), ci4: o => sg(o.lo, 4) + ' to ' + sg(o.hi, 4),
+  ci3: o => F.g3(o.lo) + ' to ' + F.g3(o.hi)
+};
+document.querySelectorAll('[data-v]').forEach(el => { const v = get(el.dataset.v); el.textContent = v == null ? 'n/a' : F[el.dataset.f || 'g3'](v); el.classList.add('num'); });
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const tip = $('tip');
+function bindTips(root) {
+  root.querySelectorAll('[data-tip]').forEach(n => {
+    const show = e => { tip.innerHTML = n.dataset.tip; tip.style.display = 'block'; const x = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8), y = e.clientY + 14 + tip.offsetHeight > innerHeight ? e.clientY - tip.offsetHeight - 10 : e.clientY + 14; tip.style.left = Math.max(4, x) + 'px'; tip.style.top = y + 'px'; };
+    n.addEventListener('pointermove', show); n.addEventListener('pointerdown', show); n.addEventListener('pointerleave', () => tip.style.display = 'none');
+  });
+}
+addEventListener('scroll', () => tip.style.display = 'none', {passive: true});
+function ticks(lo, hi, n) { const s0 = (hi - lo) / n, m = Math.pow(10, Math.floor(Math.log10(s0))), s = [1, 2, 5, 10].map(k => k * m).find(k => k >= s0); const out = []; for (let v = Math.ceil(lo / s) * s; v <= hi + 1e-12; v += s) out.push(Math.abs(v) < 1e-12 ? 0 : v); return out; }
+function seg(id, opts, cur, cb) {
+  const el = $(id); el.innerHTML = '';
+  opts.forEach(([k, label]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.dataset.k = k; b.setAttribute('aria-pressed', k === cur); b.onclick = () => { el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(k); }; el.appendChild(b); });
+}
+// horizontal interval chart: rows {label, mean, lo, hi, color, tip}
+function forest(el, rows, o = {}) {
+  const W = Math.max(280, el.clientWidth), stacked = W < 600, lab = stacked ? 0 : Math.min(o.lab || 250, W * 0.42), rh = stacked ? 40 : 26, top = 6, ah = 26, padR = o.padR || 58;
+  let lo = Math.min(0, ...rows.map(r => r.lo)), hi = Math.max(0, ...rows.map(r => r.hi)); const sp = (hi - lo) || 1; lo -= sp * 0.03; hi += sp * 0.03;
+  const x = v => lab + 4 + (v - lo) / (hi - lo) * (W - lab - padR - 4), H = top + rows.length * rh + ah;
+  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(o.aria || 'interval chart')}">`;
+  ticks(lo, hi, stacked ? 4 : 6).forEach(t => { s += `<line class="axis" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${H - ah}"/><text class="mut" x="${x(t)}" y="${H - 8}" text-anchor="middle">${(o.fmt || (v => v.toFixed(2)))(t)}</text>`; });
+  s += `<line class="zero" x1="${x(0)}" x2="${x(0)}" y1="${top}" y2="${H - ah}"/>`;
+  rows.forEach((r, i) => {
+    const y0 = top + i * rh, cy = stacked ? y0 + 28 : y0 + rh / 2, c = r.color || 'var(--chart-1)';
+    s += `<g data-tip="${esc(r.tip || '')}"><rect x="0" y="${y0}" width="${W}" height="${rh}" fill="transparent"/>`;
+    s += stacked ? `<text x="0" y="${y0 + 14}">${esc(r.label)}</text>` : `<text x="${lab - 6}" y="${cy + 4}" text-anchor="end">${esc(r.label)}</text>`;
+    if (o.bar) s += `<rect x="${Math.min(x(0), x(r.mean))}" y="${cy - 6}" width="${Math.abs(x(r.mean) - x(0))}" height="12" rx="2" style="fill:${c};opacity:.85"/><line x1="${x(r.lo)}" x2="${x(r.hi)}" y1="${cy}" y2="${cy}" style="stroke:var(--foreground);stroke-width:1.5"/>`;
+    else s += `<line x1="${x(r.lo)}" x2="${x(r.hi)}" y1="${cy}" y2="${cy}" style="stroke:${c};stroke-width:2"/><circle cx="${x(r.mean)}" cy="${cy}" r="4.5" style="fill:${c}"/>`;
+    s += `<text class="num" x="${Math.max(x(r.hi), x(0)) + 6}" y="${cy + 4}">${esc(r.val != null ? r.val : F.g3(r.mean))}</text></g>`;
+  });
+  el.innerHTML = s + '</svg>'; bindTips(el);
+}
+const KC = {shared: 'var(--chart-2)', space: 'var(--chart-3)', pooled: 'var(--chart-4)', free: 'var(--chart-1)'};
+const CN = {cobre114: 'COBRE, 114 regions', cobre100: 'COBRE, cortex only', ucla: 'UCLA, refit within cohort', transfer: 'UCLA, models from COBRE'};
+const S = {lc: 'cobre114', lh: 'h1', go: 'r2_ar2', gc: 'ucla', tc: 'cobre', tv: 'raw', net: null};
+function drawLadder() {
+  const set = D.ladder[S.lc], L = set[S.lh] || set.h1;
+  forest($('ladder'), L.rows.map(r => ({label: r.label, mean: r.mean, lo: r.lo, hi: r.hi, color: KC[r.kind], tip: `<b>${esc(r.label)}</b><br>gain ${F.g3(r.mean)} R² (${F.ci3(r)})<br>better than own history in ${r.wins} of ${r.n} people`})), {bar: true, aria: 'Gain over own history by model', fmt: v => v.toFixed(2)});
+  const t = D.tuned[S.lc];
+  $('lad-cap').textContent = `${CN[S.lc]}, ${S.lh === 'h2' && set.h2 ? '4 s' : '2 s'} ahead. Own history alone: R² = ${L.base.toFixed(3)}.` + (L.frames ? ` ${L.frames.toLocaleString('en-US')} held-out windows.` : ' Every model was fitted on the 97 COBRE people and scored on UCLA without refitting.') + (t && S.lh === 'h1' ? ` Tuned inside the training folds: ridge ${[...new Set(t.var_lambda)].join(' or ')}, ${[...new Set(t.pc_rank)].join(' or ')} shared components.` : '') + (S.lh === 'h2' && !set.h2 ? ' The transfer test was run at 2 s only.' : '');
+}
+seg('lad-cohort', Object.entries(CN), S.lc, k => {
+  S.lc = k;
+  const twoOnly = !D.ladder[k].h2;
+  const four = $('lad-h').querySelector('[data-k="h2"]');
+  four.disabled = twoOnly;
+  four.title = twoOnly ? 'Transfer was tested at 2 s only' : '';
+  if (twoOnly && S.lh === 'h2') $('lad-h').querySelector('[data-k="h1"]').click();
+  else drawLadder();
+});
+seg('lad-h', [['h1', '2 s ahead'], ['h2', '4 s ahead']], S.lh, k => { S.lh = k; drawLadder(); });
+function drawDecomp() {
+  const el = $('decomp'), W = Math.max(280, el.clientWidth), stacked = W < 600, lab = stacked ? 0 : 210, rh = stacked ? 44 : 30, max = Math.max(...D.decomp.map(r => r.sym.mean + r.ll.mean)) * 1.18, x = v => v / max * (W - lab - 8), H = D.decomp.length * rh + 4;
+  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Gain split into a time-symmetric part and a lead-lag part">`;
+  D.decomp.forEach((r, i) => {
+    const y = i * rh + (stacked ? 20 : 6), a = x(r.sym.mean), b = x(r.ll.mean), tot = r.sym.mean + r.ll.mean;
+    s += `<g data-tip="<b>${esc(r.label)}</b><br>same in both directions ${F.g3(r.sym.mean)} (${F.ci3(r.sym)})<br>needs direction of time ${F.g3(r.ll.mean)} (${F.ci3(r.ll)}), positive in ${r.ll.wins} of ${r.ll.n} people"><rect x="0" y="${i * rh}" width="${W}" height="${rh}" fill="transparent"/>`;
+    s += stacked ? `<text x="0" y="${i * rh + 13}">${esc(r.label)}</text>` : `<text x="${lab - 8}" y="${y + 13}" text-anchor="end">${esc(r.label)}</text>`;
+    s += `<rect x="${lab}" y="${y}" width="${a}" height="18" rx="2" style="fill:var(--chart-2)"/><rect x="${lab + a + 1}" y="${y}" width="${b}" height="18" rx="2" style="fill:var(--chart-1)"/><text class="num" x="${lab + a + b + 8}" y="${y + 13}">${Math.round(r.ll.mean / tot * 100)}% lead-lag</text></g>`;
+  });
+  el.innerHTML = s + '</svg>'; bindTips(el);
+}
+const NET = {VIS: ['Visual', 'var(--chart-1)'], SMN: ['Somatomotor', 'var(--chart-2)'], DAN: ['Dorsal attention', 'var(--chart-3)'], SAL: ['Salience', 'var(--chart-4)'], FPN: ['Frontoparietal', 'var(--chart-5)'], DMN: ['Default mode', 'var(--chart-6)'], LIM: ['Limbic (other)', 'var(--muted-foreground)']};
+function drawScatter() {
+  const el = $('scatter'), W = Math.max(260, el.clientWidth), H = 320, m = {l: 40, r: 10, t: 8, b: 34}, xs = D.lag.cobre, ys = D.lag.ucla;
+  const lo = Math.min(...xs, ...ys) * 1.1, hi = Math.max(...xs, ...ys) * 1.1, x = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r), y = v => H - m.b - (v - lo) / (hi - lo) * (H - m.t - m.b);
+  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Regional lag scores, COBRE against UCLA">`;
+  ticks(lo, hi, 5).forEach(t => { s += `<line class="axis" x1="${x(t)}" x2="${x(t)}" y1="${m.t}" y2="${H - m.b}"/><line class="axis" x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}"/><text class="mut" x="${x(t)}" y="${H - m.b + 14}" text-anchor="middle">${t}</text><text class="mut" x="${m.l - 6}" y="${y(t) + 4}" text-anchor="end">${t}</text>`; });
+  s += `<line class="zero" x1="${x(lo)}" y1="${y(lo)}" x2="${x(hi)}" y2="${y(hi)}"/><text class="mut" x="${(W + m.l) / 2}" y="${H - 4}" text-anchor="middle">COBRE: follows →</text><text class="mut" transform="translate(11 ${H / 2 - 10}) rotate(-90)" text-anchor="middle">UCLA: follows →</text>`;
+  xs.forEach((v, i) => { const b = D.lag.block[i], on = !S.net || S.net === b; s += `<circle cx="${x(v)}" cy="${y(ys[i])}" r="${on ? 4.5 : 3}" style="fill:${NET[b][1]};opacity:${on ? .9 : .12}" data-tip="<b>${esc(D.lag.names[i])}</b><br>${NET[b][0]}<br>COBRE ${sg(v, 1)}, UCLA ${sg(ys[i], 1)}"/>`; });
+  el.innerHTML = s + '</svg>'; bindTips(el);
+}
+function drawNetBars() {
+  const el = $('netbars'), W = Math.max(260, el.clientWidth), rows = D.blocks.map(b => ({b, c: D.pattern.cobre.lag_score_by_block[b] * 1000, u: D.pattern.lag_score_by_block[b] * 1000})).sort((p, q) => p.c - q.c);
+  const lab = 118, rh = 40, H = rows.length * rh + 30, mx = Math.max(...rows.map(r => Math.max(Math.abs(r.c), Math.abs(r.u)))) * 1.25, x = v => lab + (v + mx) / (2 * mx) * (W - lab - 8);
+  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Mean lag score by network, both cohorts">`;
+  s += `<line class="zero" x1="${x(0)}" x2="${x(0)}" y1="0" y2="${H - 26}"/><text class="mut" x="${lab}" y="${H - 8}">← leads</text><text class="mut" x="${W - 8}" y="${H - 8}" text-anchor="end">follows →</text>`;
+  rows.forEach((r, i) => { const y = i * rh + 4, on = !S.net || S.net === r.b, op = on ? 1 : .25;
+    s += `<g style="opacity:${op}" data-tip="<b>${NET[r.b][0]}</b><br>COBRE ${sg(r.c, 1)}, UCLA ${sg(r.u, 1)} (×1000)"><rect x="0" y="${i * rh}" width="${W}" height="${rh}" fill="transparent"/><text x="${lab - 8}" y="${y + 20}" text-anchor="end">${NET[r.b][0].replace(' (other)', '')}</text><rect x="${Math.min(x(0), x(r.c))}" y="${y + 2}" width="${Math.abs(x(r.c) - x(0))}" height="13" rx="2" style="fill:${NET[r.b][1]}"/><rect x="${Math.min(x(0), x(r.u))}" y="${y + 17}" width="${Math.abs(x(r.u) - x(0))}" height="13" rx="2" style="fill:${NET[r.b][1]};opacity:.5"/></g>`; });
+  el.innerHTML = s + '</svg>'; bindTips(el);
+}
+function drawLegend() {
+  const el = $('net-legend'); el.innerHTML = '';
+  D.blocks.forEach(b => { const bt = document.createElement('button'); bt.type = 'button'; bt.innerHTML = `<i style="background:${NET[b][1]}"></i>${NET[b][0]}`; bt.setAttribute('aria-pressed', !S.net || S.net === b); bt.onclick = () => { S.net = S.net === b ? null : b; drawLegend(); drawScatter(); drawNetBars(); }; el.appendChild(bt); });
+  const n = document.createElement('span'); n.className = 'sub'; n.textContent = 'Bars: solid COBRE, pale UCLA'; el.appendChild(n);
+}
+const GO = {r2_ar2: 'Forecastability (own-history R²)', gain_pooled: 'Gain from other regions (pooled model)', gain_var: 'Gain from other regions (free model)'};
+function drawGroup() {
+  const g = D.group[S.gc][S.go];
+  forest($('groupchart'), g.rows.map((r, i) => ({label: r.label, mean: r.mean, lo: r.lo, hi: r.hi, color: i === 1 ? 'var(--primary)' : 'var(--muted-foreground)', val: `${F.g3(r.mean)}, p ${F.p(r.p)}`, tip: `<b>${esc(r.label)}</b><br>patients minus controls ${F.g3(r.mean)} R² (${F.g3(r.lo)} to ${F.g3(r.hi)})<br>permutation p = ${F.p(r.p)}${r.note ? '<br>' + esc(r.note) : ''}`})), {lab: 270, padR: 112, aria: 'Patient minus control differences', fmt: v => v.toFixed(2)});
+  const m = D.groupmeans[S.gc], a = m.ar2;
+  $('grp-cap').textContent = `${S.gc === 'ucla' ? 'UCLA, refit within cohort' : 'COBRE, 114 regions'}. Own-history R²: patients ${a.patient.toFixed(3)}, controls ${a.control.toFixed(3)}. Cohen's d for this outcome: ${sg(g.d, 2)}. The highlighted row is the pre-specified test.`;
+}
+seg('grp-out', Object.entries(GO), S.go, k => { S.go = k; drawGroup(); });
+seg('grp-cohort', [['ucla', 'UCLA'], ['cobre', 'COBRE']], S.gc, k => { S.gc = k; drawGroup(); });
+function drawThal() {
+  const T = D.thalamus[S.tc], rows = T.rows.filter(r => r.version === S.tv);
+  forest($('thalchart'), rows.map(r => ({label: r.label, mean: r.mean, lo: r.lo, hi: r.hi, color: r.key.includes('excess') ? 'var(--primary)' : 'var(--muted-foreground)', val: `d ${sg(r.mean, 2)}, p ${F.p(r.p)}`, tip: `<b>${esc(r.label)}</b><br>controls ${r.control.toFixed(3)}, patients ${r.patient.toFixed(3)}<br>Cohen's d ${sg(r.mean, 2)} (${sg(r.lo, 2)} to ${sg(r.hi, 2)}), p = ${F.p(r.p)}`})), {lab: 290, padR: 104, aria: 'Thalamus-sensorimotor measures, patients minus controls', fmt: v => v.toFixed(1)});
+  $('th-cap').textContent = `${S.tc === 'cobre' ? 'COBRE' : 'UCLA (Zenodo release, global signal already regressed; p values include scanner)'}: ${T.n_patient} patients, ${T.n_control} controls; ${S.tv === 'raw' ? 'signals as released' : 'mean over all regions subtracted at each frame'}. Highlighted rows are the state tests: a state needs these to differ between groups.`;
+}
+seg('th-cohort', [['cobre', 'COBRE'], ['ucla', 'UCLA']], S.tc, k => { S.tc = k; drawThal(); });
+seg('th-ver', [['raw', 'As released'], ['centred', 'Centred']], S.tv, k => { S.tv = k; drawThal(); });
+// claims
+const c = D, T = c.transfer, u = c.ladder.ucla.h1.rows, cb = c.ladder.cobre100.h1.rows, row = (rows, k) => rows.find(r => r.key === k);
+const gi = o => `${F.g3(o.mean)} (${F.ci3(o)})`;
+const mrow = k => c.mech.table.find(r => r.model === k);
+const X = D.supp, TG = X && X.transfer_group_tests.outcomes, bp = o => `${F.g3(o.beta)} (p = ${F.p(o.p)})`;
+const CL = [
+ ['H1', 'Other regions improve the 2 s forecast (primary)', 'ok', 'Replicated', 'Own history, AR(2)', 'Models fitted on COBRE, scored on UCLA people', `COBRE cortex ${gi(row(cb, 'var2'))}. UCLA transfer ${gi(T.h1)}, better in ${T.h1.wins} of ${T.h1.n} people; scanner 35343 ${F.g3(T.by.scanner_35343.mean)}, scanner 35426 ${F.g3(T.by.scanner_35426.mean)}. Refit within UCLA ${gi(row(u, 'var2'))}.` + (X ? ` Post hoc, harder baseline: against own history fitted on UCLA itself the COBRE-fitted model still gains ${gi(X.harder_baseline.cobre_var2_minus_ucla_ar2.all)}, better in ${X.harder_baseline.cobre_var2_minus_ucla_ar2.all.wins} of ${X.harder_baseline.cobre_var2_minus_ucla_ar2.all.n}; in patients alone ${gi(X.harder_baseline.cobre_var2_minus_ucla_ar2.patient)}, an interval that includes zero.` : ''), 'The transfer interval includes 0.'],
+ ['H2', 'The global signal is not the explanation', 'ok', 'Replicated', 'Own history plus global signal', 'Within UCLA', `Global-signal model reaches ${Math.round(row(u, 'gs').mean / row(u, 'var_tuned').mean * 100)}% of the tuned all-region gain in UCLA (${Math.round(row(cb, 'gs').mean / row(cb, 'var_tuned').mean * 100)}% in COBRE). After global signal regression the gain is ${gi(c.gsr.ucla.var2)}.`, 'The global-signal model reaches half the gain, or the gain vanishes after regression.'],
+ ['H3', 'A simpler model is as good as the free all-region model', 'no', 'Dropped in transfer', 'Tuned VAR(2)', 'Transfer and within UCLA', `COBRE: pooled model ahead by ${F.abs3(c.within.cobre_var_minus_sep.mean)}. UCLA transfer: free model ahead of pooled by ${gi(T.var_minus_sep)} and of 20 components by ${gi(T.var_minus_pc20)}. UCLA refit: ahead of pooled by ${gi(c.within.var_minus_sep)} and of the tuned components (40) by ${gi(c.within.var_minus_pc)}` + (X ? `; of the pre-specified 20 components by ${gi(X.h3.within_ucla.var_tuned_minus_pc20)} (post hoc).` : '.'), 'The free model beats both simpler models with a lower interval bound above 0.005. That happened in the transfer test. Within UCLA the rule is not met, because the pooled model stays inside the margin, although the free model is still better.'],
+ ['H4', 'The gain is beyond own history of matched length', 'ok', 'Replicated', 'AR(6)', 'Within UCLA', `20 shared components add ${gi(c.long.cobre100.gain['6'])} to AR(6) in COBRE and ${gi(c.long.ucla.gain['6'])} in UCLA.`, 'The interval includes 0.'],
+ ['H5', 'The gain is not spatial blur: distant regions are enough', 'ok', 'Replicated', 'Own history', 'Within UCLA', `Regions farther than 40 mm: ${gi(row(cb, 'far'))} in COBRE, ${gi(row(u, 'far'))} in UCLA. Nearer only: ${F.g3(row(cb, 'near').mean)} and ${F.g3(row(u, 'near').mean)}.`, 'The far-only interval includes 0.'],
+ ['H6', 'Part of the gain needs the direction of time, and who leads whom is a stable pattern', 'ok', 'Replicated', 'Direction-blind fit; region-label permutations', 'Transfer, within UCLA, pattern across cohorts', `Lead-lag gain: COBRE cortex ${gi(c.decomp[1].ll)}, UCLA transfer ${gi(c.decomp[3].ll)}, UCLA refit ${gi(c.decomp[2].ll)}. Pattern correlation between cohorts r = ${c.pattern.r.toFixed(2)}, permutation p = ${F.p(c.pattern.p_perm)}.`, 'The lead-lag interval includes 0, or the pattern correlation is not above its permutation null.'],
+ ['H7a', 'Patients’ signals are harder to forecast after adjustment for motion and retained frames', 'mix', 'Replicated, with a caveat', 'No difference after adjustment', 'UCLA, adjusted for age, sex, motion, frames, scanner', `COBRE adjusted ${F.g3(c.group.cobre.r2_ar2.rows[1].mean)} (p = ${F.p(c.group.cobre.r2_ar2.rows[1].p)}). UCLA adjusted ${F.g3(c.group.ucla.r2_ar2.rows[1].mean)} (p = ${F.p(c.group.ucla.r2_ar2.rows[1].p)}); inside the scanners ${c.group.ucla.r2_ar2.rows.slice(4).map(r => F.g3(r.mean) + ' (p = ' + F.p(r.p) + ')').join(' and ')}. With global-signal amplitude added: ${F.g3(c.group.ucla.r2_ar2.rows[2].mean)} (p = ${F.p(c.group.ucla.r2_ar2.rows[2].p)}) in UCLA, p = ${F.p(c.group.cobre.r2_ar2.rows[2].p)} in COBRE.` + (X ? ` Post hoc: with the ghosting flag as a covariate ${bp(X.ghost.within_ucla_r2_ar2.adjusted_plus_ghost)}; without the seven low-autocorrelation scans ${bp(X.low_autocorrelation.within_ucla_r2_ar2_adjusted.without_flagged)}.` : ''), 'Adjusted p above 0.05 in UCLA, or opposite signs in the two scanners. Caveat: motion adjustment is linear, and medication and alertness are unmeasured.'],
+ ['H7b', 'The gain from other regions does not differ between groups', 'mix', 'Unresolved', 'None: a null result', 'UCLA, adjusted as above', `Pooled gain, patients minus controls: COBRE ${F.g3(c.group.cobre.gain_pooled.rows[1].mean)} (p = ${F.p(c.group.cobre.gain_pooled.rows[1].p)}), UCLA ${F.g3(c.group.ucla.gain_pooled.rows[1].mean)} (p = ${F.p(c.group.ucla.gain_pooled.rows[1].p)}). Not pre-specified: in the transfer test the free-model gain is larger in patients before adjustment (p = ${F.p(T.group.gain_var.unadjusted.p)}), p = ${F.p(T.group.gain_var.adjusted.p)} after.` + (X ? ` Post hoc, inside the scanners: free-model gain ${bp(TG.gain_var2.scanner_35343)} on 35343 and ${bp(TG.gain_var2.scanner_35426)} on 35426; with tuned ridge ${bp(TG.gain_var_tuned.adjusted)} overall.` : ''), 'An adjusted difference with p below 0.05 in UCLA. The two tests that were run did not meet it, but the within-scanner tests the plan also required were not run by the frozen code, and the post hoc ones disagree between scanners.'],
+ ['H8', 'Thalamic state', 'no', 'Dropped', 'Surrogates with each person\'s own thalamus-sensorimotor correlation', 'Same function on UCLA, within scanner', 'Excess occupancy and dwell over surrogates show no group difference in either cohort. The underlying connectivity difference is present in COBRE and did not replicate in UCLA (same sign, not significant).', 'No group difference in the excess over surrogates. Triggered on COBRE already.'],
+ ['H9', 'The structural connectome or a mean field model explains the forecast', 'no', 'Not supported', 'AR(2); free VAR(2); permuted and distance-matched connectomes', 'Held-out COBRE people (not run on UCLA)', c.mech ? `Free model restricted to connectome edges: ${gi(mrow('Free, connectome edges only (b3)').d_ar)} over own history, against ${gi(mrow('All regions, free (VAR(2))').d_ar)} unrestricted. Real connectome minus distance-matched random edges: ${gi(c.mech.nulls.find(r => r.null.includes('matched for distance')).diff)}. Mean field model: ${gi(mrow('Mean field model').d_ar)}, worse than own history and no better than with a permuted connectome.` : 'Not available.', 'Mean field model: does not beat own history on held-out people, or does not beat its own permuted-connectome null. Both happened. Connectome: the real one is not above its nulls. It is above them, by very little.']
+];
+function drawClaims() { $('claimlist').innerHTML = CL.map(r => `<details class="claim"><summary><span class="id">${r[0]}</span><span class="what">${esc(r[1])}</span><span class="chip ${r[2]}">${esc(r[3])}</span></summary><div class="body"><dl><dt>Baseline</dt><dd>${esc(r[4])}</dd><dt>Unseen people</dt><dd>${esc(r[5])}</dd><dt>Result</dt><dd>${esc(r[6])}</dd><dt>Dropped if</dt><dd>${esc(r[7])}</dd></dl></div></details>`).join(''); }
+// mechanistic
+function drawMech() {
+  const M = D.mech; if (!M) return;
+  let h = M.intro.map(p => `<p>${p}</p>`).join('');
+  h += `<div class="chart" id="mechchart"></div><p class="small">${M.chart_caption}</p>`;
+  h += `<h3>Does the anatomy matter?</h3><div class="scroll"><table><tr><th>Model</th><th class="n">Real connectome</th><th class="n">Null mean</th><th class="n">Null 95th pct</th><th class="n">p</th><th>Null</th></tr>${M.nulls.map(r => `<tr><td>${esc(r.model)}</td><td class="n">${r.real.toFixed(4)}</td><td class="n">${r.null_mean.toFixed(4)}</td><td class="n">${r.null_hi.toFixed(4)}</td><td class="n">${F.p(r.p)}</td><td>${esc(r.null)}</td></tr>`).join('')}</table></div>`;
+  h += `<h3>Which parameter change reproduces the patient difference?</h3><div class="scroll"><table><tr><th>One change in the model</th><th class="n">ΔR² own history</th><th class="n">Δ gain</th><th class="n">Fit error</th><th class="n">Predicted ΔFC vs observed, r</th><th class="n">Thalamus–somatomotor</th></tr>${M.patient.map(r => `<tr><td>${esc(r.mechanism)}${r.factor == null ? '' : ' ×' + r.factor.toFixed(2)}<div class="small">${esc(r.note || '')}</div></td><td class="n">${sg(r.d_ar, 3)}</td><td class="n">${sg(r.d_gain, 3)}</td><td class="n">${r.fit_err == null ? '' : r.fit_err.toFixed(4)}</td><td class="n">${r.fc_r == null ? '' : sg(r.fc_r, 2) + (r.fc_lo != null ? ' (' + sg(r.fc_lo, 2) + ' to ' + sg(r.fc_hi, 2) + ')' : '')}</td><td class="n">${r.tha_smn == null ? 'n/a' : sg(r.tha_smn, 3)}</td></tr>`).join('')}</table></div>`;
+  h += `<ul>${M.conclusions.map(p => `<li>${p}</li>`).join('')}</ul>`;
+  $('mechbox').innerHTML = h;
+  forest($('mechchart'), M.table.map(r => ({label: r.model, mean: r.d_ar.mean, lo: r.d_ar.lo, hi: r.d_ar.hi, color: r.kind === 'mf' ? 'var(--chart-5)' : r.kind === 'sc' ? 'var(--chart-3)' : 'var(--chart-1)', tip: `<b>${esc(r.model)}</b><br>held-out R² ${r.r2.toFixed(4)}<br>against own history ${F.g3(r.d_ar.mean)} (${F.ci3(r.d_ar)})${r.d_ar.wins != null ? ', better in ' + r.d_ar.wins + ' of ' + r.d_ar.n : ''}<br>${r.params.toLocaleString('en-US')} free parameters`})), {bar: true, lab: 300, aria: 'Mechanistic models against own history', fmt: v => v.toFixed(2)});
+}
+if (X) {
+  const M = X.medication, hb = X.harder_baseline.cobre_var2_minus_ucla_ar2, la = X.low_autocorrelation, sim = X.lookahead_simulation.bias_from_regression;
+  $('supp-h7b').textContent = `Post hoc, on the transfer scores: the free-model gain is ${bp(TG.gain_var2.adjusted)} larger in patients overall, ${bp(TG.gain_var2.scanner_35343)} inside scanner 35343 and ${bp(TG.gain_var2.scanner_35426)} inside scanner 35426; with a tuned ridge ${bp(TG.gain_var_tuned.adjusted)} overall. In the quieter half none differs. `;
+  $('supp-med2').textContent = `UCLA publishes a medication table: ${M.at_least_one_named_medication.patient.yes} of the ${X.n_patient} analysed patients have at least one named medication (${M.at_least_one_antipsychotic.patient.yes} an antipsychotic) and ${M.at_least_one_named_medication.control.yes} of the ${X.n_control} controls do (post hoc count), so an illness effect cannot be separated from a medication effect there.`;
+  $('supp-qc').textContent = `Post hoc: without the seven scans the transfer gain is ${gi(la.transfer_gain_var2.without_flagged)} and the adjusted patient difference in own-history R² is ${bp(la.within_ucla_r2_ar2_adjusted.without_flagged)}; with the ghosting flag as a covariate it is ${bp(X.ghost.within_ucla_r2_ar2.adjusted_plus_ghost)}.`;
+  $('supp-h1').textContent = `Part of the transfer gain is a weak baseline: own history fitted on COBRE scores ${X.harder_baseline.cobre_fitted_ar2.mean.toFixed(3)} on UCLA, against ${X.harder_baseline.ucla_fitted_ar2.mean.toFixed(3)} when fitted on UCLA. Against that harder baseline the COBRE-fitted all-region model still gains ${gi(hb.all)} (post hoc); in patients alone the interval includes zero (${gi(hb.patient)}).`;
+  $('supp-sim').textContent = `A simulation on white noise with the COBRE scan length put this inflation of own-history R² at ${F.g3(sim.ar2_r2)} and found no gain from other regions (${F.g3(sim.var2_minus_ar2)}).`;
+  const rows = [['Own-history R²', 'r2_ar2'], ['Free-model R²', 'r2_var2'], ['Gain, free model', 'gain_var2'], ['Gain, free model, tuned', 'gain_var_tuned'], ['Gain, pooled model', 'gain_pooled']];
+  const cols = [['adjusted', 'Both scanners'], ['scanner_35343', 'Scanner 35343'], ['scanner_35426', 'Scanner 35426'], ['adjusted_plus_gs', '+ global-signal amplitude'], ['low_motion_half', 'Quieter half']];
+  $('supp-table').innerHTML = `<h3>Post hoc: the transfer scores inside each scanner</h3><p class="small">Patients minus controls on scores from models fitted on COBRE only, adjusted for age, sex, motion and kept frames (and scanner where both are pooled), with permutation p. The plan required these within-scanner tests; the frozen code did not run them, so they were added after the UCLA outcomes were seen. Scanner 35343: ${TG.r2_ar2.scanner_35343.n_patient} patients, ${TG.r2_ar2.scanner_35343.n_control} controls. Scanner 35426: ${TG.r2_ar2.scanner_35426.n_patient} and ${TG.r2_ar2.scanner_35426.n_control}. Quieter half: ${TG.r2_ar2.low_motion_half.n_patient} and ${TG.r2_ar2.low_motion_half.n_control}.</p><div class="scroll"><table><tr><th>Outcome</th>${cols.map(c => `<th class="n">${c[1]}</th>`).join('')}</tr>${rows.map(r => `<tr><td>${r[0]}</td>${cols.map(c => { const o = TG[r[1]][c[0]]; return `<td class="n">${F.g3(o.beta)} <span class="small">p ${F.p(o.p)}</span></td>`; }).join('')}</tr>`).join('')}</table></div>`;
+}
+$('t-share').textContent = Math.round(D.decomp[0].sym.mean / (D.decomp[0].sym.mean + D.decomp[0].ll.mean) * 100) + '%';
+$('scan-r').textContent = Object.values(D.pattern.r_by_scanner).map(v => v.toFixed(2)).join(' and ');
+$('scan-n').textContent = Object.entries(D.cohorts.ucla.by_scanner).map(([k, v]) => `scanner ${k} has ${v.patient} patients and ${v.control} controls`).join('; ');
+function drawAll() { drawLadder(); drawDecomp(); drawLegend(); drawScatter(); drawNetBars(); drawGroup(); drawThal(); drawMech(); }
+drawClaims(); drawAll();
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawAll, 120); });
+</script>
+</body>
+</html>

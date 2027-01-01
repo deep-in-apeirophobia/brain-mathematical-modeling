@@ -1,0 +1,724 @@
+{
+ "post_hoc": true,
+ "note": "Post hoc: added after the UCLA outcomes were seen; not part of PLAN_FROZEN.md.",
+ "source": "supplement.py",
+ "n_patient": 43,
+ "n_control": 119,
+ "transfer_group_tests": {
+  "post_hoc": true,
+  "note": "Post hoc: added after the UCLA outcomes were seen; not part of PLAN_FROZEN.md.",
+  "what": "Patients minus controls on transfer scores (models fitted on COBRE only). beta is the patient coefficient.",
+  "adjusted_for": "age, sex, mean framewise displacement, kept frames, scanner (core.design, controls.strata_covariates)",
+  "check": {
+   "means_match_replication_ucla": true,
+   "largest_abs_difference": 0.0,
+   "tolerance": 1e-09,
+   "group_tests_match_replication_ucla": true
+  },
+  "outcomes": {
+   "r2_ar2": {
+    "mean_patient": 0.08538512446595607,
+    "mean_control": 0.18002957831063182,
+    "d": -0.8321047310879868,
+    "unadjusted": {
+     "beta": -0.09464445384467572,
+     "t": -4.676578109998407,
+     "p": 0.0001999600079984003,
+     "n": 162,
+     "n_patient": 43,
+     "n_control": 119
+    },
+    "adjusted": {
+     "beta": -0.06781150324629949,
+     "t": -3.1848081906145764,
+     "p": 0.0021995600879824036,
+     "n": 162,
+     "n_patient": 43,
+     "n_control": 119
+    },
+    "adjusted_plus_gs": {
+     "beta": -0.04279240666264056,
+     "t": -2.3129905312097647,
+     "p": 0.023795240951809637,
+     "n": 162,
+     "n_patient": 43,
+     "n_control": 119
+    },
+    "low_motion_half": {
+     "beta": -0.0877094180531443,
+     "t": -2.411272195955516,
+     "p": 0.01979604079184163,
+     "n": 81,
+     "n_patient": 11,
+     "n_control": 70
+    },
+    "scanner_35343": {
+     "beta": -0.04632945048567022,
+     "t": -1.7927884586936675,
+     "p": 0.07698460307938412,
+     "n": 116,
+     "n_patient": 19,
+     "n_control": 97
+    },
+    "scanner_35426": {
+     "beta": -0.11236040822673629,
+     "t": -2.713291929674486,
+     "p": 0.011397720455908818,
+     "n": 46,
+     "n_patient": 24,
+     "n_control": 22
+    }
+   },
+   "r2_var2": {
+    "mean_patient": 0.1384663901847065,
+    "mean_control": 0.21640840617324547,
+    "d": -0.7439156252132034,
+    "unadjusted": {
+     "beta": -0.07794201598853899,
+     "t": -4.18093948824091,
+     "p": 0.0001999600079984003,
+     "n": 162,
+     "n_patient": 43,
+     "n_control": 119
+    },
+    "adjusted": {
+     "beta": -0.05821334567538758,
+     "t": -2.9348586584636767,
+     "p": 0.004799040191961607,
+     "n": 162,
+     "n_patient": 43,
+     "n_control": 119
+    },
+    "adjusted_plus_gs": {
+     "beta": -0.0351442272458417,
+     "t": -2.031381671295141,
+     "p": 0.041791641671665665,
+     "n": 162,
+     "n_patient": 43,
+     "n_control": 119
+    },
+    "low_motion_half": {
+     "beta": -0.0792134048023267,
+     "t": -2.2442612871972147,
+     "p": 0.028194361127774445,
+     "n": 81,
+     "n_patient": 11,
+     "n_control": 70
+    },
+    "scanner_35343": {
+     "beta": -0.0447929019748594,
+     "t": -1.8019335299252024,
+     "p": 0.07238552289542091,
+     "n": 116,
+     "n_patient": 19,
+     "n_control": 97
+    },
+    "scanner_35426": {
+     "beta": -0.07965762024542508,
+     "t": -2.1676256931023365,
+     "p": 0.03939212157568486,
+     "n": 46,
+     "n_patient": 24,
+     "n_control": 22
+    }
+   },
+   "gain_var2": {
+    "mean_patient": 0.053081265718750416,
+    "mean_control": 0.03637882786261368,
+    "d": 0.5874204008858096,
+    "unadjusted": {
+     "beta": 0.01670243785613672,
+     "t": 3.301408206821725,
+     "p": 0.0013997200559888023,
+     "n": 162,
+     "n_patient": 43,
+     "n_control": 119
+    },
+    "adjusted": {
+     "beta": 0.009598157570912242,
+     "t": 1.6921587552297377,
+     "p": 0.09278144371125775,
+     "n": 162,
+     "n_patient": 43,
+     "n_control": 119
+    },
+    "adjusted_plus_gs": {
+     "beta": 0.0076481794167988955,
+     "t": 1.338417467083808,
+     "p": 0.1827634473105379,
+     "n": 162,
+     "n_patient": 43,
+     "n_control": 119
+    },
+    "low_motion_half": {
+     "beta": 0.008496013250817698,
+     "t": 0.7840650934004514,
+     "p": 0.45090981803639274,
+     "n": 81,
+     "n_patient": 11,
+     "n_control": 70
+    },
+    "scanner_35343": {
+     "beta": 0.001536548510810862,
+     "t": 0.238089265787327,
+     "p": 0.8130373925214956,
+     "n": 116,
+     "n_patient": 19,
+     "n_control": 97
+    },
+    "scanner_35426": {
+     "beta": 0.03270278798131117,
+     "t": 2.7387204070051876,
+     "p": 0.008998200359928014,
+     "n": 46,
+     "n_patient": 24,
+     "n_control": 22
+    }
+   },
+   "gain_var_tuned": {
+    "mean_patient": 0.06559107538372226,
+    "mean_control": 0.04392197339950587,
+    "d": 0.704702263981316,
+    "unadjusted": {
+     "beta": 0.021669101984216402,
+     "t": 3.960553351850691,
+     "p": 0.0001999600079984003,
+     "n": 162,
+     "n_patient": 43,
+     "n_control": 119
+    },
+    "adjusted": {
+     "beta": 0.01301627561046102,
+     "t": 2.169065027858596,
+     "p": 0.03459308138372325,
+     "n": 162,
+     "n_patient": 43,
+     "n_control": 119
+    },
+    "adjusted_plus_gs": {
+     "beta": 0.009706946264936699,
+     "t": 1.6368084964667893,
+     "p": 0.10517896420715857,
+     "n": 162,
+     "n_patient": 43,
+     "n_control": 119
+    },
+    "low_motion_half": {
+     "beta": 0.01306357713676201,
+     "t": 1.1843840168747126,
+     "p": 0.25154969006198763,
+     "n": 81,
+     "n_patient": 11,
+     "n_control": 70
+    },
+    "scanner_35343": {
+     "beta": 0.00472691752727645,
+     "t": 0.685012493580036,
+     "p": 0.48930213957208557,
+     "n": 116,
+     "n_patient": 19,
+     "n_control": 97
+    },
+    "scanner_35426": {
+     "beta": 0.03671432967781554,
+     "t": 2.9542900332412856,
+     "p": 0.004799040191961607,
+     "n": 46,
+     "n_patient": 24,
+     "n_control": 22
+    }
+   },
+   "gain_pooled": {
+    "mean_patient": 0.033746573320052,
+    "mean_control": 0.02875480443740094,
+    "d": 0.24953925586343992,
+    "unadjusted": {
+     "beta": 0.004991768882651063,
+     "t": 1.402455457776815,
+     "p": 0.16616676664667065,
+     "n": 162,
+     "n_patient": 43,
+     "n_control": 119
+    },
+    "adjusted": {
+     "beta": 0.0017114312521216988,
+     "t": 0.41881759052398737,
+     "p": 0.6774645070985803,
+     "n": 162,
+     "n_patient": 43,
+     "n_control": 119
+    },
+    "adjusted_plus_gs": {
+     "beta": 0.0017920930036157184,
+     "t": 0.43020789034574886,
+     "p": 0.6712657468506299,
+     "n": 162,
+     "n_patient": 43,
+     "n_control": 119
+    },
+    "low_motion_half": {
+     "beta": -0.00016809268384765716,
+     "t": -0.020913730720893295,
+     "p": 0.9844031193761248,
+     "n": 81,
+     "n_patient": 11,
+     "n_control": 70
+    },
+    "scanner_35343": {
+     "beta": -0.003646837159651072,
+     "t": -0.7642415624279882,
+     "p": 0.4359128174365127,
+     "n": 116,
+     "n_patient": 19,
+     "n_control": 97
+    },
+    "scanner_35426": {
+     "beta": 0.016364096132587224,
+     "t": 1.9253410845002998,
+     "p": 0.0633873225354929,
+     "n": 46,
+     "n_patient": 24,
+     "n_control": 22
+    }
+   }
+  }
+ },
+ "harder_baseline": {
+  "post_hoc": true,
+  "note": "Post hoc: added after the UCLA outcomes were seen; not part of PLAN_FROZEN.md.",
+  "what": "COBRE-fitted VAR(2) R2 minus UCLA-fitted AR(2) R2 (5 folds within UCLA), same person",
+  "order_check": {
+   "patient_vector_equal": true,
+   "recomputed_ar2_max_abs_difference": 0.0,
+   "r_with_transfer_ar2": 0.9902648026054486,
+   "how": "patient vector identical; within-UCLA AR(2) recomputed with the same folds and equal person by person"
+  },
+  "ucla_fitted_ar2": {
+   "mean": 0.18000108770223588,
+   "lo": 0.16622238370662923,
+   "hi": 0.19358318071348252,
+   "n": 162,
+   "wins": 155
+  },
+  "cobre_fitted_ar2": {
+   "mean": 0.15490790229013143,
+   "lo": 0.1355865925621423,
+   "hi": 0.17378360380922742,
+   "n": 162,
+   "wins": 146
+  },
+  "cobre_var2_minus_ucla_ar2": {
+   "all": {
+    "mean": 0.015719005585162836,
+    "lo": 0.010340787327673578,
+    "hi": 0.021079405646089008,
+    "n": 162,
+    "wins": 116
+   },
+   "patient": {
+    "mean": 0.006846029580146635,
+    "lo": -0.0026924103034302303,
+    "hi": 0.015733553531524787,
+    "n": 43,
+    "wins": 29
+   },
+   "control": {
+    "mean": 0.01892520699874012,
+    "lo": 0.012417942909971174,
+    "hi": 0.025356757255564622,
+    "n": 119,
+    "wins": 87
+   },
+   "scanner_35343": {
+    "mean": 0.016469727001986727,
+    "lo": 0.010024755884875511,
+    "hi": 0.022927738437750016,
+    "n": 116,
+    "wins": 83
+   },
+   "scanner_35343_patient": {
+    "mean": 0.0065210909245007696,
+    "lo": -0.0084667503516972,
+    "hi": 0.020552605946961282,
+    "n": 19,
+    "wins": 13
+   },
+   "scanner_35343_control": {
+    "mean": 0.018418428914071604,
+    "lo": 0.011303798144960969,
+    "hi": 0.02544856831593612,
+    "n": 97,
+    "wins": 70
+   },
+   "scanner_35426": {
+    "mean": 0.013825882012302596,
+    "lo": 0.003708152998934337,
+    "hi": 0.023419874235539373,
+    "n": 46,
+    "wins": 33
+   },
+   "scanner_35426_patient": {
+    "mean": 0.007103272682532945,
+    "lo": -0.005197154536097268,
+    "hi": 0.018668405739135092,
+    "n": 24,
+    "wins": 16
+   },
+   "scanner_35426_control": {
+    "mean": 0.021159637644778576,
+    "lo": 0.005725308792051896,
+    "hi": 0.035741133507556755,
+    "n": 22,
+    "wins": 17
+   }
+  },
+  "cobre_var_tuned_minus_ucla_ar2": {
+   "mean": 0.024580463205434187,
+   "lo": 0.019749443725035235,
+   "hi": 0.029342079229995075,
+   "n": 162,
+   "wins": 128
+  },
+  "cobre_var2_minus_cobre_ar2": {
+   "mean": 0.04081219099726727,
+   "lo": 0.03649603416512397,
+   "hi": 0.045474378744470384,
+   "n": 162,
+   "wins": 154
+  }
+ },
+ "h3": {
+  "post_hoc": true,
+  "note": "Post hoc: added after the UCLA outcomes were seen; not part of PLAN_FROZEN.md.",
+  "rule": "PLAN_FROZEN.md H3, dropped if: tuned VAR beats both simpler models (pooled and 20 shared components) by more than .005 (lower interval bound above .005)",
+  "margin": 0.005,
+  "within_ucla": {
+   "var_tuned_minus_pc20": {
+    "mean": 0.01117542109449889,
+    "lo": 0.009198909439280164,
+    "hi": 0.013139958089823671,
+    "n": 162,
+    "wins": 133
+   },
+   "var_tuned_minus_pc40": {
+    "mean": 0.0030488972812590513,
+    "lo": 0.0017028318972128849,
+    "hi": 0.004378361177183832,
+    "n": 162,
+    "wins": 103
+   },
+   "var_tuned_minus_pc_tuned": {
+    "mean": 0.0030488972812590513,
+    "lo": 0.0017028318972128849,
+    "hi": 0.004378361177183832,
+    "n": 162,
+    "wins": 103
+   },
+   "var_tuned_minus_sep_tuned": {
+    "mean": 0.0057634355940639715,
+    "lo": 0.0037525724409891714,
+    "hi": 0.007847755948437935,
+    "n": 162,
+    "wins": 105
+   }
+  },
+  "within_cobre100": {
+   "var_tuned_minus_pc20": {
+    "mean": -0.0013053934485873638,
+    "lo": -0.004028148919529422,
+    "hi": 0.0015212910650599485,
+    "n": 97,
+    "wins": 41
+   },
+   "var_tuned_minus_pc40": {
+    "mean": -0.002865031593200922,
+    "lo": -0.005193461535323437,
+    "hi": -0.0003978691607865885,
+    "n": 97,
+    "wins": 32
+   },
+   "var_tuned_minus_pc_tuned": {
+    "mean": -0.00197481630740805,
+    "lo": -0.004594434173177689,
+    "hi": 0.0007619505540886158,
+    "n": 97,
+    "wins": 37
+   },
+   "var_tuned_minus_sep_tuned": {
+    "mean": -0.006204258022156964,
+    "lo": -0.009655066269889405,
+    "hi": -0.0026226382997727874,
+    "n": 97,
+    "wins": 32
+   }
+  },
+  "transfer": {
+   "var_tuned_minus_sep_tuned": {
+    "mean": 0.019593868489063627,
+    "lo": 0.01652440445254918,
+    "hi": 0.02283558258615054,
+    "n": 162,
+    "wins": 132
+   },
+   "var_tuned_minus_pc20": {
+    "mean": 0.01251582705515324,
+    "lo": 0.010049801486344783,
+    "hi": 0.01508500454679562,
+    "n": 162,
+    "wins": 131
+   },
+   "source": "results/replication_ucla.json"
+  },
+  "drop_rule": {
+   "transfer": {
+    "dropped": true,
+    "lower_bounds": {
+     "pooled": 0.01652440445254918,
+     "pc20": 0.010049801486344783
+    }
+   },
+   "within_ucla": {
+    "dropped": false,
+    "lower_bounds": {
+     "pooled": 0.0037525724409891714,
+     "pc20": 0.009198909439280164
+    }
+   },
+   "within_cobre100_for_reference": {
+    "dropped": false,
+    "lower_bounds": {
+     "pooled": -0.009655066269889405,
+     "pc20": -0.004028148919529422
+    }
+   }
+  }
+ },
+ "ghost": {
+  "post_hoc": true,
+  "note": "Post hoc: added after the UCLA outcomes were seen; not part of PLAN_FROZEN.md.",
+  "counts": {
+   "patient": {
+    "flagged": 16,
+    "not_flagged": 27
+   },
+   "control": {
+    "flagged": 14,
+    "not_flagged": 105
+   }
+  },
+  "within_ucla_r2_ar2": {
+   "adjusted": {
+    "beta": -0.04684726938130759,
+    "t": -3.0820770242083118,
+    "p": 0.0027994401119776045,
+    "n": 162,
+    "n_patient": 43,
+    "n_control": 119
+   },
+   "adjusted_plus_ghost": {
+    "beta": -0.03926728488132012,
+    "t": -2.5015762522876086,
+    "p": 0.013797240551889621,
+    "n": 162,
+    "n_patient": 43,
+    "n_control": 119
+   }
+  },
+  "transfer_gain_var2_adjusted_plus_ghost": {
+   "beta": 0.007706232948306738,
+   "t": 1.3083010682828329,
+   "p": 0.1939612077584483,
+   "n": 162,
+   "n_patient": 43,
+   "n_control": 119
+  }
+ },
+ "medication": {
+  "post_hoc": true,
+  "note": "Post hoc: added after the UCLA outcomes were seen; not part of PLAN_FROZEN.md.",
+  "source": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds000030/1.0.0/phenotype/medication.tsv",
+  "rule": "at least one non-empty med_name1..med_name20 entry other than 'ECT'; current use, dose and duration not considered",
+  "at_least_one_named_medication": {
+   "patient": {
+    "yes": 39,
+    "no": 4
+   },
+   "control": {
+    "yes": 0,
+    "no": 119
+   }
+  },
+  "at_least_one_antipsychotic": {
+   "patient": {
+    "yes": 38,
+    "no": 5
+   },
+   "control": {
+    "yes": 0,
+    "no": 119
+   }
+  },
+  "antipsychotic_names_counted": [
+   "aripiprazole",
+   "asenapine",
+   "clozapine",
+   "fluphenazine",
+   "haloperidol",
+   "iloperidone",
+   "loxapine",
+   "olanzapine",
+   "paliperidone",
+   "quetiapine",
+   "risperidone",
+   "thiothixene",
+   "ziprasidone"
+  ],
+  "antipsychotic_names_searched": [
+   "aripiprazole",
+   "asenapine",
+   "clozapine",
+   "fluphenazine",
+   "haloperidol",
+   "iloperidone",
+   "loxapine",
+   "olanzapine",
+   "paliperidone",
+   "quetiapine",
+   "risperidone",
+   "thiothixene",
+   "ziprasidone"
+  ],
+  "antipsychotic_rule": "entry name contains one of the generic names searched (or the brand-only name Saphris = asenapine); no column of the table marks drug class"
+ },
+ "low_autocorrelation": {
+  "post_hoc": true,
+  "note": "Post hoc: added after the UCLA outcomes were seen; not part of PLAN_FROZEN.md.",
+  "rule": "median over regions of lag-1 autocorrelation (adjacent kept frames) below 0.2",
+  "n_flagged": 7,
+  "matches_readme_count_of_7": true,
+  "flagged_by_group": {
+   "patient": 5,
+   "control": 2
+  },
+  "lag1_median_over_people": 0.43266863763314883,
+  "lag1_min": -0.00476929063924157,
+  "transfer_gain_var2": {
+   "all_scans": {
+    "mean": 0.04081219099726727,
+    "lo": 0.03649603416512397,
+    "hi": 0.045474378744470384,
+    "n": 162,
+    "wins": 154
+   },
+   "without_flagged": {
+    "mean": 0.037865282545898965,
+    "lo": 0.033861099577698145,
+    "hi": 0.04172669553997306,
+    "n": 155,
+    "wins": 147
+   },
+   "flagged_only_mean": 0.10606516384899389
+  },
+  "within_ucla_r2_ar2_adjusted": {
+   "all_scans": {
+    "beta": -0.04684726938130759,
+    "t": -3.0820770242083118,
+    "p": 0.0027994401119776045,
+    "n": 162,
+    "n_patient": 43,
+    "n_control": 119
+   },
+   "without_flagged": {
+    "beta": -0.032752457612734,
+    "t": -2.3716754815192913,
+    "p": 0.020195960807838434,
+    "n": 155,
+    "n_patient": 38,
+    "n_control": 117
+   }
+  },
+  "transfer_r2_ar2_adjusted_without_flagged": {
+   "beta": -0.04971646859739767,
+   "t": -2.590854381742652,
+   "p": 0.011797640471905619,
+   "n": 155,
+   "n_patient": 38,
+   "n_control": 117
+  },
+  "transfer_gain_var2_adjusted_without_flagged": {
+   "beta": 0.005944731942650565,
+   "t": 1.1473646703939033,
+   "p": 0.2615476904619076,
+   "n": 155,
+   "n_patient": 38,
+   "n_control": 117
+  }
+ },
+ "lookahead_simulation": {
+  "post_hoc": true,
+  "note": "Post hoc: added after the UCLA outcomes were seen; not part of PLAN_FROZEN.md.",
+  "simulation": true,
+  "what": "white noise, confounds regressed out over the whole scan; held-out R2 that appears",
+  "settings": {
+   "n_people": 97,
+   "n_frames": 150,
+   "n_regions": 100,
+   "n_confounds": 15,
+   "confounds": "intercept, 6 slow cosines, 6 random-walk motion parameters (.95), 2 AR(1) tissue signals (.5)",
+   "models": "AR(2) and VAR(2) ridge .05, 5 folds of people, 1 frame ahead",
+   "seed": 0,
+   "scrubbing": false
+  },
+  "confounds_regressed": {
+   "ar2_r2": {
+    "mean": 0.014048454405655287,
+    "lo": 0.013641588922501328,
+    "hi": 0.014458357109105079,
+    "n": 97,
+    "wins": 97
+   },
+   "var2_r2": {
+    "mean": -0.0028237001892778527,
+    "lo": -0.0034439940317235254,
+    "hi": -0.0021941490651241295,
+    "n": 97,
+    "wins": 20
+   },
+   "var2_minus_ar2": {
+    "mean": -0.016872154594933145,
+    "lo": -0.017291345287083832,
+    "hi": -0.01647004567195732,
+    "n": 97,
+    "wins": 0
+   }
+  },
+  "no_regression": {
+   "ar2_r2": {
+    "mean": -9.873459086475928e-05,
+    "lo": -0.00015936871358832828,
+    "hi": -3.823645076054396e-05,
+    "n": 97,
+    "wins": 35
+   },
+   "var2_r2": {
+    "mean": -0.015860062298997595,
+    "lo": -0.01625351430329952,
+    "hi": -0.015465491958636994,
+    "n": 97,
+    "wins": 0
+   },
+   "var2_minus_ar2": {
+    "mean": -0.015761327708132836,
+    "lo": -0.016136930113431428,
+    "hi": -0.015385111402112454,
+    "n": 97,
+    "wins": 0
+   }
+  },
+  "bias_from_regression": {
+   "ar2_r2": 0.014147188996520047,
+   "var2_minus_ar2": -0.001110826886800309,
+   "reading": "AR(2) R2 that appears on pure noise; the VAR(2) gain is negative on noise with or without regression (overfitting), so the regression adds no spurious gain"
+  }
+ }
+}

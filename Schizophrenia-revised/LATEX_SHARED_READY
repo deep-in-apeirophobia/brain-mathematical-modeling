@@ -1,0 +1,52 @@
+Shared LaTeX pieces are ready (2027-01-01). From now on macro names, figure names and cite keys are only added, never renamed.
+
+Macros      macros.tex (written by tools/make_macros.py: cd Schizophrenia-revised && ./py tools/make_macros.py).
+            The comment block at the top of macros.tex lists every macro with its value and meaning.
+            Values are plain number text with an ASCII minus; wrap them in \num{...} in running text
+            (English: prints the argument and turns "-" into a minus sign; Persian: left-to-right box).
+            A results delegate may add macros-results.tex; the English main file inputs it if it exists.
+Cite keys   CITEKEYS.md (key, first author, year, topic, and the wording fixed for items 20, 21, 22, 24).
+            Bibliography: references.bib (biber).
+Labels      LABELS_EN.md (equations, tables, figures and sections defined in the English sections 00-03, 08, 09;
+            written as those sections are written). Section labels: sec:intro, sec:data, sec:methods, sec:gain,
+            sec:replication, sec:mechanistic, sec:thalamus, sec:limits, sec:appendix.
+Main file   atrin-hojjat-schizophrenia-revised-en.tex, built with: latexmk atrin-hojjat-schizophrenia-revised-en.tex
+            It sets \graphicspath{{figures/}}, so figures are included by file name only.
+            Helpers defined there: \num{}, \en{}, \Rsq (prints R^2), column types L and P{width}.
+
+Figures (figures/, each as .pdf and .png; written by tools/make_figures.py: ./py tools/make_figures.py)
+  report_gain.pdf      Gain in held-out R2 over AR(2) for every model. Left: COBRE (100 cortical regions, filled;
+                       114 regions, open). Right: UCLA (within-cohort folds, filled; transfer from COBRE, open; transfer
+                       exists for global signal, 20 components, pooled, VAR(2), tuned VAR). 95% bootstrap intervals.
+  report_forest.pdf    Forest of the pre-specified claims H1 to H6 as R2 differences: COBRE cortex, UCLA transfer,
+                       UCLA within. Grey band = tie margin of the frozen plan (+/- 0.005). 95% bootstrap intervals.
+                       H7 is in report_groups.
+  report_leadlag.pdf   Left: mean lag score by network block, COBRE cortex and UCLA. Right: the 100 regional lag
+                       scores, COBRE against UCLA, coloured by network. Lag score of region i = mean over j of the
+                       antisymmetric lag-1 covariance A_ij (controls.py, replicate.py); negative = leads.
+  report_groups.pdf    Left: mean AR(2) R2 of patients and controls in COBRE (cortex), UCLA and each UCLA scanner
+                       (A = 35343, B = 35426). Right: patient minus control difference, unadjusted, adjusted, and
+                       adjusted plus global-signal amplitude. Bars there are +/- 1.96 standard errors of the regression
+                       coefficient (coefficient / t from the result file), NOT the permutation test: say so in captions.
+Figures of other delegates, unchanged: thalamus_*.png, mechanistic_*.png.
+
+Suggested use:  \begin{figure}[H]\centering\includegraphics[width=\linewidth]{report_gain}\caption{...}\label{fig:gain}\end{figure}
+Suggested figure labels (same in both languages): fig:gain, fig:forest, fig:leadlag, fig:groups.
+
+Added 20:44 UTC (names only added, none changed; macros.tex now has 968 macros):
+  4 s ahead        \gainVarFourSec{Cobre,CobreCx,Within}[Lo,Hi,Wins,N], \gainPatFourSec..., \gainConFourSec...,
+                   \tunedMinusSepFourSec..., \tunedMinusPcFourSec...   (tuned VAR gain at 4 s was already \gainFourSec...)
+  review items     \nLongHistory{tag}, \varGainCorrFd{tag}, \varGainCorrFrames{tag}, \vmpAdj{tag}[P], \vmpLowMotion{tag}[P]
+                   (tuned VAR minus pooled, group difference), \fcastVarD{tag}, \fcastVarAdj{tag}[P], \fcastVarAdjGs{tag}[P],
+                   \fcastVarLowMotion{tag}[P], \fcastVarScanA[P], \fcastVarScanB[P], \leadLagShareTransfer
+                   (\leadLagShareCobre, \leadLagShareWithin, \leadLagGroupPCobreCx already existed)
+  post hoc [supp]  from results/supplement_ucla.json, all start with \supp: transfer group tests
+                   \supp{Fcast,FcastVar,VarGain,TunedGain,PooledGain}{Unadj,Adj,AdjGs,LowMotion,ScanA,ScanB}Transfer[P] and ...DTransfer;
+                   \suppHardGain[Lo,Hi,Wins,N] (COBRE-fitted VAR(2) minus UCLA-fitted AR(2)), \suppHardGainPat, \suppHardGainCon,
+                   \suppHardGainTuned; \suppTunedMinusPcTwentyWithin[Lo,Hi,Wins,N], \suppTunedMinusPcTwentyCobreCx;
+                   \suppGhostPat, \suppGhostCon, \suppGhostPctPat, \suppGhostPctCon, \suppFcastAdjGhost[P],
+                   \suppVarGainAdjGhostTransfer[P]; \suppMedPat, \suppMedCon, \suppAntipsyPat, \suppAntipsyCon;
+                   \suppLowAcN, \suppLowAcPat, \suppLowAcCon, \suppGainNoLowAc[Lo,Hi,Wins,N], \suppFcastAdjNoLowAc[P],
+                   \suppFcastAdjNoLowAcTransfer[P], \suppVarGainAdjNoLowAcTransfer[P];
+                   simulation on white noise: \suppSimArRsq, \suppSimArRsqNoReg, \suppSimGain, \suppSimGainNoReg.
+                   Every \supp number is post hoc (added after the UCLA outcomes were seen): say so where it is quoted.

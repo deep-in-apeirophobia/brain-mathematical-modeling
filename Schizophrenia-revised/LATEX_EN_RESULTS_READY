@@ -1,0 +1,102 @@
+English results sections 04 to 07 are final (2027-01-01).
+
+CHANGED AFTER FIRST SAVE (Persian delegate: re-sync these)
+  04-gain.tex, saved 20:46, changed 21:06, three sentences:
+    - Motion section: "No group difference in the gain was found on COBRE: it is ..." (was "The gain is the same in the two groups")
+    - Motion section: "Forecastability is lower in people with more motion ... and higher in people with more kept frames ... and a larger global-signal amplitude" (same numbers)
+    - Reading section: the white-noise simulation is now called post hoc
+  05-replication.tex, saved 20:51, changed 21:06 and now:
+    - Table tab:replication, H3 verdict: "Dropped in transfer; rule not met within UCLA."
+    - Transfer section: "In UCLA, \num{\xLowAcN} scans have an abnormally low autocorrelation" (was "Seven")
+    - H3 paragraph: first sentence, and "Both lower bounds are above the margin ..., which is the condition for dropping H3."
+    - H7a, fourth qualifier: "Of the \num{\xLowAcN} low-autocorrelation scans"
+    - H7b: NEW sentence with the per-scanner tuned and pooled gain differences (post hoc);
+      "A related quantity, computed by the frozen code, points the same way." (was "pre-specified quantity")
+    - Summary: the H3 sentence
+  06-mechanistic.tex, saved 20:59, changed 21:11, one sentence under "No change predicts the connectivity":
+    - "The changes of coupling, excitation and inhibition also predict a drop in mean connectivity about three times the
+      observed one" (was "These changes ... two to three times", which was wrong for local noise; numbers unchanged)
+  07-thalamus.tex (21:05): not changed since first save.
+
+LABELS
+  04-gain.tex: sec:gain tab:gain fig:gain sec:gain-time 
+  05-replication.tex: sec:replication tab:replication fig:forest fig:leadlag fig:groups 
+  06-mechanistic.tex: sec:mechanistic eq:bone eq:btwo eq:bthree eq:dmf tab:mech fig:mech-nulls sec:mech-gain sec:mech-patient tab:mech-patient fig:mech-patient sec:mech-kinds 
+  07-thalamus.tex: sec:thalamus tab:thalamus fig:thalamus 
+
+MACROS  macros-results.tex, written by: ./py tools/make_macros_results.py (listed with values at the top of that file).
+  \x macros used in the four sections:
+  \xAnatomyShare \xDmfAcOneData \xDmfAcOneModel \xDmfGControls \xDmfGHi \xDmfGLo \xDmfLossNullHi \xDmfLossNullLo 
+  \xDmfLossReal \xDmfNullBetter \xDmfNullRsqHi \xDmfNullRsqLo \xDmfRLagOne \xDmfRLagZero \xDmfSlowHi \xDmfSlowLo 
+  \xEdgeDensity \xFcastAdjGhostWithin \xFcastAdjGhostWithinP \xFcastAdjNoLowAcWithin \xFcastAdjNoLowAcWithinP 
+  \xFcastScanATransfer \xFcastScanATransferP \xFcastScanBTransfer \xFcastScanBTransferP \xFourSecTunedMinusSepCobre 
+  \xFourSecTunedMinusSepCobreHi \xFourSecTunedMinusSepCobreLo \xFourSecTunedMinusSepWithin 
+  \xFourSecTunedMinusSepWithinHi \xFourSecTunedMinusSepWithinLo \xFourSecVarCobre \xFourSecVarCobreHi 
+  \xFourSecVarCobreLo \xFourSecVarCobreWins \xFourSecVarConCobre \xFourSecVarConCobreHi \xFourSecVarConCobreLo 
+  \xFourSecVarPatCobre \xFourSecVarPatCobreHi \xFourSecVarPatCobreLo \xFourSecVarWithin \xFourSecVarWithinHi 
+  \xFourSecVarWithinLo \xFourSecVarWithinWins \xGainTransferNoLowAc \xGainTransferNoLowAcHi \xGainTransferNoLowAcLo 
+  \xGhostConPct \xGhostPatPct \xHardBase \xHardBaseCon \xHardBaseConHi \xHardBaseConLo \xHardBaseHi \xHardBaseLo 
+  \xHardBaseN \xHardBasePat \xHardBasePatHi \xHardBasePatLo \xHardBaseWins \xLeadLagShareTransfer \xLookaheadAr 
+  \xLookaheadGain \xLowAcN \xLowAcPat \xMechArPar \xMechArRsq \xMechArVsVar \xMechArVsVarHi \xMechArVsVarLo 
+  \xMechBoneNormPar \xMechBoneNormRsq \xMechBoneNormVsAr \xMechBoneNormVsArHi \xMechBoneNormVsArLo 
+  \xMechBoneNormVsArWins \xMechBoneNormVsVar \xMechBoneNormVsVarHi \xMechBoneNormVsVarLo \xMechBoneRawPar 
+  \xMechBoneRawRsq \xMechBoneRawVsAr \xMechBoneRawVsArHi \xMechBoneRawVsArLo \xMechBoneRawVsArWins \xMechBoneRawVsVar 
+  \xMechBoneRawVsVarHi \xMechBoneRawVsVarLo \xMechBthreeDistPar \xMechBthreeDistRsq \xMechBthreeDistShare 
+  \xMechBthreeDistVsAr \xMechBthreeDistVsArHi \xMechBthreeDistVsArLo \xMechBthreeDistVsArWins \xMechBthreeDistVsVar 
+  \xMechBthreeDistVsVarHi \xMechBthreeDistVsVarLo \xMechBthreePar \xMechBthreeRandPar \xMechBthreeRandRsq 
+  \xMechBthreeRandShare \xMechBthreeRandVsAr \xMechBthreeRandVsArHi \xMechBthreeRandVsArLo \xMechBthreeRandVsArWins 
+  \xMechBthreeRandVsVar \xMechBthreeRandVsVarHi \xMechBthreeRandVsVarLo \xMechBthreeRsq \xMechBthreeVsAr 
+  \xMechBthreeVsArHi \xMechBthreeVsArLo \xMechBthreeVsArWins \xMechBthreeVsVar \xMechBthreeVsVarCx 
+  \xMechBthreeVsVarCxHi \xMechBthreeVsVarCxLo \xMechBthreeVsVarHi \xMechBthreeVsVarLo \xMechBtwoNormPar 
+  \xMechBtwoNormRsq \xMechBtwoNormVsAr \xMechBtwoNormVsArHi \xMechBtwoNormVsArLo \xMechBtwoNormVsArWins 
+  \xMechBtwoNormVsVar \xMechBtwoNormVsVarHi \xMechBtwoNormVsVarLo \xMechBtwoRawPar \xMechBtwoRawRsq \xMechBtwoRawVsAr 
+  \xMechBtwoRawVsArHi \xMechBtwoRawVsArLo \xMechBtwoRawVsArWins \xMechBtwoRawVsVar \xMechBtwoRawVsVarHi 
+  \xMechBtwoRawVsVarLo \xMechDmfOwnPar \xMechDmfOwnRsq \xMechDmfOwnVsAr \xMechDmfOwnVsArHi \xMechDmfOwnVsArLo 
+  \xMechDmfOwnVsArWins \xMechDmfOwnVsVar \xMechDmfOwnVsVarHi \xMechDmfOwnVsVarLo \xMechDmfPar \xMechDmfPermPar 
+  \xMechDmfPermRsq \xMechDmfPermVsAr \xMechDmfPermVsArHi \xMechDmfPermVsArLo \xMechDmfPermVsArWins \xMechDmfPermVsVar 
+  \xMechDmfPermVsVarHi \xMechDmfPermVsVarLo \xMechDmfRsq \xMechDmfVsAr \xMechDmfVsArCx \xMechDmfVsArCxHi 
+  \xMechDmfVsArCxLo \xMechDmfVsArHi \xMechDmfVsArLo \xMechDmfVsArWins \xMechDmfVsVar \xMechDmfVsVarHi \xMechDmfVsVarLo 
+  \xMechGsPar \xMechGsRsq \xMechGsVsAr \xMechGsVsArHi \xMechGsVsArLo \xMechGsVsArWins \xMechGsVsVar \xMechGsVsVarHi 
+  \xMechGsVsVarLo \xMechVarPar \xMechVarRsq \xMechVarVsAr \xMechVarVsArHi \xMechVarVsArLo \xMechVarVsArWins 
+  \xNullBoneNormPermDiff \xNullBoneRawPermDiff \xNullBoneRawPermP \xNullBthreeDistDiff \xNullBthreeDistDiffHi 
+  \xNullBthreeDistDiffLo \xNullBthreePermP \xNullBthreeRandDiff \xNullBthreeRandDiffHi \xNullBthreeRandDiffLo 
+  \xNullBtwoNormPermDiff \xNullBtwoRawPermDiff \xNullDmfPermDiffCx \xNullDmfPermDiffCxHi \xNullDmfPermDiffCxLo 
+  \xNullDmfPermN \xObsArCon \xObsDAr \xObsDGain \xObsDVar \xObsFcMean \xObsFcPairs \xObsGainCon \xObsThalSmn 
+  \xObsThalSmnAdj \xObsThalSmnHi \xObsThalSmnLo \xObsVarCon \xPcBioErrHi \xPcBioErrLo \xPcDriveInhDAr \xPcDriveInhDGain 
+  \xPcDriveInhDVar \xPcDriveInhErr \xPcDriveInhFactor \xPcDriveInhFcMean \xPcDriveInhFcP \xPcDriveInhFcR 
+  \xPcDriveInhFcRHi \xPcDriveInhFcRLo \xPcDriveInhThalSmn \xPcEtaDAr \xPcEtaDGain \xPcEtaDVar \xPcEtaErr \xPcEtaFactor 
+  \xPcEtaFcMean \xPcEtaFcP \xPcEtaFcR \xPcEtaFcRHi \xPcEtaFcRLo \xPcEtaThalSmn \xPcExcAssocDAr \xPcExcAssocDGain 
+  \xPcExcAssocDVar \xPcExcAssocErr \xPcExcAssocFactor \xPcExcAssocFcMean \xPcExcAssocFcP \xPcExcAssocFcR 
+  \xPcExcAssocFcRHi \xPcExcAssocFcRLo \xPcExcAssocThalSmn \xPcExcDAr \xPcExcDGain \xPcExcDVar \xPcExcErr \xPcExcFactor 
+  \xPcExcFcMean \xPcExcFcP \xPcExcFcR \xPcExcFcRHi \xPcExcFcRLo \xPcExcThalSmn \xPcGDAr \xPcGDGain \xPcGDVar \xPcGErr 
+  \xPcGFactor \xPcGFcMean \xPcGFcP \xPcGFcR \xPcGFcRHi \xPcGFcRLo \xPcGThalSmn \xPcInhDAr \xPcInhDGain \xPcInhDVar 
+  \xPcInhErr \xPcInhFactor \xPcInhFcMean \xPcInhFcP \xPcInhFcR \xPcInhFcRHi \xPcInhFcRLo \xPcInhThalSmn \xPcKappaDAr 
+  \xPcKappaDGain \xPcKappaDVar \xPcKappaErr \xPcKappaFactor \xPcKappaFcMean \xPcKappaFcP \xPcKappaFcR \xPcKappaFcRHi 
+  \xPcKappaFcRLo \xPcKappaThalSmn \xPcLocalNoiseDAr \xPcLocalNoiseDGain \xPcLocalNoiseDVar \xPcLocalNoiseErr 
+  \xPcLocalNoiseFactor \xPcLocalNoiseFcMean \xPcLocalNoiseFcP \xPcLocalNoiseFcR \xPcLocalNoiseFcRHi \xPcLocalNoiseFcRLo 
+  \xPcLocalNoiseThalSmn \xPcModelErrHiCx \xPcModelErrLoCx \xPcNoiseDAr \xPcNoiseDGain \xPcNoiseDVar \xPcNoiseErr 
+  \xPcNoiseErrCx \xPcNoiseFactor \xPcNoiseFcMean \xPcNoiseFcP \xPcNoiseFcR \xPcNoiseFcRCx \xPcNoiseFcRHi \xPcNoiseFcRLo 
+  \xPcNoiseThalSmn \xPcRankCobre \xPcRankWithin \xPooledGainScanATransfer \xPooledGainScanATransferP 
+  \xPooledGainScanBTransfer \xPooledGainScanBTransferP \xRsqVarAdjGsWithinP \xRsqVarAdjWithin \xRsqVarAdjWithinP 
+  \xRsqVarLowMotionWithinP \xRsqVarScanAWithinP \xRsqVarScanBWithinP \xSimAr \xSimArNoNoise \xSimAsymmetry \xSimGain 
+  \xSimGainNoNoise \xSimNotSeparable \xSimVar \xSimVarNoNoise \xThalDriftGroupPCenCobre \xThalDriftGroupPRawCobre 
+  \xThalDwellConCenCobre \xThalDwellConCenUcla \xThalDwellConRawCobre \xThalDwellConRawUcla 
+  \xThalDwellExcessDiffHiRawCobre \xThalDwellExcessDiffLoRawCobre \xThalDwellExcessDiffRawCobre 
+  \xThalDwellExcessPNetCobre \xThalDwellPatCenCobre \xThalDwellPatCenUcla \xThalDwellPatRawCobre \xThalDwellPatRawUcla 
+  \xThalDwellSurrConCenCobre \xThalDwellSurrConCenUcla \xThalDwellSurrConRawCobre \xThalDwellSurrConRawUcla 
+  \xThalDwellSurrPatCenCobre \xThalDwellSurrPatCenUcla \xThalDwellSurrPatRawCobre \xThalDwellSurrPatRawUcla 
+  \xThalFirstHalfDCenCobre \xThalFirstHalfDRawCobre \xThalFirstHalfPCenCobre \xThalFirstHalfPRawCobre 
+  \xThalGsAmpConCobre \xThalGsAmpPatCobre \xThalNSmCobre \xThalNSmUcla \xThalOccConCenCobre \xThalOccConCenUcla 
+  \xThalOccConRawCobre \xThalOccConRawUcla \xThalOccDiffRawCobre \xThalOccExcessDiffHiRawCobre 
+  \xThalOccExcessDiffLoRawCobre \xThalOccExcessDiffRawCobre \xThalOccExcessPNetCobre \xThalOccGaussDiffRawCobre 
+  \xThalOccPatCenCobre \xThalOccPatCenUcla \xThalOccPatRawCobre \xThalOccPatRawUcla \xThalOccSurrConCenCobre 
+  \xThalOccSurrConCenUcla \xThalOccSurrConRawCobre \xThalOccSurrConRawUcla \xThalOccSurrDiffRawCobre 
+  \xThalOccSurrPatCenCobre \xThalOccSurrPatCenUcla \xThalOccSurrPatRawCobre \xThalOccSurrPatRawUcla \xThalRzGsPCenCobre 
+  \xThalRzGsPRawCobre \xTunedGainAdjGsTransfer \xTunedGainAdjGsTransferP \xTunedGainAdjTransfer \xTunedGainAdjTransferP 
+  \xTunedGainLowMotionTransferP \xTunedGainScanATransfer \xTunedGainScanATransferP \xTunedGainScanBTransfer 
+  \xTunedGainScanBTransferP \xTunedMinusPcTwentyCobreCx \xTunedMinusPcTwentyCobreCxHi \xTunedMinusPcTwentyCobreCxLo 
+  \xTunedMinusPcTwentyWithin \xTunedMinusPcTwentyWithinHi \xTunedMinusPcTwentyWithinLo \xVarGainCorrFdCobre 
+  \xVarGainCorrFramesCobre \xVarGainCorrGsCobre \xVarGainScanATransfer \xVarGainScanATransferP \xVarGainScanAWithin 
+  \xVarGainScanAWithinP \xVarGainScanBTransfer \xVarGainScanBTransferP \xVarGainScanBWithin \xVarGainScanBWithinP 
+  \xVarMinusPooledAdjCobreCxP \xVarMinusPooledAdjWithin \xVarMinusPooledAdjWithinP \xVarMinusPooledLowMotionWithin 
+  \xVarMinusPooledLowMotionWithinP 

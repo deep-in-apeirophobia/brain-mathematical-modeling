@@ -1,0 +1,116 @@
+% !TEX program = xelatex
+% Persian report on the revised schizophrenia resting-fMRI forecasting analysis.
+% The English version reads sections-en/ and shares macros.tex, references.bib and figures/.
+% Build:  latexmk atrin-hojjat-schizophrenia-revised.tex   (latexmk runs biber for the references)
+% Regenerate macros.tex and macros-results.tex from the aggregate results as described in LATEX.md.
+\documentclass[a4paper,11pt]{article}
+
+% ------------------------------------------------------------------ packages
+% xepersian must be the last package loaded.
+\usepackage[a4paper,margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[backend=biber,style=numeric-comp,sorting=none,maxbibnames=6,minbibnames=3,
+            giveninits=true,doi=true,url=true,isbn=false,eprint=false]{biblatex}
+\addbibresource{references.bib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,
+            urlcolor=blue!60!black]{hyperref}
+\usepackage{xepersian}
+
+% ------------------------------------------------------------------ fonts
+% Vazirmatn (SIL Open Font License) ships in fonts/. PersianTeXNoNumbers keeps Latin digits.
+\settextfont[Path=fonts/,BoldFont=Vazirmatn-Bold.ttf,Ligatures=PersianTeXNoNumbers,
+             Scale=0.95]{Vazirmatn-Regular.ttf}
+\setlatintextfont{Libertinus Serif}
+\linespread{1.3}
+\setlength{\emergencystretch}{2em}
+
+% ------------------------------------------------------------------ helpers
+\graphicspath{{figures/}}
+\input{macros.tex}
+\input{macros-results.tex}
+% Numbers with a decimal point, a sign, a range or an interval must be typeset left-to-right
+% inside Persian text. The macros carry an ASCII hyphen as the minus sign; \num prints it as a
+% real minus (and -- as an en dash for ranges) and keeps the number on one line.
+\makeatletter
+\DeclareRobustCommand{\numminus}{\ifmmode-\else\textminus\fi}
+\ExplSyntaxOn
+\NewDocumentCommand{\num}{m}{%
+  \group_begin:
+  \protected@edef \l_tmpa_tl {#1}%
+  \tl_replace_all:Nnn \l_tmpa_tl {--} {\textendash}%
+  \tl_replace_all:Nnn \l_tmpa_tl {-} {\numminus}%
+  \lr{\mbox{\l_tmpa_tl}}%
+  \group_end:}
+\ExplSyntaxOff
+\makeatother
+% English terms are kept on one line so a short phrase never wraps across a right-to-left break.
+\newcommand{\en}[1]{\lr{\mbox{#1}}}
+\newcommand{\Rsq}{\ensuremath{R^2}}
+\newcolumntype{L}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\setlist{itemsep=2pt,topsep=4pt}
+% Dotted section numbers (e.g. 4.2) would be reversed by the right-to-left layout.
+\renewcommand{\thesubsection}{\lr{\thesection.\arabic{subsection}}}
+\renewcommand{\arraystretch}{1.25}
+% Vazirmatn has no italic, so emphasis is bold.
+\renewcommand{\emph}[1]{\textbf{#1}}
+
+\title{\textbf{%
+پیش‌بینی سیگنال
+\lr{fMRI}
+حالت استراحت در اسکیزوفرنی}\\[4pt]
+  \large
+بازبینی بهره‌ی نواحی دیگر در کوهورت
+\lr{COBRE}
+و تکرار آن در کوهورت
+\lr{UCLA CNP}}
+\author{%
+آترین حجت}
+\date{%
+دی 1405}
+
+\begin{document}
+\maketitle
+
+\input{sections-fa/00-abstract.tex}
+
+\tableofcontents
+\newpage
+
+\input{sections-fa/01-intro.tex}
+\input{sections-fa/02-data.tex}
+\input{sections-fa/03-methods.tex}
+\input{sections-fa/04-gain.tex}
+\input{sections-fa/05-replication.tex}
+\input{sections-fa/06-mechanistic.tex}
+\input{sections-fa/07-thalamus.tex}
+\input{sections-fa/08-limits-conclusion.tex}
+
+% ====================================================================
+\newpage
+\section*{%
+مراجع
+(\en{References})}
+\addcontentsline{toc}{section}{%
+مراجع}
+\begin{latin}
+\printbibliography[heading=none]
+\end{latin}
+
+% ====================================================================
+\appendix
+% Latin letter, as in the English version. xepersian makes \Alph print Persian letters here.
+\renewcommand{\thesection}{\lr{\ifcase\value{section}\or A\or B\or C\fi}}
+\input{sections-fa/09-appendix.tex}
+
+\end{document}

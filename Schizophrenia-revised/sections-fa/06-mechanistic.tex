@@ -1,0 +1,726 @@
+% ====================================================================
+\section{%
+مدل‌های سازوکاری}
+\label{sec:mechanistic}
+
+\en{VAR(2)}
+آزاد
+\num{\xMechVarPar}
+ضریب آزاد دارد و هیچ اطلاعی از آناتومی ندارد.
+این بخش می‌پرسد که آیا آناتومی یا یک مدل زیست‌فیزیکی می‌تواند پیش‌بینی آن را توضیح دهد، و آیا پارامتری از چنین مدلی توضیح می‌دهد که چرا بیماران کمتر پیش‌بینی‌پذیرند.
+همه‌ی مدل‌ها روی همان افراد کنارگذاشته و همان فریم‌های بخش%
+~\ref{sec:gain}
+امتیازدهی می‌شوند، یعنی
+\nCobre{}
+فرد
+\en{COBRE}
+و
+\nRegCobre{}
+ناحیه.
+این کار را عاملی روی
+\en{COBRE}
+انجام داد که به نتیجه‌های
+\en{UCLA}
+دسترسی نداشت.
+قرار بود همین کد روی
+\en{UCLA}
+اجرا شود؛ این کار انجام نشد، پس هیچ ادعای سازوکاری روی کوهورت دوم آزموده نشده است (بخش%
+~\ref{sec:app-deviations}).
+امتیازهای پیش‌بینی در اینجا از داده‌ی واقعی‌اند.
+کمیت‌های درونی مدل میدان میانگین شبیه‌سازی‌اند و هر کدام با همین عنوان مشخص شده است (بخش%
+~\ref{sec:mech-kinds}).
+
+\subsection{%
+مدل‌ها}
+\textbf{%
+مدل‌های خطی محدودشده با کانکتوم.}
+$W$
+یک کانکتوم ساختاری گروهی از تصویربرداری انتشار بزرگسالان سالم است که از
+\en{ENIGMA Toolbox}
+گرفته شده%
+~\cite{lariviere2021enigma}
+و قطر آن صفر است.
+این ماتریس یا به‌صورت خام به کار می‌رود، یا پس از تکمیل اتصال‌های پینه‌ای با ریشه‌ی دوم قدرت هر دو ناحیه نرمال می‌شود.
+سه مدل از آن استفاده می‌کنند:
+\begin{align}
+\mathrm{b1}:\quad \hat x_i(t+1) &= a_{i1}x_i(t) + a_{i2}x_i(t-1) + g_1 u_i(t) + g_2 u_i(t-1), \qquad u_i(t)=\sum_j W_{ij}x_j(t), \label{eq:bone}\\
+\mathrm{b2}:\quad \hat x_i(t+1) &= a_{i1}x_i(t) + a_{i2}x_i(t-1) + g_{i1} u_i(t) + g_{i2} u_i(t-1), \label{eq:btwo}\\
+\mathrm{b3}:\quad \hat x_i(t+1) &= \sum_{k=0}^{1}\;\sum_{j\in\{i\}\cup\{j:\,W_{ij}>0\}} B_{ijk}\,x_j(t-k). \label{eq:bthree}
+\end{align}
+مدل
+\en{b1}
+ورودی وزن‌دار با کانکتوم را با یک ضریب در هر تأخیر برای کل مغز به گذشته‌ی خود ناحیه می‌افزاید، و
+\en{b2}
+با یک ضریب در هر تأخیر برای هر ناحیه.
+مدل
+\en{b3}
+همان
+\en{VAR(2)}
+معادله‌ی%
+~\eqref{eq:var}
+با همان جریمه‌ی
+\en{ridge}
+است که به جفت‌های دارای یال در کانکتوم محدود شده است؛ این جفت‌ها
+\num{\xEdgeDensity\%}
+از همه‌ی جفت‌ها هستند.
+
+\textbf{%
+توزیع‌های صفر برای کانکتوم.}
+هر مدل با کانکتومی که بخشی از ساختار را نگه می‌دارد دوباره برازش می‌شود.
+جایگشت برچسب نواحی همه‌ی وزن‌ها و کل گراف را نگه می‌دارد و فقط این را به هم می‌زند که هر ناحیه کدام است (200 جایگشت برای
+\en{b1}
+و
+\en{b2}،
+و 100 جایگشت برای
+\en{b3}).
+جانشین رتبه‌ی فاصله برای
+\en{b1}
+و
+\en{b2}
+وزن‌های هر ناحیه را نگه می‌دارد اما بزرگ‌ترین وزن را به نزدیک‌ترین ناحیه می‌دهد، دومین وزن را به دومین ناحیه‌ی نزدیک، و به همین ترتیب.
+برای
+\en{b3}،
+یک ماسک تصادفی شمار ورودی‌های هر ناحیه را نگه می‌دارد، و یک ماسک همسان‌شده در فاصله شمار یال‌ها در هر یک از هشت رده‌ی فاصله را نیز نگه می‌دارد (از هر کدام 100 ماسک).
+مقدار
+$p$
+یک‌طرفه سهم توزیع‌های صفری است که میانگین
+\Rsq{}
+آن‌ها دست‌کم برابر مقدار واقعی است، با شمردن کانکتوم واقعی به‌عنوان یکی از آن‌ها.
+
+\textbf{%
+مدل میدان میانگین پویا.}
+هر ناحیه یک جمعیت تحریکی و یک جمعیت مهاری با متغیرهای دریچه‌ای سیناپسی
+$S^E_i$
+و
+$S^I_i$
+دارد، مانند مدل میدان میانگین پویا در%
+~\cite{deco2013resting}:
+\begin{align}
+I^E_i &= W_E I_0 + w_i J_N S^E_i + G J_N \sum_j C_{ij} S^E_j - J_i S^I_i, &
+I^I_i &= W_I I_0 + J_N S^E_i - S^I_i, \notag\\
+\frac{dS^E_i}{dt} &= -\frac{S^E_i}{\tau_E} + (1-S^E_i)\,\gamma\, r_E(I^E_i) + \sigma\nu_i(t) + \sigma\sqrt{\kappa}\,\xi(t), &
+\frac{dS^I_i}{dt} &= -\frac{S^I_i}{\tau_I} + r_I(I^I_i) + \sigma\nu'_i(t). \label{eq:dmf}
+\end{align}
+$C$
+کانکتوم نرمال‌شده،
+$G$
+جفت‌شدگی سراسری،
+$r_E$
+و
+$r_I$
+تابع‌های نرخ شلیک،
+$\nu_i$
+و
+$\nu'_i$
+نویزهای مستقل، و
+$\xi$
+نویزی است که میان همه‌ی جمعیت‌های تحریکی مشترک است.
+مهار موضعی
+$J_i$
+یک بار چنان تنظیم می‌شود که هر جمعیت تحریکی نزدیک 3 هرتز شلیک کند، به پیروی از مدل بزرگ‌مقیاس با مهار بازخوردی موضعی تنظیم‌شده‌ی%
+~\cite{deco2014local}.
+تحریک بازگشتی در امتداد رتبه‌بندی حسی تا ارتباطی نواحی،
+$h_i$،
+تغییر می‌کند:
+$w_i = w_0 + w_1 h_i$.
+ثابت‌ها در بخش%
+~\ref{sec:app-params}
+آمده‌اند.
+
+این مدل بدون شبیه‌سازی سری زمانی به یک پیش‌بینی تبدیل می‌شود.
+مدل در نقطه‌ی ثابت خود خطی می‌شود، و طیف متقابل آن از یک فیلتر خطی همودینامیکی (پاسخ متعارف گامای دوگانه با کشیدگی برازش‌شده‌ی
+$s$
+در محور زمان، یکسان در همه‌ی نواحی) و از فیلتر بالاگذر پیش‌پردازش می‌گذرد.
+حاصل، کوواریانس‌های سیگنال اندازه‌گیری‌شده در تأخیرهای 0، 2 و 4 ثانیه است، که نویز سفید اندازه‌گیری با واریانس
+$\eta$،
+جداگانه برای قشر و ساختارهای عمقی، به آن‌ها افزوده می‌شود.
+پیش‌بینی میانگین شرطی گاوسی فریم بعدی با معلوم بودن دو فریم آخر زیر این کوواریانس‌هاست.
+هشت پارامتر برازش می‌شوند:
+$G$، $w_0$، $w_1$، $\kappa$،
+دو مقدار
+$\eta$، $s$
+و قدرت تکمیل پینه‌ای.
+این پارامترها فقط روی افراد آموزش و روی ماتریس‌های همبستگی تأخیری آن‌ها برازش می‌شوند و هیچ‌کدام روی هدف پیش‌بینی برازش نمی‌شود.
+پس پیش‌بینی میدان میانگین یک
+\en{VAR(2)}
+است که به کوواریانس‌هایی محدود شده که یک مدل میدان میانگین هشت‌پارامتری می‌تواند بسازد.
+توزیع صفر آن همان مدل و همان برازش با برچسب‌های جایگشت‌یافته‌ی کانکتوم است
+(\xNullDmfPermN{}
+جایگشت).
+
+\subsection{%
+همه‌ی مدل‌ها روی همان فریم‌های کنارگذاشته}
+جدول%
+~\ref{tab:mech}
+همه‌ی مدل‌ها را نشان می‌دهد.
+چهار نتیجه از آن به دست می‌آید.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{%
+مدل‌های سازوکاری در
+\en{COBRE} (\nRegCobre{}
+ناحیه) که روی همان افراد کنارگذاشته و همان فریم‌ها امتیازدهی شده‌اند. تفاوت‌ها برای هر فرد جفتی‌اند، با بازه‌ی
+\num{95\%}
+بوت‌استرپ؛ برد شمار افرادی از
+\nCobre{}
+نفر است که مدل در آن‌ها از
+\en{AR(2)}
+بهتر است. پارامترهای آزاد مدل‌های خطی روی هدف پیش‌بینی برازش می‌شوند؛ هشت پارامتر مدل میدان میانگین روی کوواریانس‌های آموزش. سطرهای توزیع صفر میانگین روی توزیع‌های صفر هستند. داده‌ی واقعی.}
+\label{tab:mech}
+\begin{tabularx}{\linewidth}{@{}Lccccc@{}}
+\toprule
+مدل & پارامتر &
+\Rsq{} &
+منهای
+\en{AR(2)}
+& برد & منهای
+\en{VAR(2)}\\
+\midrule
+\en{AR(2)}،
+گذشته‌ی خود ناحیه &
+\num{\xMechArPar} & \num{\xMechArRsq} & -- & -- & \num{\xMechArVsVar{} [\xMechArVsVarLo, \xMechArVsVarHi]}\\
+\en{VAR(2)}
+آزاد &
+\num{\xMechVarPar} & \num{\xMechVarRsq} & \num{\xMechVarVsAr{} [\xMechVarVsArLo, \xMechVarVsArHi]} & \num{\xMechVarVsArWins} & --\\
+گذشته‌ی خود ناحیه + سیگنال سراسری &
+\num{\xMechGsPar} & \num{\xMechGsRsq} & \num{\xMechGsVsAr{} [\xMechGsVsArLo, \xMechGsVsArHi]} & \num{\xMechGsVsArWins} & \num{\xMechGsVsVar{} [\xMechGsVsVarLo, \xMechGsVsVarHi]}\\
+\addlinespace
+\en{b1}،
+کانکتوم خام &
+\num{\xMechBoneRawPar} & \num{\xMechBoneRawRsq} & \num{\xMechBoneRawVsAr{} [\xMechBoneRawVsArLo, \xMechBoneRawVsArHi]} & \num{\xMechBoneRawVsArWins} & \num{\xMechBoneRawVsVar{} [\xMechBoneRawVsVarLo, \xMechBoneRawVsVarHi]}\\
+\en{b2}،
+کانکتوم خام &
+\num{\xMechBtwoRawPar} & \num{\xMechBtwoRawRsq} & \num{\xMechBtwoRawVsAr{} [\xMechBtwoRawVsArLo, \xMechBtwoRawVsArHi]} & \num{\xMechBtwoRawVsArWins} & \num{\xMechBtwoRawVsVar{} [\xMechBtwoRawVsVarLo, \xMechBtwoRawVsVarHi]}\\
+\en{b1}،
+کانکتوم نرمال‌شده &
+\num{\xMechBoneNormPar} & \num{\xMechBoneNormRsq} & \num{\xMechBoneNormVsAr{} [\xMechBoneNormVsArLo, \xMechBoneNormVsArHi]} & \num{\xMechBoneNormVsArWins} & \num{\xMechBoneNormVsVar{} [\xMechBoneNormVsVarLo, \xMechBoneNormVsVarHi]}\\
+\en{b2}،
+کانکتوم نرمال‌شده &
+\num{\xMechBtwoNormPar} & \num{\xMechBtwoNormRsq} & \num{\xMechBtwoNormVsAr{} [\xMechBtwoNormVsArLo, \xMechBtwoNormVsArHi]} & \num{\xMechBtwoNormVsArWins} & \num{\xMechBtwoNormVsVar{} [\xMechBtwoNormVsVarLo, \xMechBtwoNormVsVarHi]}\\
+\en{b3}،
+فقط یال‌های کانکتوم &
+\num{\xMechBthreePar} & \num{\xMechBthreeRsq} & \num{\xMechBthreeVsAr{} [\xMechBthreeVsArLo, \xMechBthreeVsArHi]} & \num{\xMechBthreeVsArWins} & \num{\xMechBthreeVsVar{} [\xMechBthreeVsVarLo, \xMechBthreeVsVarHi]}\\
+توزیع صفر
+\en{b3}:
+ماسک تصادفی &
+\num{\xMechBthreeRandPar} & \num{\xMechBthreeRandRsq} & \num{\xMechBthreeRandVsAr{} [\xMechBthreeRandVsArLo, \xMechBthreeRandVsArHi]} & \num{\xMechBthreeRandVsArWins} & \num{\xMechBthreeRandVsVar{} [\xMechBthreeRandVsVarLo, \xMechBthreeRandVsVarHi]}\\
+توزیع صفر
+\en{b3}:
+ماسک همسان‌شده در فاصله &
+\num{\xMechBthreeDistPar} & \num{\xMechBthreeDistRsq} & \num{\xMechBthreeDistVsAr{} [\xMechBthreeDistVsArLo, \xMechBthreeDistVsArHi]} & \num{\xMechBthreeDistVsArWins} & \num{\xMechBthreeDistVsVar{} [\xMechBthreeDistVsVarLo, \xMechBthreeDistVsVarHi]}\\
+\addlinespace
+مدل میدان میانگین &
+\num{\xMechDmfPar} & \num{\xMechDmfRsq} & \num{\xMechDmfVsAr{} [\xMechDmfVsArLo, \xMechDmfVsArHi]} & \num{\xMechDmfVsArWins} & \num{\xMechDmfVsVar{} [\xMechDmfVsVarLo, \xMechDmfVsVarHi]}\\
+مدل میدان میانگین، فقط گذشته‌ی خود ناحیه &
+\num{\xMechDmfOwnPar} & \num{\xMechDmfOwnRsq} & \num{\xMechDmfOwnVsAr{} [\xMechDmfOwnVsArLo, \xMechDmfOwnVsArHi]} & \num{\xMechDmfOwnVsArWins} & \num{\xMechDmfOwnVsVar{} [\xMechDmfOwnVsVarLo, \xMechDmfOwnVsVarHi]}\\
+توزیع صفر میدان میانگین: برچسب‌های جایگشت‌یافته &
+\num{\xMechDmfPermPar} & \num{\xMechDmfPermRsq} & \num{\xMechDmfPermVsAr{} [\xMechDmfPermVsArLo, \xMechDmfPermVsArHi]} & \num{\xMechDmfPermVsArWins} & \num{\xMechDmfPermVsVar{} [\xMechDmfPermVsVarLo, \xMechDmfPermVsVarHi]}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{\en{VAR(2)}
+آزاد بهترین پیش‌بینی می‌ماند.}
+هیچ مدل محدودشده با کانکتوم و هیچ مدل میدان میانگینی از آن بهتر نیست.
+نزدیک‌ترین مدل
+\en{b3}
+با
+\num{\xMechBthreePar}
+ضریب است:
+\Rsq{}
+آن
+\num{\xMechBthreeRsq}
+در برابر
+\num{\xMechVarRsq}
+است، یعنی تفاوتی برابر
+\num{\xMechBthreeVsVar} \num{[\xMechBthreeVsVarLo, \xMechBthreeVsVarHi]}.
+فقط با نواحی قشری،
+\en{b3}
+به‌طور قابل اعتمادی پایین‌تر از
+\en{VAR(2)}
+است:
+\num{\xMechBthreeVsVarCx} \num{[\xMechBthreeVsVarCxLo, \xMechBthreeVsVarCxHi]}.
+
+\textbf{%
+کانکتوم کمک می‌کند، اما بسیار کم.}
+کانکتوم واقعی در
+\en{b1}، \en{b2}
+و
+\en{b3}
+از همه‌ی توزیع‌های صفر خود بهتر است (شکل%
+~\ref{fig:mech-nulls}).
+مقدارهای
+$p$
+کوچک‌ترین مقداری هستند که شمار توزیع‌های صفر اجازه می‌دهد،
+\num{\xNullBoneRawPermP}
+برای
+\en{b1}
+و
+\en{b2}
+و
+\num{\xNullBthreePermP}
+برای
+\en{b3}،
+و هیچ بازه‌ی جفتی شامل صفر نیست.
+اندازه‌ی این اثر کوچک است.
+در برابر برچسب‌های جایگشت‌یافته، کانکتوم واقعی در
+\en{b1}
+از
+\num{\xNullBoneRawPermDiff}
+تا
+\num{\xNullBoneNormPermDiff}
+و در
+\en{b2}
+از
+\num{\xNullBtwoRawPermDiff}
+تا
+\num{\xNullBtwoNormPermDiff}
+می‌افزاید.
+در
+\en{b3}
+به اندازه‌ی
+\num{\xNullBthreeRandDiff} \num{[\xNullBthreeRandDiffLo, \xNullBthreeRandDiffHi]}
+بر ماسک تصادفی و
+\num{\xNullBthreeDistDiff} \num{[\xNullBthreeDistDiffLo, \xNullBthreeDistDiffHi]}
+بر ماسک همسان‌شده در فاصله می‌افزاید.
+\num{\xEdgeDensity\%}
+از جفت‌ها که تصادفی انتخاب شده باشند به‌تنهایی
+\num{\xMechBthreeRandShare\%}
+از بهره‌ی
+\en{VAR(2)}
+را می‌دهند، و همین سهم با همسان‌سازی فاصله
+\num{\xMechBthreeDistShare\%}
+را.
+آناتومی فراتر از فاصله حدود
+\num{\xAnatomyShare\%}
+از بهره را می‌افزاید.
+
+\textbf{%
+یک یا دو ضریب روی ورودی وزن‌دار با کانکتوم سهم کمی را بازمی‌یابد، نه بیش از سیگنال سراسری.}
+\en{b1}
+و
+\en{b2}
+از
+\num{\xMechBoneRawVsAr}
+تا
+\num{\xMechBtwoNormVsAr}
+نسبت به
+\en{AR(2)}
+بهره دارند، یعنی یک‌دهم تا یک‌پنجم بهره‌ی
+\en{VAR(2)}
+که
+\num{\xMechVarVsAr}
+است.
+گذشته‌ی خود ناحیه به‌اضافه‌ی سیگنال سراسری، بدون هیچ آناتومی و با همان
+\xMechGsPar{}
+ضریب
+\en{b2}، \num{\xMechGsVsAr}
+بهره دارد.
+حتی یک کانکتوم جایگشت‌یافته به
+\en{b1}
+بهره‌ای نسبت به
+\en{AR(2)}
+می‌دهد، زیرا هر میانگین وزن‌دار نواحی دیگر سیگنال مشترک را حمل می‌کند.
+پس
+\en{b1}
+و
+\en{b2}
+بیشتر یک سیگنال مشترک را می‌سنجند.
+
+\textbf{%
+مدل میدان میانگین بهتر از گذشته‌ی خود ناحیه پیش‌بینی نمی‌کند.}
+این یک نتیجه‌ی منفی است.
+\Rsq{}
+آن
+\num{\xMechDmfRsq}
+در برابر
+\num{\xMechArRsq}
+برای
+\en{AR(2)}
+است: تفاوت
+\num{\xMechDmfVsAr} \num{[\xMechDmfVsArLo, \xMechDmfVsArHi]}
+است و این مدل در
+\xMechDmfVsArWins{}
+نفر از
+\nCobre{}
+نفر بهتر است.
+همین مدل برازش‌شده فقط با دو فریم خود هر ناحیه به
+\num{\xMechDmfOwnRsq}
+می‌رسد
+(\num{\xMechDmfOwnVsAr} \num{[\xMechDmfOwnVsArLo, \xMechDmfOwnVsArHi]}
+نسبت به
+\en{AR(2)}).
+خودهمبستگی‌های آن تقریباً درست‌اند و ساختار میان نواحی آن پیش‌بینی را بدتر می‌کند.
+با برچسب‌های جایگشت‌یافته‌ی کانکتوم، مدل کوواریانس‌ها را بدتر برازش می‌کند (زیان
+\num{\xDmfLossNullLo}
+تا
+\num{\xDmfLossNullHi}
+در برابر
+\num{\xDmfLossReal})
+اما در هر
+\xDmfNullBetter{}
+جایگشت اندکی بهتر پیش‌بینی می‌کند
+(\num{\xDmfNullRsqLo}
+تا
+\num{\xDmfNullRsqHi}).
+در این مدل آناتومی به پیش‌بینی کمک نمی‌کند.
+مدل برازش‌شده اتصال گروه کنترل را فقط تا حدی بازتولید می‌کند: همبستگی مدل و داده روی جفت‌های ناحیه در تأخیر 0 برابر
+\num{\xDmfRLagZero}
+و در تأخیر 1 برابر
+\num{\xDmfRLagOne}
+است، و میانگین خودهمبستگی تأخیر 1 در مدل
+\num{\xDmfAcOneModel}
+و در داده
+\num{\xDmfAcOneData}
+است.
+این ادعا که یک مدل میدان میانگین روی کانکتوم سیگنال
+\en{BOLD}
+را پیش‌بینی می‌کند در شکل کنونی کنار گذاشته می‌شود.
+این داوری درباره‌ی این برازش از این مدل است، نه درباره‌ی مدل‌های میدان میانگین به‌طور کلی.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{mechanistic_cobre_nulls.png}
+\caption{%
+میانگین
+\Rsq{}
+در افراد کنارگذاشته با کانکتوم واقعی (خط آبی) در برابر توزیع‌های صفر آن (خاکستری)، برای
+\en{b1}
+و
+\en{b2}
+با کانکتوم خام و نرمال‌شده، برای
+\en{b3}
+با سه ماسک صفر آن، و برای مدل میدان میانگین. کانکتوم واقعی در مدل‌های خطی بالاتر از همه‌ی توزیع‌های صفر و در مدل میدان میانگین پایین‌تر از همه‌ی آن‌هاست.
+\en{COBRE}، \nRegCobre{}
+ناحیه، داده‌ی واقعی.}
+\label{fig:mech-nulls}
+\end{figure}
+
+\subsection{%
+بهره درون مدل از کجا می‌آید}
+\label{sec:mech-gain}
+این زیربخش فقط شبیه‌سازی است.
+در مدل میدان میانگین برازش‌شده روی همه‌ی افراد کنترل، گذشته‌ی خود ناحیه
+\Rsq{}
+مورد انتظار
+\num{\xSimAr}
+و همه‌ی نواحی
+\num{\xSimVar}
+می‌دهند، یعنی بهره‌ای برابر
+\num{\xSimGain}.
+داده‌ی گروه کنترل
+\num{\xObsArCon}
+و
+\num{\xObsVarCon}
+می‌دهد، یعنی بهره‌ای برابر
+\num{\xObsGainCon}.
+با حذف نویز اندازه‌گیری از مدل، این دو مقدار
+\num{\xSimArNoNoise}
+و
+\num{\xSimVarNoNoise}
+می‌شوند و بهره
+\num{\xSimGainNoNoise}.
+بدون نویز اندازه‌گیری، کوواریانس تأخیر 1 میان نواحی با خطای
+\num{\xSimNotSeparable\%}
+مضربی از کوواریانس تأخیر 0 است و با خطای
+\num{\xSimAsymmetry\%}
+متقارن.
+در این حالت همه‌ی نواحی نیم‌رخ زمانی یکسانی دارند، و هیچ ناحیه‌ی دیگری نمی‌تواند درباره‌ی آینده‌ی یک ناحیه چیزی بگوید که گذشته‌ی خود آن نگوید.
+دلیل آن مقیاس زمانی است: کندترین مد شبکه‌ی برازش‌شده در
+\num{\xDmfSlowLo}
+تا
+\num{\xDmfSlowHi}
+ثانیه فرومی‌نشیند، و پاسخ همودینامیکی چند ثانیه طول می‌کشد.
+در این مدل کل بهره حاصل میانگین‌گیری و حذف نویز مستقل اندازه‌گیری از روی سیگنال‌های کند مشترک است.
+این ثابت نمی‌کند که بهره در داده نیز نویززدایی است.
+نشان می‌دهد که بهره‌ای با اندازه‌ی مشاهده‌شده به جفت‌شدگی جهت‌دار نیاز ندارد، که با بخش بی‌اعتنا به جهت زمانِ بهره در بخش%
+~\ref{sec:gain-time}
+سازگار است.
+
+\subsection{%
+کدام تغییر پارامتر تفاوت بیمار و کنترل را بازتولید می‌کند}
+\label{sec:mech-patient}
+این زیربخش شبیه‌سازی را با داده‌ی واقعی مقایسه می‌کند.
+تفاوت‌های مشاهده‌شده، بیماران منهای گروه کنترل،
+\num{\xObsDAr}
+در
+\Rsq{}
+مدل
+\en{AR(2)}
+و
+\num{\xObsDVar}
+در
+\Rsq{}
+مدل
+\en{VAR(2)}
+هستند، پس بهره تقریباً بی‌تغییر است
+(\num{\xObsDGain}).
+با آغاز از مدل برازش‌شده روی همه‌ی
+\nConCobre{}
+فرد کنترل، هر بار یک پارامتر در یک ضریب ضرب شد و این ضریب فقط روی همین دو عدد برازش شد.
+خطای برازش ریشه‌ی مجموع مربع خطا روی این دو عدد است.
+سپس هر تغییر برازش‌شده روی چیزی آزموده شد که برای آن برازش نشده بود: تغییر اتصال
+(\en{Fisher} $z$)
+روی
+\xObsFcPairs{}
+جفت از بلوک‌های شبکه، در مقایسه با تفاوت مشاهده‌شده‌ی بیمار و کنترل.
+یک توضیح صفر هیچ مدل مغزی به کار نمی‌برد: نویز سفید به کوواریانس‌های اندازه‌گیری‌شده‌ی گروه کنترل افزوده می‌شود.
+جدول%
+~\ref{tab:mech-patient}
+و شکل%
+~\ref{fig:mech-patient}
+نتیجه‌ها را نشان می‌دهند.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{%
+تغییرهای تک‌پارامتری به‌عنوان توضیح پیش‌بینی‌پذیری کمتر بیماران در
+\en{COBRE}.
+ضریب در پارامتر ضرب می‌شود (در سطر آخر، یک به‌اضافه‌ی واریانس نویز افزوده به‌صورت سهمی از واریانس کل است) و روی دو ستون نخست پس از آن برازش می‌شود؛ ستون‌های اتصال برازش نشده‌اند.
+$r$
+الگو: همبستگی تغییر اتصال پیش‌بینی‌شده با تغییر مشاهده‌شده روی جفت‌های بلوک شبکه، با بازه‌ی بوت‌استرپ و
+$p$
+جایگشتی یک‌طرفه. ستون‌های مدل شبیه‌سازی‌اند؛ سطر نخست داده‌ی واقعی است. ضریب ورودی مشترک در لبه‌ی دامنه‌ی جست‌وجو قرار دارد.}
+\label{tab:mech-patient}
+\begin{tabularx}{\linewidth}{@{}Lccccccccc@{}}
+\toprule
+ & & \multicolumn{4}{c}{%
+برازش‌شده: پیش‌بینی‌پذیری} &
+\multicolumn{4}{c}{%
+برازش‌نشده: اتصال}%
+\\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+تغییر & ضریب &
+\lr{$\Delta$AR(2)} & \lr{$\Delta$VAR(2)} & $\Delta$
+بهره & خطا &
+$r$
+الگو &
+$p$ &
+میانگین
+$\Delta z$ & \en{Thal.--SMN}\\
+\midrule
+مشاهده‌شده & -- &
+\num{\xObsDAr} & \num{\xObsDVar} & \num{\xObsDGain} & -- & -- & -- & \num{\xObsFcMean} & \num{\xObsThalSmn}\\
+\addlinespace
+جفت‌شدگی سراسری
+$G$ & \num{\xPcGFactor} & \num{\xPcGDAr} & \num{\xPcGDVar} & \num{\xPcGDGain} & \num{\xPcGErr} & \num{\xPcGFcR{} [\xPcGFcRLo, \xPcGFcRHi]} & \num{\xPcGFcP} & \num{\xPcGFcMean} & \num{\xPcGThalSmn}\\
+تحریک بازگشتی، همه‌ی نواحی &
+\num{\xPcExcFactor} & \num{\xPcExcDAr} & \num{\xPcExcDVar} & \num{\xPcExcDGain} & \num{\xPcExcErr} & \num{\xPcExcFcR{} [\xPcExcFcRLo, \xPcExcFcRHi]} & \num{\xPcExcFcP} & \num{\xPcExcFcMean} & \num{\xPcExcThalSmn}\\
+تحریک بازگشتی، نواحی ارتباطی &
+\num{\xPcExcAssocFactor} & \num{\xPcExcAssocDAr} & \num{\xPcExcAssocDVar} & \num{\xPcExcAssocDGain} & \num{\xPcExcAssocErr} & \num{\xPcExcAssocFcR{} [\xPcExcAssocFcRLo, \xPcExcAssocFcRHi]} & \num{\xPcExcAssocFcP} & \num{\xPcExcAssocFcMean} & \num{\xPcExcAssocThalSmn}\\
+مهار جمعیت تحریکی &
+\num{\xPcInhFactor} & \num{\xPcInhDAr} & \num{\xPcInhDVar} & \num{\xPcInhDGain} & \num{\xPcInhErr} & \num{\xPcInhFcR{} [\xPcInhFcRLo, \xPcInhFcRHi]} & \num{\xPcInhFcP} & \num{\xPcInhFcMean} & \num{\xPcInhThalSmn}\\
+ورودی تحریکی به جمعیت مهاری &
+\num{\xPcDriveInhFactor} & \num{\xPcDriveInhDAr} & \num{\xPcDriveInhDVar} & \num{\xPcDriveInhDGain} & \num{\xPcDriveInhErr} & \num{\xPcDriveInhFcR{} [\xPcDriveInhFcRLo, \xPcDriveInhFcRHi]} & \num{\xPcDriveInhFcP} & \num{\xPcDriveInhFcMean} & \num{\xPcDriveInhThalSmn}\\
+دامنه‌ی نویز موضعی &
+\num{\xPcLocalNoiseFactor} & \num{\xPcLocalNoiseDAr} & \num{\xPcLocalNoiseDVar} & \num{\xPcLocalNoiseDGain} & \num{\xPcLocalNoiseErr} & \num{\xPcLocalNoiseFcR{} [\xPcLocalNoiseFcRLo, \xPcLocalNoiseFcRHi]} & \num{\xPcLocalNoiseFcP} & \num{\xPcLocalNoiseFcMean} & \num{\xPcLocalNoiseThalSmn}\\
+ورودی مشترک
+$\kappa$ & \num{\xPcKappaFactor} & \num{\xPcKappaDAr} & \num{\xPcKappaDVar} & \num{\xPcKappaDGain} & \num{\xPcKappaErr} & \num{\xPcKappaFcR{} [\xPcKappaFcRLo, \xPcKappaFcRHi]} & \num{\xPcKappaFcP} & \num{\xPcKappaFcMean} & \num{\xPcKappaThalSmn}\\
+نویز اندازه‌گیری
+$\eta$
+در مدل &
+\num{\xPcEtaFactor} & \num{\xPcEtaDAr} & \num{\xPcEtaDVar} & \num{\xPcEtaDGain} & \num{\xPcEtaErr} & \num{\xPcEtaFcR{} [\xPcEtaFcRLo, \xPcEtaFcRHi]} & \num{\xPcEtaFcP} & \num{\xPcEtaFcMean} & \num{\xPcEtaThalSmn}\\
+\addlinespace
+نویز افزوده به داده‌ی گروه کنترل، بدون مدل مغزی &
+\num{\xPcNoiseFactor} & \num{\xPcNoiseDAr} & \num{\xPcNoiseDVar} & \num{\xPcNoiseDGain} & \num{\xPcNoiseErr} & \num{\xPcNoiseFcR{} [\xPcNoiseFcRLo, \xPcNoiseFcRHi]} & \num{\xPcNoiseFcP} & \num{\xPcNoiseFcMean} & \num{\xPcNoiseThalSmn}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{%
+هیچ‌چیز از نویز اندازه‌گیری ساده بهتر نیست.}
+نویز سفیدِ افزوده به داده‌ی گروه کنترل
+\Rsq{}
+پایین‌تر هر دو مدل
+\en{AR(2)}
+و
+\en{VAR(2)}
+و بهره‌ی بی‌تغییر را با خطای برازش
+\num{\xPcNoiseErr}
+بازتولید می‌کند.
+هر تغییر زیستی تک‌پارامتری بدتر برازش می‌شود، با خطاهایی از
+\num{\xPcBioErrLo}
+تا
+\num{\xPcBioErrHi}.
+جفت‌شدگی سراسری کمتر، تحریک بازگشتی کمتر، مهار قوی‌تر و ورودی قوی‌تر به جمعیت مهاری همگی سیگنال مشترک را پایین می‌آورند.
+این تغییرها
+\Rsq{}
+مدل
+\en{VAR(2)}
+را بیش از
+\en{AR(2)}
+پایین می‌آورند و در نتیجه بهره‌ی کوچک‌تری را در بیماران پیش‌بینی می‌کنند
+(\num{\xPcGDGain}
+تا
+\num{\xPcDriveInhDGain})،
+که داده‌ها نشان نمی‌دهند.
+نویز موضعی کمتر بهره‌ی بزرگ‌تری را پیش‌بینی می‌کند
+(\num{\xPcLocalNoiseDGain})،
+که داده‌ها آن را نیز نشان نمی‌دهند.
+ورودی مشترک در مدل برازش‌شده نزدیک صفر است، پس تغییر مقیاس آن نمی‌تواند به هدف برسد.
+
+\textbf{%
+هیچ تغییری اتصالی را که روی آن برازش نشده پیش‌بینی نمی‌کند.}
+هیچ تغییر زیستی‌ای همبستگی الگویی با بازه‌ی بالاتر از صفر ندارد.
+این تغییرها همچنین افتی در میانگین اتصال پیش‌بینی می‌کنند که دو تا سه برابر مقدار مشاهده‌شده است
+(\num{\xPcDriveInhFcMean}
+تا
+\num{\xPcGFcMean}
+در برابر
+\num{\xObsFcMean}).
+نویز افزوده بازه‌ای بالاتر از صفر دارد،
+\num{\xPcNoiseFcR} \num{[\xPcNoiseFcRLo, \xPcNoiseFcRHi]}،
+اما
+$p$
+جایگشتی آن
+\num{\xPcNoiseFcP}
+است و این همبستگی فقط با نواحی قشری به
+\num{\xPcNoiseFcRCx}
+می‌افتد.
+درون مدل میدان میانگین، نویز اندازه‌گیری بیشتر با الگوی مشاهده‌شده همبستگی منفی دارد
+(\num{\xPcEtaFcR}).
+تغییر مشاهده‌شده در اتصال تالاموس و قشر حسی‌حرکتی مثبت است،
+\num{\xObsThalSmn} \num{[\xObsThalSmnLo, \xObsThalSmnHi]}،
+و پس از تعدیل برای سن، جنس، حرکت و فریم‌های باقی‌مانده
+\num{\xObsThalSmnAdj}؛
+این همان جهت گزارش‌شده در پژوهش‌های پیشین است%
+~\cite{woodward2012thalamocortical,anticevic2014thalamocortical}.
+همه‌ی تغییرها جز نویز موضعی علامت مخالف را پیش‌بینی می‌کنند، و نویز موضعی مقدار
+\num{\xPcLocalNoiseThalSmn}
+را با الگویی کلی پیش‌بینی می‌کند که با داده‌ها همبستگی منفی دارد
+(\num{\xPcLocalNoiseFcR}).
+نویز افزوده کاهش پیش‌بینی می‌کند
+(\num{\xPcNoiseThalSmn}).
+
+پس هیچ تغییر پارامتری به‌عنوان دلیل پیش‌بینی‌پذیری کمتر بیماران پشتیبانی نمی‌شود.
+نویز اندازه‌گیری، برای نمونه از حرکت سر که اتصال را نیز تغییر می‌دهد%
+~\cite{power2012motion}،
+ساده‌ترین توضیح تفاوت پیش‌بینی‌پذیری است.
+آزمون اتصال آن را تأیید نمی‌کند؛ این فقط نامزدی است که دو عدد پیش‌بینی‌پذیری را بهتر از همه برازش می‌کند.
+تفاوت اتصال چیزی در خود دارد که نه نویز و نه هیچ پارامتر تکی این مدل آن را توضیح نمی‌دهد.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{mechanistic_cobre_patient.png}
+\caption{%
+تغییرهای تک‌پارامتری در
+\en{COBRE}.
+چپ: تفاوت پیش‌بینی‌شده‌ی بیمار و کنترل در
+\Rsq{}
+مدل‌های
+\en{AR(2)}
+و
+\en{VAR(2)}،
+برازش‌شده روی تفاوت‌های مشاهده‌شده (خط‌چین). وسط: همبستگی تغییر اتصال پیش‌بینی‌شده با تغییر مشاهده‌شده، با بازه‌ی
+\num{95\%}
+بوت‌استرپ؛ برازش‌نشده. راست: تغییر پیش‌بینی‌شده در اتصال تالاموس و قشر حسی‌حرکتی در برابر تغییر مشاهده‌شده (خط‌چین)؛ برازش‌نشده. مقدارهای مدل شبیه‌سازی‌اند؛ خط‌چین‌ها داده‌ی واقعی‌اند.}
+\label{fig:mech-patient}
+\end{figure}
+
+\subsection{%
+فقط نواحی قشری}
+این تحلیل با
+\nRegCx{}
+ناحیه‌ی قشری تکرار شد، یعنی در شکلی که
+\en{UCLA}
+دارد.
+نتیجه‌ها برقرار می‌مانند.
+چنان‌که گفته شد،
+\en{b3}
+به‌طور قابل اعتمادی پایین‌تر از
+\en{VAR(2)}
+است.
+پیش‌بینی میدان میانگین پایین‌تر از
+\en{AR(2)}
+است،
+\num{\xMechDmfVsArCx} \num{[\xMechDmfVsArCxLo, \xMechDmfVsArCxHi]}،
+و پایین‌تر از توزیع صفر خودش با کانکتوم جایگشت‌یافته
+(\num{\xNullDmfPermDiffCx} \num{[\xNullDmfPermDiffCxLo, \xNullDmfPermDiffCxHi]}).
+نویز اندازه‌گیری افزوده باز هم تفاوت پیش‌بینی‌پذیری را بهتر از همه برازش می‌کند (خطای
+\num{\xPcNoiseErrCx}،
+در برابر
+\num{\xPcModelErrLoCx}
+تا
+\num{\xPcModelErrHiCx}
+برای تغییرهای درون مدل).
+در برازش قشری روی همه‌ی افراد کنترل، تحریک بازگشتی پایه
+$w_0$
+در حد پایین خود قرار می‌گیرد، پس دو سطر مربوط به تحریک بازگشتی با جدول%
+~\ref{tab:mech-patient}
+قابل مقایسه نیستند.
+آزمون تالاموس و قشر حسی‌حرکتی برای قشر به‌تنهایی وجود ندارد.
+
+\subsection{%
+چه چیزی داده‌ی واقعی و چه چیزی شبیه‌سازی است}
+\label{sec:mech-kinds}
+\begin{itemize}
+\item \en{AR(2)}، \en{VAR(2)}، \en{b1}، \en{b2}، \en{b3}
+و همه‌ی توزیع‌های صفر آن‌ها: داده‌ی واقعی، برازش‌شده روی افراد آموزش و امتیازدهی‌شده روی افراد کنارگذاشته.
+\item
+پیش‌بینی میدان میانگین: ضریب‌ها از یک مدل شبیه‌سازی می‌آیند که تحلیلی و بدون عدد تصادفی حل می‌شود. هشت پارامتر آن روی همبستگی‌های افراد واقعی آموزش برازش شده‌اند. امتیاز روی افراد واقعی کنارگذاشته است.
+\item
+بهره درون مدل (بخش%
+~\ref{sec:mech-gain}):
+فقط شبیه‌سازی.
+\item
+تغییرهای بیمار و کنترل در
+\Rsq{}
+(بخش%
+~\ref{sec:mech-patient}):
+شبیه‌سازی، به‌صورت مقدارهای جمعیتی مدل برازش‌شده، در مقایسه با دو عدد واقعی.
+\item
+پیش‌بینی‌های اتصال: شبیه‌سازی، در مقایسه با تفاوت واقعی بیمار و کنترل.
+\end{itemize}
+جدول%
+~\ref{tab:real-sim}
+همین جداسازی را برای کل گزارش می‌آورد.
+
+\subsection{%
+معیارهای کوهورت دوم و نقطه‌های ضعف}
+این معیارها پیش از باز شدن
+\en{UCLA}
+نوشته شدند.
+این ادعا که کانکتوم کمک می‌کند کنار گذاشته می‌شد اگر میانگین
+\Rsq{}
+با کانکتوم واقعی بالاتر از نقطه‌ی
+\num{97.5\%}
+توزیع‌های صفر جایگشتی نبود، یا اگر بازه‌ی جفتی در برابر ماسک همسان‌شده در فاصله
+(\en{b3})
+یا جانشین رتبه‌ی فاصله
+(\en{b1}
+و
+\en{b2})
+شامل صفر بود.
+ادعای میدان میانگین بازمی‌گشت اگر نسخه‌ای برازش‌شده روی افراد آموزش در افراد کنارگذاشته از
+\en{AR(2)}
+و از توزیع صفر خودش با کانکتوم جایگشت‌یافته بهتر بود.
+خوانش زیستی تفاوت پیش‌بینی‌پذیری پشتیبانی می‌شد اگر یک تغییر پارامتر دو عدد را دست‌کم به‌خوبی نویز برازش می‌کرد و تغییر اتصال را نیز با بازه‌ای بالاتر از صفر و با علامت درست برای تالاموس و قشر حسی‌حرکتی پیش‌بینی می‌کرد.
+هیچ‌یک از این‌ها روی
+\en{UCLA}
+آزموده نشد.
+کد این بخش در میان فایل‌های دارای
+\en{hash}
+در برنامه‌ی تثبیت‌شده نبود، پس نمی‌شد نشان داد که برای یک اجرای بعدی روی
+\en{UCLA}
+بی‌تغییر مانده است.
+
+چند نقطه‌ی ضعف این نتیجه‌ها را محدود می‌کند.
+هشت پارامتر به‌خوبی شناسایی‌پذیر نیستند: بخش‌ها در مقدار زیان هم‌خوان‌اند، اما
+$G$
+میان بخش‌ها از
+\num{\xDmfGLo}
+تا
+\num{\xDmfGHi}
+و در برازش روی همه‌ی افراد کنترل
+\num{\xDmfGControls}
+است.
+گام همودینامیکی یک فیلتر خطی یکسان برای همه‌ی نواحی است.
+بخش بیمار و کنترل از همه‌ی افراد کنترل برای مدل پایه استفاده می‌کند، متغیر کمکی ندارد و اعتبارسنجی متقاطع نشده است.
+توزیع صفر مدل میدان میانگین
+\xNullDmfPermN{}
+جایگشت دارد، پس کوچک‌ترین
+$p$
+ممکن آن
+\num{0.1}
+است.

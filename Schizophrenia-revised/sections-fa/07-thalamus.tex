@@ -1,0 +1,397 @@
+% ====================================================================
+\section{%
+تالاموس و قشر حسی‌حرکتی}
+\label{sec:thalamus}
+
+تحلیلِ بازبینی‌شده گزارش کرده بود که بیماران زمان کمتری را در پیکربندی‌هایی می‌گذرانند که در آن‌ها تالاموس در تقابل با قشر حسی و حرکتی است.
+چنین یافته‌ای دو معنا می‌تواند داشته باشد.
+می‌تواند یک حالت مغزی باشد که بیماران کمتر وارد آن می‌شوند، یا می‌تواند بازگویی تفاوتی در اتصال معمولی باشد: دو سیگنال که همبستگی مثبت‌تری دارند کمتر در تقابل قرار می‌گیرند.
+این بخش این دو را با یک تقابل علامت‌دار از هم جدا می‌کند که پیش از محاسبه‌ی هر تفاوت گروهی ثابت شده بود.
+همه‌چیز در اینجا داده‌ی واقعی است، جز داده‌های جانشین که از سری‌های واقعی هر فرد ساخته می‌شوند.
+
+\subsection{%
+تعریف‌ها}
+$T(t)$
+میانگین سیگنال دو ناحیه‌ی تالاموسی و
+$S(t)$
+میانگین سیگنال نواحی حسی‌حرکتی است
+(\xThalNSmCobre{}
+ناحیه‌ی حسی‌حرکتی در
+\en{COBRE}،
+و
+\xThalNSmUcla{}
+ناحیه‌ی پیش‌مرکزی، پس‌مرکزی و پیرامرکزی در
+\en{UCLA})،
+که هر کدام روی فریم‌های همان فرد استاندارد شده‌اند.
+برای هر فرد سه سنجه با آستانه‌ی
+$c=\thalThreshold$
+محاسبه می‌شود:
+\begin{itemize}
+\item
+سنجه‌ی پیوسته، یعنی همبستگی
+$r=\mathrm{corr}(T,S)$،
+که خط پایه‌ای است که هر ادعای حالت باید از آن بهتر باشد؛
+\item
+سهم زمانی، یعنی سهم فریم‌های در تقابل،
+$(T>c,\ S<-c)$
+یا
+$(T<-c,\ S>c)$؛
+\item
+زمان ماندگاری، یعنی میانگین طول یک دوره از فریم‌های پیاپی در تقابل، بر حسب فریم‌های 2 ثانیه‌ای.
+\end{itemize}
+هر سنجه یک بار روی سیگنال‌ها به همان صورت که هستند (خام) و یک بار پس از کم کردن میانگین همه‌ی نواحی در هر فریم (مرکزسازی‌شده) محاسبه می‌شود.
+
+سهم زمانی و زمان ماندگاری که از اتصال به‌تنهایی انتظار می‌رود از
+\thalSurrogates{}
+داده‌ی جانشین با فاز تصادفی برای هر فرد به دست می‌آید%
+~\cite{prichard1994surrogate}.
+فازهای تصادفی یکسانی به
+$T$
+و
+$S$
+افزوده می‌شود، که هر دو طیف توان و همبستگی را دقیقاً نگه می‌دارد.
+فزونی، مقدار مشاهده‌شده منهای میانگین داده‌های جانشین است.
+برای سهم زمانی، یک توزیع گاوسی دومتغیره با
+$r$
+خود فرد مقدار مورد انتظار دومی می‌دهد.
+ادعای حالت به تفاوت گروهی در فزونی نیاز دارد.
+چهار آزمون اصلی، فزونی سهم زمانی و فزونی زمان ماندگاری در دو نسخه‌ی خام و مرکزسازی‌شده هستند، با آستانه‌ی
+\en{Bonferroni}
+برابر
+\num{0.0125}.
+آزمون‌های گروهی برای سن، جنس، حرکت و شمار فریم‌ها تعدیل می‌شوند، با
+\thalPerms{}
+جایگشت (بخش%
+~\ref{sec:methods-groups}).
+
+\textbf{%
+قاعده‌ی کنارگذاری، نوشته‌شده از پیش.}
+ادعای حالت کنار گذاشته می‌شود اگر یکی از این‌ها برقرار باشد:
+\en{(i)}
+فزونی سهم زمانی و زمان ماندگاری در نسخه‌ی خام تفاوت گروهی نشان ندهد؛
+\en{(ii)}
+تفاوت گروهی در فزونی فقط پس از مرکزسازی پدیدار شود؛
+\en{(iii)}
+کوهورت دوم درون هر اسکنر تفاوتی هم‌علامت نشان ندهد.
+
+\subsection{%
+\en{COBRE}:
+تفاوتی در اتصال}
+بیماران همبستگی مثبت‌تری میان تالاموس و قشر حسی‌حرکتی نسبت به گروه کنترل دارند (جدول%
+~\ref{tab:thalamus}).
+در سیگنال‌های خام،
+$r$
+در بیماران
+\num{\thalRPatRawCobre}
+و در گروه کنترل
+\num{\thalRConRawCobre}
+است
+($d=\thalDRawCobre$،
+بازه‌ی
+\num{[\thalDLoRawCobre, \thalDHiRawCobre]}، $p=\thalPRawCobre$).
+پس از مرکزسازی،
+\num{\thalRPatCenCobre}
+در برابر
+\num{\thalRConCenCobre}
+است
+($d=\thalDCenCobre$،
+بازه‌ی
+\num{[\thalDLoCenCobre, \thalDHiCenCobre]}، $p=\thalPCenCobre$).
+اتصال مثبت‌تر میان تالاموس و قشر حسی‌حرکتی در اسکیزوفرنی یافته‌ای منتشرشده است%
+~\cite{woodward2012thalamocortical,anticevic2014thalamocortical}
+و جهت آن در اینجا همان است.
+
+مرکزسازی سطح همبستگی را از مثبت به منفی تغییر می‌دهد.
+این انتظار می‌رود، زیرا حذف یک میانگین سراسری همبستگی‌ها را به سمت مقدارهای منفی می‌راند%
+~\cite{murphy2009global}.
+تفاوت گروهی به مرکزسازی وابسته نیست، اما بدون آن ضعیف‌تر است، و مقدار
+$p$
+نسخه‌ی خام برای شمار سنجه‌ها تصحیح نشده است.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{%
+تالاموس در برابر قشر حسی‌حرکتی. مقدارهای مورد انتظار میانگین روی داده‌های جانشینی هستند که همبستگی هر فرد را نگه می‌دارند. مقدارهای
+$p$
+در
+\en{COBRE}
+برای سن، جنس، حرکت و شمار فریم‌ها تعدیل شده‌اند و در
+\en{UCLA}
+برای اسکنر نیز. در نسخه‌ی
+\en{UCLA}
+سیگنال سراسری ماده‌ی خاکستری از پیش با رگرسیون حذف شده است، پس ستون‌های «به همان صورت منتشرشده» با ستون‌های مرکزسازی‌شده‌ی
+\en{COBRE}
+قابل مقایسه‌اند، نه با ستون‌های خام.}
+\label{tab:thalamus}
+\begin{tabularx}{\linewidth}{@{}Lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{\en{COBRE} (\nPatCobre{}
+بیمار،
+\nConCobre{}
+کنترل)} &
+\multicolumn{4}{c}{\en{UCLA} (\nPatThalUcla{}
+بیمار،
+\nConThalUcla{}
+کنترل)}%
+\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+ & \multicolumn{2}{c}{%
+خام} &
+\multicolumn{2}{c}{%
+مرکزسازی‌شده} &
+\multicolumn{2}{c}{%
+به همان صورت منتشرشده} &
+\multicolumn{2}{c}{%
+مرکزسازی دوباره}%
+\\
+سنجه & بیمار & کنترل & بیمار & کنترل & بیمار & کنترل & بیمار & کنترل%
+\\
+\midrule
+همبستگی
+$r$ & \num{\thalRPatRawCobre} & \num{\thalRConRawCobre} & \num{\thalRPatCenCobre} & \num{\thalRConCenCobre} & \num{\thalRPatRawUcla} & \num{\thalRConRawUcla} & \num{\thalRPatCenUcla} & \num{\thalRConCenUcla}\\
+\quad $d$
+کوهن &
+\multicolumn{2}{c}{\num{\thalDRawCobre}} & \multicolumn{2}{c}{\num{\thalDCenCobre}} & \multicolumn{2}{c}{\num{\thalDRawUcla}} & \multicolumn{2}{c}{\num{\thalDCenUcla}}\\
+\quad $p$ & \multicolumn{2}{c}{\num{\thalPRawCobre}} & \multicolumn{2}{c}{\num{\thalPCenCobre}} & \multicolumn{2}{c}{\num{\thalPScannerRawUcla}} & \multicolumn{2}{c}{\num{\thalPScannerCenUcla}}\\
+\addlinespace
+سهم زمانی، درصد فریم‌ها &
+\num{\xThalOccPatRawCobre} & \num{\xThalOccConRawCobre} & \num{\xThalOccPatCenCobre} & \num{\xThalOccConCenCobre} & \num{\xThalOccPatRawUcla} & \num{\xThalOccConRawUcla} & \num{\xThalOccPatCenUcla} & \num{\xThalOccConCenUcla}\\
+\quad
+مورد انتظار &
+\num{\xThalOccSurrPatRawCobre} & \num{\xThalOccSurrConRawCobre} & \num{\xThalOccSurrPatCenCobre} & \num{\xThalOccSurrConCenCobre} & \num{\xThalOccSurrPatRawUcla} & \num{\xThalOccSurrConRawUcla} & \num{\xThalOccSurrPatCenUcla} & \num{\xThalOccSurrConCenUcla}\\
+\quad $p$
+فزونی &
+\multicolumn{2}{c}{\num{\thalOccExcessPRawCobre}} & \multicolumn{2}{c}{\num{\thalOccExcessPCenCobre}} & \multicolumn{2}{c}{\num{\thalOccExcessPScannerRawUcla}} & \multicolumn{2}{c}{\num{\thalOccExcessPScannerCenUcla}}\\
+\addlinespace
+زمان ماندگاری، فریم &
+\num{\xThalDwellPatRawCobre} & \num{\xThalDwellConRawCobre} & \num{\xThalDwellPatCenCobre} & \num{\xThalDwellConCenCobre} & \num{\xThalDwellPatRawUcla} & \num{\xThalDwellConRawUcla} & \num{\xThalDwellPatCenUcla} & \num{\xThalDwellConCenUcla}\\
+\quad
+مورد انتظار &
+\num{\xThalDwellSurrPatRawCobre} & \num{\xThalDwellSurrConRawCobre} & \num{\xThalDwellSurrPatCenCobre} & \num{\xThalDwellSurrConCenCobre} & \num{\xThalDwellSurrPatRawUcla} & \num{\xThalDwellSurrConRawUcla} & \num{\xThalDwellSurrPatCenUcla} & \num{\xThalDwellSurrConCenUcla}\\
+\quad $p$
+فزونی &
+\multicolumn{2}{c}{\num{\thalDwellExcessPRawCobre}} & \multicolumn{2}{c}{\num{\thalDwellExcessPCenCobre}} & \multicolumn{2}{c}{\num{\thalDwellExcessPScannerRawUcla}} & \multicolumn{2}{c}{\num{\thalDwellExcessPScannerCenUcla}}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{%
+\en{COBRE}:
+هیچ حالتی فراتر از اتصال}
+بیماران واقعاً زمان کمتری را در تقابل می‌گذرانند.
+در سیگنال‌های خام، سهم زمانی در بیماران
+\num{\xThalOccPatRawCobre\%}
+و در گروه کنترل
+\num{\xThalOccConRawCobre\%}
+است
+($p=\thalOccPRawCobre$)،
+و زمان ماندگاری
+\num{\thalDwellPatRawCobre}
+در برابر
+\num{\thalDwellConRawCobre}
+فریم
+($p=\thalDwellPRawCobre$).
+همبستگی به‌تنهایی این را پیش‌بینی می‌کند (شکل%
+~\ref{fig:thalamus}).
+تفاوت گروهی در سهم زمانی
+\num{\xThalOccDiffRawCobre}
+واحد درصد است؛ داده‌های جانشین
+\num{\xThalOccSurrDiffRawCobre}
+و توزیع گاوسی
+\num{\xThalOccGaussDiffRawCobre}
+را پیش‌بینی می‌کنند.
+
+فزونی هیچ تفاوت گروهی‌ای نشان نمی‌دهد.
+برای سهم زمانی، تفاوت در فزونی در نسخه‌ی خام
+\num{\xThalOccExcessDiffRawCobre} \num{[\xThalOccExcessDiffLoRawCobre, \xThalOccExcessDiffHiRawCobre]}
+واحد درصد
+($p=\thalOccExcessPRawCobre$)
+است و پس از مرکزسازی
+$p=\thalOccExcessPCenCobre$.
+برای زمان ماندگاری، این تفاوت
+\num{\xThalDwellExcessDiffRawCobre} \num{[\xThalDwellExcessDiffLoRawCobre, \xThalDwellExcessDiffHiRawCobre]}
+فریم
+($p=\thalDwellExcessPRawCobre$)
+است و پس از مرکزسازی
+$p=\thalDwellExcessPCenCobre$.
+هیچ‌یک از چهار آزمون اصلی نزدیک آستانه‌ی خود نیست.
+مرکزسازی روی ده شبکه به‌جای نواحی، چنان‌که تحلیل بازبینی‌شده کرده بود، همین پاسخ را می‌دهد
+($p=\xThalOccExcessPNetCobre$
+و
+$p=\xThalDwellExcessPNetCobre$).
+نتیجه‌ی زمان ماندگاری بخش ضعیف‌تر این یافته‌ی منفی است، زیرا کران بالای بازه‌ی خام آن اندکی بالاتر از صفر قرار دارد.
+اثر کوچکی بر زمان ماندگاری رد نمی‌شود؛ اما پشتیبانی هم نمی‌شود.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{thalamus_cobre_observed_expected.png}
+\caption{%
+تقابل تالاموس و قشر حسی‌حرکتی در
+\en{COBRE}:
+مقدارهای مشاهده‌شده و مقدارهایی که از همبستگی هر فرد به‌تنهایی انتظار می‌رود (یک توزیع گاوسی با همان
+$r$،
+و داده‌های جانشین با فاز تصادفی). بالا: سهم زمانی. پایین: زمان ماندگاری؛ محور آن از 1 فریم آغاز می‌شود که کوتاه‌ترین دوره‌ی ممکن است. سهم زمانی مورد انتظار همان تفاوت گروهی مقدار مشاهده‌شده را نشان می‌دهد؛ زمان ماندگاری مورد انتظار بیشتر آن را نشان می‌دهد و باقی‌مانده معنادار نیست. داده‌ی واقعی و داده‌های جانشین ساخته‌شده از آن.}
+\label{fig:thalamus}
+\end{figure}
+
+\subsection{%
+\en{UCLA}:
+تفاوت اتصال تکرار نشد}
+آزمون
+\en{UCLA}
+از نسخه‌ی
+\en{Bryant}
+و همکاران استفاده کرد%
+~\cite{bryant2023data,bryant2024signatures}،
+تنها نسخه‌ی دارای تالاموس که به دست آمد (بخش%
+~\ref{sec:data-thalamus-release}).
+دو ویژگی این نسخه آزمون را محدود می‌کند.
+پدیدآورندگان آن سیگنال سراسری ماده‌ی خاکستری را از پیش با رگرسیون از سری‌ها حذف کرده بودند.
+پس نسخه‌ی خام برای
+\en{UCLA}
+وجود ندارد، و این نسخه فقط با نسخه‌ی مرکزسازی‌شده‌ی
+\en{COBRE}
+قابل مقایسه است.
+فریم‌های پرحرکت آن نیز حذف نشده بودند و قاعده‌ی 60 فریم اعمال نشده بود.
+
+همبستگی در بیماران
+\num{\thalRPatRawUcla}
+و در گروه کنترل
+\num{\thalRConRawUcla}
+است.
+علامت همان علامت
+\en{COBRE}
+است، اما اثر کوچک‌تر است و معنادار نیست:
+$d=\thalDRawUcla$
+با بازه‌ی
+\num{[\thalDLoRawUcla, \thalDHiRawUcla]}، $p=\thalPRawUcla$
+بدون اسکنر به‌عنوان متغیر کمکی و
+$p=\thalPScannerRawUcla$
+با آن.
+درون اسکنرها
+$d$
+برابر
+\num{\thalDScanARawUcla} (\scanA)
+و
+\num{\thalDScanBRawUcla} (\scanB)
+است.
+مرکزسازی دوباره‌ی این سری‌ها
+\num{\thalRPatCenUcla}
+در برابر
+\num{\thalRConCenUcla}
+می‌دهد، با
+$d=\thalDCenUcla$
+و
+$p=\thalPScannerCenUcla$
+با اسکنر، و درون اسکنرها
+$d$
+برابر
+\num{\thalDScanACenUcla}
+و
+\num{\thalDScanBCenUcla}.
+تفاوت اتصال تکرار نشد.
+این آزمون نشان هم نمی‌دهد که تفاوت در
+\en{UCLA}
+وجود ندارد: بازه‌ی
+$d$
+آن تا
+\num{\thalDHiRawUcla}
+می‌رسد و با بازه‌ی نسخه‌ی مرکزسازی‌شده‌ی
+\en{COBRE}
+هم‌پوشانی دارد.
+
+فزونی نسبت به داده‌های جانشین باز هم تفاوت گروهی نشان نمی‌دهد، با
+$p=\thalOccExcessPScannerRawUcla$
+برای سهم زمانی و
+$p=\thalDwellExcessPScannerRawUcla$
+برای زمان ماندگاری، با در نظر گرفتن اسکنر.
+
+\subsection{%
+حاصل قاعده‌ی کنارگذاری}
+قاعده‌ی
+\en{(i)}
+در
+\en{COBRE}
+و بار دیگر در
+\en{UCLA}
+فعال می‌شود، پس ادعای حالت کنار گذاشته می‌شود.
+قاعده‌ی
+\en{(ii)}
+فعال نمی‌شود، زیرا فزونی پس از مرکزسازی نیز تفاوت گروهی نشان نمی‌دهد.
+قاعده‌ی
+\en{(iii)}
+درباره‌ی فزونی چیزی برای آزمودن ندارد، زیرا
+\en{COBRE}
+تفاوتی نداد که
+\en{UCLA}
+بتواند با علامت آن هم‌خوان باشد.
+آنچه می‌ماند تفاوتی در اتصال معمولی است که در
+\en{COBRE}
+وجود دارد و در
+\en{UCLA}
+تکرار نشد.
+
+\subsection{%
+هوشیاری به‌عنوان توضیح رقیب}
+خواب‌آلودگی سیگنال استراحت را تغییر می‌دهد و افراد بسیاری بیدار نمی‌مانند: از دست رفتن بیداری در یک‌سوم شرکت‌کنندگان در 3 دقیقه گزارش شده است%
+~\cite{tagliazucchi2014wakefulness}.
+برای این تحلیل ردیابی چشم یا
+\en{EEG}
+در دسترس نبود، پس فقط شاخص‌های غیرمستقیم بررسی شدند، و این شاخص‌ها فقط در
+\en{COBRE}
+آگاهی‌بخش‌اند، زیرا سیگنال سراسری از نسخه‌ی
+\en{UCLA}
+حذف شده است.
+
+نخستین شاخص دامنه‌ی سیگنال سراسری است که گزارش شده میان افراد با بالا رفتن هوشیاری سنجیده‌شده با
+\en{EEG}
+پایین می‌آید%
+~\cite{wong2013vigilance}.
+این دامنه در بیماران کمتر است
+(\num{\xThalGsAmpPatCobre}
+در برابر
+\num{\xThalGsAmpConCobre}، $d=\thalGsAmpD$، $p=\thalGsAmpP$).
+اگر آن را هوشیاری بخوانیم، گروه کنترل گروه خواب‌آلودتر می‌شود.
+با این دامنه به‌عنوان متغیر کمکی، تفاوت اتصال
+(\en{Fisher} $z$)
+باقی می‌ماند، با
+$p=\xThalRzGsPRawCobre$
+در نسخه‌ی خام و
+$p=\xThalRzGsPCenCobre$
+در نسخه‌ی مرکزسازی‌شده.
+
+دومین شاخص زمان درون اسکن است.
+تفاوت گروهی در نیمه‌ی نخست به‌تنهایی همین علامت را دارد (خام:
+$d=\xThalFirstHalfDRawCobre$، $p=\xThalFirstHalfPRawCobre$؛
+مرکزسازی‌شده:
+$d=\xThalFirstHalfDCenCobre$، $p=\xThalFirstHalfPCenCobre$)،
+و تغییر از نیمه‌ی نخست به نیمه‌ی دوم میان دو گروه فرق ندارد
+($p=\xThalDriftGroupPRawCobre$
+و
+$p=\xThalDriftGroupPCenCobre$).
+
+این شاخص‌ها تفاوت
+\en{COBRE}
+را توضیح نمی‌دهند، اما نمی‌توانند هوشیاری را رد کنند.
+دامنه‌ی سیگنال سراسری همان میانگین اتصال نیز هست، و تشخیص، دارو، تنفس و حرکت هم آن را تغییر می‌دهند.
+نیمی از اسکن
+\num{2.5}
+دقیقه طول می‌کشد، پس بیداری در نیمه‌ی نخست تضمین‌شده نیست.
+تفاوت ثابتی در هوشیاری در کل اسکن هیچ ردی در تغییر میان دو نیمه نمی‌گذارد.
+فقط یک سیگنال ثبت‌شده‌ی هوشیاری می‌تواند به این پرسش پاسخ دهد.
+
+\subsection{%
+محدودیت‌های این تحلیل}
+دارو در مدل وارد نشده است و در
+\en{UCLA}
+تقریباً با تشخیص یکی است (بخش%
+~\ref{sec:limits}).
+تالاموس در هر سمت یک ناحیه در نظر گرفته شده است، هرچند یافته‌های منتشرشده برای اتصال آن با قشر پیش‌پیشانی و با قشر حسی‌حرکتی متفاوت‌اند%
+~\cite{woodward2012thalamocortical}.
+تفاوت تأخیر همودینامیکی میان دو گروه می‌تواند همبستگی هم‌زمان را بدون هیچ تغییری در جفت‌شدگی عصبی تغییر دهد؛ پاسخ‌های تأخیردار در تالاموس بیماران در یک مطالعه‌ی کوچک تکلیف‌محور گزارش شده است%
+~\cite{ford2005delayed}،
+پس این عامل ممکن است سهم داشته باشد.
+یک آستانه از پیش ثابت شد و آستانه‌ی دیگری آزموده نشد، پس حالتی که فقط در دامنه‌های بسیار بزرگ دیده شود از دست می‌رود.
+داده‌های جانشین ساختار خطی جفت
+$(T,S)$
+را نگه می‌دارند، و حالتی که با نواحی دیگر تعریف شود اینجا دیده نمی‌شود.

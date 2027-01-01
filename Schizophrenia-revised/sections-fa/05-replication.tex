@@ -1,0 +1,879 @@
+% ====================================================================
+\section{%
+تکرار در
+\en{UCLA CNP}}
+\label{sec:replication}
+
+ادعاهای بخش%
+~\ref{sec:gain}
+روی کوهورتی آزموده شدند که در ساخت آن‌ها هیچ نقشی نداشت.
+\en{UCLA}
+پس از قاعده‌ی 60 فریم
+\nUcla{}
+نفر دارد،
+\nPatUcla{}
+بیمار و
+\nConUcla{}
+کنترل، روی دو اسکنر و فقط با
+\nRegCx{}
+ناحیه‌ی قشری (جدول%
+~\ref{tab:cohorts}).
+سه تحلیل در برنامه‌ی تثبیت‌شده ثابت شده بود (بخش%
+~\ref{sec:methods-plan}).
+در تحلیل انتقال، مدل‌های برازش‌شده روی
+\en{COBRE}
+بدون هیچ برازش دوباره‌ای روی افراد
+\en{UCLA}
+امتیازدهی می‌شوند.
+در تحلیل درون‌کوهورتی، کل روال بخش%
+~\ref{sec:gain}
+فقط روی
+\en{UCLA}
+و با پنج بخش از افراد تکرار می‌شود.
+در تحلیل الگو، ماتریس‌های تقدم و تأخر دو کوهورت مقایسه می‌شوند.
+جدول%
+~\ref{tab:replication}
+و شکل%
+~\ref{fig:forest}
+نتیجه‌ها را نشان می‌دهند و ستون
+\en{COBRE}
+تحلیل فقط‌قشری است.
+همه‌ی عددهای این بخش از داده‌ی واقعی‌اند.
+عددهایی که پسینی خوانده می‌شوند پس از دیدن نتیجه‌های
+\en{UCLA}
+و در پاسخ به یک بازبینی داخلی محاسبه شده‌اند و بخشی از برنامه نبودند.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{%
+ادعاهای از پیش تعیین‌شده در
+\en{COBRE}
+(قشر) و در
+\en{UCLA}.
+تفاوت‌های
+\Rsq{}
+در افراد کنارگذاشته با بازه‌ی
+\num{95\%}
+بوت‌استرپ روی افراد؛ تفاوت‌های گروهی بیماران منهای گروه کنترل‌اند و مانند معادله‌ی%
+~\eqref{eq:design}
+تعدیل شده‌اند، با
+$p$
+جایگشتی در پرانتز. خط تیره تحلیلی را نشان می‌دهد که در برنامه نبود. نشانه‌ی
+$\dagger$:
+پسینی.}
+\label{tab:replication}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Lccc@{}}
+\toprule
+ & \en{COBRE}،
+قشر &
+\en{UCLA}،
+انتقال &
+\en{UCLA}،
+درون‌کوهورتی%
+\\
+\midrule
+\multicolumn{4}{@{}r}{\textbf{\en{H1}
+(اصلی):} نواحی دیگر پیش‌بینی را بهتر می‌کنند.
+\emph{%
+تکرار شد.}}%
+\\
+\en{VAR(2)}
+منهای
+\en{AR(2)} & \num{\gainCobreCx{} [\gainCobreCxLo, \gainCobreCxHi]} & \num{\gainTransfer{} [\gainTransferLo, \gainTransferHi]} & \num{\gainWithin{} [\gainWithinLo, \gainWithinHi]}\\
+افراد با بهره‌ی مثبت &
+\gainCobreCxWins{}
+از
+\gainCobreCxN{} & \gainTransferWins{}
+از
+\gainTransferN{} & \gainWithinWins{}
+از
+\gainWithinN{}\\
+\addlinespace
+\multicolumn{4}{@{}r}{\textbf{\en{H2}:}
+سیگنال سراسری بهره را توضیح نمی‌دهد.
+\emph{%
+تکرار شد.}}%
+\\
+بهره‌ی سیگنال سراسری، درصدی از بهره‌ی
+\en{VAR}
+تنظیم‌شده &
+\num{\gsShareCobreCx} & \num{\gsShareTransfer} & \num{\gsShareWithin}\\
+بهره‌ی
+\en{VAR(2)}
+پس از رگرسیون سیگنال سراسری &
+\num{\gainGsrCobreCx{} [\gainGsrCobreCxLo, \gainGsrCobreCxHi]} & -- & \num{\gainGsrWithin{} [\gainGsrWithinLo, \gainGsrWithinHi]}\\
+\addlinespace
+\multicolumn{4}{@{}r}{\textbf{\en{H3}:}
+یک مدل ساده‌تر به‌خوبی
+\en{VAR(2)}
+تنظیم‌شده است.
+\emph{%
+در انتقال کنار گذاشته شد؛ تکرار نشد.}}%
+\\
+\en{VAR(2)}
+تنظیم‌شده منهای ادغامی &
+\num{\tunedMinusSepCobreCx{} [\tunedMinusSepCobreCxLo, \tunedMinusSepCobreCxHi]} & \num{\tunedMinusSepTransfer{} [\tunedMinusSepTransferLo, \tunedMinusSepTransferHi]} & \num{\tunedMinusSepWithin{} [\tunedMinusSepWithinLo, \tunedMinusSepWithinHi]}\\
+\en{VAR(2)}
+تنظیم‌شده منهای 20 مؤلفه &
+\num{\xTunedMinusPcTwentyCobreCx{} [\xTunedMinusPcTwentyCobreCxLo, \xTunedMinusPcTwentyCobreCxHi]}$^{\dagger}$ & \num{\tunedMinusPcTransfer{} [\tunedMinusPcTransferLo, \tunedMinusPcTransferHi]} & \num{\xTunedMinusPcTwentyWithin{} [\xTunedMinusPcTwentyWithinLo, \xTunedMinusPcTwentyWithinHi]}$^{\dagger}$\\
+\en{VAR(2)}
+تنظیم‌شده منهای مؤلفه‌های تنظیم‌شده &
+\num{\tunedMinusPcCobreCx{} [\tunedMinusPcCobreCxLo, \tunedMinusPcCobreCxHi]} & -- & \num{\tunedMinusPcWithin{} [\tunedMinusPcWithinLo, \tunedMinusPcWithinHi]}\\
+\addlinespace
+\multicolumn{4}{@{}r}{\textbf{\en{H4}:}
+بهره فراتر از گذشته‌ی هم‌طول خود ناحیه است.
+\emph{%
+تکرار شد.}}%
+\\
+\en{AR(6)}
++ 20 مؤلفه منهای
+\en{AR(6)} & \num{\sharedOverArSixCobreCx{} [\sharedOverArSixCobreCxLo, \sharedOverArSixCobreCxHi]} & -- & \num{\sharedOverArSixWithin{} [\sharedOverArSixWithinLo, \sharedOverArSixWithinHi]}\\
+\addlinespace
+\multicolumn{4}{@{}r}{\textbf{\en{H5}:}
+بهره تاری فضایی نیست.
+\emph{%
+تکرار شد.}}%
+\\
+فقط نواحی دورتر از
+\radiusMm{}
+میلی‌متر &
+\num{\gainFarCobreCx{} [\gainFarCobreCxLo, \gainFarCobreCxHi]} & -- & \num{\gainFarWithin{} [\gainFarWithinLo, \gainFarWithinHi]}\\
+فقط نواحی نزدیک‌تر از
+\radiusMm{}
+میلی‌متر &
+\num{\gainNearCobreCx{} [\gainNearCobreCxLo, \gainNearCobreCxHi]} & -- & \num{\gainNearWithin{} [\gainNearWithinLo, \gainNearWithinHi]}\\
+\addlinespace
+\multicolumn{4}{@{}r}{\textbf{\en{H6}:}
+بخشی از بهره به جهت زمان نیاز دارد و الگوی آن پایدار است.
+\emph{%
+تکرار شد.}}%
+\\
+برازش رو به جلو منهای بی‌اعتنا به جهت زمان &
+\num{\leadLagCobreCx{} [\leadLagCobreCxLo, \leadLagCobreCxHi]} & \num{\leadLagTransfer{} [\leadLagTransferLo, \leadLagTransferHi]} & \num{\leadLagWithin{} [\leadLagWithinLo, \leadLagWithinHi]}\\
+برازش بی‌اعتنا به جهت زمان منهای
+\en{AR(2)} & \num{\symGainCobreCx{} [\symGainCobreCxLo, \symGainCobreCxHi]} & \num{\symGainTransfer{} [\symGainTransferLo, \symGainTransferHi]} & \num{\symGainWithin{} [\symGainWithinLo, \symGainWithinHi]}\\
+همبستگی دونیمه‌ای ماتریس تقدم و تأخر &
+\num{\splitHalfRCobreCx} & -- & \num{\splitHalfRWithin}\\
+\addlinespace
+\multicolumn{4}{@{}r}{\textbf{\en{H7a}:}
+بیماران کمتر پیش‌بینی‌پذیرند.
+\emph{%
+با قاعده‌ی از پیش نوشته‌شده تکرار شد.}}%
+\\
+\Rsq{}
+مدل
+\en{AR(2)}،
+تفاوت گروهی تعدیل‌شده &
+\num{\fcastAdjCobreCx} \num{($p=\fcastAdjCobreCxP$)} & \num{\fcastAdjTransfer} \num{($p=\fcastAdjTransferP$)} & \num{\fcastAdjWithin} \num{($p=\fcastAdjWithinP$)}\\
+\addlinespace
+\multicolumn{4}{@{}r}{\textbf{\en{H7b}:}
+بهره میان دو گروه فرق ندارد.
+\emph{%
+حل‌نشده.}}%
+\\
+بهره‌ی مدل ادغامی، تفاوت گروهی تعدیل‌شده &
+\num{\pooledGainAdjCobreCx} \num{($p=\pooledGainAdjCobreCxP$)} & \num{\pooledGainAdjTransfer} \num{($p=\pooledGainAdjTransferP$)} & \num{\pooledGainAdjWithin} \num{($p=\pooledGainAdjWithinP$)}\\
+بهره‌ی
+\en{VAR(2)}،
+تفاوت گروهی تعدیل‌شده &
+\num{\varGainAdjCobreCx} \num{($p=\varGainAdjCobreCxP$)} & \num{\varGainAdjTransfer} \num{($p=\varGainAdjTransferP$)} & \num{\varGainAdjWithin} \num{($p=\varGainAdjWithinP$)}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{report_forest}
+\caption{%
+ادعاهای
+\en{H1}
+تا
+\en{H6}
+به‌صورت تفاوت
+\Rsq{}
+در افراد کنارگذاشته، با بازه‌ی
+\num{95\%}
+بوت‌استرپ روی افراد: قشر
+\en{COBRE}،
+انتقال به
+\en{UCLA}
+و درون
+\en{UCLA}.
+نوار خاکستری حاشیه‌ی برابری برنامه‌ی تثبیت‌شده است
+($\pm\tieMargin$).
+داده‌ی واقعی.}
+\label{fig:forest}
+\end{figure}
+
+\subsection{%
+انتقال مدل‌های تثبیت‌شده}
+آزمون اصلی
+\en{H1}
+در انتقال است.
+\en{AR(2)}
+برازش‌شده روی
+\en{COBRE}
+در افراد
+\en{UCLA}
+به
+\Rsq{}
+برابر
+\num{\rsqArTransfer}
+می‌رسد و
+\en{VAR(2)}
+برازش‌شده روی
+\en{COBRE}
+به
+\num{\rsqVarTransfer}.
+بهره
+\num{\gainTransfer} \num{[\gainTransferLo, \gainTransferHi]}
+است و در
+\gainTransferWins{}
+نفر از
+\gainTransferN{}
+نفر مثبت است.
+این بهره در هر دو اسکنر برقرار است:
+\num{\gainTransferScanA} \num{[\gainTransferScanALo, \gainTransferScanAHi]}
+در اسکنر
+\scanA{}
+و
+\num{\gainTransferScanB} \num{[\gainTransferScanBLo, \gainTransferScanBHi]}
+در اسکنر
+\scanB{}.
+بازه شامل صفر نیست، پس
+\en{H1}
+تکرار شد.
+
+اندازه‌ی این بهره به یک خط پایه‌ی ضعیف وابسته است.
+\en{AR(2)}
+برازش‌شده روی خود
+\en{UCLA}
+به
+\num{\rsqArWithin}
+می‌رسد، پس ضریب‌های گذشته‌ی خود ناحیه از
+\en{COBRE}
+به‌طور ناقص منتقل می‌شوند.
+در یک تحلیل پسینی،
+\en{VAR(2)}
+برازش‌شده روی
+\en{COBRE}
+در همان افراد با
+\en{AR(2)}
+برازش‌شده روی
+\en{UCLA}
+مقایسه شد.
+این مدل همچنان
+\num{\xHardBase} \num{[\xHardBaseLo, \xHardBaseHi]}
+بهره دارد، در
+\xHardBaseWins{}
+نفر از
+\xHardBaseN{}
+نفر.
+در بیماران به‌تنهایی بازه‌ی این مقایسه‌ی سخت‌تر شامل صفر است
+(\num{\xHardBasePat} \num{[\xHardBasePatLo, \xHardBasePatHi]})؛
+در گروه کنترل مقدار آن
+\num{\xHardBaseCon} \num{[\xHardBaseConLo, \xHardBaseConHi]}
+است.
+هفت اسکن
+\en{UCLA}
+خودهمبستگی غیرعادی پایینی دارند و چنان‌که برنامه ثابت کرده بود نگه داشته شدند.
+بدون آن‌ها (پسینی) بهره‌ی انتقال
+\num{\xGainTransferNoLowAc} \num{[\xGainTransferNoLowAcLo, \xGainTransferNoLowAcHi]}
+است.
+بازه‌های تحلیل انتقال افراد
+\en{UCLA}
+را بازنمونه‌گیری می‌کنند و برازش
+\en{COBRE}
+را ثابت نگه می‌دارند.
+
+\subsection{%
+برازش درون
+\en{UCLA}}
+با برازش و امتیازدهی درون
+\en{UCLA}، \en{AR(2)}
+به
+\num{\rsqArWithin}
+و
+\en{VAR(2)}
+به
+\num{\rsqVarWithin}
+می‌رسد.
+بهره
+\num{\gainWithin} \num{[\gainWithinLo, \gainWithinHi]}
+است و در همه‌ی
+\gainWithinN{}
+نفر مثبت است.
+این مقدار از بهره‌ی
+\en{COBRE} (\num{\gainCobreCx})
+بزرگ‌تر است.
+یک دلیل محتمل، که آزموده نشد، آن است که نواحی سطحی هموارنشده نویزی‌ترند:
+\en{AR(2)}
+اینجا به
+\num{\rsqArWithin}
+می‌رسد، در برابر
+\num{\rsqArCobreCx}
+در قشر
+\en{COBRE}.
+دو کوهورت در خط لوله، اسکنر و اندازه‌ی نمونه نیز فرق دارند (جدول%
+~\ref{tab:pipeline}).
+بخشی از بهره که نسبت به زمان متقارن است بیشترین رشد را دارد، از
+\num{\symGainCobreCx}
+به
+\num{\symGainWithin}.
+
+\subsection{%
+ادعاها درباره‌ی خاستگاه بهره}
+\textbf{\en{H2}،
+سیگنال سراسری.}
+گذشته‌ی خود ناحیه به‌اضافه‌ی سیگنال سراسری
+\num{\gsShareTransfer\%}
+از بهره‌ی
+\en{VAR}
+تنظیم‌شده را در انتقال
+(\num{\gainGsTransfer}
+از
+\num{\gainTunedTransfer})
+و
+\num{\gsShareWithin\%}
+را درون
+\en{UCLA}
+می‌دهد.
+پس از رگرسیون سیگنال سراسری، بهره‌ی
+\en{VAR(2)}
+درون
+\en{UCLA}
+برابر
+\num{\gainGsrWithin} \num{[\gainGsrWithinLo, \gainGsrWithinHi]}
+است.
+این سهم بسیار کمتر از نصف است و بهره پس از رگرسیون باقی می‌ماند، پس
+\en{H2}
+تکرار شد.
+
+\textbf{\en{H3}،
+یک مدل ساده‌تر به همان خوبی است.}
+این ادعا در انتقال با قاعده‌ی از پیش تعیین‌شده کنار گذاشته شد؛ این قاعده درون \en{UCLA} برقرار نیست.
+در انتقال،
+\en{VAR(2)}
+تنظیم‌شده از مدل ادغامی به اندازه‌ی
+\num{\tunedMinusSepTransfer} \num{[\tunedMinusSepTransferLo, \tunedMinusSepTransferHi]}
+و از 20 مؤلفه‌ی مشترک به اندازه‌ی
+\num{\tunedMinusPcTransfer} \num{[\tunedMinusPcTransferLo, \tunedMinusPcTransferHi]}
+بهتر است.
+هر دو کران پایین بالاتر از حاشیه‌ی
+\num{\tieMargin}
+هستند، پس با قاعده‌ی از پیش نوشته‌شده
+\en{H3}
+در انتقال کنار گذاشته می‌شود.
+درون
+\en{UCLA}، \en{VAR(2)}
+تنظیم‌شده از 20 مؤلفه‌ای که از پیش تعیین شده بود به اندازه‌ی
+\num{\xTunedMinusPcTwentyWithin} \num{[\xTunedMinusPcTwentyWithinLo, \xTunedMinusPcTwentyWithinHi]}
+بهتر است؛ این بازه‌ی جفتی به‌صورت پسینی از برازش‌های از پیش تعیین‌شده محاسبه شد.
+این مدل از مدل ادغامی به اندازه‌ی
+\num{\tunedMinusSepWithin} \num{[\tunedMinusSepWithinLo, \tunedMinusSepWithinHi]}
+و از مدل مؤلفه‌ها با شمار تنظیم‌شده
+(\xPcRankWithin{}
+در هر بخش) به اندازه‌ی
+\num{\tunedMinusPcWithin} \num{[\tunedMinusPcWithinLo, \tunedMinusPcWithinHi]}
+بهتر است.
+شرط قاعده درون
+\en{UCLA}
+برآورده نمی‌شود، زیرا کران پایین در برابر مدل ادغامی درون حاشیه می‌ماند، اما مدل آزاد همچنان بهتر است.
+در
+\en{UCLA}
+به مدل آزاد نیاز است.
+پس نخستین دلیل از سه دلیلِ بخش%
+~\ref{sec:gain}
+علیه جفت‌شدگی جهت‌دار ویژه‌ی
+\en{COBRE}
+در افق 2 ثانیه است.
+
+\textbf{\en{H4}،
+گذشته‌ی بلندتر خود ناحیه.}
+درون
+\en{UCLA}، 20
+مؤلفه‌ی مشترک
+\num{\sharedOverArSixWithin} \num{[\sharedOverArSixWithinLo, \sharedOverArSixWithinHi]}
+به
+\en{AR(6)}
+می‌افزایند، در
+\sharedOverArSixWithinWins{}
+نفر از
+\sharedOverArSixWithinN{}
+نفر.
+خود
+\en{AR(6)}
+روی همان فریم‌ها به
+\num{\rsqArSixWithin}
+می‌رسد، در برابر
+\num{\rsqArTwoLongWithin}
+برای
+\en{AR(2)}.
+\en{H4}
+تکرار شد؛ این ادعا بخشی از تحلیل انتقال نبود.
+
+\textbf{\en{H5}،
+نواحی دور.}
+نواحی دورتر از
+\radiusMm{}
+میلی‌متر به‌تنهایی
+\num{\gainFarWithin} \num{[\gainFarWithinLo, \gainFarWithinHi]}
+و نواحی نزدیک‌تر به‌تنهایی
+\num{\gainNearWithin} \num{[\gainNearWithinLo, \gainNearWithinHi]}
+بهره دارند.
+\en{H5}
+تکرار شد.
+
+\textbf{\en{H6}،
+جهت زمان.}
+برازش رو به جلو از برازش بی‌اعتنا به جهت زمان در انتقال به اندازه‌ی
+\num{\leadLagTransfer} \num{[\leadLagTransferLo, \leadLagTransferHi]} (\leadLagTransferWins{}
+نفر از
+\leadLagTransferN{}
+نفر) و درون
+\en{UCLA}
+به اندازه‌ی
+\num{\leadLagWithin} \num{[\leadLagWithinLo, \leadLagWithinHi]} (\leadLagWithinWins{}
+نفر از
+\leadLagWithinN{}
+نفر) بهتر است.
+برازش روی اسکن‌های وارونه‌ی زمانی
+\en{UCLA}
+پایین‌تر از
+\en{AR(2)}
+می‌افتد و به
+\num{\revGainWithin}
+می‌رسد.
+سهمی از بهره‌ی رو به جلو که به جهت زمان نیاز دارد در انتقال
+\num{\xLeadLagShareTransfer\%}
+و درون
+\en{UCLA}
+برابر
+\num{\leadLagShareWithin\%}
+است، در برابر
+\num{\leadLagShareCobreCx\%}
+در قشر
+\en{COBRE}.
+بیشتر بهره در هر دو کوهورت نسبت به زمان متقارن است، و در
+\en{UCLA}
+بیش از
+\en{COBRE}.
+
+\subsection{%
+الگوی تقدم و تأخر میان دو کوهورت}
+ماتریس‌های تقدم و تأخر دو کوهورت، معادله‌ی%
+~\eqref{eq:leadlag}،
+جداگانه محاسبه و روی
+\nPairs{}
+جفت ناحیه‌ی قشری مقایسه شدند.
+همبستگی آن‌ها
+\num{\patternR}
+است.
+صدک 95 توزیع صفری که برچسب نواحی را جایگشت می‌دهد
+\num{\patternNull}
+و
+$p$
+جایگشتی
+\num{\patternP}
+است.
+این توزیع صفر نواحی را آزادانه جابه‌جا می‌کند و همواری فضایی و شباهت دو نیمکره را نادیده می‌گیرد، پس مقدار
+$p$
+احتمالاً بیش از اندازه کوچک است؛ نتیجه خود همبستگی است.
+این همبستگی برای هر اسکنر
+\en{UCLA}
+به‌تنهایی
+(\num{\patternRScanA}
+و
+\num{\patternRScanB})
+و برای بیماران
+(\num{\patternRPat})
+و گروه کنترل
+\en{UCLA} (\num{\patternRCon})
+نیز برقرار است.
+امتیازهای تأخیر
+\nRegCx{}
+ناحیه، معادله‌ی%
+~\eqref{eq:lagscore}،
+میان دو کوهورت همبستگی
+\num{\lagScoreR}
+دارند (شکل%
+~\ref{fig:leadlag}).
+در هر دو کوهورت نواحی حسی‌حرکتی و برجستگی پیشرو هستند (امتیاز تأخیر در
+\en{UCLA}: \num{\lagScoreSmnWithin}
+و
+\num{\lagScoreSalWithin}؛
+در قشر
+\en{COBRE}: \num{\lagScoreSmnCobreCx}
+و
+\num{\lagScoreSalCobreCx}).
+نواحی بینایی بیش از همه پیرو هستند
+(\num{\lagScoreVisWithin}؛ \num{\lagScoreVisCobreCx})
+و پس از آن‌ها نواحی پیشانی‌آهیانه‌ای و لیمبیک.
+درون
+\en{UCLA}
+نخستین جفت تکین
+\num{\firstPairShareWithin\%}
+از کوواریانس پادمتقارن تأخیر 1 را در بر دارد و همبستگی دونیمه‌ای ماتریس
+\num{\splitHalfRWithin}
+است.
+بهره‌ی تقدم و تأخر در هیچ‌یک از دو کوهورت میان دو گروه فرق ندارد (قشر
+\en{COBRE}: $p=\leadLagGroupPCobreCx$؛
+درون
+\en{UCLA}: $p=\leadLagGroupPWithin$؛
+انتقال، تعدیل‌شده:
+$p=\leadLagGroupAdjTransferP$).
+
+جلوتر بودن نواحی حسی‌حرکتی از نواحی پیشانی‌آهیانه‌ای همان جهتی است که برای موج‌های وابسته به برانگیختگی گزارش شده است%
+~\cite{raut2021waves}.
+آن گزارش قشر بینایی مرتبه‌ی بالاتر را نیز در میان نواحی پیشرو می‌گذارد، در حالی که اینجا شبکه‌ی بینایی به‌عنوان یک کل پیرو است.
+این تکرار نشان می‌دهد که الگو ویژگی پایداری از اندازه‌گیری در دو کوهورت، دو خط لوله و سه اسکنر است.
+این تکرار نشان نمی‌دهد که کدام‌یک از خاستگاه‌های بخش%
+~\ref{sec:gain-time}
+آن را پدید می‌آورد.
+بازه‌ی بوت‌استرپی که کد برای همبستگی الگو چاپ کرد گزارش نمی‌شود، زیرا به سمت پایین اریب است (بخش%
+~\ref{sec:app-deviations}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{report_leadlag}
+\caption{%
+الگوی تقدم و تأخر در دو کوهورت. چپ: میانگین امتیاز تأخیر هر شبکه‌ی قشری در
+\en{COBRE}
+(قشر) و
+\en{UCLA}؛
+امتیاز منفی یعنی شبکه پیشرو است. راست: امتیاز تأخیر
+\nRegCx{}
+ناحیه در
+\en{COBRE}
+در برابر
+\en{UCLA}،
+رنگ‌شده بر پایه‌ی شبکه. داده‌ی واقعی.}
+\label{fig:leadlag}
+\end{figure}
+
+\subsection{%
+بیماران در برابر گروه کنترل}
+\textbf{\en{H7a}،
+پیش‌بینی‌پذیری.}
+در
+\en{UCLA}،
+مانند
+\en{COBRE}،
+گذشته‌ی خود ناحیه بیماران را کمتر از گروه کنترل خوب پیش‌بینی می‌کند (شکل%
+~\ref{fig:groups}).
+درون
+\en{UCLA}، \en{AR(2)}
+در بیماران به
+\num{\rsqArPatWithin}
+و در گروه کنترل به
+\num{\rsqArConWithin}
+می‌رسد.
+تفاوت تعدیل‌نشده
+\num{\fcastUnadjWithin}
+است
+($d=\fcastDWithin$، $p=\fcastUnadjWithinP$)؛
+روی امتیازهای انتقال
+\num{\fcastUnadjTransfer} ($d=\fcastDTransfer$، $p=\fcastUnadjTransferP$)
+و در قشر
+\en{COBRE}
+برابر
+\num{\fcastUnadjCobreCx} ($d=\fcastDCobreCx$، $p=\fcastUnadjCobreCxP$)
+است.
+پس از تعدیل برای سن، جنس، حرکت، فریم‌های باقی‌مانده و اسکنر، تفاوت درون
+\en{UCLA}
+برابر
+\num{\fcastAdjWithin} ($p=\fcastAdjWithinP$)
+و در انتقال برابر
+\num{\fcastAdjTransfer} ($p=\fcastAdjTransferP$)
+است.
+تعدیل
+\num{\fcastMotionShareWithin\%}
+از تفاوت تعدیل‌نشده را درون
+\en{UCLA}
+برمی‌دارد
+(\num{\fcastMotionShareCobreCx\%}
+در قشر
+\en{COBRE}).
+درون اسکنر
+\scanA{} (\nPatScanA{}
+بیمار،
+\nConScanA{}
+کنترل) تفاوت تعدیل‌شده
+\num{\fcastScanA} ($p=\fcastScanAP$)
+و درون اسکنر
+\scanB{} (\nPatScanB{}
+بیمار،
+\nConScanB{}
+کنترل) برابر
+\num{\fcastScanB} ($p=\fcastScanBP$)
+است.
+برنامه این تفاوت را وقتی «فراتر از کیفیت داده» می‌نامید که
+$p$
+تعدیل‌شده کمتر از
+\num{0.05}
+و علامت درون هر اسکنر یکسان باشد.
+هر دو شرط برقرارند، پس
+\en{H7a}
+با قاعده‌ی از پیش نوشته‌شده تکرار شد.
+
+پنج قید همراه این داوری است.
+نخست، نیمه‌ی کم‌حرکت‌تر
+\en{UCLA}،
+که تفاوت تعدیل‌شده در آن
+\num{\fcastLowMotionWithin} ($p=\fcastLowMotionWithinP$)
+است، فقط
+\nPatLowMotionWithin{}
+بیمار در برابر
+\nConLowMotionWithin{}
+فرد کنترل دارد.
+دوم، پیش‌بینی‌پذیری با دامنه‌ی سیگنال سراسری بالا می‌رود
+($r=\fcastCorrGsWithin$
+در
+\en{UCLA}
+و
+\num{\fcastCorrGsCobreCx}
+در قشر
+\en{COBRE})،
+که خود میانگین اتصال و شاخصی از هوشیاری نیز هست.
+با افزودن این دامنه به‌عنوان متغیر کمکی، تفاوت درون
+\en{UCLA}
+به
+\num{\fcastAdjGsWithin} ($p=\fcastAdjGsWithinP$)
+و در قشر
+\en{COBRE}
+به
+\num{\fcastAdjGsCobreCx} ($p=\fcastAdjGsCobreCxP$)
+کاهش می‌یابد.
+سوم، نتیجه برای مدل بهتر ضعیف‌تر است.
+برای
+\Rsq{}
+مدل
+\en{VAR(2)}
+درون
+\en{UCLA}
+تفاوت تعدیل‌شده
+\num{\xRsqVarAdjWithin} ($p=\xRsqVarAdjWithinP$)
+است، اما در نیمه‌ی کم‌حرکت‌تر
+($p=\xRsqVarLowMotionWithinP$)،
+با افزودن دامنه‌ی سیگنال سراسری
+($p=\xRsqVarAdjGsWithinP$)
+و درون هر یک از دو اسکنر
+($p=\xRsqVarScanAWithinP$
+و
+$p=\xRsqVarScanBWithinP$)
+معنادار نیست.
+چهارم، کیفیت داده میان دو گروه فراتر از حرکت نیز فرق دارد.
+نشانه‌ی شبح این مجموعه‌داده
+\num{\xGhostPatPct\%}
+از بیماران و
+\num{\xGhostConPct\%}
+از افراد کنترل تحلیل‌شده را نشان‌دار می‌کند؛ با این نشانه به‌عنوان متغیر کمکی دیگر (پسینی) تفاوت درون
+\en{UCLA}
+برابر
+\num{\xFcastAdjGhostWithin} ($p=\xFcastAdjGhostWithinP$)
+است.
+از هفت اسکن کم‌خودهمبستگی،
+\xLowAcPat{}
+اسکن از بیماران است؛ بدون آن‌ها (پسینی) تفاوت
+\num{\xFcastAdjNoLowAcWithin} ($p=\xFcastAdjNoLowAcWithinP$)
+است.
+پنجم، هیچ‌یک از دو کوهورت این تفاوت را از دارو جدا نمی‌کند (بخش%
+~\ref{sec:limits}).
+
+کد از پیش تعیین‌شده امتیازهای انتقال را درون هر اسکنر نیازمود.
+در تحلیل پسینی، تفاوت تعدیل‌شده‌ی
+\Rsq{}
+مدل
+\en{AR(2)}
+روی امتیازهای انتقال درون اسکنر
+\scanA{}
+برابر
+\num{\xFcastScanATransfer} ($p=\xFcastScanATransferP$)
+و درون اسکنر
+\scanB{}
+برابر
+\num{\xFcastScanBTransfer} ($p=\xFcastScanBTransferP$)
+است.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{report_groups}
+\caption{%
+پیش‌بینی‌پذیری بیماران و گروه کنترل. چپ: میانگین
+\Rsq{}
+مدل
+\en{AR(2)}
+در افراد کنارگذاشته در
+\en{COBRE}
+(قشر)، در
+\en{UCLA}
+و در هر اسکنر
+\en{UCLA} (\en{A}
+اسکنر
+\scanA{}
+و
+\en{B}
+اسکنر
+\scanB{}
+است). راست: تفاوت بیماران منهای گروه کنترل، تعدیل‌نشده، تعدیل‌شده، و تعدیل‌شده با افزودن دامنه‌ی سیگنال سراسری. میله‌های سمت راست
+$\pm1.96$
+خطای معیار ضریب رگرسیون هستند و آزمون‌های جایگشتی نقل‌شده در متن نیستند. داده‌ی واقعی.}
+\label{fig:groups}
+\end{figure}
+
+\textbf{\en{H7b}،
+بهره‌ی نواحی دیگر.}
+در
+\en{COBRE}
+بهره میان دو گروه فرق نداشت.
+در
+\en{UCLA}
+این پرسش حل‌نشده است و نتیجه یک «نبود تفاوت» روشن نیست.
+برای بهره‌ی مدل ادغامی در هیچ‌یک از دو کوهورت تفاوت گروهی دیده نمی‌شود: تفاوت تعدیل‌شده در قشر
+\en{COBRE}
+برابر
+\num{\pooledGainAdjCobreCx} ($p=\pooledGainAdjCobreCxP$)،
+در انتقال
+\num{\pooledGainAdjTransfer} ($p=\pooledGainAdjTransferP$)
+و درون
+\en{UCLA}
+برابر
+\num{\pooledGainAdjWithin} ($p=\pooledGainAdjWithinP$)
+است.
+برای بهره‌ی
+\en{VAR(2)}
+پاسخ به مدل و اسکنر وابسته است.
+در انتقال، این بهره در بیماران
+\num{\gainPatTransfer}
+و در گروه کنترل
+\num{\gainConTransfer}
+است: تفاوت تعدیل‌نشده
+\num{\varGainUnadjTransfer} ($p=\varGainUnadjTransferP$)
+و تعدیل‌شده
+\num{\varGainAdjTransfer} ($p=\varGainAdjTransferP$)
+است.
+درون
+\en{UCLA}
+تفاوت تعدیل‌شده
+\num{\varGainAdjWithin} ($p=\varGainAdjWithinP$)
+است.
+با قاعده‌ی برنامه، یعنی
+$p$
+تعدیل‌شده‌ی کمتر از
+\num{0.05}،
+هیچ‌یک از دو آزمون از پیش تعیین‌شده ادعا را رد نمی‌کند.
+
+دو اسکنر با هم ناسازگارند.
+درون
+\en{UCLA}،
+تفاوت تعدیل‌شده‌ی بهره‌ی
+\en{VAR(2)}
+درون اسکنر
+\scanA{}
+برابر
+\num{\xVarGainScanAWithin} ($p=\xVarGainScanAWithinP$)
+و درون اسکنر
+\scanB{}
+برابر
+\num{\xVarGainScanBWithin} ($p=\xVarGainScanBWithinP$)
+است.
+در تحلیل پسینی روی امتیازهای انتقال، این تفاوت درون اسکنر
+\scanA{}
+برابر
+\num{\xVarGainScanATransfer} ($p=\xVarGainScanATransferP$)
+و درون اسکنر
+\scanB{}
+برابر
+\num{\xVarGainScanBTransfer} ($p=\xVarGainScanBTransferP$)
+است.
+برای
+\en{VAR(2)}
+تنظیم‌شده تفاوت تعدیل‌شده‌ی انتقال
+\num{\xTunedGainAdjTransfer} ($p=\xTunedGainAdjTransferP$،
+پسینی) است؛ با افزودن دامنه‌ی سیگنال سراسری
+\num{\xTunedGainAdjGsTransfer} ($p=\xTunedGainAdjGsTransferP$)
+می‌شود، و در نیمه‌ی کم‌حرکت‌تر
+$p=\xTunedGainLowMotionTransferP$
+است.
+درون اسکنرهای
+\scanA{}
+و
+\scanB{}،
+تفاوت بهره‌ی مدل تنظیم‌شده به‌ترتیب
+\num{\xTunedGainScanATransfer} ($p=\xTunedGainScanATransferP$)
+و
+\num{\xTunedGainScanBTransfer} ($p=\xTunedGainScanBTransferP$)
+و تفاوت بهره‌ی مدل ادغامی به‌ترتیب
+\num{\xPooledGainScanATransfer} ($p=\xPooledGainScanATransferP$)
+و
+\num{\xPooledGainScanBTransfer} ($p=\xPooledGainScanBTransferP$)
+است؛ همه‌ی این‌ها تحلیل پسینی‌اند.
+یک کمیت مرتبط و از پیش تعیین‌شده به همین سو اشاره می‌کند.
+درون
+\en{UCLA}،
+برتری
+\en{VAR(2)}
+تنظیم‌شده بر مدل ادغامی در بیماران بزرگ‌تر است: تعدیل‌شده
+\num{\xVarMinusPooledAdjWithin} ($p=\xVarMinusPooledAdjWithinP$)،
+و در نیمه‌ی کم‌حرکت‌تر
+\num{\xVarMinusPooledLowMotionWithin} ($p=\xVarMinusPooledLowMotionWithinP$).
+\en{COBRE}
+این را نشان نمی‌دهد
+($p=\xVarMinusPooledAdjCobreCxP$
+در قشر).
+این‌ها آزمون‌های فرعی بدون تصحیح برای شمارشان هستند و بیشتر بر
+\nPatScanB{}
+بیمار و
+\nConScanB{}
+فرد کنترل اسکنر
+\scanB{}
+تکیه دارند.
+این آزمون‌ها تفاوت گروهی را ثابت نمی‌کنند، و آزمون غیرمعنادار شاهدی بر برابری دو گروه نیست.
+
+\subsection{%
+چهار ثانیه جلوتر}
+برنامه پیش‌بینی 4 ثانیه‌ای را به‌عنوان افق فرعی ثابت کرده بود.
+درون
+\en{UCLA}، \en{AR(2)}
+در 4 ثانیه به
+\num{\rsqArFourSecWithin}
+می‌رسد و بهره‌ی
+\en{VAR(2)}
+برابر
+\num{\xFourSecVarWithin} \num{[\xFourSecVarWithinLo, \xFourSecVarWithinHi]}
+است که در
+\xFourSecVarWithinWins{}
+نفر از
+\gainWithinN{}
+نفر مثبت است.
+\en{VAR(2)}
+تنظیم‌شده از مدل ادغامی به اندازه‌ی
+\num{\xFourSecTunedMinusSepWithin} \num{[\xFourSecTunedMinusSepWithinLo, \xFourSecTunedMinusSepWithinHi]}
+بهتر است، همان‌گونه که در این افق در
+\en{COBRE}
+نیز چنین است.
+تحلیل انتقال در 4 ثانیه امتیازدهی نشد.
+
+\subsection{%
+جمع‌بندی تکرار}
+ادعای اصلی تکرار شد: مدل‌های همه‌ی نواحی که روی
+\en{COBRE}
+برازش شده‌اند افراد دیده‌نشده‌ی
+\en{UCLA}
+را بهتر از گذشته‌ی خود ناحیه پیش‌بینی می‌کنند، در هر دو اسکنر.
+سیگنال سراسری، گذشته‌ی بلندتر خود ناحیه و تاری فضایی بهره را در
+\en{UCLA}
+نیز توضیح نمی‌دهند.
+بخشی از بهره به جهت زمان نیاز دارد، و الگوی پیشرو و پیرو بودن نواحی در دو کوهورت تقریباً یکسان است.
+این ادعا که یک مدل ساده‌تر به‌خوبی مدل آزاد است در انتقال با قاعده‌ی از پیش تعیین‌شده کنار گذاشته شد؛ هرچند این قاعده درون \en{UCLA} برقرار نیست و مدل آزاد همچنان بهتر است.
+بیماران در هر دو کوهورت کمتر پیش‌بینی‌پذیرند، با قیدهای بالا.
+اینکه بهره میان دو گروه فرق دارد یا نه حل‌نشده مانده است.
+ادعای تالاموس
+(\en{H8})
+در بخش%
+~\ref{sec:thalamus}
+بررسی می‌شود.
+مدل‌های سازوکاری
+(\en{H9})
+روی
+\en{UCLA}
+اجرا نشدند (بخش%
+~\ref{sec:mechanistic}).
