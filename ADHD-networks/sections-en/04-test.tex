@@ -1,0 +1,277 @@
+% ====================================================================
+% \fitwidth shrinks a table to the text width only if it is wider.
+\providecommand{\fitwidth}[1]{\sbox0{#1}\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi}
+\section{The test}
+\label{sec:test}
+
+The simulator has one target: to predict the fMRI activation map of a task from the regions the task drives and the timing of its events.
+This section tests it on tasks and people it has not seen, against simpler methods that receive the same input.
+All measured maps in this section are real data, and all predicted maps are simulation or the output of a baseline.
+
+\subsection{Data}
+
+The data come from the UCLA Consortium for Neuropsychiatric Phenomics (CNP), a public dataset (OpenNeuro ds000030, CC0 licence)~\cite{poldrack2016phenomewide}.
+The test uses the published first-level activation maps of each participant~\cite{gorgolewski2017preprocessed}, averaged within the \NRegions{} regions of the model.
+The scans themselves were not downloaded (Section~\ref{sec:limits}).
+There are \NTasks{} task families with one task-versus-baseline map each: stop signal (go trials), task switching (all trials), the balloon risk task (accepted gambles), spatial working memory (all trials) and paired-associate memory retrieval.
+Between \NControlsMin{} and \NControlsMax{} control participants have each task.
+The map of a group is the one-sample $t$-value of each region across its participants.
+
+\subsection{Design}
+
+Controls were split once at random into a training half and a test half.
+For each task in turn:
+\begin{enumerate}
+\item The \textbf{driven regions} are the \KSeeds{} cortical parcels with the largest activation in the training half. They stand for the regions that the task engages.
+\item The free parameters of every method are fitted on the training-half maps of the other four tasks.
+\item The simulator and the seed-based methods receive the locations and relative activation strengths of those parcels.
+\item The prediction is scored against the map of the test half, by Pearson correlation over the regions that were not driven.
+\end{enumerate}
+Nothing from the test half enters any fit, and no parameter is fitted to the task that is predicted.
+The score uses the \NWired{} regions that every method can predict, which leaves \NScored{} regions per task after the driven ones are removed.
+The six parameters of the simulator are fitted by random search followed by Nelder--Mead refinement, and the fit maximises the mean map correlation over the training tasks.
+Fitting and scoring use the fixed-point maps of Section~\ref{sec:model}; the full pipeline is checked in Section~\ref{sec:test-pipeline}.
+
+\subsection{Methods compared}
+
+Every seed-based method receives the same input, the driven regions and their training-half values.
+\begin{itemize}
+\item \textbf{\LabSimulator.} The full model of Section~\ref{sec:model}.
+\item \textbf{Three ablations.} The simulator without long-range inhibition ($\lambda=0$ and $\kappa=0$), without default-network suppression ($\kappa=0$), and with cortex only (no deep structures and no cerebellum).
+\item \textbf{\LabGroupMean.} The mean of the training-half maps of the other four tasks. It uses no information about the new task. Such an average is a necessary baseline: a published benchmark for predicting individual task maps was reported to do no better than the group-average map~\cite{ngo2022predicting}.
+\item \textbf{\LabStructural.} The seed values diffused along the wiring of the model with no dynamics, $(I-aW)^{-1}s$, with $a$ fitted.
+\item \textbf{\LabDistance.} The seed values spread by Euclidean distance, $\sum_i s_i\,e^{-d_{ij}/\ell}$, with $\ell$ fitted. This is the control for smoothness.
+\item \textbf{\LabActflowSeeds.} The prediction for region $j$ is $\sum_i a_i F_{ij}$ over the driven regions $i$, where $F$ is the resting functional connectivity of an independent sample~\cite{cole2016activity,lariviere2021enigma}.
+\end{itemize}
+Two further quantities are references and not competitors.
+\textbf{\LabActflowFull} is activity flow as published: it is given the measured training-half activity of every other region of the held-out task~\cite{cole2016activity}.
+\textbf{\LabCeiling} is the correlation between the training-half map and the test-half map of the same task.
+It is what two halves of the sample agree on and is not a strict upper bound.
+
+\subsection{The spatial null model}
+
+Brain maps are smooth, so neighbouring regions are not independent and a plain correlation $p$-value is far too small~\cite{alexanderbloch2018testing,markello2021comparing}.
+Each correlation is therefore compared with 2,000 surrogate maps that keep the spatial autocorrelation of the measured map.
+The surrogates are made by Moran spectral randomisation on the distances between region centroids~\cite{wagner2015generating}, which can include the deep structures and the cerebellum.
+Even such null models can exceed their nominal error rate for very smooth maps~\cite{markello2021comparing}, so values near 0.05 deserve caution.
+Differences between methods are tested by a bootstrap over test participants with 2,000 resamples.
+
+\subsection{Rules fixed beforehand and their changes}
+
+The scoring plan was written at 19:35~UTC on 1 January 2027, before any activation map had been parcellated or inspected (\texttt{PREREGISTRATION.md}).
+It fixed the split, the input of each method, the score and the following readings.
+\begin{itemize}
+\item The simulator \emph{adds nothing over the baselines} unless its score exceeds the best of the four seed-free or seed-based baselines with an interval that excludes zero. If it beats the three seed-based baselines but not the average of other tasks, the conclusion is that the simulator uses the seeds better than structural spread does, but that knowing the seeds and the wiring predicts a new task no better than the average of other tasks.
+\item The \emph{dynamics add nothing} unless the simulator beats its own ablation without long-range inhibition by an interval that excludes zero.
+\item There is \emph{no task-specific knowledge} unless the partial correlation, after the average of other tasks is regressed out, is above the spatial null in at least four tasks.
+\item A method within the interval of another is reported as tied.
+\end{itemize}
+
+The change log of the plan has three kinds of entry.
+\paragraph{Before scoring.}
+Driven regions are chosen from cortex only.
+The first data check, on the raw group maps of the first 20 downloaded controls, showed the largest values in small cerebellar nodes, the one part of the model with hand-set wiring.
+Of those 20 controls, 8 later fell in the test half.
+No prediction had been scored at that point, and the original rule is reported in Table~\ref{tab:sensitivity}.
+The search bounds of the fitted parameters were also widened after tests on synthetic data, with no real data involved.
+\paragraph{After the first scoring run.}
+An independent review by a second model was asked to attack the scoring code.
+It found no leakage from test data, and it led to five changes to this test and to further changes to the ADHD stage (Section~\ref{sec:adhd}).
+The optimiser was strengthened to 240 random starts with refinement from the best three, because repeated fits of one split had differed in the second decimal place.
+The ablations are run on every split.
+The intervals are reported as the point value plus or minus 1.96 bootstrap standard errors, because the percentile interval was biased downward.
+The null model of the partial correlation residualises every surrogate.
+The rule on task-specific knowledge is withdrawn as a claim (Section~\ref{sec:test-result}).
+The first run is kept unchanged: simulator \FirstSimulator, average of other tasks \FirstGroupMean, structural spread \FirstStructural, distance \FirstDistance{} and seed-only activity flow \FirstActflowSeeds.
+\paragraph{Disclosures.}
+Fitting uses all \NRegions{} regions and the primary score uses \NWired{}, which is the same for the simulator, structural spread and distance.
+The structural-spread baseline uses the wiring of the model, including the hand-set cerebellar links.
+
+\subsection{Result}
+\label{sec:test-result}
+
+Given \KSeeds{} driven regions, the maps of the simulator correlate $r=$~\RSimulator{} with the held-out maps (interval \RSimulatorLo{} to \RSimulatorHi), averaged over the \NTasks{} tasks.
+The average of other tasks reaches \RGroupMean.
+The simulator is behind that average in most of the other random splits, and with twenty driven regions it falls well below it (Section~\ref{sec:test-stability}).
+Two halves of the sample agree at \RCeiling, so most of the explainable pattern is still unexplained.
+Figure~\ref{fig:methods} and Table~\ref{tab:methods} give every method.
+
+\begin{figure}[!tb]\centering
+\includegraphics[width=\linewidth]{fig-methods}
+\caption{Mean correlation with the held-out maps over \NTasks{} task families (0 is no relation, 1 an identical pattern). Whiskers are plus or minus 1.96 bootstrap standard errors over test participants. Split-half agreement and whole-map activity flow are references and not competitors.}
+\label{fig:methods}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Each method against the simulator (mean held-out correlation \RSimulator). The difference is simulator minus method, with its 95\% interval from the bootstrap over test participants. The five right-hand columns give the same difference task by task. The first three rows are the simulator with one part removed.}
+\label{tab:methods}
+\medmuskip=0mu
+\fitwidth{%
+\begin{tabular}{lccccccccc}
+\toprule
+Method & $r$ & Difference & 95\% interval & \shortstack{Simulator\\is} & Stop & Switch & Balloon & Memory & Retrieval\\
+\midrule
+\RowsDiff
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The interval is the point value plus or minus 1.96 bootstrap standard errors, with test participants resampled.
+It reflects which test participants were drawn, for these five tasks and this split.
+It does not include noise in the training half, the choice of driven regions, the run-to-run noise of the optimiser or the small number of tasks.
+It therefore does not support generalising to new tasks.
+
+Read against the rules written beforehand, the result is as follows.
+\begin{itemize}
+\item \textbf{Against the average of other tasks: tied at best.} The difference is \DiffGroupMean{} (interval \DiffGroupMeanLo{} to \DiffGroupMeanHi), and the simulator is ahead in \WinsGroupMean{} of \NTasks{} tasks. The near-tie is one large win and several losses. The pre-written conclusion for this case applies word for word: the simulator uses the driven regions better than structural spread does, but knowing the driven regions and the wiring predicts a new task no better than the average of other tasks. On the \NSplits{} other splits the simulator is ahead in only \SplitAheadGroupMean, and with twenty driven regions it scores \RKTwentySimulator{} against \RKTwentyGroupMean.
+\item \textbf{Against the seed-based baselines: better than two, slightly better than the third.} The simulator is clearly better than distance (difference \DiffDistance, interval \DiffDistanceLo{} to \DiffDistanceHi) and seed-only activity flow (\DiffActflowSeeds, interval \DiffActflowSeedsLo{} to \DiffActflowSeedsHi). Against structural spread the margin is small (\DiffStructural, interval \DiffStructuralLo{} to \DiffStructuralHi), it is not uniform across tasks (ahead in \WinsStructural{} of \NTasks) or across the other splits (ahead in \SplitAheadStructural{} of \NSplits, mean margin \SplitMarginStructural), and the interval reflects only the sampling of test participants. With five tasks, a difference of this size cannot be generalised to new tasks.
+\item \textbf{Two parts help a little, and one adds nothing detectable.} Removing the targeted suppression, or the deep structures and cerebellum, lowers the score on most splits. The versions without long-range inhibition and without targeted suppression score almost the same in four of the five tasks, because feedforward inhibition was fitted to about zero in every fold. General feedforward inhibition therefore adds nothing detectable, and the drop comes from the targeted suppression. The full simulator minus the version without long-range inhibition is \DiffNoInhibition{} (interval \DiffNoInhibitionLo{} to \DiffNoInhibitionHi; the simulator is ahead in \WinsNoInhibition{} of \NTasks{} tasks). Against the version without targeted suppression the difference is \DiffNoSuppression{} (\DiffNoSuppressionLo{} to \DiffNoSuppressionHi), and against the cortex-only version \DiffCortexOnly{} (\DiffCortexOnlyLo{} to \DiffCortexOnlyHi). On the \NSplits{} other splits the full simulator is ahead of these three versions in \SplitAheadNoInhibition, \SplitAheadNoSuppression{} and \SplitAheadCortexOnly. The sizes are small, and the intervals carry the same limits as above. The version without long-range inhibition still has local inhibition and the inhibitory deep loop, and the cortex-only version removes deep structures and cerebellum together, so these are tests of those specific parts. The fair comparison without dynamics is structural spread. By the rule on dynamics, the bootstrap verdict for the simulator against the version without long-range inhibition is ``\VerdictNoInhibition''.
+\item \textbf{No claim of task-specific knowledge.} The rule asks for a partial correlation above the spatial null in at least four tasks. The simulator reaches \PartialPassSimulator{} of \NTasks{} and does not meet it, and neither does structural spread (\PartialPassStructural), seed-only activity flow (\PartialPassActflowSeeds) or distance (\PartialPassDistance; Table~\ref{tab:partial}). The check had in any case been withdrawn as a claim after the first run, because it was too easy. The review showed why: the driven regions are the task's own peaks, neighbours of a peak are also high, and the surrogate maps do not move the peaks. On smooth random maps with no network structure, a distance-only prediction often passes this check. The check shows that the seeds carry information about their surroundings, and nothing more.
+\end{itemize}
+
+One qualitative result depends on the targeted suppression.
+The measured default network is below baseline on average in \DmnBelowMeasured{} of \NTasks{} tasks (Table~\ref{tab:dmn}).
+The simulator predicts this sign in \DmnBelowSimulator{} tasks, and its cortex-only version does so in \DmnBelowCortexOnly.
+The version without long-range inhibition predicts it in \DmnBelowNoInhibition{} tasks and the version without targeted suppression in \DmnBelowNoSuppression.
+Structural spread predicts it in \DmnBelowStructural, distance in \DmnBelowDistance{} and seed-only activity flow in \DmnBelowActflowSeeds.
+The targeted suppression, a hypothesis built into the model, is therefore what produces the sign.
+
+\begin{table}[H]
+\centering\small
+\caption{Mean value of the default-network regions per task: measured (group $t$, real data) and predicted. Each method has its own units, so only the sign is comparable.}
+\label{tab:dmn}
+\fitwidth{%
+\begin{tabular}{lcccccccc}
+\toprule
+Task & Measured & Simulator & \shortstack{No long-range\\inhibition} & \shortstack{No\\suppression} & \shortstack{Cortex\\only} & \shortstack{Structural\\spread} & Distance & \shortstack{Activity flow,\\seeds only}\\
+\midrule
+\RowsDmn
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Task by task}
+
+Table~\ref{tab:tasks} gives the correlation of every method in every task, and Figure~\ref{fig:maps} shows the maps.
+
+\begin{table}[H]
+\centering\small
+\caption{Held-out correlation per task. An asterisk marks a value above the spatial null at $p<0.05$. The last two columns are references.}
+\label{tab:tasks}
+\fitwidth{%
+\begin{tabular}{lcccccccc}
+\toprule
+Task & \shortstack{Test\\$n$} & Simulator & \shortstack{Average of\\other tasks} & \shortstack{Structural\\spread} & \shortstack{Activity flow,\\seeds only} & Distance & \shortstack{Activity flow,\\whole map} & \shortstack{Split-half\\agreement}\\
+\midrule
+\RowsPerTask
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!tb]\centering
+\includegraphics[width=\linewidth]{fig-maps}
+\caption{Measured maps of the test half (real data) against the maps predicted by the simulator for the five tasks. The driven regions are given to the method and are not scored.}
+\label{fig:maps}
+\end{figure}
+
+The tasks differ in an instructive way.
+Task switching resembles the other tasks, so their average predicts it at \RSwitchGroupMean{} and no seed-based method comes close (seed-only activity flow \RSwitchActflowSeeds, simulator \RSwitchSimulator).
+The go trials of the stop-signal task do not resemble the other tasks, and visual cortex is below baseline in that published map.
+The average of other tasks therefore fails there at \RStopGroupMean, while the simulator reaches \RStopSimulator{} from the driven regions.
+Structural spread does nearly as well there (\RStopStructural), so this result comes from the seeds and the wiring and not from the dynamics.
+The balloon task is predicted by no seed-based method (simulator \RBartSimulator, structural spread \RBartStructural).
+
+Table~\ref{tab:partial} gives the correlation that remains after the average of the other tasks is regressed out of both maps.
+As stated above, no method meets the written rule, and the check is too easy to support a claim.
+
+\begin{table}[H]
+\centering\small
+\caption{Partial correlation after the average of other tasks is regressed out of prediction and target. An asterisk marks a value above the spatial null at $p<0.05$.}
+\label{tab:partial}
+\begin{tabular}{lcccc}
+\toprule
+Task & Simulator & Structural spread & Activity flow, seeds & Distance\\
+\midrule
+\RowsPartial
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The full pipeline gives nearly the same maps as the fixed point}
+\label{sec:test-pipeline}
+
+For each held-out task, the fitted simulator was run through the real event timing of the task, the balloon model and the regression.
+Each task uses one control participant’s schedule. For the balloon task, the simulation includes all balloon events, whereas the published contrast selects accept decisions.
+The two read-outs agree at correlations between \PipeAgreeMin{} and \PipeAgreeMax{} over all \NRegions{} regions, and the held-out scores are close (Table~\ref{tab:pipeline}).
+
+\begin{table}[H]
+\centering\small
+\caption{Simulation. The full pipeline against the fixed point for each held-out task: number of events and scans, correlation between the two read-outs, and the held-out correlation of each.}
+\label{tab:pipeline}
+\begin{tabular}{lccccc}
+\toprule
+Task & Events & Scans & Full vs fixed point & Held-out $r$, full & Held-out $r$, fixed point\\
+\midrule
+\RowsPipeline
+\bottomrule
+\end{tabular}
+\end{table}
+
+The real maps come from FSL FEAT models that also contain reaction-time and motion regressors.
+A simulation with no behaviour and no head has nothing for those regressors to explain.
+
+\subsection{Stability}
+\label{sec:test-stability}
+
+\paragraph{Other splits.}
+The whole procedure was repeated on \NSplits{} other random splits of the participants (Figure~\ref{fig:splits}, Table~\ref{tab:splits}).
+The simulator scores between \SplitSimulatorMin{} and \SplitSimulatorMax{} (mean \SplitSimulatorMean) and the average of other tasks between \SplitGroupMeanMin{} and \SplitGroupMeanMax{} (mean \SplitGroupMeanMean).
+The simulator is ahead of the average of other tasks in \SplitAheadGroupMean{} of \NSplits{} splits, with a mean margin of \SplitMarginGroupMean.
+It is ahead of structural spread in \SplitAheadStructural{} of \NSplits{} splits, with a mean margin of \SplitMarginStructural, ahead of seed-only activity flow in \SplitAheadActflowSeeds{} and ahead of distance in \SplitAheadDistance.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig-splits}
+\caption{Mean held-out correlation of each method on the \NSplits{} other random splits of the participants (dots), their mean (bars) and the primary split (diamonds).}
+\label{fig:splits}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{The \NSplits{} other random splits: lowest, mean and highest score of each method, and the number of splits in which the simulator is ahead of it.}
+\label{tab:splits}
+\begin{tabular}{lcccc}
+\toprule
+Method & Lowest & Mean & Highest & Simulator ahead\\
+\midrule
+\RowsSplits
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Number and source of driven regions.}
+Table~\ref{tab:sensitivity} repeats the primary split with 5 and 20 driven regions and with the original rule, in which the driven regions are chosen from all \NRegions{} regions.
+The simulator scores \RKFiveSimulator{} with 5 regions, \RKTwentySimulator{} with 20 and \RKAllSimulator{} under the original rule, against \RKFiveGroupMean, \RKTwentyGroupMean{} and \RKAllGroupMean{} for the average of other tasks.
+With 20 driven regions the simulator is therefore well below the average of other tasks and level with structural spread (\RKTwentyStructural).
+Under the original rule, seed-only activity flow loses its cerebellar seeds, because its connectivity matrix has no cerebellar nodes.
+
+\begin{table}[H]
+\centering\small
+\caption{Mean held-out correlation on the primary split for other numbers and sources of driven regions.}
+\label{tab:sensitivity}
+\fitwidth{%
+\begin{tabular}{lccccc}
+\toprule
+Setting & Simulator & \shortstack{Average of\\other tasks} & \shortstack{Structural\\spread} & \shortstack{Activity flow,\\seeds only} & Distance\\
+\midrule
+\RowsSensitivity
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Fitted parameters at their bounds.}
+Two fitted parameters sit at the edge of their search range in most folds.
+The default-network suppression $\kappa$ is within 2\% of its upper bound of \BoundKappa{} in \FoldsKappaAtBound{} of \NTasks{} folds, and the cerebellar coupling $w_\mathrm{cb}$ is at its upper bound of \BoundWcb{} in \FoldsWcbAtBound{} folds.
+The feedforward inhibition $\lambda$ is fitted to about zero in \FoldsLamZero{} folds (Table~\ref{tab:fitted}).
+The fit wants more targeted suppression than the range allowed and no general feedforward inhibition.
+The bounds were not widened after the test scores had been seen.

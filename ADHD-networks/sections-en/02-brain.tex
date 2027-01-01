@@ -1,0 +1,261 @@
+% ====================================================================
+\section{How the brain does it}
+\label{sec:brain}
+
+This section reviews the biology that the simulator of Section~\ref{sec:model} is built from.
+It covers the large-scale networks of the cortex, the suppression of one network by another, the loops through the deep structures and the cerebellum, the neuromodulators that set gain, and the step from neural activity to the signal that a scanner records.
+Each subsection separates what is measured from what is inferred, and Table~\ref{tab:established} collects the result.
+
+\subsection{The cortex is organised into a few large networks}
+
+The fMRI signal of a person lying still fluctuates slowly, and regions far apart rise and fall together.
+Grouping regions by that correlation gives a small set of networks that replicate across large samples~\cite{yeo2011organization,power2011functional}.
+The seven-network division used here comes from 1,000 people~\cite{yeo2011organization}.
+A network in this sense is a pattern of correlation.
+It does not imply one function, a direct anatomical connection or a direction of influence.
+
+The simulator uses the 100 cortical parcels of Schaefer et al., each labelled with the Yeo network it overlaps most~\cite{schaefer2018local}.
+Figure~\ref{fig:networks} shows them, and Table~\ref{tab:networks} lists the members and the measured role of each network.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig-networks}
+\caption{The \NCortex{} cortical parcels of Schaefer et al.~\cite{schaefer2018local}, coloured by Yeo network~\cite{yeo2011organization}. Together with 14 deep structures and 14 cerebellar nodes, one per network per hemisphere~\cite{buckner2011organization}, they are the \NRegions{} regions of the simulator.}
+\label{fig:networks}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{The large-scale cortical networks, their main members and what each is measured to do.}
+\label{tab:networks}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.41\linewidth}}
+\toprule
+Network & Main members & Measured role\\
+\midrule
+Dorsal attention & Intraparietal sulcus, superior parietal lobule, frontal eye fields, motion area MT+ & Prepares and applies goal-directed selection of stimuli and responses~\cite{corbetta2002control,fox2006spontaneous}\\
+Ventral attention & Right temporoparietal junction, right ventral frontal cortex & Detects relevant, unexpected events; suppressed during focused attention~\cite{corbetta2008reorienting}\\
+Salience or cingulo-opercular & Anterior insula, dorsal anterior cingulate cortex, with amygdala, ventral striatum and dorsomedial thalamus & Responds across many tasks; carries task-set and error signals~\cite{seeley2007dissociable,dosenbach2006core}\\
+Frontoparietal control & Dorsolateral and anterior prefrontal cortex, inferior parietal lobule & Trial-by-trial adjustment; overlaps the multiple-demand regions active in any hard task~\cite{vincent2008evidence,fedorenko2013broad}\\
+Default mode & Posterior cingulate cortex and precuneus, medial prefrontal cortex, angular gyrus, lateral and medial temporal cortex & Active in memory, imagining and thinking about others; falls during most outward-directed tasks~\cite{raichle2001default,andrewshanna2010functional}\\
+Visual, somatomotor & Occipital cortex; central sulcus, auditory and posterior insular cortex & Local, map-like sensory and motor processing~\cite{yeo2011organization}\\
+Limbic & Orbitofrontal cortex and temporal pole only & Poor fMRI signal; the label excludes amygdala and hippocampus~\cite{yeo2011organization}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Dorsal attention.}
+The dorsal attention network consists of the intraparietal sulcus, the superior parietal lobule, the frontal eye fields and the motion-sensitive area MT+~\cite{fox2005human}.
+It prepares and applies the goal-directed selection of stimuli and responses~\cite{corbetta2002control}.
+The same bilateral system appears in resting data without any task~\cite{fox2006spontaneous}.
+
+\paragraph{Ventral attention.}
+The ventral attention network lies mainly in the right hemisphere, in the temporoparietal junction and the ventral frontal cortex~\cite{fox2006spontaneous}.
+It responds to behaviourally relevant and unexpected stimuli~\cite{corbetta2002control}.
+It is suppressed during focused attention, so its activity does not simply rise with attentional effort~\cite{corbetta2008reorienting}.
+
+\paragraph{Salience and cingulo-opercular.}
+The salience network was defined by the orbital frontoinsula and the dorsal anterior cingulate cortex, which are coupled to the amygdala, the ventral striatum, the dorsomedial thalamus, the hypothalamus and the midbrain~\cite{seeley2007dissociable}.
+The cingulo-opercular network was defined from task data: across ten tasks and 183 people, the dorsal anterior cingulate cortex and the anterior insula carried start cues, error signals and activity sustained over whole task blocks~\cite{dosenbach2006core}.
+That pattern was read as a stable task set, in contrast to the faster, trial-wise adjustment of the frontoparietal network~\cite{dosenbach2007distinct}.
+Graph analysis found the two as neighbouring but separate subgraphs and called the labels provisional~\cite{power2011functional}.
+The anterior insula alone is assigned to three differently named networks in the literature~\cite{uddin2019towards}.
+
+\paragraph{Frontoparietal control.}
+The frontoparietal control network covers the dorsolateral and anterior prefrontal cortex and the inferior parietal lobule, and lies between the dorsal attention network and the default network~\cite{vincent2008evidence}.
+It overlaps the multiple-demand regions, which respond in the same voxels across many demanding tasks within single people~\cite{fedorenko2013broad}.
+
+\paragraph{Default mode.}
+The default mode network consists of the posterior cingulate cortex and precuneus, the medial prefrontal cortex, the angular gyrus, the lateral temporal cortex and the medial temporal lobe~\cite{andrewshanna2010functional}.
+Its activity falls in many externally directed tasks, and oxygen-extraction measurements argue that rest is a baseline and not a hidden activation~\cite{raichle2001default}.
+It has a core of posterior cingulate and anterior medial prefrontal cortex and two subsystems, one dorsomedial prefrontal and one medial temporal~\cite{andrewshanna2010functional}.
+The network is not purely task-negative: it rose during large, demanding task switches~\cite{crittenden2015recruitment}.
+
+\paragraph{Sensory, motor and limbic.}
+The visual and somatomotor networks are local and follow topographic maps~\cite{yeo2011organization}.
+The somatomotor label includes auditory and posterior insular cortex.
+The limbic label of this scheme means orbitofrontal cortex and temporal pole only, two regions of fMRI signal loss, and does not include the amygdala or the hippocampus~\cite{yeo2011organization}.
+
+\paragraph{What the labels merge.}
+One label of this parcellation hides a real distinction.
+The label ``salience / ventral attention'' merges the ventral attention, salience and cingulo-opercular networks, and its authors call it likely an aggregate~\cite{yeo2011organization}.
+With \NCortex{} parcels the model cannot separate them and does not claim to.
+The default label likewise merges the three default subsystems.
+
+\subsection{Networks suppress each other during a task}
+
+\paragraph{Anticorrelation at rest.}
+At rest the default network and the task-positive regions were reported as anticorrelated~\cite{fox2005human}.
+The sign depends on processing: after global signal regression, the correlations with any seed must sum to a negative value~\cite{murphy2009impact}.
+Anticorrelations were also recovered without that step in 15 people~\cite{chai2012anticorrelations}.
+Low or negative coupling between the two systems is therefore a reasonable expectation, but its exact value is not a biological constant.
+
+\paragraph{Suppression during tasks.}
+When attention turns outward, the activity of the default network falls, and three properties of this fall are established.
+First, it grows with task difficulty~\cite{mckiernan2003parametric,singh2008transient}.
+Second, it is a fall in neural activity and not a blood-flow artefact: electrodes in patients show less high-frequency power in default areas during tasks~\cite{miller2009direct}, and in 14 patients the suppression tracked task complexity and performance~\cite{ossandon2011transient}.
+Third, it comes after the attention network switches on, by about 200~ms in six patients~\cite{raccah2018direct}.
+
+More default activity does not always mean a lapse of attention.
+Slower responses came with less default deactivation in one study~\cite{weissman2006neural}.
+Another found higher default activity in the stable, less error-prone state, with errors more likely only when it rose too far~\cite{esterman2013zone}.
+
+\paragraph{The salience network as a switch.}
+What does the suppressing is not settled.
+The popular account is that the anterior insula detects a relevant event, switches the control network on and switches the default network off~\cite{sridharan2008critical,menon2010saliency}.
+The evidence for it in people is of three kinds.
+The right frontoinsula responded earlier than control and default nodes and was the main source of lagged influence in three fMRI datasets~\cite{sridharan2008critical}.
+Dynamic causal modelling of resting data agreed in two further datasets~\cite{goulden2014salience}.
+In 57 patients with brain injury, lower integrity of the tract between the right insula and the medial frontal cortex went with less default deactivation during stopping~\cite{bonnelle2012salience}.
+
+The causal step is weak in people.
+Lag-based methods perform poorly on simulated fMRI, because blood-flow delays vary between regions~\cite{smith2011network}.
+A lesion correlation does not show direction.
+The strongest causal result is in rats, where driving the anterior insula with light suppressed the default network~\cite{menon2023optogenetic}.
+In people, magnetic stimulation of a control-network site changed default-network coupling, and stimulation of the chosen salience site did not~\cite{chen2013causal}.
+That salience site was in the middle frontal gyrus, because the insula cannot be reached from the scalp, so the insula itself remains untested~\cite{chen2013causal}.
+Intracranial recordings in 31 patients put the dorsal attention network first, salience second and the default network last, and sustained attention was related to the coupling between dorsal attention and default regions and not to the coupling between salience and default regions~\cite{kucyi2020electrophysiological}.
+
+\paragraph{The likely cellular route.}
+The likely cellular route is feedforward inhibition.
+Long-range axons are excitatory, but some end on inhibitory interneurons of the receiving area, so the net effect there can be suppression.
+This is measured in mice: cingulate axons recruit inhibitory circuits in visual cortex~\cite{zhang2014longrange}, callosal input drives feedforward inhibition in prefrontal cortex~\cite{anastasiades2018cell}, and the mediodorsal thalamus does the same in the anterior cingulate cortex~\cite{delevich2015mediodorsal}.
+That the human default network is suppressed in this way is a hypothesis.
+In people there is only a correlation between the GABA concentration of the posterior cingulate cortex and the depth of its deactivation, in 24 participants~\cite{hu2013resting}.
+The simulator therefore builds suppression from feedforward inhibition and leaves its strength as a parameter to be fitted.
+
+\subsection{Loops through the deep structures}
+
+\paragraph{Basal ganglia.}
+Cortex, striatum, pallidum and thalamus form parallel loops, one per functional territory~\cite{alexander1986parallel}, with some exchange between them~\cite{haber2003primate}.
+The signs of the projections make the loop a gate.
+Cortex excites the striatum~\cite{surmeier2007d1}.
+Striatal projection neurons are inhibitory and fire little at rest.
+The pallidum is also inhibitory, fires continuously, and so holds the thalamus down.
+When cortex drives the striatum, the striatum silences the pallidum and the thalamus is released, so two inhibitory steps make a net facilitation~\cite{nambu2002functional}.
+This is the direct pathway.
+The indirect and hyperdirect pathways, both through the subthalamic nucleus, have the opposite net sign, and the hyperdirect pathway is the faster one~\cite{nambu2002functional}.
+
+Dopamine acts on the two main pathways through different receptors.
+Direct-pathway neurons carry D1 receptors and indirect-pathway neurons carry D2 receptors~\cite{gerfen1990d1}.
+Dopamine raises the excitability of the first group and lowers that of the second~\cite{surmeier2007d1}.
+Driving each pathway with light in mice has opposite effects on movement~\cite{kravitz2010regulation}.
+During natural movement, however, both pathways are active together~\cite{cui2013concurrent}.
+The simple opponent picture is therefore established only under artificial drive.
+In people, each part of the striatum is coupled to a particular cortical network, and most of the striatum to association networks~\cite{choi2012organization}.
+
+\paragraph{Thalamus.}
+A first-order relay such as the lateral geniculate nucleus passes input from the senses to cortex, and higher-order relays such as much of the pulvinar pass signals from one cortical area to another~\cite{sherman2002role}.
+Even in a first-order relay only 5 to 10\% of the synapses carry the driving input, and the rest modulate it~\cite{sherman2002role}.
+The reticular nucleus surrounds the thalamus as a shell of inhibitory neurons.
+It receives excitation from cortex and thalamus and projects only to thalamic relay cells~\cite{halassa2016thalamic}.
+In mice choosing between a light and a sound, the prefrontal cortex changed the gain of the visual thalamus through this feedforward inhibition, and manipulating the reticular neurons changed performance~\cite{wimmer2015thalamic}.
+That the mechanism works in the same way in people is an inference.
+In humans, thalamic subdivisions connect to several cortical networks at once~\cite{hwang2017human}.
+
+\paragraph{Cerebellum.}
+Virus tracing in monkeys shows closed loops: the cerebellar zone that receives from a cortical area projects back to the same area, for motor cortex and for prefrontal cortex~\cite{kelly2003cerebellar}.
+The route runs from cortex through the pons to the cerebellar cortex, and back through the deep cerebellar nuclei and the thalamus.
+Purkinje cells, the only output of the cerebellar cortex, inhibit the deep nuclei, so the route contains one inhibitory step~\cite{hirono2021cerebellar}.
+In people most of the cerebellum is coupled to association networks, in proportion to each network's share of the cortex, and on the opposite side~\cite{buckner2011organization}.
+Lesions confined to the posterior cerebellum change executive, spatial, language and affective function~\cite{schmahmann1998cerebellar}.
+The cerebellum is engaged by cognitive tasks, and its functional regions do not follow lobular boundaries~\cite{king2019functional}.
+What it computes in these tasks is not settled.
+
+\subsection{Neuromodulators set gain}
+
+The response curve of a neural population is sigmoid, with little output for weak input and saturation for strong input.
+Gain is the slope of this curve.
+In a rate model the output is $r=S(g\,x+b)$, with net input $x$, bias $b$ and gain $g$.
+Raising the gain makes a unit respond more to excitation and to inhibition alike, which is different from adding input.
+That gain is an adjustable quantity is measured in cortical slices, where background synaptic input changes the slope of the firing-rate curve~\cite{chance2002gain}.
+Dopamine acting on D1 receptors steepens the curve of prefrontal pyramidal cells and also shifts it toward lower inputs~\cite{thurley2008dopamine}.
+
+\paragraph{Locus coeruleus and noradrenaline.}
+The locus coeruleus is a small brainstem nucleus that sends noradrenaline to the whole cortex.
+The proposal that catecholamines act as a gain control comes from a network model~\cite{servanschreiber1990network}.
+The adaptive gain theory adds two firing modes, with phasic bursts after task decisions and high tonic firing during disengagement, and rests on monkey recordings~\cite{astonjones2005integrative}.
+Pupil size is the usual stand-in for locus coeruleus activity in people.
+It follows locus coeruleus firing, but it follows activity in other regions as well~\cite{joshi2016relationships}.
+
+\paragraph{Midbrain dopamine.}
+Midbrain dopamine neurons signal the difference between received and predicted reward in brief bursts~\cite{schultz1997neural}.
+A tonic background level, separate from the bursts, is proposed to set the responsiveness of the system~\cite{grace1991phasic}.
+In the prefrontal cortex the effect of both catecholamines follows an inverted U.
+Local blockade of D1 receptors could strengthen the memory fields of prefrontal neurons~\cite{williams1995modulation}.
+Low D1 stimulation sharpened spatial tuning, and high stimulation suppressed delay firing for all directions~\cite{vijayraghavan2007inverted}.
+Too little or too much of either catecholamine impairs prefrontal function~\cite{arnsten2011catecholamine}.
+
+\paragraph{Human evidence.}
+The human imaging evidence that noradrenaline equals global gain is indirect and mixed.
+Pupil measures correlate with the global strength of functional connectivity~\cite{eldar2013effects}, and larger pupils go with more integrated networks and better performance~\cite{shine2016dynamics}.
+Raising gain in a whole-brain model produces a transition to integration, which is a model result~\cite{shine2018modulation}.
+Raising catecholamine levels with a drug, however, reduced the correlations between regions at rest~\cite{vandenbrink2016catecholaminergic}.
+None of these studies measures gain.
+In the simulator, gain is therefore an explicit parameter whose effect can be examined, and not a claim about noradrenaline.
+
+\subsection{From neural activity to the BOLD signal}
+
+fMRI does not measure neurons.
+It measures the blood-oxygen-level-dependent (BOLD) signal, which depends on how much deoxygenated haemoglobin a voxel contains.
+Active tissue triggers more blood flow than it needs, so oxygenation rises and the signal goes up, slowly.
+The standard response used by analysis software peaks about 5~s after a brief event and dips below baseline at about 15~s.
+In simultaneous recordings in monkey visual cortex, the signal followed local field potentials, which reflect synaptic input and local processing, more closely than spiking output~\cite{logothetis2001neurophysiological}.
+
+\paragraph{The balloon model.}
+The balloon model states this chain as differential equations~\cite{buxton1998dynamics,friston2000nonlinear,friston2003dynamic}.
+Neural activity $z$ raises a vasodilatory signal $s$, the signal raises blood inflow $f$, and inflow inflates the venous compartment of volume $v$ and washes out deoxyhaemoglobin $q$:
+\begin{align}
+\dot s &= z - \kappa_s\, s - \gamma\,(f-1), \label{eq:balloon-s}\\
+\dot f &= s, \label{eq:balloon-f}\\
+\tau_h\,\dot v &= f - v^{1/\alpha}, \label{eq:balloon-v}\\
+\tau_h\,\dot q &= \frac{f\,\bigl(1-(1-\rho)^{1/f}\bigr)}{\rho} - v^{1/\alpha}\,\frac{q}{v}. \label{eq:balloon-q}
+\end{align}
+Flow, volume and deoxyhaemoglobin are relative to rest, so $f=v=q=1$ and $s=0$ without activity.
+The measured signal is a fixed combination of volume and deoxyhaemoglobin:
+\begin{equation}
+y = V_0\,\bigl[\,k_1\,(1-q) + k_2\,(1-q/v) + k_3\,(1-v)\,\bigr],
+\qquad k_1 = 7\rho,\quad k_2 = 2,\quad k_3 = 2\rho-0.2. \label{eq:balloon-y}
+\end{equation}
+The values of Friston et al.\ (their Table~1) are a signal decay rate $\kappa_s=0.65$~s$^{-1}$, a flow-dependent elimination rate $\gamma=0.41$~s$^{-1}$, a transit time $\tau_h=0.98$~s, Grubb's exponent $\alpha=0.32$, a resting oxygen extraction fraction $\rho=0.34$ and a resting blood volume fraction $V_0=0.02$~\cite{friston2003dynamic}.
+The coefficients $k_1$ to $k_3$ assume a field strength of 1.5~T and an echo time of 40~ms~\cite{stephan2007comparing}.
+The data of Section~\ref{sec:test} were acquired at 3~T~\cite{poldrack2016phenomewide}.
+This changes the scale of the signal and the weighting of $q$ against $v$, and it is a stated limit of the model.
+
+\paragraph{Negative signals and inhibition.}
+A sustained signal below baseline mostly reflects neural activity below baseline.
+In human visual cortex it came with reduced blood flow and oxygen consumption~\cite{shmuel2002sustained}, and in monkey visual cortex with field potentials and spiking below their resting level~\cite{shmuel2006negative}.
+Whether inhibition itself raises or lowers the signal has no single answer.
+Active interneurons can dilate or constrict nearby vessels depending on their type~\cite{cauli2004cortical}, and driving them with light increased blood flow while local spiking fell~\cite{anenberg2015optogenetic}.
+The silencing that inhibition causes has the opposite effect: net hyperpolarisation went with arteriolar constriction and lower oxygenation~\cite{devor2007suppressed}.
+The simulator drives the balloon model from excitatory activity only, which is common and is a choice.
+
+\paragraph{Variability.}
+The shape of the response varies between people, and less between sessions of one person~\cite{aguirre1998variability}.
+In 20 people it varied more across people than across regions, and a timing error of 1~s biased the estimates~\cite{handwerker2004variation}.
+The simulator uses one shape for every region and person.
+
+\subsection{What is established and what is only repeated}
+
+\begin{table}[H]
+\centering\small
+\caption{Claims of this section sorted by the strength of their evidence.}
+\label{tab:established}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.46\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}}
+\toprule
+Established & Repeated, but weak or oversimplified\\
+\midrule
+The networks replicate across large samples~\cite{yeo2011organization,power2011functional} & Each network has one function\\
+The default network is suppressed in outward tasks, more with difficulty, and the suppression is neural~\cite{mckiernan2003parametric,ossandon2011transient} & The default network is simply task-negative; more default activity always means a lapse (the opposite was found in stable performance~\cite{esterman2013zone})\\
+Insula and anterior cingulate cortex respond in almost every task~\cite{dosenbach2006core} & The human insula is proven to switch the networks~\cite{smith2011network,chen2013causal}\\
+Signs of the basal-ganglia projections; D1 and D2 receptors on separate pathways~\cite{nambu2002functional,gerfen1990d1} & The two pathways oppose each other during natural behaviour~\cite{cui2013concurrent}\\
+Reticular inhibition sets thalamic gain in mice~\cite{wimmer2015thalamic} & The same is shown in humans\\
+Gain is a real cellular quantity, and dopamine changes it in vitro~\cite{chance2002gain,thurley2008dopamine} & Noradrenaline multiplies the gain of the whole human cortex~\cite{vandenbrink2016catecholaminergic}\\
+Structure constrains function: connectome and resting correlation agree at $r$ of about 0.4 to 0.7~\cite{honey2009predicting} & A connectome alone predicts task maps\\
+A sustained negative BOLD signal mostly reflects reduced neural activity~\cite{shmuel2006negative} & Inhibition has one fixed effect on the BOLD signal~\cite{anenberg2015optogenetic,devor2007suppressed}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The row on structure and function matters for the test of Section~\ref{sec:test}.
+In five people the structural and the resting functional connectivity correlated at $r=0.66$ with 66 regions and at $r=0.36$ with 998 regions~\cite{honey2009predicting}.
+Published high accuracies for task maps come from activity flow, which predicts each region from the measured task activity of all other regions and their resting connectivity~\cite{cole2016activity}.
+That method receives far more than the regions a task drives, so it is a reference for the simulator and not a like-for-like competitor.

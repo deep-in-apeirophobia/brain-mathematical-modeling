@@ -1,0 +1,932 @@
+{
+ "all_participants": {
+  "label": "all_participants",
+  "tasks": [
+   "stopsignal",
+   "taskswitch",
+   "bart",
+   "scap",
+   "pamret"
+  ],
+  "control_fit_r": 0.44363830973263757,
+  "control_params": {
+   "G": 1.6662557252005765,
+   "lam": 0.00048273116337431605,
+   "kappa": 29.990632824838798,
+   "A": 7.3073936113356766,
+   "w_sub": 2.966177305855183,
+   "w_cb": 3.8237725818258106
+  },
+  "n": {
+   "stopsignal": {
+    "adhd": 39,
+    "control": 119,
+    "excluded": {
+     "control": 0,
+     "adhd": 0
+    }
+   },
+   "taskswitch": {
+    "adhd": 39,
+    "control": 119,
+    "excluded": {
+     "control": 0,
+     "adhd": 0
+    }
+   },
+   "bart": {
+    "adhd": 41,
+    "control": 123,
+    "excluded": {
+     "control": 0,
+     "adhd": 0
+    }
+   },
+   "scap": {
+    "adhd": 36,
+    "control": 116,
+    "excluded": {
+     "control": 0,
+     "adhd": 0
+    }
+   },
+   "pamret": {
+    "adhd": 32,
+    "control": 74,
+    "excluded": {
+     "control": 0,
+     "adhd": 0
+    }
+   }
+  },
+  "difference": {
+   "stopsignal": {
+    "n_adhd": 39,
+    "n_control": 119,
+    "max_abs_t": 2.462197699154134,
+    "p_max": 0.4595404595404595,
+    "n_regions_abs_t_over_3": 0,
+    "split_half_r": 0.11558184073549743,
+    "split_half_r_ci": [
+     -0.17692261254356187,
+     0.3471664466736474
+    ],
+    "split_half_r_permuted": -0.003017040712316853,
+    "split_half_r_permuted_95": 0.31867672556266324,
+    "mean_t_by_network": {
+     "Vis": -0.33780326331692073,
+     "SomMot": -1.7377795799149724,
+     "DorsAttn": -1.267285426971871,
+     "SalVentAttn": -1.3549809482699988,
+     "Limbic": -0.2237511569386818,
+     "Cont": -0.6167417586305407,
+     "Default": -0.2808528008380261,
+     "Subcortex": -0.23120598195581232
+    }
+   },
+   "taskswitch": {
+    "n_adhd": 39,
+    "n_control": 119,
+    "max_abs_t": 1.6332470588145434,
+    "p_max": 0.958041958041958,
+    "n_regions_abs_t_over_3": 0,
+    "split_half_r": -0.019971670171058834,
+    "split_half_r_ci": [
+     -0.31051643590423383,
+     0.2099838342560257
+    ],
+    "split_half_r_permuted": -0.021838917206441114,
+    "split_half_r_permuted_95": 0.25889224051124876,
+    "mean_t_by_network": {
+     "Vis": -0.13449845378729733,
+     "SomMot": 0.012392930568055849,
+     "DorsAttn": -0.4844189692906647,
+     "SalVentAttn": 0.0416652246047103,
+     "Limbic": -0.07645657950615245,
+     "Cont": -0.0006801473757728383,
+     "Default": 0.5840056803445091,
+     "Subcortex": -0.12574750311739671
+    }
+   },
+   "bart": {
+    "n_adhd": 41,
+    "n_control": 123,
+    "max_abs_t": 2.549742969807314,
+    "p_max": 0.42857142857142855,
+    "n_regions_abs_t_over_3": 0,
+    "split_half_r": 0.14125794542602993,
+    "split_half_r_ci": [
+     -0.12050933143102792,
+     0.34781887391225164
+    ],
+    "split_half_r_permuted": -0.01138400228981963,
+    "split_half_r_permuted_95": 0.24752476207370888,
+    "mean_t_by_network": {
+     "Vis": -0.46449073214604625,
+     "SomMot": 0.1455442470891128,
+     "DorsAttn": -0.2504586770261271,
+     "SalVentAttn": -0.27493857463918003,
+     "Limbic": -0.457962715444371,
+     "Cont": -1.2674547697012792,
+     "Default": -0.8465408444928095,
+     "Subcortex": -0.7633842740908062
+    }
+   },
+   "scap": {
+    "n_adhd": 36,
+    "n_control": 116,
+    "max_abs_t": 1.8401563104024075,
+    "p_max": 0.9170829170829171,
+    "n_regions_abs_t_over_3": 0,
+    "split_half_r": -0.19227239857293627,
+    "split_half_r_ci": [
+     -0.4287172981947283,
+     0.0720734668988559
+    ],
+    "split_half_r_permuted": 0.03578154921248294,
+    "split_half_r_permuted_95": 0.2841476910681606,
+    "mean_t_by_network": {
+     "Vis": 0.3350197038174025,
+     "SomMot": 0.24466096469657,
+     "DorsAttn": 0.1759759093475954,
+     "SalVentAttn": 0.5644758501145866,
+     "Limbic": 0.859977757083376,
+     "Cont": 0.763716173024969,
+     "Default": 0.7053558440690038,
+     "Subcortex": 0.4894218666944301
+    }
+   },
+   "pamret": {
+    "n_adhd": 32,
+    "n_control": 74,
+    "max_abs_t": 2.531691842183656,
+    "p_max": 0.4775224775224775,
+    "n_regions_abs_t_over_3": 0,
+    "split_half_r": 0.15900863144967312,
+    "split_half_r_ci": [
+     -0.07348461658273452,
+     0.35078759375839375
+    ],
+    "split_half_r_permuted": -0.00612412895229266,
+    "split_half_r_permuted_95": 0.24952398885886629,
+    "mean_t_by_network": {
+     "Vis": -0.04476585975010051,
+     "SomMot": 0.5503618225030842,
+     "DorsAttn": -0.6835672705828798,
+     "SalVentAttn": -0.38905185929729197,
+     "Limbic": -0.294727034959474,
+     "Cont": -0.9666776135099108,
+     "Default": 0.03213555693851411,
+     "Subcortex": -0.4653081977184796
+    }
+   }
+  },
+  "parameters": {
+   "g": {
+    "meaning": "global gain (noradrenaline)",
+    "per_task": {
+     "stopsignal": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.1384771735414534,
+      "held_out_r": 0.5428945933568906,
+      "null_95": 0.3591016003536804,
+      "p_perm": 0.003996003996003996
+     },
+     "taskswitch": {
+      "step_chosen": -0.1,
+      "fit_r_other_tasks": 0.2216707231853686,
+      "held_out_r": 0.187281556725132,
+      "null_95": 0.29194968845878805,
+      "p_perm": 0.16083916083916083
+     },
+     "bart": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.24929644103449525,
+      "held_out_r": 0.09961752338472325,
+      "null_95": 0.24157743860187142,
+      "p_perm": 0.23776223776223776
+     },
+     "scap": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.21642758236415044,
+      "held_out_r": 0.23109295806610244,
+      "null_95": 0.3303013038642822,
+      "p_perm": 0.14185814185814186
+     },
+     "pamret": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.28225194425799965,
+      "held_out_r": -0.03220448950929444,
+      "null_95": 0.3362512871091716,
+      "p_perm": 0.5494505494505495
+     }
+    },
+    "mean_held_out_r": 0.20573642840471082,
+    "tasks_above_null": 1,
+    "same_sign": true,
+    "supported": false
+   },
+   "g_str": {
+    "meaning": "striatal gain (dopamine)",
+    "per_task": {
+     "stopsignal": {
+      "step_chosen": 0.1,
+      "fit_r_other_tasks": 0.14252652307249297,
+      "held_out_r": -0.19799517575643974,
+      "null_95": 0.22304003832526534,
+      "p_perm": 0.9340659340659341
+     },
+     "taskswitch": {
+      "step_chosen": 0.1,
+      "fit_r_other_tasks": 0.09048375868174229,
+      "held_out_r": 0.010175881806562963,
+      "null_95": 0.21022530797316183,
+      "p_perm": 0.4695304695304695
+     },
+     "bart": {
+      "step_chosen": 0.1,
+      "fit_r_other_tasks": 0.042995319934517384,
+      "held_out_r": 0.20012963679546256,
+      "null_95": 0.22808640292221835,
+      "p_perm": 0.07892107892107893
+     },
+     "scap": {
+      "step_chosen": 0.1,
+      "fit_r_other_tasks": 0.06003782387422973,
+      "held_out_r": 0.13195962103661318,
+      "null_95": 0.22907459686979958,
+      "p_perm": 0.17382617382617382
+     },
+     "pamret": {
+      "step_chosen": 0.3,
+      "fit_r_other_tasks": 0.036194568523115235,
+      "held_out_r": 0.2266006357425946,
+      "null_95": 0.2069717059731391,
+      "p_perm": 0.03696303696303696
+     }
+    },
+    "mean_held_out_r": 0.0741741199249587,
+    "tasks_above_null": 1,
+    "same_sign": true,
+    "supported": false
+   },
+   "kappa": {
+    "meaning": "default-network suppression",
+    "per_task": {
+     "stopsignal": {
+      "step_chosen": -0.1,
+      "fit_r_other_tasks": 0.14357475816191623,
+      "held_out_r": -0.2337111037941333,
+      "null_95": 0.21566626662759736,
+      "p_perm": 0.948051948051948
+     },
+     "taskswitch": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.04894808315978283,
+      "held_out_r": 0.26773909942203583,
+      "null_95": 0.2860842036437746,
+      "p_perm": 0.06393606393606394
+     },
+     "bart": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.06805813284199742,
+      "held_out_r": 0.19129890069317743,
+      "null_95": 0.21645321423031305,
+      "p_perm": 0.07992007992007992
+     },
+     "scap": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.11116311527383976,
+      "held_out_r": 0.01887897096580807,
+      "null_95": 0.1985489319207888,
+      "p_perm": 0.42357642357642356
+     },
+     "pamret": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.1045375989611584,
+      "held_out_r": 0.04538103621653353,
+      "null_95": 0.21090915967758625,
+      "p_perm": 0.3306693306693307
+     }
+    },
+    "mean_held_out_r": 0.05791738070068431,
+    "tasks_above_null": 0,
+    "same_sign": true,
+    "supported": false
+   },
+   "lam_thal": {
+    "meaning": "reticular gating of thalamus",
+    "per_task": {
+     "stopsignal": {
+      "step_chosen": 0.3,
+      "fit_r_other_tasks": 0.09989239551339202,
+      "held_out_r": 0.14311924432761247,
+      "null_95": 0.18543606263287188,
+      "p_perm": 0.11188811188811189
+     },
+     "taskswitch": {
+      "step_chosen": 0.3,
+      "fit_r_other_tasks": 0.10196350169952892,
+      "held_out_r": 0.13483481958306484,
+      "null_95": 0.18678564760761834,
+      "p_perm": 0.12487512487512488
+     },
+     "bart": {
+      "step_chosen": 0.3,
+      "fit_r_other_tasks": 0.13323389707666494,
+      "held_out_r": 0.009753238074520743,
+      "null_95": 0.20355854051702726,
+      "p_perm": 0.4995004995004995
+     },
+     "scap": {
+      "step_chosen": 0.3,
+      "fit_r_other_tasks": 0.11819379433087754,
+      "held_out_r": 0.0699136490576704,
+      "null_95": 0.16132340758304686,
+      "p_perm": 0.24475524475524477
+     },
+     "pamret": {
+      "step_chosen": 0.3,
+      "fit_r_other_tasks": 0.08940523776071711,
+      "held_out_r": 0.18506787533831207,
+      "null_95": 0.16537228366989526,
+      "p_perm": 0.03696303696303696
+     }
+    },
+    "mean_held_out_r": 0.10853776527623611,
+    "tasks_above_null": 1,
+    "same_sign": true,
+    "supported": false
+   },
+   "w_cs": {
+    "meaning": "cortico-striatal coupling",
+    "per_task": {
+     "stopsignal": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.13999858966583664,
+      "held_out_r": -0.1936485689956473,
+      "null_95": 0.2239437338711693,
+      "p_perm": 0.935064935064935
+     },
+     "taskswitch": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.08615820507588517,
+      "held_out_r": 0.021712969364158508,
+      "null_95": 0.19882883986789524,
+      "p_perm": 0.4325674325674326
+     },
+     "bart": {
+      "step_chosen": -0.1,
+      "fit_r_other_tasks": 0.042728685353438954,
+      "held_out_r": 0.19460873897122075,
+      "null_95": 0.2239440281409739,
+      "p_perm": 0.08091908091908091
+     },
+     "scap": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.060620924923135255,
+      "held_out_r": 0.1238620899751582,
+      "null_95": 0.22673093216916093,
+      "p_perm": 0.1918081918081918
+     },
+     "pamret": {
+      "step_chosen": -0.1,
+      "fit_r_other_tasks": 0.03692446349710664,
+      "held_out_r": 0.21782562639655,
+      "null_95": 0.20042474979303285,
+      "p_perm": 0.03596403596403597
+     }
+    },
+    "mean_held_out_r": 0.07287217114228803,
+    "tasks_above_null": 1,
+    "same_sign": true,
+    "supported": false
+   },
+   "G": {
+    "meaning": "cortico-cortical coupling",
+    "per_task": {
+     "stopsignal": {
+      "step_chosen": -0.1,
+      "fit_r_other_tasks": 0.05316867135061745,
+      "held_out_r": 0.5325446477102902,
+      "null_95": 0.2942091252750047,
+      "p_perm": 0.000999000999000999
+     },
+     "taskswitch": {
+      "step_chosen": -0.1,
+      "fit_r_other_tasks": 0.14836563317752835,
+      "held_out_r": 0.15175680040264655,
+      "null_95": 0.23283686524242497,
+      "p_perm": 0.14385614385614387
+     },
+     "bart": {
+      "step_chosen": -0.1,
+      "fit_r_other_tasks": 0.24701824970522915,
+      "held_out_r": -0.24285366570815659,
+      "null_95": 0.3386862663611847,
+      "p_perm": 0.8821178821178821
+     },
+     "scap": {
+      "step_chosen": -0.1,
+      "fit_r_other_tasks": 0.13326006876494487,
+      "held_out_r": 0.2121790580529806,
+      "null_95": 0.26766546161213983,
+      "p_perm": 0.0999000999000999
+     },
+     "pamret": {
+      "step_chosen": -0.1,
+      "fit_r_other_tasks": 0.1634067101144402,
+      "held_out_r": 0.09159249265499923,
+      "null_95": 0.21261979186840418,
+      "p_perm": 0.25274725274725274
+     }
+    },
+    "mean_held_out_r": 0.149043866622552,
+    "tasks_above_null": 1,
+    "same_sign": true,
+    "supported": false
+   }
+  }
+ },
+ "after_exclusions": {
+  "label": "after_exclusions",
+  "tasks": [
+   "stopsignal",
+   "taskswitch",
+   "bart",
+   "scap",
+   "pamret"
+  ],
+  "control_fit_r": 0.4403915732286582,
+  "control_params": {
+   "G": 1.8330276045022886,
+   "lam": 2.120515182452288e-06,
+   "kappa": 29.23781784819522,
+   "A": 4.57378631068306,
+   "w_sub": 2.067796615243733,
+   "w_cb": 3.9999955005593897
+  },
+  "n": {
+   "stopsignal": {
+    "adhd": 38,
+    "control": 117,
+    "excluded": {
+     "control": 2,
+     "adhd": 1
+    }
+   },
+   "taskswitch": {
+    "adhd": 39,
+    "control": 117,
+    "excluded": {
+     "control": 2,
+     "adhd": 0
+    }
+   },
+   "bart": {
+    "adhd": 41,
+    "control": 121,
+    "excluded": {
+     "control": 2,
+     "adhd": 0
+    }
+   },
+   "scap": {
+    "adhd": 34,
+    "control": 115,
+    "excluded": {
+     "control": 1,
+     "adhd": 2
+    }
+   },
+   "pamret": {
+    "adhd": 32,
+    "control": 72,
+    "excluded": {
+     "control": 2,
+     "adhd": 0
+    }
+   }
+  },
+  "difference": {
+   "stopsignal": {
+    "n_adhd": 38,
+    "n_control": 117,
+    "max_abs_t": 2.693714762918797,
+    "p_max": 0.29270729270729273,
+    "n_regions_abs_t_over_3": 0,
+    "split_half_r": 0.14938568910151953,
+    "split_half_r_ci": [
+     -0.14374848166280507,
+     0.3766034833499333
+    ],
+    "split_half_r_permuted": -0.021654993494520543,
+    "split_half_r_permuted_95": 0.3120011811708407,
+    "mean_t_by_network": {
+     "Vis": -0.4519797536211101,
+     "SomMot": -1.8800729453058638,
+     "DorsAttn": -1.307571923413968,
+     "SalVentAttn": -1.3287098671454314,
+     "Limbic": -0.33595003309760285,
+     "Cont": -0.5557476108963705,
+     "Default": -0.3446353943405644,
+     "Subcortex": -0.15685820603961126
+    }
+   },
+   "taskswitch": {
+    "n_adhd": 39,
+    "n_control": 117,
+    "max_abs_t": 1.5821977325254155,
+    "p_max": 0.971028971028971,
+    "n_regions_abs_t_over_3": 0,
+    "split_half_r": -0.014569178903189033,
+    "split_half_r_ci": [
+     -0.3449949650342381,
+     0.2841648736289546
+    ],
+    "split_half_r_permuted": 0.001066098669613479,
+    "split_half_r_permuted_95": 0.3477354282592349,
+    "mean_t_by_network": {
+     "Vis": -0.16783554368268608,
+     "SomMot": -0.02509840549598852,
+     "DorsAttn": -0.536917777983466,
+     "SalVentAttn": -0.011066587199168683,
+     "Limbic": 0.0007531783188705145,
+     "Cont": -0.039796362839440096,
+     "Default": 0.5757835293633923,
+     "Subcortex": -0.09545515379378319
+    }
+   },
+   "bart": {
+    "n_adhd": 41,
+    "n_control": 121,
+    "max_abs_t": 2.5950281997599993,
+    "p_max": 0.36863136863136864,
+    "n_regions_abs_t_over_3": 0,
+    "split_half_r": 0.17421619332537666,
+    "split_half_r_ci": [
+     -0.08487557463860719,
+     0.39979519412275794
+    ],
+    "split_half_r_permuted": -0.015137434143975823,
+    "split_half_r_permuted_95": 0.26718933919265647,
+    "mean_t_by_network": {
+     "Vis": -0.4420361147660931,
+     "SomMot": 0.14969083215617046,
+     "DorsAttn": -0.26016713520213897,
+     "SalVentAttn": -0.26008320601164653,
+     "Limbic": -0.5157692339720944,
+     "Cont": -1.273358557055495,
+     "Default": -0.9097807411068659,
+     "Subcortex": -0.7606799498998914
+    }
+   },
+   "scap": {
+    "n_adhd": 34,
+    "n_control": 115,
+    "max_abs_t": 2.8677896721056806,
+    "p_max": 0.2097902097902098,
+    "n_regions_abs_t_over_3": 0,
+    "split_half_r": -0.09556937654283956,
+    "split_half_r_ci": [
+     -0.3633373259662945,
+     0.1665084151003754
+    ],
+    "split_half_r_permuted": -0.0037910167355528226,
+    "split_half_r_permuted_95": 0.329749747033982,
+    "mean_t_by_network": {
+     "Vis": 0.4758537584577403,
+     "SomMot": 0.46069144726839856,
+     "DorsAttn": 0.35445557922925675,
+     "SalVentAttn": 0.7928749589453793,
+     "Limbic": 1.4783543188185315,
+     "Cont": 0.8189675850659984,
+     "Default": 0.8292641378164783,
+     "Subcortex": 0.7998221504748656
+    }
+   },
+   "pamret": {
+    "n_adhd": 32,
+    "n_control": 72,
+    "max_abs_t": 2.711390672828568,
+    "p_max": 0.4065934065934066,
+    "n_regions_abs_t_over_3": 0,
+    "split_half_r": 0.17790107037746822,
+    "split_half_r_ci": [
+     -0.08813963175774298,
+     0.4195920614722979
+    ],
+    "split_half_r_permuted": 0.008575004401419629,
+    "split_half_r_permuted_95": 0.25414591290037164,
+    "mean_t_by_network": {
+     "Vis": -0.04650298241204964,
+     "SomMot": 0.5602052398118312,
+     "DorsAttn": -0.6485667776069869,
+     "SalVentAttn": -0.3818409386783456,
+     "Limbic": -0.27343766901679073,
+     "Cont": -1.006894572516689,
+     "Default": 0.025485243040171794,
+     "Subcortex": -0.5076048907910117
+    }
+   }
+  },
+  "parameters": {
+   "g": {
+    "meaning": "global gain (noradrenaline)",
+    "per_task": {
+     "stopsignal": {
+      "step_chosen": -0.1,
+      "fit_r_other_tasks": 0.16788474337105308,
+      "held_out_r": 0.5431062878760552,
+      "null_95": 0.40770537065200163,
+      "p_perm": 0.005994005994005994
+     },
+     "taskswitch": {
+      "step_chosen": -0.1,
+      "fit_r_other_tasks": 0.2562922374454549,
+      "held_out_r": 0.18947631157844821,
+      "null_95": 0.3288730226092508,
+      "p_perm": 0.1878121878121878
+     },
+     "bart": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.2546993298056194,
+      "held_out_r": 0.16978249691488578,
+      "null_95": 0.27825407253110235,
+      "p_perm": 0.18581418581418582
+     },
+     "scap": {
+      "step_chosen": -0.1,
+      "fit_r_other_tasks": 0.2441279499332087,
+      "held_out_r": 0.23813346162743282,
+      "null_95": 0.32322520019710693,
+      "p_perm": 0.12187812187812187
+     },
+     "pamret": {
+      "step_chosen": -0.1,
+      "fit_r_other_tasks": 0.31078804256667947,
+      "held_out_r": -0.028506908906450225,
+      "null_95": 0.3404253679242607,
+      "p_perm": 0.5354645354645354
+     }
+    },
+    "mean_held_out_r": 0.22239832981807436,
+    "tasks_above_null": 1,
+    "same_sign": true,
+    "supported": false
+   },
+   "g_str": {
+    "meaning": "striatal gain (dopamine)",
+    "per_task": {
+     "stopsignal": {
+      "step_chosen": 0.1,
+      "fit_r_other_tasks": 0.133109198343254,
+      "held_out_r": -0.23049109715525237,
+      "null_95": 0.23775737809467434,
+      "p_perm": 0.948051948051948
+     },
+     "taskswitch": {
+      "step_chosen": 0.1,
+      "fit_r_other_tasks": 0.07749509285815656,
+      "held_out_r": -0.00803467521486265,
+      "null_95": 0.2108889674779082,
+      "p_perm": 0.5104895104895105
+     },
+     "bart": {
+      "step_chosen": 0.1,
+      "fit_r_other_tasks": 0.024007641421165515,
+      "held_out_r": 0.20591513053310154,
+      "null_95": 0.2151346512135038,
+      "p_perm": 0.06493506493506493
+     },
+     "scap": {
+      "step_chosen": 0.1,
+      "fit_r_other_tasks": 0.04773619743296569,
+      "held_out_r": 0.11100090648590082,
+      "null_95": 0.24558379842557285,
+      "p_perm": 0.24375624375624375
+     },
+     "pamret": {
+      "step_chosen": 0.3,
+      "fit_r_other_tasks": 0.019616220367948446,
+      "held_out_r": 0.2226901489787945,
+      "null_95": 0.20053140682125267,
+      "p_perm": 0.03396603396603397
+     }
+    },
+    "mean_held_out_r": 0.06021608272553637,
+    "tasks_above_null": 1,
+    "same_sign": true,
+    "supported": false
+   },
+   "kappa": {
+    "meaning": "default-network suppression",
+    "per_task": {
+     "stopsignal": {
+      "step_chosen": -0.1,
+      "fit_r_other_tasks": 0.1387217811513214,
+      "held_out_r": -0.3862392206950017,
+      "null_95": 0.22101575301824652,
+      "p_perm": 0.997002997002997
+     },
+     "taskswitch": {
+      "step_chosen": 0.1,
+      "fit_r_other_tasks": 0.011581289685899308,
+      "held_out_r": -0.16770181552798485,
+      "null_95": 0.23563920813749303,
+      "p_perm": 0.8451548451548452
+     },
+     "bart": {
+      "step_chosen": 0.3,
+      "fit_r_other_tasks": 0.07118603167835161,
+      "held_out_r": -0.3696316876840355,
+      "null_95": 0.2369007288027489,
+      "p_perm": 0.999000999000999
+     },
+     "scap": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.06682302335232122,
+      "held_out_r": -0.04703315032114984,
+      "null_95": 0.19115645414200147,
+      "p_perm": 0.6743256743256744
+     },
+     "pamret": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.045850564098513236,
+      "held_out_r": 0.03685668669408212,
+      "null_95": 0.214209220414354,
+      "p_perm": 0.37662337662337664
+     }
+    },
+    "mean_held_out_r": -0.18674983750681798,
+    "tasks_above_null": 0,
+    "same_sign": false,
+    "supported": false
+   },
+   "lam_thal": {
+    "meaning": "reticular gating of thalamus",
+    "per_task": {
+     "stopsignal": {
+      "step_chosen": 0.1,
+      "fit_r_other_tasks": 0.10006420942601797,
+      "held_out_r": 0.13425609036110656,
+      "null_95": 0.1796930953135305,
+      "p_perm": 0.11488511488511488
+     },
+     "taskswitch": {
+      "step_chosen": 0.1,
+      "fit_r_other_tasks": 0.10474510681143473,
+      "held_out_r": 0.11553250081943948,
+      "null_95": 0.1969053773758245,
+      "p_perm": 0.17182817182817184
+     },
+     "bart": {
+      "step_chosen": 0.1,
+      "fit_r_other_tasks": 0.13433490620808394,
+      "held_out_r": -0.0028266967671573416,
+      "null_95": 0.17885950548082388,
+      "p_perm": 0.5384615384615384
+     },
+     "scap": {
+      "step_chosen": 0.1,
+      "fit_r_other_tasks": 0.11379034818042165,
+      "held_out_r": 0.07935153534349182,
+      "null_95": 0.1595497531866928,
+      "p_perm": 0.2097902097902098
+     },
+     "pamret": {
+      "step_chosen": 0.1,
+      "fit_r_other_tasks": 0.08157835743922012,
+      "held_out_r": 0.20819949830829793,
+      "null_95": 0.17029517701071115,
+      "p_perm": 0.01898101898101898
+     }
+    },
+    "mean_held_out_r": 0.10690258561303567,
+    "tasks_above_null": 1,
+    "same_sign": true,
+    "supported": false
+   },
+   "w_cs": {
+    "meaning": "cortico-striatal coupling",
+    "per_task": {
+     "stopsignal": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.13038947856217198,
+      "held_out_r": -0.22693147523207755,
+      "null_95": 0.23433115688619627,
+      "p_perm": 0.9470529470529471
+     },
+     "taskswitch": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.07351437044128847,
+      "held_out_r": 0.0005689572514565871,
+      "null_95": 0.20011572115709947,
+      "p_perm": 0.4905094905094905
+     },
+     "bart": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.023346113340704952,
+      "held_out_r": 0.20124198565379064,
+      "null_95": 0.20610356240269045,
+      "p_perm": 0.06393606393606394
+     },
+     "scap": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.04785106029762755,
+      "held_out_r": 0.10322219782610026,
+      "null_95": 0.24656568404369647,
+      "p_perm": 0.2627372627372627
+     },
+     "pamret": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.019525416374817486,
+      "held_out_r": 0.2165247735173405,
+      "null_95": 0.19068360838493817,
+      "p_perm": 0.03596403596403597
+     }
+    },
+    "mean_held_out_r": 0.05892528780332209,
+    "tasks_above_null": 1,
+    "same_sign": true,
+    "supported": false
+   },
+   "G": {
+    "meaning": "cortico-cortical coupling",
+    "per_task": {
+     "stopsignal": {
+      "step_chosen": -0.1,
+      "fit_r_other_tasks": 0.07080858255228778,
+      "held_out_r": 0.5628687702565927,
+      "null_95": 0.3622464949313784,
+      "p_perm": 0.000999000999000999
+     },
+     "taskswitch": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.1732845729473917,
+      "held_out_r": 0.14952491581173102,
+      "null_95": 0.2505681035431574,
+      "p_perm": 0.17782217782217782
+     },
+     "bart": {
+      "step_chosen": -0.1,
+      "fit_r_other_tasks": 0.2594672300821,
+      "held_out_r": -0.19176581986265623,
+      "null_95": 0.3205560018101684,
+      "p_perm": 0.8651348651348651
+     },
+     "scap": {
+      "step_chosen": -0.1,
+      "fit_r_other_tasks": 0.16010694879490056,
+      "held_out_r": 0.20567530528614159,
+      "null_95": 0.2948097704219941,
+      "p_perm": 0.15784215784215785
+     },
+     "pamret": {
+      "step_chosen": -0.3,
+      "fit_r_other_tasks": 0.1888312797247187,
+      "held_out_r": 0.08733808870242306,
+      "null_95": 0.2352973642028045,
+      "p_perm": 0.29270729270729273
+     }
+    },
+    "mean_held_out_r": 0.1627282520388464,
+    "tasks_above_null": 1,
+    "same_sign": true,
+    "supported": false
+   }
+  }
+ },
+ "exclusion_rules": {
+  "max_miss_fraction": 0.25,
+  "max_mean_fd_mm": 0.5,
+  "n_excluded_by_task": {
+   "stopsignal": 4,
+   "taskswitch": 3,
+   "bart": 2,
+   "scap": 8,
+   "pamret": 2
+  },
+  "reasons": {
+   "stopsignal": {
+    "missed responses": 3,
+    "head motion": 1
+   },
+   "taskswitch": {
+    "missed responses": 1,
+    "head motion": 2
+   },
+   "bart": {
+    "head motion": 2
+   },
+   "scap": {
+    "missed responses": 5,
+    "head motion": 3
+   },
+   "pamret": {
+    "head motion": 2
+   }
+  }
+ },
+ "seconds": 89
+}

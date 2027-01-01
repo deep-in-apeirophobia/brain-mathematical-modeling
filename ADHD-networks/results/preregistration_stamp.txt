@@ -1,0 +1,8 @@
+Fri Jan  1 07:35:02 PM UTC 2027
+e65c6aebcda746ca86b07a20c006dbec3aefe92372c76e23fd1a9cd973e28c62  PREREGISTRATION.md
+Fri Jan  1 07:46:37 PM UTC 2027
+92c1862c4cddc43d189c93c5c85fbd0d160dbc43f05e7775a5a65e7f2e48bb94  PREREGISTRATION.md
+(amended: changes 1 and 2, before scoring on real data)
+Fri Jan  1 08:08:27 PM UTC 2027
+7ccb07f5f87ffc0dfb301deb73e36a942bb355d3896012643b706e8ac6bde5c7  PREREGISTRATION.md
+(amended after first scoring run: changes 3 and 4)

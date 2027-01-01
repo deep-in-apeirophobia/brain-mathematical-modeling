@@ -1,0 +1,17 @@
+\begin{abstract}
+This report presents a simulator of interacting brain networks and tests it on one target: predicting the fMRI activation map of a task from the regions the task drives and the timing of its events.
+The first part reviews the biology the simulator is built from: the large-scale cortical networks, the suppression of one network by another, the loops through basal ganglia, thalamus and cerebellum, neuromodulators as gain, and the haemodynamic response.
+The simulator has \NRegions{} regions, each with an excitatory and an inhibitory population, coupled through a measured human connectome; a balloon model and the standard regression turn its activity into an activation map.
+Six parameters are fitted, namely five connection strengths and the input amplitude, and everything else is measured, hand-set or computed from the resting state.
+It was scored on real data of the UCLA CNP dataset, on held-out tasks and held-out people, with the rules written beforehand and every later change logged.
+Given \KSeeds{} driven regions, its maps correlate \RSimulator{} with the measured maps, which is about the same as the average of the other tasks' maps (\RGroupMean) and far below the agreement of two halves of the sample (\RCeiling).
+It trails that average in most other random splits of the participants, and with twenty driven regions it falls to \RKTwentySimulator{} against \RKTwentyGroupMean.
+It is clearly better than seed-only activity flow (\RActflowSeeds) and spreading by distance (\RDistance), and only slightly better on average than spreading along the wiring without dynamics (\RStructural), which is not reliable across tasks or splits.
+All intervals reflect the sampling of test participants only.
+The simulator does not meet the pre-written rule for task-specific knowledge, and that check had already been withdrawn as a claim because it was too easy.
+Between adults with ADHD and controls there is no reliable difference in any of the five tasks, so no parameter change is supported; lower gain or coupling mimics a weaker copy of the control map, which is reported as a hint only, because it beats shuffled labels in one task.
+The report contains no clinical guidance.
+\end{abstract}
+
+\noindent\textbf{Keywords:}
+brain networks; Wilson--Cowan model; connectome; task fMRI; balloon model; default mode network; ADHD; held-out prediction

@@ -1,0 +1,138 @@
+% ====================================================================
+\section{The model}
+\label{sec:model}
+
+The simulator states the circuit of Section~\ref{sec:brain} as a network of \NRegions{} Wilson--Cowan regions on a measured human connectome~\cite{wilson1972excitatory}.
+Its input is the set of regions a task drives and the timing of the task's events.
+Its output is one number per region, the activation map.
+The code is in \texttt{network.py}, \texttt{model.py} and \texttt{hemo.py}.
+
+\subsection{Regions and wiring}
+
+The model has \NRegions{} regions.
+The first \NCortex{} are the cortical parcels of Schaefer et al., each with one of the seven Yeo network labels~\cite{schaefer2018local,yeo2011organization}.
+Fourteen are deep structures, seven per hemisphere: nucleus accumbens, amygdala, caudate, hippocampus, pallidum, putamen and thalamus.
+Fourteen are cerebellar nodes, one per cortical network per hemisphere~\cite{buckner2011organization}.
+
+The wiring between the \NWired{} cortical and deep regions is a group tractography matrix of the Human Connectome Project, distributed with the ENIGMA Toolbox~\cite{lariviere2021enigma}.
+Tractography gives an undirected, unsigned weight, so direction and sign are imposed by rules taken from the anatomy of Section~\ref{sec:brain}:
+\begin{itemize}
+\item cortex and cortex, cortex and thalamus: excitatory in both directions;
+\item cortex, thalamus, amygdala and hippocampus to striatum: excitatory, and the striatum sends nothing back to cortex;
+\item striatum to pallidum and pallidum to thalamus: inhibitory;
+\item amygdala and hippocampus with cortex, thalamus and each other: excitatory.
+\end{itemize}
+Two further steps are hand-set.
+Four times the median weight is added between each region and its mirror image in the other hemisphere, because tractography misses callosal fibres.
+Each weight is then divided by the square root of the strengths of its two regions, so that hubs do not dominate.
+The cerebellar loop is not in the tractography matrix.
+Each cerebellar node is tied to the cortical parcels of its network in the opposite hemisphere, with a positive sign.
+The topography follows Buckner et al.~\cite{buckner2011organization}; the weights and the sign are assumptions.
+Figure~\ref{fig:circuit} shows the circuit.
+
+\begin{figure}[!tb]\centering
+\includegraphics[width=\linewidth]{fig-circuit}
+\caption{The circuit the simulator implements: one cortical region with its excitatory and inhibitory pool, its connections to another region, the loop through striatum, pallidum and thalamus, the cerebellar loop and the two gain systems. Every projection between regions is weighted by the measured connectome, except the cerebellar loop and the added mirror-region links, which are set by hand. Gain changes the slope of a response and adds no drive.}
+\label{fig:circuit}
+\end{figure}
+
+\subsection{Equations}
+
+Each region $i$ has an excitatory pool $E_i$ and an inhibitory pool $I_i$, both between 0 and 1~\cite{wilson1972excitatory}:
+\begin{align}
+\tau_E\,\dot E_i &= -E_i + S\Bigl(g_i\bigl[\,w_{EE}E_i - w_{EI}I_i + \mathrm{exc}_i - \mathrm{inh}_i + A\,u_i(t) + b^E_i\,\bigr]\Bigr), \label{eq:wc-E}\\
+\tau_I\,\dot I_i &= -I_i + S\Bigl(g_i\bigl[\,w_{IE}E_i - w_{II}I_i + \lambda_i\,\mathrm{exc}_i + \kappa\,(DE)_i + b^I_i\,\bigr]\Bigr), \label{eq:wc-I}
+\end{align}
+with $S(x)=1/(1+e^{-x})$.
+The long-range input of a region has an excitatory and an inhibitory part:
+\begin{align}
+\mathrm{exc} &= G\,C_\mathrm{ctx}E + w_\mathrm{sub}\,\bigl(C_\mathrm{thal} + w_\mathrm{cs}\,C_\mathrm{cs} + C_\mathrm{lim}\bigr)E + w_\mathrm{cb}\,C_\mathrm{cb}E, \label{eq:wc-exc}\\
+\mathrm{inh} &= w_\mathrm{sub}\,C_\mathrm{inh}E. \label{eq:wc-inh}
+\end{align}
+The matrices $C$ are blocks of the signed, directed wiring: cortico-cortical ($C_\mathrm{ctx}$), thalamic ($C_\mathrm{thal}$), cortico-striatal ($C_\mathrm{cs}$), amygdala and hippocampus ($C_\mathrm{lim}$), cerebellar ($C_\mathrm{cb}$), and the two inhibitory projections from striatum to pallidum and from pallidum to thalamus ($C_\mathrm{inh}$).
+
+The parts have the following meaning.
+\begin{itemize}
+\item \textbf{Feedforward inhibition, $\lambda$.} A share $\lambda$ of the long-range excitation of a region lands on its inhibitory pool. In the thalamus the inhibitory pool stands for the reticular nucleus, and its share $\lambda_\mathrm{thal}$ is the reticular gating~\cite{wimmer2015thalamic}.
+\item \textbf{Default-network suppression, $\kappa$.} The matrix $D$ carries the wiring from dorsal attention, salience and control cortex onto default-network regions. Through $\kappa$ these projections drive the inhibitory pools of the default network. This is the hypothesis of Section~\ref{sec:brain}, not a measured pathway.
+\item \textbf{Gain, $g_i$.} The gain multiplies the whole input of a region. A global gain $g$ applies to every region, in the form proposed for noradrenaline~\cite{servanschreiber1990network}. A striatal gain $g_\mathrm{str}$ multiplies the striatal regions as well and stands for dopamine on striatal projection neurons.
+\item \textbf{Task input, $u_i(t)$.} The input enters the excitatory pool of the driven regions with amplitude $A$.
+\item \textbf{Biases, $b^E_i$ and $b^I_i$.} The biases are computed once, in the control state, so that every region rests at its set level without input, as in the feedback inhibition control of Deco et al.~\cite{deco2014how}. They are not re-tuned when a parameter is changed to model ADHD, so a changed parameter also shifts the resting state.
+\end{itemize}
+The equations are integrated by the Euler method with a step of 5~ms.
+
+The BOLD signal of each region follows from the change of its excitatory activity from rest, $z_i=E_i-E_i^\mathrm{rest}$, through the balloon model of Equations~\ref{eq:balloon-s} to~\ref{eq:balloon-y} with the values of Friston et al.~\cite{friston2003dynamic}.
+
+\subsection{Measured, hand-set and fitted parameters}
+
+Table~\ref{tab:params} sorts every part of the model by where its value comes from.
+Six parameters are fitted: the five connection strengths $G$, $\lambda$, $\kappa$, $w_\mathrm{sub}$ and $w_\mathrm{cb}$, and the input amplitude $A$.
+They are fitted on training tasks and training participants only (Section~\ref{sec:test}), and Table~\ref{tab:fitted} of the appendix lists the fitted values.
+
+\begin{table}[H]
+\centering\small
+\caption{Every part of the model and the origin of its value.}
+\label{tab:params}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}}
+\toprule
+Part & What it is & Source & Status\\
+\midrule
+Wiring $C$ & $\NWired\times\NWired$ weights between cortical parcels and deep structures & HCP group tractography, ENIGMA Toolbox~\cite{lariviere2021enigma} & measured\\
+Direction and sign & Striatum and pallidum project inhibition; striatum sends nothing to cortex & Anatomy of Section~\ref{sec:brain} & hand-set rule\\
+Mirror-region links & Four times the median weight between each region and its mirror image & Tractography misses callosal fibres & hand-set\\
+Cerebellar loop & Each cerebellar node tied to the cortical parcels of its network on the other side & Topography from~\cite{buckner2011organization}; weights and positive sign assumed & hand-set, not measured\\
+$\lambda$ & Share of long-range excitation landing on the target's interneurons & Section~\ref{sec:brain};~\cite{zhang2014longrange} & fitted\\
+$\kappa$ & Drive from dorsal attention, salience and control cortex onto default-network interneurons & Hypothesis, Section~\ref{sec:brain} & fitted\\
+$G$, $w_\mathrm{sub}$, $w_\mathrm{cb}$, $A$ & Coupling of cortex, deep structures and cerebellum; input amplitude & Not fixed by biology & fitted\\
+$g$, $g_\mathrm{str}$, $w_\mathrm{cs}$, $\lambda_\mathrm{thal}$ & Global gain, striatal gain, cortico-striatal coupling, reticular gating & Neutral in controls; changed one at a time for ADHD & neutral value, then varied\\
+Local circuit & $w_{EE}=3$, $w_{EI}=3$, $w_{IE}=3$, $w_{II}=0.5$; rest activity 0.15 (pallidum 0.5, striatum 0.05); $\tau_E=50$~ms, $\tau_I=25$~ms & Chosen for a stable region that does not oscillate & hand-set\\
+Rest state & Biases $b$ that hold every region at its rest level before input & As in~\cite{deco2014how} & computed\\
+BOLD constants & The six values of Section~\ref{sec:brain} & \cite{friston2003dynamic}; they assume 1.5~T and the data are 3~T~\cite{stephan2007comparing} & hand-set\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The neutral value of $\lambda_\mathrm{thal}$ is the fitted $\lambda$, and the neutral value of the other three varied parameters is 1.
+The fitted $\lambda$ is about zero (Table~\ref{tab:bounds}), so a relative change of $\lambda_\mathrm{thal}$ is a very small change.
+The resting levels follow the anatomy: the pallidum is tonically active and striatal projection neurons are nearly silent at rest~\cite{nambu2002functional}.
+
+\subsection{From task timing to an activation map}
+
+A map is read from the model in two ways.
+
+\paragraph{Full pipeline.}
+The full pipeline repeats the steps that turn a scan into a map.
+\begin{enumerate}
+\item \textbf{Input.} The driven regions receive input during each event of the task, with the real onsets and durations.
+\item \textbf{Dynamics.} Equations~\ref{eq:wc-E} and~\ref{eq:wc-I} are integrated through the whole run.
+\item \textbf{BOLD signal.} The balloon model turns the excitatory activity of each region into a signal, which is sampled every \PipeTr~s as in the scan.
+\item \textbf{Regression.} The signal of each region is regressed on the task regressor, which is the event boxcar convolved with the canonical double-gamma response, together with a constant and slow cosine drifts.
+\item \textbf{Output.} The coefficient of the task regressor in each region is the activation map.
+\end{enumerate}
+The published maps of the real data were made with the same kind of regression in FSL FEAT~\cite{gorgolewski2017preprocessed}.
+
+\paragraph{Fixed point.}
+The fast way reads the map as the difference between the settled state of the network with the input and without it.
+Fitting and scoring use the fast way.
+The two agree closely, with correlations between \PipeAgreeMin{} and \PipeAgreeMax{} over all regions (Table~\ref{tab:pipeline}).
+
+Figure~\ref{fig:series} shows the full pipeline for the working-memory task.
+The BOLD signal is smoothed and delayed by seconds relative to the neural activity, which is why a scan can be compared with a model only through this step.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig-series}
+\caption{Simulation. The start of the working-memory task with its real trial timing. Top: change in excitatory activity in three regions. Bottom: the same after the balloon model.}
+\label{fig:series}
+\end{figure}
+
+\subsection{What the model leaves out}
+
+The model leaves out several known parts, by design or for lack of data.
+\begin{itemize}
+\item The indirect and hyperdirect basal-ganglia pathways: there is no subthalamic nucleus and only one pallidal node, so the loop contains the direct pathway only~\cite{nambu2002functional}.
+\item The inhibitory Purkinje step inside the cerebellum~\cite{hirono2021cerebellar}.
+\item Brainstem nuclei as regions: the effect of the locus coeruleus and of midbrain dopamine is a gain parameter.
+\item Regional and individual differences in the BOLD response~\cite{handwerker2004variation}.
+\item Any learning, and any behaviour: the model produces no responses and no reaction times.
+\end{itemize}
+One striatal gain stands for the D1 effect of dopamine on the direct pathway, and the opposite D2 effect on the indirect pathway cannot be expressed without a second striatal population~\cite{surmeier2007d1}.

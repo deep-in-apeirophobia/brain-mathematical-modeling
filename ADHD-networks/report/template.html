@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADHD brain networks: a simulator that predicts task fMRI maps</title>
+<style>/*__THEME__*/</style>
+<style>
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.3rem;margin:2.2em 0 .5em;padding-top:.9em;border-top:1px solid var(--border)}
+h3{font-size:1.05rem;margin:1.5em 0 .4em}
+p,li{max-width:76ch}
+.lead{font-size:1.05rem}
+.muted,.note{color:var(--muted-foreground)}
+.note{font-size:.9rem}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.scroll table{min-width:560px;width:100%}
+#diff-table table,#adhd-param-table table,#adhd-param-table-ex table{min-width:880px}
+#diff-table td:first-child,#split-table td:first-child{white-space:nowrap}
+table{font-size:.92rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:start}
+.fig{margin:14px 0}
+.fig figcaption,.cap{font-size:.9rem;color:var(--muted-foreground);margin-top:6px;max-width:80ch}
+canvas.brain{width:100%;display:block;color:var(--foreground)}
+.key{display:inline-flex;align-items:center;gap:6px;margin:2px 14px 2px 0;font-size:.88rem;white-space:nowrap}
+.key i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.ok{color:var(--success-foreground);font-weight:600}
+.warn{color:var(--warning-foreground);font-weight:600}
+.verdict{border-left:3px solid var(--primary);padding:2px 0 2px 14px;margin:14px 0}
+.tag{display:inline-block;font-size:.78rem;padding:1px 7px;border:1px solid var(--border);border-radius:999px;color:var(--muted-foreground);white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:12px 0}
+.flow div{flex:1 1 130px;border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;font-size:.88rem;background:var(--card)}
+.flow div b{display:block;margin-bottom:2px}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0}
+select,.controls label{max-width:100%;min-width:0}
+select,button{font:inherit;color:var(--foreground);background:var(--card);border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);padding:5px 9px}
+button{cursor:pointer}
+button:hover{border-color:var(--ring)}
+#sim-sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 18px;margin:10px 0}
+#sim-sliders label{display:grid;grid-template-columns:1fr 4.2em;gap:0 8px;font-size:.88rem;align-items:center}
+#sim-sliders label span{grid-column:1 / 3}
+#sim-sliders input{width:100%;accent-color:var(--primary)}
+#sim-sliders output{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted-foreground)}
+pre.eq{font-size:.86rem;line-height:1.55;white-space:pre;overflow-x:auto}
+svg text{font-family:var(--font-sans)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.92rem;margin:10px 0 0}
+sup{color:var(--primary);font-weight:700}
+details{margin:10px 0}
+summary{cursor:pointer;color:var(--primary)}
+.src li{font-size:.88rem;max-width:none}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Can ten driven regions predict a task’s fMRI map?</h1>
+<p class="muted">1 January 2027 · one model, one target · real data: UCLA CNP (OpenNeuro ds000030), 130 controls and 43 adults with ADHD · everything labelled "predicted" is simulation</p>
+
+<nav class="toc"><a href="#bio">1 Biology</a><a href="#model">2 Model</a><a href="#test">3 Test</a><a href="#compare">Compare maps</a><a href="#try">4 Try it</a><a href="#adhd">5 ADHD</a><a href="#limits">6 Limits</a><a href="#next">7 Next round</a><a href="#repro">8 Reproduce</a></nav>
+<p class="lead">The model predicts activity across 128 regions. For each task, we gave it the locations and relative strengths of ten cortical peaks measured in one group of people. We then checked the other regions against scans from a separate group. We fitted the model on the other four tasks and tested whether changes to the network could explain differences associated with ADHD.</p>
+
+<div class="verdict">
+<p><b>Across five tasks, the simulator scored r = <span data-v="prediction.mean_r.simulator"></span>.</b> Averaging the other four tasks scored <span data-v="prediction.mean_r.group_mean"></span>. Spreading activity along the wiring scored <span data-v="prediction.mean_r.structural"></span>. The simulator’s small advantage over structural spread varied across tasks and participant splits.</p>
+<p><b>ADHD.</b> None of the five group difference maps replicated reliably across participant halves. The data did not support any of the six proposed parameter changes.</p>
+</div>
+<h3>Spatial working memory · the strongest prediction</h3>
+<div class="grid2">
+<figure class="fig"><b>Measured in the test group</b><canvas class="brain" id="intro-measured" aria-label="Measured working memory t map"></canvas></figure>
+<figure class="fig"><b>Predicted with event timing</b><canvas class="brain" id="intro-predicted" aria-label="Simulated working memory BOLD coefficients"></canvas></figure>
+</div>
+<p class="note">Red indicates an increase and blue a decrease from baseline. Each map has its own scale. The ten outlined inputs are excluded from the score. The timed prediction reached <b>r = <span data-v="full_pipeline.scap.r_full"></span></b> here and <b>r = <span data-v="full_pipeline.bart.r_full"></span></b> on the balloon risk task. <a href="#compare">Compare all five tasks</a>.</p>
+
+<!-- ============================================================ BIOLOGY -->
+<h2 id="bio">1. How the brain does it</h2>
+
+<h3>1.1 The cortex is organised into a few large networks</h3>
+<p>Record the slow fluctuations of the fMRI signal in a person lying still, and regions far apart rise and fall together. Grouping regions by that correlation gives a small set of networks that replicate across thousands of people (<a href="https://doi.org/10.1152/jn.00338.2011">Yeo 2011</a>, 1,000 people; <a href="https://doi.org/10.1016/j.neuron.2011.09.006">Power 2011</a>). A network in this sense is a pattern of correlation. It does not imply one function, a direct wire, or a direction of influence.</p>
+<figure class="fig">
+<canvas class="brain" id="net-brain" aria-label="Map of the seven cortical networks on the brain surface"></canvas>
+<div id="net-legend"></div>
+<figcaption>The 100 cortical parcels of <a href="https://doi.org/10.1093/cercor/bhx179">Schaefer 2018</a> coloured by Yeo network, with the number of parcels in each. Below the surfaces: 14 deep structures and 14 cerebellar nodes, one per network per hemisphere (<a href="https://doi.org/10.1152/jn.00339.2011">Buckner 2011</a>). These 128 regions are the simulator's nodes.</figcaption>
+</figure>
+<div class="scroll"><table>
+<thead><tr><th>Network</th><th>Main members</th><th>What it is measured to do</th></tr></thead>
+<tbody>
+<tr><td>Dorsal attention</td><td>Intraparietal sulcus, superior parietal lobule, frontal eye fields, motion area MT+</td><td>Prepares and applies goal-directed selection of stimuli and responses (<a href="https://doi.org/10.1038/nrn755">Corbetta &amp; Shulman 2002</a>; <a href="https://doi.org/10.1073/pnas.0604187103">Fox 2006</a>)</td></tr>
+<tr><td>Ventral attention</td><td>Right temporoparietal junction, right ventral frontal cortex</td><td>Detects relevant, unexpected events; suppressed during focused attention (<a href="https://doi.org/10.1016/j.neuron.2008.04.017">Corbetta 2008</a>)</td></tr>
+<tr><td>Salience / cingulo-opercular</td><td>Anterior insula, dorsal anterior cingulate, with amygdala, ventral striatum and dorsomedial thalamus</td><td>Responds across many tasks; carries task-set and error signals (<a href="https://doi.org/10.1523/JNEUROSCI.5587-06.2007">Seeley 2007</a>; <a href="https://doi.org/10.1016/j.neuron.2006.04.031">Dosenbach 2006</a>, ten tasks, 183 people)</td></tr>
+<tr><td>Frontoparietal control</td><td>Dorsolateral and anterior prefrontal cortex, inferior parietal lobule</td><td>Trial-by-trial adjustment; overlaps the "multiple-demand" regions active in any hard task (<a href="https://doi.org/10.1152/jn.90355.2008">Vincent 2008</a>; <a href="https://doi.org/10.1073/pnas.1315235110">Fedorenko 2013</a>)</td></tr>
+<tr><td>Default mode</td><td>Posterior cingulate and precuneus, medial prefrontal cortex, angular gyrus, lateral and medial temporal cortex</td><td>Active in memory, imagining and thinking about others; falls during most outward-directed tasks (<a href="https://doi.org/10.1073/pnas.98.2.676">Raichle 2001</a>; <a href="https://doi.org/10.1016/j.neuron.2010.02.005">Andrews-Hanna 2010</a>)</td></tr>
+<tr><td>Visual, somatomotor</td><td>Occipital cortex; central sulcus, auditory and posterior insular cortex</td><td>Local, map-like sensory and motor processing</td></tr>
+<tr><td>"Limbic"</td><td>Orbitofrontal cortex and temporal pole only</td><td>Poor fMRI signal here; the label does not include amygdala or hippocampus (<a href="https://doi.org/10.1152/jn.00338.2011">Yeo 2011</a>)</td></tr>
+</tbody></table></div>
+<p class="note">One label in this parcellation hides a real distinction. "Salience / ventral attention" merges the ventral attention network, the salience network and the cingulo-opercular network, which other schemes separate; its authors call it "likely an aggregate". With 100 parcels the model cannot tell them apart and does not claim to.</p>
+
+<h3>1.2 Networks suppress each other during a task</h3>
+<p>When attention turns outward, the default network's activity falls. Three things about this are established. The fall grows with task difficulty (<a href="https://doi.org/10.1162/089892903321593117">McKiernan 2003</a>; <a href="https://doi.org/10.1016/j.neuroimage.2008.01.051">Singh &amp; Fawcett 2008</a>). It is a fall in neural activity and not a blood-flow artefact: electrodes in patients show less high-frequency power in default areas during tasks (<a href="https://doi.org/10.1073/pnas.0902071106">Miller 2009</a>; <a href="https://doi.org/10.1523/JNEUROSCI.2483-11.2011">Ossandón 2011</a>, 14 patients). And it comes after the attention network switches on, by about 200 ms (<a href="https://doi.org/10.1523/JNEUROSCI.0079-18.2018">Raccah 2018</a>, 6 patients).</p>
+<p>What does the suppressing is not settled. The popular account is that the anterior insula detects a relevant event and switches the control network on and the default network off (<a href="https://doi.org/10.1073/pnas.0800005105">Sridharan 2008</a>; <a href="https://doi.org/10.1007/s00429-010-0262-0">Menon &amp; Uddin 2010</a>). The human evidence for the causal step is weak: it rests on time lags in fMRI, which simulations show to be unreliable for causality (<a href="https://doi.org/10.1016/j.neuroimage.2010.08.063">Smith 2011</a>), plus lesion correlations (<a href="https://doi.org/10.1073/pnas.1113455109">Bonnelle 2012</a>). The strongest causal result is in rats, where driving the insula with light suppressed the default network (<a href="https://doi.org/10.1038/s41467-023-36616-8">Menon 2023</a>). In people, stimulating a control-network site changed default-network coupling and stimulating the chosen salience site did not (<a href="https://doi.org/10.1073/pnas.1311772110">Chen 2013</a>), and intracranial recordings put dorsal attention first, salience second (<a href="https://doi.org/10.1038/s41467-019-14166-2">Kucyi 2020</a>, 31 patients).</p>
+<p>The likely cellular route is feedforward inhibition. Long-range axons are excitatory, but some land on inhibitory interneurons in the receiving area, so the net effect there can be suppression. This is measured in mice (<a href="https://doi.org/10.1126/science.1254126">Zhang 2014</a>; <a href="https://doi.org/10.1016/j.celrep.2017.12.073">Anastasiades 2018</a>). That it is how the human default network is suppressed is a hypothesis; in people there is only a correlation between GABA in the posterior cingulate and the depth of deactivation (<a href="https://doi.org/10.1523/JNEUROSCI.1973-13.2013">Hu 2013</a>, 24 people). The simulator therefore builds suppression from feedforward inhibition and leaves its strength as a parameter to be fitted.</p>
+
+<h3>1.3 Under the cortex: loops that gate it</h3>
+<figure class="fig scroll">
+<svg viewBox="0 -14 760 338" width="100%" style="min-width:600px;max-width:860px" role="img" aria-label="Diagram of one cortical region, its connections to other regions, the loop through striatum, pallidum and thalamus, the cerebellar loop and the two gain systems">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--chart-2)"/></marker>
+<marker id="bh" viewBox="0 0 4 12" refX="3" refY="6" markerWidth="4" markerHeight="12" orient="auto"><rect x="0" y="0" width="3.5" height="12" fill="var(--chart-5)"/></marker>
+<marker id="gh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--chart-3)"/></marker>
+</defs>
+<g fill="none" stroke="var(--border)" stroke-width="1.2">
+<rect x="20" y="24" width="330" height="86" rx="10"/><rect x="430" y="24" width="310" height="86" rx="10"/>
+<rect x="190" y="240" width="330" height="76" rx="10"/>
+</g>
+<g fill="var(--card)" stroke="var(--foreground)" stroke-width="1.1">
+<rect x="36" y="56" width="130" height="40" rx="20"/><rect x="204" y="56" width="130" height="40" rx="20"/>
+<rect x="446" y="56" width="130" height="40" rx="20"/><rect x="594" y="56" width="130" height="40" rx="20"/>
+<rect x="20" y="160" width="150" height="46" rx="8"/><rect x="230" y="160" width="110" height="46" rx="8"/>
+<rect x="196" y="270" width="150" height="38" rx="19"/><rect x="364" y="270" width="140" height="38" rx="19"/>
+<rect x="560" y="160" width="180" height="46" rx="8"/>
+</g>
+<g fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.2" stroke-dasharray="5 3">
+<rect x="20" y="262" width="150" height="46" rx="8"/><rect x="545" y="262" width="195" height="46" rx="8"/>
+</g>
+<g font-size="12" fill="var(--foreground)" text-anchor="middle">
+<text x="185" y="43" font-weight="600">One cortical region</text><text x="585" y="43" font-weight="600">Another cortical region</text>
+<text x="101" y="80">inhibitory pool I</text><text x="269" y="80">excitatory pool E</text>
+<text x="511" y="80">excitatory pool E</text><text x="659" y="80">inhibitory pool I</text>
+<text x="95" y="180">Striatum</text><text x="95" y="196" font-size="10.5" fill="var(--muted-foreground)">nearly silent at rest</text>
+<text x="285" y="180">Pallidum</text><text x="285" y="196" font-size="10.5" fill="var(--muted-foreground)">tonically active</text>
+<text x="355" y="258" font-weight="600">Thalamus</text>
+<text x="271" y="294">relay cells</text><text x="434" y="294">reticular nucleus</text>
+<text x="650" y="180">Cerebellum</text><text x="650" y="196" font-size="10.5" fill="var(--muted-foreground)">one node per network, crossed</text>
+<text x="95" y="282">Midbrain dopamine</text><text x="95" y="298" font-size="10.5" fill="var(--muted-foreground)">striatal gain</text>
+<text x="642" y="282">Locus coeruleus, noradrenaline</text><text x="642" y="298" font-size="10.5" fill="var(--muted-foreground)">gain of every region</text>
+</g>
+<g fill="none" stroke="var(--chart-2)" stroke-width="1.8">
+<path d="M334 70H444" marker-end="url(#ah)"/>
+<path d="M300 56C350 -12 610 -12 655 54" marker-end="url(#ah)"/>
+<path d="M232 110L112 158" marker-end="url(#ah)"/>
+<path d="M207 270V112" marker-end="url(#ah)"/>
+<path d="M345 110L428 268" marker-end="url(#ah)"/>
+<path d="M650 112V158" marker-end="url(#ah)" marker-start="url(#ah)"/>
+</g>
+<g fill="none" stroke="var(--chart-5)" stroke-width="1.8">
+<path d="M166 76H202" marker-end="url(#bh)"/><path d="M594 76H578" marker-end="url(#bh)"/>
+<path d="M170 183H228" marker-end="url(#bh)"/><path d="M285 206V268" marker-end="url(#bh)"/>
+<path d="M364 289H348" marker-end="url(#bh)"/>
+</g>
+<g fill="none" stroke="var(--chart-3)" stroke-width="1.5" stroke-dasharray="5 3">
+<path d="M95 262V208" marker-end="url(#gh)"/><path d="M540 262V112" marker-end="url(#gh)"/>
+</g>
+<g font-size="10.5" fill="var(--muted-foreground)">
+<text x="389" y="64" text-anchor="middle">connectome</text>
+<text x="478" y="4" text-anchor="middle">feedforward inhibition: onto the other region's interneurons</text>
+<text x="150" y="128">cortico-striatal</text><text x="212" y="226">relay to cortex</text><text x="396" y="176">cortex to reticular</text>
+</g>
+</svg>
+<figcaption><span class="key"><i style="background:var(--chart-2)"></i>excitatory projection</span><span class="key"><i style="background:var(--chart-5)"></i>inhibitory projection (blunt end)</span><span class="key"><i style="background:var(--chart-3)"></i>gain: changes the slope of the response, adds no drive</span><br>The circuit the simulator implements. Every arrow between boxes is weighted by the measured connectome, except the cerebellar loop, which is set by hand.</figcaption>
+</figure>
+<p><b>Basal ganglia.</b> Cortex, striatum, pallidum and thalamus form parallel loops, one per functional territory (<a href="https://doi.org/10.1146/annurev.ne.09.030186.002041">Alexander, DeLong &amp; Strick 1986</a>), with some crosstalk between them (<a href="https://doi.org/10.1016/j.jchemneu.2003.10.003">Haber 2003</a>). The signs are what make the loop a gate. Cortex excites the striatum. Striatal projection neurons are inhibitory and fire little at rest. The pallidum is also inhibitory, fires continuously, and so holds the thalamus down. When cortex drives the striatum, the striatum silences the pallidum and the thalamus is released: two inhibitory steps make a net "go" (<a href="https://doi.org/10.1016/S0168-0102(02)00027-5">Nambu 2002</a>). This is the direct pathway. Two other routes, the indirect and hyperdirect pathways through the subthalamic nucleus, have the opposite net sign. Dopamine raises the excitability of direct-pathway neurons through D1 receptors and lowers that of indirect-pathway neurons through D2 (<a href="https://doi.org/10.1126/science.2147780">Gerfen 1990</a>; <a href="https://doi.org/10.1016/j.tins.2007.03.008">Surmeier 2007</a>). Driving each pathway with light in mice has opposite effects on movement (<a href="https://doi.org/10.1038/nature09159">Kravitz 2010</a>), yet during natural movement both are active together (<a href="https://doi.org/10.1038/nature11846">Cui 2013</a>), so the simple opponent picture is established only under artificial drive. Each part of the striatum is coupled to a particular cortical network, most of it to association networks (<a href="https://doi.org/10.1152/jn.00270.2012">Choi 2012</a>).</p>
+<p><b>Thalamus.</b> A first-order relay such as the lateral geniculate nucleus passes input from the senses to cortex; higher-order relays such as much of the pulvinar pass signals from one cortical area to another. Even in a first-order relay only 5 to 10% of the synapses carry the driving input, and the rest modulate it (<a href="https://doi.org/10.1098/rstb.2002.1161">Sherman &amp; Guillery 2002</a>). Around it lies the reticular nucleus, a shell of inhibitory neurons that receives excitation from cortex and thalamus and projects only to thalamic relay cells (<a href="https://doi.org/10.1016/j.tins.2016.08.001">Halassa &amp; Acsády 2016</a>). In mice choosing between a light and a sound, prefrontal cortex changed the gain of the visual thalamus through this feedforward inhibition, and manipulating the reticular neurons changed performance (<a href="https://doi.org/10.1038/nature15398">Wimmer 2015</a>). That it works the same way in people is an inference. In humans, thalamic subdivisions connect to several cortical networks at once (<a href="https://doi.org/10.1523/JNEUROSCI.0067-17.2017">Hwang 2017</a>).</p>
+<p><b>Cerebellum.</b> Virus tracing in monkeys shows closed loops: the cerebellar zone that receives from a cortical area projects back to the same area, for motor cortex and for prefrontal cortex (<a href="https://doi.org/10.1523/JNEUROSCI.23-23-08432.2003">Kelly &amp; Strick 2003</a>). In people most of the cerebellum is coupled to association networks, in proportion to each network's share of the cortex, on the opposite side (<a href="https://doi.org/10.1152/jn.00339.2011">Buckner 2011</a>). It is engaged by cognitive tasks (<a href="https://doi.org/10.1038/s41593-019-0436-x">King 2019</a>); what it computes there is not settled.</p>
+
+<h3>1.4 Neuromodulators set gain</h3>
+<p>A population's response curve is an S-shape: little output for weak input, saturation for strong input. <i>Gain</i> is the slope of the curve. Raising gain makes a unit respond more to excitation and to inhibition alike; it is different from adding input. That gain is an adjustable quantity is measured in cortical slices (<a href="https://doi.org/10.1016/S0896-6273(02)00820-6">Chance 2002</a>), and dopamine acting on D1 receptors steepens the curve of prefrontal pyramidal cells while also shifting it (<a href="https://doi.org/10.1152/jn.01098.2007">Thurley 2008</a>).</p>
+<p>The locus coeruleus, a small brainstem nucleus, sends noradrenaline to the whole cortex. The proposal that it acts as a global gain control comes from a model (<a href="https://doi.org/10.1126/science.2392679">Servan-Schreiber 1990</a>) and a theory built on monkey recordings (<a href="https://doi.org/10.1146/annurev.neuro.28.061604.135709">Aston-Jones &amp; Cohen 2005</a>). Midbrain dopamine neurons signal reward prediction errors in bursts (<a href="https://doi.org/10.1126/science.275.5306.1593">Schultz 1997</a>) and set a background level that tunes responsiveness. In prefrontal cortex both follow an inverted U: too little or too much impairs working-memory neurons (<a href="https://doi.org/10.1038/nn1846">Vijayraghavan 2007</a>; <a href="https://doi.org/10.1016/j.biopsych.2011.01.027">Arnsten 2011</a>).</p>
+<p>The human imaging evidence for "noradrenaline equals global gain" is indirect and mixed. Pupil size, the usual stand-in, tracks locus coeruleus firing but also other regions (<a href="https://doi.org/10.1016/j.neuron.2015.11.028">Joshi 2016</a>). Larger pupils go with more integrated networks (<a href="https://doi.org/10.1016/j.neuron.2016.09.018">Shine 2016</a>), but raising catecholamines with a drug <i>reduced</i> correlations between regions (<a href="https://doi.org/10.1523/JNEUROSCI.0744-16.2016">van den Brink 2016</a>). In the simulator, gain is therefore an explicit parameter whose effect can be examined, not a claim about noradrenaline.</p>
+
+<h3>1.5 From neural activity to the scanner signal</h3>
+<p>fMRI does not measure neurons. It measures how much deoxygenated haemoglobin sits in a voxel. Active tissue triggers more blood flow than it needs, so oxygenation rises and the signal goes up, slowly: the standard response used by analysis software peaks about 5 seconds after a brief event and dips below baseline afterwards (<a href="https://github.com/spm/spm12/blob/main/spm_hrf.m">SPM's default</a>). The signal follows synaptic input and local processing more closely than spiking output (<a href="https://doi.org/10.1038/35084005">Logothetis 2001</a>).</p>
+<p>The balloon model writes this down (<a href="https://doi.org/10.1002/mrm.1910390602">Buxton 1998</a>; <a href="https://doi.org/10.1016/S1053-8119(03)00202-7">Friston 2003</a>): activity raises a vasodilatory signal, the signal raises inflow, inflow inflates the venous "balloon" and washes out deoxyhaemoglobin, and the measured signal is a fixed combination of blood volume and deoxyhaemoglobin. A sustained signal <i>below</i> baseline mostly reflects neural activity below baseline (<a href="https://doi.org/10.1016/S0896-6273(02)01061-9">Shmuel 2002</a>; <a href="https://doi.org/10.1038/nn1675">2006</a>). Whether inhibition itself raises or lowers the signal has no single answer: active interneurons can increase flow (<a href="https://doi.org/10.1038/jcbfm.2015.140">Anenberg 2015</a>) while the silencing they cause decreases it (<a href="https://doi.org/10.1523/JNEUROSCI.0134-07.2007">Devor 2007</a>). The simulator drives the balloon from excitatory activity only, which is common and is a choice.</p>
+<figure class="fig">
+<div id="series-neural"></div>
+<div id="series-bold"></div>
+<div id="series-legend"></div>
+<figcaption>Simulation. The first four minutes of the working-memory task with its real trial timing (grey bands). Top: change in excitatory activity in three regions. Bottom: the same after the balloon model. The signal is smoothed and delayed by seconds, which is why a scan is compared with a model only through this step. The response shape also varies between people and regions (<a href="https://doi.org/10.1016/j.neuroimage.2003.11.029">Handwerker 2004</a>); the simulator uses one shape everywhere.</figcaption>
+</figure>
+
+<h3>1.6 What is established and what is only repeated</h3>
+<div class="scroll"><table>
+<thead><tr><th>Established</th><th>Repeated, but weak or oversimplified</th></tr></thead>
+<tbody>
+<tr><td>The networks replicate across large samples</td><td>Each network has one function</td></tr>
+<tr><td>The default network is suppressed in outward tasks, more with difficulty, and the suppression is neural</td><td>The default network is simply "task-negative"; more default activity always means a lapse (<a href="https://doi.org/10.1093/cercor/bhs261">Esterman 2013</a> found the opposite in stable performance)</td></tr>
+<tr><td>Insula and anterior cingulate respond in almost every task</td><td>The human insula is proven to switch the networks</td></tr>
+<tr><td>Signs of the basal-ganglia projections; D1 and D2 on separate pathways</td><td>The two pathways oppose each other during natural behaviour</td></tr>
+<tr><td>Reticular inhibition sets thalamic gain (mouse)</td><td>The same is shown in humans</td></tr>
+<tr><td>Gain is a real cellular quantity; dopamine changes it in vitro</td><td>Noradrenaline multiplies the gain of the whole human cortex</td></tr>
+<tr><td>Structure constrains function: connectome and resting correlation agree at r about 0.4 to 0.7 (<a href="https://doi.org/10.1073/pnas.0811168106">Honey 2009</a>)</td><td>A connectome alone predicts task maps</td></tr>
+</tbody></table></div>
+
+<!-- ============================================================ MODEL -->
+<h2 id="model">2. The model</h2>
+<div class="flow">
+<div><b>Input</b>Which regions the task drives, and when (the real onsets and durations)</div>
+<div><b>Dynamics</b>128 regions, an excitatory and an inhibitory pool each, coupled through the connectome</div>
+<div><b>Blood signal</b>Balloon model per region, sampled every 2 s like the scan</div>
+<div><b>Analysis</b>The regression used on scans: task regressor convolved with the standard response</div>
+<div><b>Output</b>One number per region: the activation map</div>
+</div>
+<pre class="eq">Each region i has an excitatory pool E and an inhibitory pool I, both between 0 and 1 (Wilson &amp; Cowan 1972, doi:10.1016/S0006-3495(72)86068-5):
+
+  τE dE_i/dt = -E_i + S( g_i [ wEE·E_i - wEI·I_i + exc_i - inh_i + A·u_i(t) + bE_i ] )
+  τI dI_i/dt = -I_i + S( g_i [ wIE·E_i - wII·I_i + λ_i·exc_i + κ·(D E)_i + bI_i ] )
+
+  exc = G·(C_cortex E) + w_sub·(C_thalamus + w_cs·C_corticostriatal + C_limbic) E + w_cb·(C_cerebellum E)
+  inh = w_sub·(C_inhibitory E)          striatum onto pallidum, pallidum onto thalamus
+  S(x) = 1 / (1 + e^-x)
+
+Blood signal per region, driven by z = E - E_rest (Friston 2003, Table 1):
+
+  ds/dt = z - 0.65 s - 0.41 (f - 1)          df/dt = s
+  0.98 dv/dt = f - v^(1/0.32)                0.98 dq/dt = f (1 - 0.66^(1/f)) / 0.34 - v^(1/0.32) q / v
+  BOLD = 0.02 [ 2.38 (1 - q) + 2 (1 - q/v) + 0.48 (1 - v) ]</pre>
+<div class="scroll"><table>
+<thead><tr><th>Part</th><th>What it is</th><th>Where it comes from</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>C, the wiring</td><td>114 × 114 weights between cortical parcels and deep structures</td><td>HCP group tractography, <a href="https://doi.org/10.1038/s41592-021-01186-4">ENIGMA Toolbox</a></td><td><span class="tag">measured</span></td></tr>
+<tr><td>Direction and sign</td><td>Tractography has neither. Striatum and pallidum project inhibition; striatum sends nothing to cortex</td><td>Anatomy in section 1.3</td><td><span class="tag">hand-set rule</span></td></tr>
+<tr><td>Mirror-region links</td><td>Four times the median weight added between each region and its mirror image, because tractography misses callosal fibres</td><td>Same choice as the repo's schizophrenia model</td><td><span class="tag">hand-set</span></td></tr>
+<tr><td>Cerebellar loop</td><td>Each cerebellar node tied to the cortical parcels of its network on the other side</td><td><a href="https://doi.org/10.1152/jn.00339.2011">Buckner 2011</a> for topography; weights and positive sign are assumptions</td><td><span class="tag">hand-set, not measured</span></td></tr>
+<tr><td>λ, feedforward inhibition</td><td>Share of long-range excitation landing on the target's interneurons; in the thalamus this is the reticular nucleus</td><td>Section 1.2; <a href="https://doi.org/10.1038/nature15398">Wimmer 2015</a></td><td><span class="tag">fitted</span></td></tr>
+<tr><td>κ, default-network suppression</td><td>Extra drive from dorsal attention, salience and control cortex onto default-network interneurons (matrix D)</td><td>Hypothesis, section 1.2</td><td><span class="tag">fitted</span></td></tr>
+<tr><td>G, w_sub, w_cb, A</td><td>Coupling of cortex, deep structures, cerebellum; input amplitude</td><td>Not fixed by biology</td><td><span class="tag">fitted</span></td></tr>
+<tr><td>g, g_str, w_cs, reticular λ</td><td>Global gain, striatal gain, cortico-striatal coupling, reticular gating</td><td>Neutral in controls; changed one at a time for ADHD</td><td><span class="tag">varied relative to control</span></td></tr>
+<tr><td>Local circuit</td><td>wEE 3, wEI 3, wIE 3, wII 0.5; rest activity 0.15 (pallidum 0.5, striatum 0.05); τE 50 ms, τI 25 ms</td><td>Chosen for a stable, non-oscillating region</td><td><span class="tag">hand-set</span></td></tr>
+<tr><td>Rest state</td><td>Biases b chosen so every region rests at its set level before input, as in <a href="https://doi.org/10.1523/JNEUROSCI.5068-13.2014">Deco 2014</a>; not re-tuned when a parameter is changed for ADHD</td><td></td><td><span class="tag">computed</span></td></tr>
+<tr><td>Blood-signal constants</td><td>The six numbers in the equations above</td><td><a href="https://doi.org/10.1016/S1053-8119(03)00202-7">Friston 2003</a>, checked against the paper. They assume a 1.5 T scanner; the data are 3 T (<a href="https://doi.org/10.1016/j.neuroimage.2007.07.040">Stephan 2007</a>)</td><td><span class="tag">hand-set</span></td></tr>
+</tbody></table></div>
+<p>We fit five coupling strengths and the input amplitude. A map can be read from the model two ways: the slow way, through event timing, balloon model and regression, and a fast way, as the difference between the network's settled state with and without the input. Fitting uses the fast way. The table in section 3.5 shows the two agree.</p>
+<p class="note">What the model leaves out, by design or for lack of data: the indirect and hyperdirect basal-ganglia pathways (no subthalamic nucleus, one pallidal node), the inhibitory Purkinje step inside the cerebellum, brainstem nuclei as regions (their effect is a parameter), regional differences in the blood response, and any learning.</p>
+
+<!-- ============================================================ TEST -->
+<h2 id="test">3. The test</h2>
+<h3>3.1 Data and design</h3>
+<p><b>Real data.</b> UCLA Consortium for Neuropsychiatric Phenomics (<a href="https://doi.org/10.1038/sdata.2016.110">Poldrack 2016</a>; <a href="https://openneuro.org/datasets/ds000030">OpenNeuro ds000030</a>, public domain). The published first-level activation maps of each participant (<a href="https://doi.org/10.12688/f1000research.11964.2">Gorgolewski 2017</a>) were averaged within the 128 regions. Five task families, one task-versus-baseline map each: stop signal, task switching, balloon risk task, spatial working memory, paired-associate retrieval. Between 74 and 123 controls have each task.</p>
+<p><b>Design.</b> Controls were split once at random into a training half and a test half. For each task in turn:</p>
+<ol>
+<li>The <b>driven regions</b> are the ten cortical parcels with the largest activation in the <i>training</i> half. Each receives its training t-value divided by the largest of the ten.</li>
+<li>Every method's free parameters are fitted on the training-half maps of the <i>other four</i> tasks.</li>
+<li>The simulator, structural spread, distance and seed-only activity flow use those same ten inputs. The other-task average ignores them. Whole-map activity flow gets the entire training map as a separate reference.</li>
+<li>Fitting uses all 128 regions except the inputs. The primary score is the Pearson correlation with the <i>test</i> map across the 104 undriven regions with measured wiring. The 14 cerebellar regions have assumed wiring and are shown separately on the maps.</li>
+</ol>
+<p><b>Fixed beforehand.</b> The scoring plan, including what result would mean "the simulator adds nothing", was written and hashed at 19:35 UTC, before any activation map had been parcellated or looked at (<code>PREREGISTRATION.md</code>). Two changes were logged before scoring. Synthetic tests led to wider parameter bounds. Driven regions were restricted to cortex because the first data check showed the largest values in small cerebellar nodes, the one part of the model with hand-set wiring. The original rule is reported in section 3.6.</p>
+
+<h3>3.2 Result</h3>
+<figure class="fig">
+<div id="scores"></div>
+<div id="scores-legend"></div>
+<figcaption>Mean correlation with the held-out maps over five task families (0 = no relation, 1 = identical pattern). Whiskers: plus or minus 1.96 bootstrap standard errors over test participants. The two grey references are not competitors: split-half agreement is the same task measured in the other half of the people, and whole-map activity flow (<a href="https://doi.org/10.1038/nn.4406">Cole 2016</a>) is given the measured activity of every other region.</figcaption>
+</figure>
+<div class="scroll" id="diff-table"></div>
+<p class="note">The interval is the point value plus or minus 1.96 bootstrap standard errors, resampling test participants only. It reflects which test participants were drawn, for these five tasks and this split. It does not include noise in the training half, the choice of driven regions, the optimiser (in the first run, repeated fits of one split ranged over about 0.03) or the small number of tasks, so it does not support generalising to new tasks. The right-hand columns give the difference task by task: the near-tie with the average of other tasks is one large win and several losses. Section 3.6 shows ten other splits.</p>
+
+<div class="verdict">
+<p><b>Reading it against the rules written beforehand.</b></p>
+<ul>
+<li><b>Against seed-based baselines: better than two, slightly better than the third.</b> It beats distance and seed-only activity flow by wide margins. Against structural spread the margin is small, and the interval only reflects which test participants were drawn. <span id="sp-text-struct"></span> With five tasks, a difference of this size cannot be generalised to new tasks.</li>
+<li><b>Against the average of other tasks: tied at best.</b> The pre-written conclusion for this case applies word for word: the simulator uses the driven regions better than structural spread does, but knowing the driven regions and the wiring predicts a new task no better than the average of other tasks. <span id="sp-text"></span></li>
+<li><b>Two parts help a little, one does nothing.</b> <span id="sp-text-abl"></span> The versions without long-range inhibition and without default-network suppression score almost the same in four of five tasks, because feedforward inhibition was fitted to about zero in every fold. The drop comes from the targeted suppression. The version "without long-range inhibition" still has local inhibition and the inhibitory deep loop, and "cortex only" removes deep structures and cerebellum together, so these are tests of those specific parts. The fair no-dynamics comparison is structural spread.</li>
+<li><b>No claim of task-specific knowledge.</b> <span id="partial-verdict"></span> The rule had already been withdrawn as a claim after the first run, when the reviewer showed it was too easy: the driven regions are the task's own peaks, neighbours of a peak are also high, and the surrogate maps do not move the peaks. On smooth random maps with no network structure a distance-only prediction passes this check 30 to 90% of the time. The check shows that the seeds carry information about their surroundings, nothing more.</li>
+</ul>
+</div>
+
+<h3>3.3 Task by task</h3>
+<div class="scroll" id="task-table"></div>
+<p class="note">* above the spatial null at p &lt; 0.05. "Split-half agreement" is not a strict upper bound, only what two halves of the sample agree on. Brain maps are smooth, so a plain correlation p-value is far too small (<a href="https://doi.org/10.1016/j.neuroimage.2021.118052">Markello &amp; Misic 2021</a>). Each correlation is compared with 2,000 surrogate maps that keep the measured map's spatial autocorrelation (Moran spectral randomisation, <a href="https://doi.org/10.1111/2041-210X.12407">Wagner &amp; Dray 2015</a>). Even such nulls can run above their nominal rate for very smooth maps, so values near 0.05 deserve caution.</p>
+<p>The tasks differ in an instructive way. Task switching looks like the other tasks, so their average predicts it at <span data-v="prediction.per_task.taskswitch.group_mean.r"></span> and nothing seed-based comes close. Stop-signal go trials do not look like the other tasks (visual cortex is <i>below</i> baseline in that published map), so the average fails at <span data-v="prediction.per_task.stopsignal.group_mean.r"></span> while the simulator reaches <span data-v="prediction.per_task.stopsignal.simulator.r"></span> from the driven regions. Structural spread does nearly as well there (<span data-v="prediction.per_task.stopsignal.structural.r"></span>), so this is what the seeds and the wiring give, not the dynamics. The balloon task is predicted by no seed-based method.</p>
+<p><b>What is specific to each task.</b> Correlation after the average of the other tasks is regressed out of both maps, with its spatial-null p-value:</p>
+<div class="scroll" id="partial-table"></div>
+<p class="note" id="partial-text"></p>
+
+<h3 id="compare">3.4 Predicted against measured, side by side</h3>
+<div class="controls"><label>Task <select id="cmp-task"></select></label><label>Method <select id="cmp-method"></select></label></div>
+<div class="grid2">
+<figure class="fig"><canvas class="brain" id="cmp-measured" aria-label="Measured activation map, test half"></canvas><figcaption><b>Measured</b> (real data): group t-map of the test half. Red above baseline, blue below.</figcaption></figure>
+<figure class="fig"><canvas class="brain" id="cmp-predicted" aria-label="Predicted activation map"></canvas><figcaption><b>Predicted</b>: outlined parcels are the driven regions, which are given to the method and not scored. Colour scale set by the other regions.</figcaption></figure>
+</div>
+<div class="grid2">
+<div id="cmp-scatter"></div>
+<p class="cap" id="cmp-caption"></p>
+</div>
+
+<h3>3.5 The full pipeline gives nearly the same maps as the fast one</h3>
+<p>The main scores use the settled network response. To test that shortcut we ran each held-out task through the neural dynamics, balloon model and regression with one control participant’s event schedule. Choose “Simulator with event timing and BOLD” above to see those maps. The balloon risk task is an approximation. Its simulation includes all balloon trials while the published contrast selects accept decisions.</p>
+<div class="scroll" id="full-table"></div>
+<p class="note">Simulation. "Full pipeline vs fixed point" is the correlation between the two ways of reading a map over all 128 regions. The real maps come from FSL FEAT models that also contain reaction-time and motion regressors; a simulation with no behaviour and no head has nothing for those to explain.</p>
+
+<h3>3.6 How stable is this?</h3>
+<div class="grid2">
+<div><p><b>Ten other random splits of the participants</b></p><div class="scroll" id="split-table"></div></div>
+<div><p><b>Number and source of driven regions (primary split)</b></p><div class="scroll" id="k-table"></div></div>
+</div>
+<p class="note">Two fitted parameters sit at the edge of their search range in most folds: default-network suppression (upper bound 30) and cerebellar coupling (upper bound 4), and feedforward inhibition is fitted to about zero. The fit wants more targeted suppression than the range allowed and no general feedforward inhibition. The bounds were not widened after seeing test scores.</p>
+
+<!-- ============================================================ TRY -->
+<h2 id="try">4. Try it: drive regions, see the predicted pattern</h2>
+<p>This is the simulator itself running in the page, with the parameters fitted to all control maps. Click parcels or tiles to drive them, or start from a preset. The sliders change model parameters while the fitted biases stay fixed. The resting activity can shift. This live view uses the fixed point. Section 3.4 also shows the timed predictions.</p>
+<div class="card">
+<div class="controls" id="sim-presets"></div>
+<canvas class="brain" id="sim-brain" aria-label="Predicted activation pattern; click a region to drive it" style="cursor:pointer"></canvas>
+<p class="cap" id="sim-status"></p>
+<div id="sim-sliders"></div>
+<div class="controls"><button type="button" id="sim-reset">Reset sliders</button><label><input type="checkbox" id="sim-diff"> show the change from control settings instead of the map</label></div>
+<div id="sim-bars"></div>
+<p class="cap">Predicted change in excitatory activity by network, driven regions left out (simulation, arbitrary units). Red above rest, blue below. <span id="sim-check"></span></p>
+</div>
+
+<!-- ============================================================ ADHD -->
+<h2 id="adhd">5. ADHD</h2>
+<h3>5.1 What is established before looking at this dataset</h3>
+<div class="scroll"><table>
+<thead><tr><th>Claim</th><th>Best evidence</th><th>Strength</th></tr></thead>
+<tbody>
+<tr><td>Lower fronto-striatal activation in tasks</td><td>Meta-analyses of 16 to 55 studies agree (<a href="https://doi.org/10.1111/j.1469-7610.2006.01671.x">Dickstein 2006</a>; <a href="https://doi.org/10.1176/appi.ajp.2012.11101521">Cortese 2012</a>; <a href="https://doi.org/10.1001/jamapsychiatry.2013.277">Hart 2013</a>). The largest, 96 studies of children and adolescents with current thresholds, finds <b>no convergence</b> (<a href="https://doi.org/10.1016/j.neubiorev.2019.02.011">Samea 2019</a>). Inferior frontal gyrus is lower in Hart 2013 and higher in <a href="https://doi.org/10.1037/neu0000200">Lei 2015</a> for the same function</td><td>Repeated, not robust</td></tr>
+<tr><td>Weaker separation of default and attention networks</td><td>Small early studies (<a href="https://doi.org/10.1016/j.biopsych.2007.06.025">Castellanos 2008</a>, 20 + 20). Replicates in 1,301 matched pairs of youths at d = 0.14 to 0.17 (<a href="https://doi.org/10.1038/s41386-022-01408-z">Norman 2023</a>); no spatial convergence across 30 studies (<a href="https://doi.org/10.1016/j.jaac.2020.08.014">Cortese 2021</a>). In one small study the task deficit vanished with incentive alone (<a href="https://doi.org/10.1111/j.1469-7610.2010.02333.x">Liddle 2011</a>)</td><td>Real in youth, very small, state-dependent; no large adult test</td></tr>
+<tr><td>Striatal connectivity</td><td>1,696 youths with ADHD against 6,737: connectivity is <b>greater</b>, d at most 0.15 (<a href="https://doi.org/10.1176/appi.ajp.20230026">Norman 2024</a>)</td><td>Real, tiny, opposite to "weaker coupling"</td></tr>
+<tr><td>Smaller deep structures</td><td>d = −0.10 to −0.19 in children, not significant in adults; pallidum and thalamus do not differ (<a href="https://doi.org/10.1016/S2215-0366(17)30049-4">Hoogman 2017</a>, 3,242 people)</td><td>Established in children</td></tr>
+<tr><td>Dopamine transporter difference</td><td>Lower in never-medicated adults (<a href="https://doi.org/10.1001/jama.2009.1308">Volkow 2009</a>); 14% <b>higher</b> when nine studies are pooled, the sign tracking stimulant history (<a href="https://doi.org/10.1176/appi.ajp.2011.11060940">Fusar-Poli 2012</a>)</td><td>Mixed</td></tr>
+<tr><td>Noradrenaline difference</td><td>Two PET studies of about 20 per group disagree (<a href="https://doi.org/10.1001/jamapsychiatry.2014.1226">Vanicek 2014</a>; <a href="https://doi.org/10.1038/s41398-019-0619-y">Ulke 2019</a>)</td><td>Weak</td></tr>
+<tr><td>More variable reaction times</td><td>319 studies, g = 0.76 in children, 0.46 in adults; not specific to ADHD (<a href="https://doi.org/10.1016/j.cpr.2013.06.001">Kofler 2013</a>)</td><td>Established as behaviour</td></tr>
+</tbody></table></div>
+<p>So the prior for this dataset is that activation differences between adults with ADHD and controls are small or absent. The one published comparison on these participants, on the stop-signal task, found no difference in performance or activation (<a href="https://doi.org/10.1016/j.pscychresns.2014.02.002">Congdon 2014</a>, 35 against 62). The cohort also has known confounds: patients were recruited by a different route than controls, stable medication was permitted and no washout is described (<a href="https://doi.org/10.1038/sdata.2016.110">Poldrack 2016</a>).</p>
+
+<h3>5.2 Data quality first</h3>
+<p>An earlier review of the working-memory task found that a few participants produce most of the missed responses. The event files confirm it: <span id="qc-scap"></span> A participant who does not respond is not doing the task, and a group map built from such runs shows disengagement, not ADHD. The rules were fixed before looking at group differences: a participant is dropped from a task if they missed more than 25% of its trials, or if their mean head displacement between frames exceeded 0.5 mm.</p>
+<div class="scroll" id="qc-table"></div>
+<p class="note">Real data, counts per group. "Top four" is the number of misses contributed by the four participants with the most.</p>
+
+<h3>5.3 Is there a group difference to explain?</h3>
+<div class="scroll" id="adhd-diff-table"></div>
+<p class="note">Real data, raw contrast units. "Largest |t|" is the most extreme of the 128 regional Welch t-values for ADHD minus control; its p-value is the share of 1,000 label shuffles with a larger maximum. Labels are shuffled per participant, once for all tasks. "Split-half r" is the mean correlation between the difference map from one random half of both groups and the map from the other half: near zero means the map does not reproduce. Its p-value compares it with the same mean under 200 label shuffles. <span id="adhd-split-count"></span></p>
+<div class="verdict"><p><b>No.</b> In every task the largest regional difference is well inside what shuffled labels produce, and the difference maps reproduce across halves of the sample weakly or not at all (split-half r between −0.2 and 0.2), with or without the exclusions. By the rule written beforehand, no parameter story should be told. The next table is shown so the reader can see what the procedure does when there is little to fit.</p></div>
+
+<h3>5.4 Which parameter change reproduces it?</h3>
+<p>For each candidate, the simulator's predicted difference map is the map with that one parameter changed minus the control map. The direction and size of the change (10 to 30% either way) are chosen on four tasks and tested on the fifth. That choice and the scoring are repeated with diagnosis labels shuffled 1,000 times. The control model and the driven regions come from the control maps of all tasks and are not refitted inside the shuffles; the reviewer checked that this does not inflate the result. A parameter counts as supported only if it beats the shuffled labels in at least four tasks with the same direction of change and the difference maps themselves are reliable.</p>
+<p><b>Everyone</b></p>
+<div class="scroll" id="adhd-param-table"></div>
+<p><b>After the pre-set exclusions</b></p>
+<div class="scroll" id="adhd-param-table-ex"></div>
+<p class="note" id="adhd-excl"></p>
+<p><b>In percent signal change, after exclusions</b> (three tasks have the scaling needed for it)</p>
+<div class="scroll" id="adhd-param-table-psc"></div>
+<p class="note">The published contrast maps are in raw scanner units, whose scale differs between people by a factor of two to three. That can leak into a group contrast, so the analysis is repeated on the three tasks that could be converted to percent signal change.</p>
+<p class="note">Cells: correlation between the predicted and the measured difference map on the held-out task, and the change chosen on the other tasks. * above the 95th percentile of shuffled labels. "p of mean" compares the mean over tasks with the same mean under shuffled labels, uncorrected for the six parameters tried. <span id="adhd-stars"></span></p>
+<div class="controls"><label>Task <select id="adhd-task"></select></label><label>Parameter <select id="adhd-param"></select></label></div>
+<div class="grid2">
+<figure class="fig"><canvas class="brain" id="adhd-measured" aria-label="Measured ADHD minus control map"></canvas><figcaption><b>Measured</b> ADHD minus control (real data)</figcaption></figure>
+<figure class="fig"><canvas class="brain" id="adhd-model" aria-label="Predicted difference map"></canvas><figcaption><b>Predicted</b> by changing one parameter (simulation)</figcaption></figure>
+</div>
+<p class="cap" id="adhd-caption"></p>
+<div class="verdict"><p><b>No parameter is supported.</b> No candidate beats shuffled labels in more than one task in any analysis, and the difference maps are not reliable, so by the rule written beforehand nothing is claimed.</p>
+<p><b>One hint, labelled as a hint.</b> Lower global gain and lower cortical coupling have the highest average correlations. <span id="adhd-hint"></span> Gain and coupling each beat the shuffled labels in one task only, the stop-signal task, and six parameters were tried without correction. What they reproduce is simple. In every task the ADHD-minus-control map is negatively correlated with the control map, which is what a weaker copy of it looks like, and turning gain or coupling down makes every response weaker. The model's match is much the strongest in the stop-signal task. A weaker group map has duller explanations too: fewer participants, more head motion, less engagement, medication. It is a pattern to test in a larger sample, not evidence about noradrenaline.</p>
+<p>The limit here is the data: roughly 40 adults, some on medication, against an effect that the large studies put near d = 0.15 in children and have not measured in adults. Detecting d = 0.15 with 80% power needs about 700 people per group.</p></div>
+
+<!-- ============================================================ LIMITS -->
+<h2 id="limits">6. Limits</h2>
+<ul>
+<li><b>The target is second-hand.</b> The slow link on this machine and a rejected cloud token ruled out downloading the scans themselves (about 100 GB). The test uses the dataset's published first-level maps, so the regression applied to real data is FSL's, with reaction-time and motion regressors, and the one applied to simulated signals is this project's equivalent without them. Some published maps are odd as "task versus rest" (visual cortex below baseline in two tasks), which depends on how those models defined baseline.</li>
+<li><b>Driven regions come from data.</b> They are the strongest parcels of the task in other people, a stand-in for "what the task engages". A stricter test would name them from the task design alone.</li>
+<li><b>100 cortical parcels, five tasks, one dataset.</b> Five tasks make the leave-one-out average noisy, and all come from one scanner protocol.</li>
+<li><b>Activity flow was handicapped.</b> Its resting connectivity is an HCP group matrix from another sample, with negative correlations already set to zero by the toolbox. With each person's own resting scan it would likely do better.</li>
+<li><b>The suppression route is assumed.</b> Dorsal attention, salience and control cortex all suppress the default network with one shared strength. The evidence does not say which of them does it in humans, and the fit pushing that strength to its bound suggests the mechanism is carrying more than it should.</li>
+<li><b>Licence of one atlas.</b> The cerebellar network atlas (Buckner 2011) was taken from a public repository whose licence file is missing. Only regional averages made with it are used here; the atlas itself should not be redistributed until that is cleared.</li>
+<li><b>Hand-set pieces.</b> Cerebellar wiring and its positive sign, the mirror-region links, the local circuit and the blood-response constants (1.5 T values on 3 T data) were not fitted or varied.</li>
+<li><b>Uncertainty is understated.</b> Intervals resample test participants only, and the optimiser adds run-to-run noise. The spatial null is one method, and it does not protect against predictions that are merely smooth around the seeds; a null that re-draws the seeds from each surrogate map would.</li>
+<li><b>Raw units.</b> Group t-maps are built from contrast estimates in scanner units. A t-statistic is insensitive to a common scale, but people with a larger scale weigh more.</li>
+<li><b>What was seen before the rules were final.</b> The change of seed rule was made after looking at raw group maps of the first 20 downloaded controls, 8 of whom later fell in the test half. No prediction had been scored. The original rule is reported beside the primary one.</li>
+<li><b>ADHD.</b> About 40 adults, some medicated, recruited differently from controls. A model cannot extract a mechanism from a difference that the data do not reliably contain. Nothing here is clinical guidance.</li>
+</ul>
+
+<h2 id="next">7. What the next round should do</h2>
+<ol>
+<li><b>Get the time series.</b> With a working cloud token, parcellate the preprocessed scans of all 173 participants on a temporary machine. That gives the same regression on real and simulated signals, each person's resting connectivity for a fair activity-flow baseline, and within-task contrasts (stop versus go, memory load) where the average-of-tasks baseline has nothing to offer.</li>
+<li><b>Name driven regions from the task design.</b> Visual input to visual cortex, responses to left motor cortex, rule cues to control cortex, then let the model decide the rest.</li>
+<li><b>Let the data choose the suppression route.</b> Fit dorsal attention, control and salience as separate sources of default-network suppression and compare them on held-out tasks.</li>
+<li><b>Finish the basal ganglia.</b> Split the pallidum, add the subthalamic nucleus and a second striatal population, so dopamine can act with opposite sign on the two pathways.</li>
+<li><b>Test ADHD where an effect exists.</b> The replicated effects are in children and at rest (d about 0.15 in thousands of participants). ABCD or ADHD-200 resting data, with the simulator fitted to connectivity, is the place to ask which parameter moves.</li>
+<li><b>More tasks, finer parcels.</b> HCP's seven tasks at 200 to 400 parcels, with a cortical spin test beside the current null.</li>
+</ol>
+
+<h2 id="repro">8. Reproduce it</h2>
+<div class="scroll"><table>
+<thead><tr><th>File in <code>ADHD-networks/</code></th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>network.py</code>, <code>model.py</code>, <code>hemo.py</code></td><td>Wiring, population dynamics, balloon model and regression</td></tr>
+<tr><td><code>baselines.py</code>, <code>nulls.py</code>, <code>cnp.py</code></td><td>Comparison methods, spatial null, access to the regional maps</td></tr>
+<tr><td><code>predict.py</code> → <code>results/prediction.json</code></td><td>The held-out test of section 3</td></tr>
+<tr><td><code>adhd.py</code> → <code>results/adhd.json</code></td><td>Section 5</td></tr>
+<tr><td><code>export_report_data.py</code>, <code>build_report.py</code></td><td>Full-pipeline runs and this page</td></tr>
+<tr><td><code>atrin-hojjat-adhd-networks-en.tex</code>, <code>atrin-hojjat-adhd-networks.tex</code></td><td>The same report as PDF in English and Persian, with numbers and figures generated from the same result files</td></tr>
+<tr><td><code>tests/test_all.py</code></td><td>Known-answer tests: signs of the wiring, rest state, direct-pathway disinhibition, balloon response, regression, spatial null, the whole scoring pipeline on synthetic participants</td></tr>
+<tr><td><code>data/pipeline/</code>, <code>data/README.md</code></td><td>Download and parcellation of the CNP maps, sources and licences</td></tr>
+<tr><td><code>PREREGISTRATION.md</code>, <code>research/</code></td><td>Scoring plan with change log; the three literature notes behind sections 1 and 5</td></tr>
+<tr><td><code>results/prediction_first_run.json</code></td><td>The first scoring run, kept unchanged, from before the reviewer's fixes (stronger optimiser, ablations on every split, corrected intervals)</td></tr>
+</tbody></table></div>
+<pre>cd ADHD-networks
+uv run --no-project --with numpy --with scipy python tests/test_all.py
+uv run --no-project --with numpy --with scipy python run_all.py      # predict, adhd, export, build report</pre>
+<p class="note">Participant-level values stay in <code>data/private/</code>, which git ignores; this page and the result files contain group statistics and model output only. No cloud machines were created for this work: the Cactus DigitalOcean token was rejected (HTTP 401), so everything ran on the laptop. Runtime of the whole analysis: <span data-v="prediction.seconds" data-d="0"></span> s for the prediction test and <span data-v="adhd.seconds" data-d="0"></span> s for the ADHD stage, on four cores.</p>
+
+</main>
+<script id="data" type="application/json">/*__DATA__*/</script>
+<script>/*__BRAINVIEWS__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>

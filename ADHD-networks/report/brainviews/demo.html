@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>brainviews demo</title>
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --fg: #1d1f23; --muted: #6a6f78; --card: #f5f5f3; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --bg: #16181c; --fg: #e8e9ec; --muted: #9aa0aa; --card: #1f2227; } }
+  :root[data-theme=dark] { --bg: #16181c; --fg: #e8e9ec; --muted: #9aa0aa; --card: #1f2227; }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg); font: 14px/1.45 system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 18px; margin: 0 0 4px; } h2 { font-size: 14px; margin: 0 0 8px; }
+  p { color: var(--muted); margin: 0 0 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border-radius: 10px; padding: 12px; min-width: 0; }
+  canvas.brain { width: 100%; display: block; cursor: pointer; }
+  canvas.bar { width: 220px; display: block; margin: 8px auto 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 12px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; }
+  .picked { margin-top: 8px; font-size: 13px; min-height: 1.5em; }
+  button { font: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>brainviews demo</h1>
+  <p>Click any region. <button id="theme">Toggle theme</button></p>
+  <div class="grid">
+    <div class="card">
+      <h2>Seven networks (categorical)</h2>
+      <canvas class="brain" id="net"></canvas>
+      <div class="legend" id="legend"></div>
+      <div class="picked" id="pick-net">&nbsp;</div>
+    </div>
+    <div class="card">
+      <h2>Smooth random map (diverging), four regions outlined</h2>
+      <canvas class="brain" id="div"></canvas>
+      <canvas class="bar" id="bar"></canvas>
+      <div class="picked" id="pick-div">&nbsp;</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>Row layout</h2>
+    <canvas class="brain" id="row"></canvas>
+    <div class="picked" id="pick-row">&nbsp;</div>
+  </div>
+</main>
+<script src="brainviews.js"></script>
+<script src="demo_data.js"></script>
+<script>
+(function () {
+  var D = window.DEMO_DATA;
+  var palette = ['#8a3fa0', '#4a86c5', '#2e9a4a', '#d557e0', '#b9c26a', '#e69a2e', '#d24b5a', '#8d9096'];
+  var nameOf = function (i) { return D.names[i]; };
+
+  // smooth random map: a few random plane waves over the region centroids
+  var seed = 7;
+  function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+  var waves = [];
+  for (var k = 0; k < 4; k++) waves.push([rnd() - 0.5, rnd() - 0.5, rnd() - 0.5, rnd() * 6.28]);
+  var smooth = [];
+  for (var i = 0; i < 128; i++) {
+    if (i < 114) {
+      var c = D.centroid[i], v = 0;
+      waves.forEach(function (w) { v += Math.sin((c[0] * w[0] + c[1] * w[1] + c[2] * w[2]) / 14 + w[3]); });
+      smooth.push(v / 2);
+    } else smooth.push(rnd() * 2 - 1);
+  }
+  smooth[40] = NaN; smooth[103] = null;      // "no data" examples
+  var highlight = [13, 72, 105, 120];
+
+  function redraw() {
+    drawBrain(document.getElementById('net'), D.net, { mode: 'categorical', palette: palette });
+    var r = drawBrain(document.getElementById('div'), smooth, { highlight: highlight });
+    drawColorbar(document.getElementById('bar'), { vmax: r.vmax, label: 'arbitrary units' });
+    drawBrain(document.getElementById('row'), smooth, { layout: 'row', vmax: r.vmax, highlight: highlight });
+  }
+  document.getElementById('legend').innerHTML = D.networks.map(function (n, i) {
+    return '<span><i style="background:' + palette[i] + '"></i>' + n + '</span>';
+  }).join('');
+  [['net', 'pick-net'], ['div', 'pick-div'], ['row', 'pick-row']].forEach(function (p) {
+    var cv = document.getElementById(p[0]);
+    cv.addEventListener('click', function (e) {
+      var r = pickRegion(cv, e);
+      document.getElementById(p[1]).textContent = r < 0 ? 'No region there' :
+        '#' + r + '  ' + nameOf(r) + '  (' + D.networks[D.net[r]] + ')' +
+        (p[0] === 'net' ? '' : '  value ' + (smooth[r] == null || isNaN(smooth[r]) ? 'no data' : smooth[r].toFixed(2)));
+    });
+  });
+  document.getElementById('theme').addEventListener('click', function () {
+    var el = document.documentElement, dark = el.dataset.theme ? el.dataset.theme === 'dark'
+      : matchMedia('(prefers-color-scheme: dark)').matches;
+    el.dataset.theme = dark ? 'light' : 'dark';
+    redraw();
+  });
+  if (location.hash.indexOf('#dark') === 0) document.documentElement.dataset.theme = 'dark';
+  if (location.hash === '#light') document.documentElement.dataset.theme = 'light';
+  window.addEventListener('resize', redraw);
+  redraw();
+  // self-test used by the headless check: open demo.html#light-test
+  function pickTest() {
+    var cv = document.getElementById('net'), r = cv.getBoundingClientRect(), out = {};
+    var L = cv._brainviews;
+    L.views.forEach(function (c) {
+      var e = { clientX: r.left + (c.x + c.w * 0.5) * r.width / L.W, clientY: r.top + (c.y + c.h * 0.35) * r.height / L.H };
+      out[BRAINVIEWS.views[c.view].name] = nameOf(pickRegion(cv, e));
+    });
+    var t = L.tiles[20];
+    out.tile20 = nameOf(pickRegion(cv, { clientX: r.left + (t.x + 2) * r.width / L.W, clientY: r.top + (t.y + 2) * r.height / L.H }));
+    return out;
+  }
+  if (location.hash.indexOf('test') > 0) document.getElementById('pick-row').textContent = JSON.stringify(pickTest());
+})();
+</script>
+</body>
+</html>

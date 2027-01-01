@@ -1,0 +1,245 @@
+% ====================================================================
+\section{%
+بازتولید، فایل‌ها، مقدارهای برازش‌شده و منابع داده}
+\label{sec:appendix}
+
+\subsection{%
+فرمان‌ها}
+
+همه‌ی کد در پوشه‌ی
+\lr{\texttt{ADHD-networks/}}
+است.
+آزمون‌های کد به داده‌ی واقعی نیاز ندارند و جست‌وجوها بذر تصادفی ثابت دارند، پس اجرای دوباره همان فایل‌های نتیجه را بازتولید می‌کند.
+\begin{latin}
+{\small
+\begin{verbatim}
+cd ADHD-networks
+uv run --no-project --with numpy --with scipy python tests/test_all.py
+uv run --no-project --with numpy --with scipy python run_all.py
+uv run --no-project --with numpy --with scipy python run_all.py --quick
+python3 make_macros.py
+latexmk atrin-hojjat-adhd-networks.tex
+\end{verbatim}
+}
+\end{latin}
+\noindent
+فرمان دوم آزمون‌هایی را اجرا می‌کند که پاسخشان از پیش معلوم است.
+فرمان سوم آزمون پیش‌بینی، مرحله‌ی
+\en{ADHD}،
+اجراهای زنجیره‌ی کامل و گزارش
+\en{HTML}
+را اجرا می‌کند.
+فرمان چهارم یک آزمون سریع با جست‌وجوهای کوچک‌تر است و عددهای متفاوتی می‌دهد.
+فرمان پنجم عددهای این سند را در
+\lr{\texttt{macros.tex}}
+می‌نویسد.
+آزمون پیش‌بینی در
+\SecPredict{}
+ثانیه و مرحله‌ی
+\en{ADHD}
+در
+\SecAdhd{}
+ثانیه روی چهار هسته‌ی یک لپ‌تاپ اجرا شد.
+اسکریپت‌های
+\lr{\texttt{predict.py}}
+و
+\lr{\texttt{adhd.py}}
+به فایل سطح شرکت‌کننده‌ی
+\lr{\texttt{data/private/cnp\_betas.npz}}
+نیاز دارند، که اسکریپت‌های
+\lr{\texttt{data/pipeline/}}
+آن را با حدود 700 مگابایت دانلود از مجموعه‌داده‌ی عمومی دوباره می‌سازند.
+مقدارهای سطح شرکت‌کننده در
+\lr{\texttt{data/private/}}
+می‌مانند که منتشر نمی‌شود؛ فایل‌های نتیجه فقط آماره‌های گروهی و خروجی مدل را دارند.
+
+\subsection{%
+فایل‌ها}
+
+\begin{table}[H]
+\centering\small
+\caption{%
+فایل‌های پروژه.}
+\label{tab:files}
+\begin{tabular}{P{0.40\linewidth}P{0.52\linewidth}}
+\toprule
+فایل & کار%
+\\
+\midrule
+\lr{\texttt{network.py}} & \NRegions{}
+ناحیه و بلوک‌های اتصال علامت‌دار و جهت‌دار%
+\\
+\lr{\texttt{model.py}} &
+دینامیک جمعیتی، نقطه‌های ثابت، انتگرال‌گیری زمانی، نسخه‌های حذفی%
+\\
+\lr{\texttt{hemo.py}} &
+مدل بالون، پاسخ استاندارد، ماتریس طرح، رگرسیون، زنجیره‌ی کامل برای یک تکلیف%
+\\
+\lr{\texttt{baselines.py}} &
+میانگین تکلیف‌های دیگر، پخش ساختاری، فاصله، جریان فعالیت (فقط نواحی ورودی و کل نقشه)%
+\\
+\lr{\texttt{nulls.py}} &
+تصادفی‌سازی طیفی
+\en{Moran}
+برای نقشه‌های دارای خودهمبستگی فضایی%
+\\
+\lr{\texttt{cnp.py}} &
+دسترسی به نقشه‌های ناحیه‌ای، نقشه‌های
+$t$،
+تقسیم شرکت‌کنندگان، زمان‌بندی رویدادها%
+\\
+\lr{\texttt{predict.py}} &
+آزمون بخش%
+~\ref{sec:test}
+روی داده‌ی کنارگذاشته؛ خروجی آن
+\lr{\texttt{results/prediction.json}}
+است%
+\\
+\lr{\texttt{adhd.py}} &
+بخش%
+~\ref{sec:adhd}؛
+خروجی آن
+\lr{\texttt{results/adhd.json}}
+است%
+\\
+\lr{\texttt{export\_report\_data.py}, \texttt{build\_report.py}} &
+اجراهای زنجیره‌ی کامل و گزارش
+\en{HTML}
+در
+\lr{\texttt{report/index.html}}\\
+\lr{\texttt{make\_macros.py}} &
+عددها و بدنه‌ی جدول‌های این سند%
+\\
+\lr{\texttt{tests/test\_all.py}} &
+آزمون‌هایی که پاسخشان از پیش معلوم است: علامت اتصال‌ها، حالت استراحت، مهارزدایی مسیر مستقیم، پاسخ بالون، رگرسیون، مدل صفر فضایی و کل زنجیره‌ی نمره‌دهی روی شرکت‌کنندگان ساختگی%
+\\
+\lr{\texttt{data/}, \texttt{data/pipeline/}} &
+کانکتوم، اطلس، فهرست مقایسه‌ها، زمان‌بندی رویدادها، نقشه‌های گروهی؛ دانلود و قطعه‌بندی نقشه‌های
+\en{CNP}\\
+\lr{\texttt{PREREGISTRATION.md}} &
+برنامه‌ی نمره‌دهی با فهرست تغییرهایش%
+\\
+\lr{\texttt{research/}} &
+سه یادداشت مرور مقاله‌ها که پشتوانه‌ی بخش‌های%
+~\ref{sec:brain}
+و%
+~\ref{sec:adhd}
+هستند%
+\\
+\lr{\texttt{results/prediction\_first\_run.json}} &
+نخستین اجرای نمره‌دهی، بدون تغییر، از پیش از تغییرهایی که بازبینی به دنبال داشت%
+\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{%
+مقدار پارامترهای برازش‌شده}
+
+جدول%
+~\ref{tab:fitted}
+شش پارامتر برازش‌شده را برای هر دور از تقسیم اصلی می‌آورد.
+هر سطر روی نقشه‌های نیمه‌ی آموزشِ چهار تکلیفی برازش شده است که تکلیف نام‌برده میانشان نیست.
+جدول%
+~\ref{tab:bounds}
+کران‌های جست‌وجو و مقدارهایی را می‌دهد که روی نقشه‌های گروه شاهد در همه‌ی تکلیف‌ها برازش شده‌اند و مرحله‌ی
+\en{ADHD}
+از آن‌ها استفاده می‌کند.
+سرکوب شبکه‌ی پیش‌فرض
+$\kappa$
+در دورهای مختلف از
+\KappaMin{}
+تا
+\KappaMax{}
+است، در برابر کران بالای
+\BoundKappa،
+و در مدل شاهد
+\KappaControl{}
+است.
+
+\begin{table}[H]
+\centering\small
+\caption{%
+پارامترهای برازش‌شده در هر دور از تقسیم اصلی. ستون آخر میانگین همبستگی نقشه‌ها روی تکلیف‌های آموزشی است.}
+\label{tab:fitted}
+\begin{tabular}{rccccccc}
+\toprule
+تکلیف کنارگذاشته &
+$G$ & $\lambda$ & $\kappa$ & $A$ & $w_\mathrm{sub}$ & $w_\mathrm{cb}$ & $r$
+آموزش%
+\\
+\midrule
+\RowsFitted
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{%
+کران‌های جست‌وجوی پارامترهای برازش‌شده و مقدارهای برازش‌شده روی همه‌ی نقشه‌های گروه شاهد.}
+\label{tab:bounds}
+\begin{tabular}{rccc}
+\toprule
+پارامتر & کران پایین & کران بالا & مدل شاهد%
+\\
+\midrule
+\RowsBounds
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{%
+منابع داده و مجوزها}
+
+\begin{table}[H]
+\centering\small
+\caption{%
+منابع و مجوزهای داده.}
+\label{tab:sources}
+\begin{tabular}{P{0.24\linewidth}P{0.38\linewidth}P{0.28\linewidth}}
+\toprule
+داده & منبع & مجوز%
+\\
+\midrule
+شرکت‌کنندگان
+\en{CNP}،
+زمان‌بندی رویدادها و نقشه‌های سطح اول تکلیف‌ها &
+\en{OpenNeuro ds000030}،
+نسخه‌ی
+\num{1.0.5}~\cite{poldrack2016phenomewide}؛
+داده‌های مشتق از
+\en{fMRIPrep}
+و
+\en{FSL FEAT}~\cite{gorgolewski2017preprocessed} & \en{CC0}\\
+کانکتوم ساختاری و اتصال حالت استراحت & ماتریس‌های گروهی
+\en{HCP}
+در
+\en{ENIGMA Toolbox}~\cite{lariviere2021enigma} &
+به جعبه‌ابزار مراجعه شود%
+\\
+قشر، ناحیه‌های 1 تا 100 & اطلس
+\en{Schaefer}
+با 100 قطعه و 7 شبکه، از
+\en{TemplateFlow}~\cite{schaefer2018local} & \en{MIT}\\
+ساختارهای عمقی، ناحیه‌های 101 تا 114 & اطلس زیرقشری
+\en{Harvard--Oxford}
+با آستانه‌ی 25 درصد، از
+\en{TemplateFlow} &
+مجوز اطلس‌های
+\en{FSL}؛
+برای استفاده‌ی غیرتجاری رایگان%
+\\
+مخچه، ناحیه‌های 115 تا 128 & اطلس هفت‌شبکه‌ای مخچه%
+~\cite{buckner2011organization}،
+از یک مخزن عمومی اطلس‌های مخچه & مخزن فایل مجوز ندارد؛ بدون مجوز در نظر گرفته شده است%
+\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+در پروژه فقط حجم‌های برچسب مشتق‌شده و میانگین‌های ناحیه‌ای نگه‌داری می‌شوند، نه فایل‌های اصلی اطلس‌ها.
+تا روشن شدن مجوز اطلس مخچه، باید به آن ارجاع داد و آن را بازنشر نکرد.
+یک شرکت‌کننده فقط وقتی در یک تکلیف حساب می‌شود که نسخه‌ی منتشرشده برای آن تکلیف خروجی سطح اول داشته باشد.
+اطلس‌ها با روش نزدیک‌ترین همسایه روی شبکه‌ی نقشه‌های فعالیت بازنمونه‌گیری شدند و مقدار هر ناحیه میانگین واکسل‌های آن ناحیه در درون ماسک مغز شرکت‌کننده است.
+ناحیه‌ای که کمتر از نیمی از واکسل‌هایش پوشش داشته باشد مقدار گم‌شده به شمار می‌آید.
