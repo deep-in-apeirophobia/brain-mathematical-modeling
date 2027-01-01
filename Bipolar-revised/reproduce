@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Run from any directory. The long scan simulation can be requested separately.
+set -euo pipefail
+cd "$(dirname "$0")"
+case "${1:-all}" in
+  all) stages=(circuit empirical forecasts sensitivity longitudinal calibration tracking report texmacros figures) ;;
+  diaries) stages=(empirical forecasts sensitivity) ;;
+  simulations) stages=(circuit longitudinal calibration tracking) ;;
+  report) stages=(report) ;;
+  latex) stages=(texmacros figures) ;;
+  *) echo 'Usage: ./reproduce [all|diaries|simulations|report|latex]' >&2; exit 2 ;;
+esac
+for stage in "${stages[@]}"; do
+  echo "Running $stage"
+  ./run "$stage.py"
+done
+if [[ "${1:-all}" == latex ]]; then
+  for tex in atrin-hojjat-bipolar-revised-en.tex atrin-hojjat-bipolar-revised.tex; do
+    latexmk -interaction=nonstopmode -halt-on-error "$tex"
+  done
+fi
+if [[ "${1:-all}" == all ]]; then
+  ./run -m pytest -p no:cacheprovider -q
+fi

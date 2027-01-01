@@ -1,0 +1,148 @@
+% ====================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Forecasts on held-out days}
+The recovery models and the running average have the lowest next-day error, near \BrErrRecovery\% of the scale range (Fig.~\ref{fig:forecasts}).
+Noisy recovery through the circuit reaches \BrErrRecovery\% (\BrRecNativeD{} and \BrRecNativeM{} points on the two scores), the same drives without the circuit \BrErrMatched\%, and the running average \BrErrEwma\%.
+The spell models follow at \BrErrMemoryless\% and \BrErrDuration\%.
+The regressions of the earlier review fall in between, with \BrErrOwn\% for a person's own last rating and \BrErrRankOne\% for the rank-one rule.
+The cycle reaches \BrErrPhase\%, beside the personal mean at \BrErrMean\%.
+
+The best mechanism and the running average cannot be told apart.
+The paired difference in squared error between noisy recovery and the running average is \BrRecVsEwma{} in units of $10^{-4}$ of the squared range, and \BrRecVsEwmaThree{} at three days.
+Leaving out any one person moves the three-day difference between \BrLooThreeLo{} and \BrLooThreeHi, so a single person carries much of it.
+In units of each person's own spread, which \BrSdPeople{} people and \BrSdPairs{} pairs allow, the running average leads (\BrEwmaSd{} against \BrMatchedSd{} without the circuit and \BrRecSd{} with it), because a few people with small spreads and large errors weigh heavily on that scale.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/forecasts.pdf}
+\caption{Held-out forecast error on days 29--42, as a share of each scale's range, for one day and three days ahead. Colours mark the kind of model. The horizontal axis does not start at zero.}
+\label{fig:forecasts}
+\end{figure}
+
+\subsection{Reading the differences against simulated cohorts}
+The raw gaps in log loss are biased by the cut points (Section~\ref{sec:design}), so each is read against simulated cohorts (Fig.~\ref{fig:calibration}).
+
+\textbf{The fixed cycle.}
+In the diaries the cycle's log loss differs from a forecast with no memory by \BrObsCn{} nats per person-day, where negative is better.
+In cohorts that follow the cycle the difference is \BrCalCycleZeroOneFiveCn, \BrCalCycleZeroFourCn{} and \BrCalCycleZeroSixFiveCn{} for a link $\lambda$ of \BrLinkLow, \BrLinkMid{} and \BrLinkHigh.
+\BrGeCycleCn{} of these \BrNCycle{} cohorts came as close to zero as the diaries.
+The comparison with recovery is not decisive: the cycle is \BrPhaseNll{} nats worse than recovery in the diaries, but a cycle with a strong link also loses to recovery in its own cohorts, by \BrMedCycleZeroSixFiveCr.
+The evidence against the cycle is therefore its failure to beat a forecast with no memory.
+The diary results are inconsistent with the three simulated versions of Model B's noise-free cycle, each with a common period and no phase drift.
+When weaker links are allowed, the selected link is \BrWeakLink{} and the difference from no memory is \BrWeakVsNone; no cohorts were simulated at that link.
+A cycle whose period differs between people, or wanders, was not tested either.
+
+\textbf{Circuit against no circuit.}
+With each model free to select its own setting, the difference between no circuit and circuit is \BrObsDc{} in the diaries.
+Circuit cohorts give \BrCalCircuitDc{} and no-circuit cohorts \BrCalDirectDc, and the diary value lies inside both ranges.
+At the circuit model's setting the diaries give \BrObsMc.
+\BrLeCircuitMc{} of \BrCalTrials{} circuit cohorts fall that low, against \BrLeDirectMc{} of \BrCalTrials{} no-circuit cohorts.
+This contrast points away from the circuit, but it was chosen after the first results were seen.
+In circuit cohorts the circuit model has the lower loss only about half the time, so a cohort of this size could not have confirmed the circuit even if it were true.
+The original circuit with full brakes is \BrBrakeNll{} nats worse than the revised one; this gap was not calibrated.
+
+\textbf{Misfit of noisy recovery.}
+In the diaries the log loss of noisy recovery differs from a forecast with no memory by \BrObsRn.
+In its own cohorts the gap is \BrCalCircuitRn, and only \BrGeCircuitRn{} of \BrCalTrials{} show a gap as small as the diaries.
+The fitted model expects more day-to-day structure than people show.
+One $\rho$ and one $\lambda$ for everyone is the likely cause.
+
+\textbf{Duration memory.}
+Spells whose leaving rate depends on their age forecast no better than memoryless spells, with a resampled difference of \BrSelDuration{} nats.
+This is not evidence against duration dependence (Section~\ref{sec:identifiability}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/calibration.pdf}
+\caption{Each model comparison in the diaries and in simulated cohorts. Panels are differences in next-day log loss (nats per person-day). Rows are the models that generated the cohorts: median and middle 95\% of \BrCalTrials{} cohorts. The black line and band mark the diaries' value and its interval, and the thin grey line marks zero.}
+\label{fig:calibration}
+\end{figure}
+
+\subsection{What six weeks can identify}
+\label{sec:identifiability}
+An upper bound comes from giving every model the true parameters and the true cut points (Fig.~\ref{fig:identifiability}).
+Of \BrDiscN{} simulated people who follow noisy recovery through the circuit, 42 days of ratings select the circuit model for \BrDiscCircuitRight{} and the no-circuit model for \BrDiscCircuitWrong.
+For duration-aware spells the right model is selected for \BrDiscDurationRight{} and the memoryless one for \BrDiscDurationWrong.
+With a year of daily ratings the circuit model is selected for \BrDiscYearRight{} of \BrDiscN.
+The diary analysis has neither the true parameters nor the true cut points, so its power is lower than this bound.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{sim/identifiability.pdf}
+\caption{Model selection with known parameters and cut points. Rows are the model that generated one simulated person's ratings, columns the model with the lowest total log loss, out of \BrDiscN{} people per row, after 42 and after 365 days.}
+\label{fig:identifiability}
+\end{figure}
+
+\subsection{Alerts for a new crossing}
+On days 29--42 there were \BrDEvents{} new depressive crossings in \BrDRisk{} at-risk days from \BrDPeople{} people (Fig.~\ref{fig:alerts}).
+Noisy recovery caught \BrDTp{} and missed \BrDFn, with \BrDFp{} false alarms.
+\BrDPrec\% of its alerts were right, or between \BrDPrecLo\% and \BrDPrecHi\% when the \BrDUnrated{} alerts whose next day was not rated are counted, and it raised \BrDFalseOneZeroZero{} false alarms per 100 at-risk days.
+For mania it caught \BrMTp{} of \BrMEvents{} with \BrMFp{} false alarms.
+Over all days the result looks far better, and the reason is persistence.
+Carrying today's depressive status forward already gets \BrCarryTp{} of \BrAllHigh{} high days right, with \BrCarryFp{} false alarms and no model.
+
+Ranking at-risk days by predicted risk gives an area under the curve of \BrDAuc{} for noisy recovery.
+A person's own past crossing rate, one number per person, gives \BrDAucHist.
+Most of the apparent skill is knowing who crosses often.
+Against that personal rate the Brier score of the mechanism differs by \BrDBrierHist, an interval that reaches zero.
+
+Days with both scores high are rare at this threshold (\BrHighN{} of \BrNRated{} rated person-days, in \BrHighPeople{} people), and only \BrBothEvents{} new joint crossings fall in the test window.
+At one fifth of the range they are common (\BrHighLowN{} of \BrNRated, in \BrHighPeopleLow{} people).
+Co-occurrence is therefore present in these diaries, and a model with one label per day cannot describe it.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/alerts.pdf}
+\caption{Next-day alerts on days 29--42 at an alert probability of 0.2: caught, missed and false alarms. Panels (a) and (c) count new crossings on at-risk days, and panels (b) and (d) count every day above the threshold. At-risk days are below the threshold today. The all-days panels include the rule that carries today's status forward.}
+\label{fig:alerts}
+\end{figure}
+
+\subsection{Long simulated courses}
+With one pooled score distribution, an eight-week recovery rule and the main threshold, noisy recovery gives a median spell of \BrSpellPooled{} weeks (Fig.~\ref{fig:courses}a), close to the 13 weeks of Solomon et al.~\cite{solomon2010longitudinal}.
+This agreement carries little weight.
+When each simulated person has their own score distribution, as the diaries require, the same drives give \BrSpellPersonal{} weeks (Fig.~\ref{fig:courses}b).
+With a recovery rule of one quiet week the median is \BrSpellOneWeek{} week.
+Across the six slow processes the median ranges only from \BrSpellMin{} to \BrSpellMax{} weeks under the first setting.
+Spell length is set mostly by the threshold, the recovery rule and the differences between people.
+The weekly shares of Judd et al.~\cite{judd2002long} are clinician ratings that include mild symptoms, so no threshold was tuned to reproduce them.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/courses.pdf}
+\caption{Simulated courses. (a) Share of spells still going, by week, with one shared score distribution; open circles are the quartiles of Solomon et al. (b) The same with personal score distributions. (c) Half a year of one simulated person under noisy recovery: outputs $D$ and $M$ (lines) and simulated scores as a share of their range (dots and triangles).}
+\label{fig:courses}
+\end{figure}
+
+\subsection{Scans on unseen courses of the original model}
+The earlier report scored its HMM on the course it was fitted to and reported \BrTrInsample\%.
+That number is reproduced exactly.
+On \BrTrTest{} unseen courses the same HMM scores \BrTrOrigOut\%, and an HMM refitted on \BrTrTrain{} training courses \BrTrHmm\% (Fig.~\ref{fig:tracking}a).
+Repeating the true label of the previous visit, three days earlier, scores \BrTrPrev\%, and a regression on whole-session connectivity with the same six edges \BrTrFcSix\%.
+
+Three days ahead, the label history alone scores \BrTrHistThree\% and adding six connectivity edges \BrTrHistFcThree\%, a gain of \BrTrGainThree{} points (Fig.~\ref{fig:tracking}b).
+The HMM carried forward scores \BrTrHmmThree\%.
+The alert rule of the earlier report, at least half of a scan's windows in the matching state, applied to the refitted HMM, fired \BrTrAlerts{} times from euthymia and was wrong \BrTrFalse{} times, which is \BrTrFalseThreeZero{} false alerts per 30 at-risk days.
+With thresholds set on training courses for about one false alert per 30 at-risk days, history catches \BrTrRecHist\% of onsets and history with connectivity \BrTrRecFc\% (area under the curve \BrTrAucHist{} and \BrTrAucFc, Fig.~\ref{fig:tracking}c).
+Scans help onset prediction in this simulated world.
+That world is unusually predictable: simulating forward from the exact hidden state scores \BrTrOracleThree\% at three days, and the labels are thresholds on the variables that drive the scans.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim/tracking.pdf}
+\caption{Tracking on \BrTrTest{} unseen simulated courses of the original Model B. (a) Accuracy for the current state. (b) Accuracy for the state three days later. (c) Area under the curve for an onset at the next visit from euthymia. Intervals resample test courses.}
+\label{fig:tracking}
+\end{figure}
+
+\subsection{Missing days, sleep and medication}
+Letting a forecast start from the latest available rating raises the number of next-day pairs to \BrGapPairs{} and leaves recovery against the running average at \BrGapVsEwma{} in the same units of $10^{-4}$ of the squared range.
+\BrMissingTargets{} next-day targets are missing after a rated day.
+If those days had held the most extreme possible scores, the difference in squared error between recovery and the cycle could lie anywhere between \BrBoundPhaseLo{} and \BrBoundPhaseHi{} in those units, so the ordering is not guaranteed under worst-case missingness.
+Selecting every model's parameters again on 5000 resamples of people leaves the cycle \BrSelPhase{} nats behind recovery and the no-circuit model at \BrSelDirect.
+
+Among the \BrSleepPeople{} people with wearable data, adding the night's sleep to a regression on both scores gives a gain in squared error of \BrSleepGain{} in units of personal spread, where a positive gain means a lower error.
+With steps and resting heart rate added (\BrWearPeople{} people) the gain is \BrWearGain.
+Neither gain is detectable.
+The workbook has no medication column, so no medication analysis was possible.
+
+\subsection{A reward-history term}
+No reward-history term was added.
+The diaries contain no reward or surprise measurements, so such a term would be one more unobserved drive that these data cannot separate from noisy recovery.
+The nearest available proxy adds a weighted history of a person's own ratings to the last rating.
+It did not help: \BrErrHistory\% against \BrErrOwn\% at one day, and \BrErrThreeHistory\% against \BrErrThreeOwn\% at three days.
+The extension becomes worth building when a dataset pairs daily ratings with a reward task~\cite{moningka2024misperceiving}.

@@ -1,0 +1,45 @@
+% ====================================================================
+\section{Data and analysis design}
+\label{sec:design}
+
+\subsection{Data}
+The digiBP workbook holds \BrNPeople{} people and \BrNDays{} days.
+Both scores are present on \BrNRated{} of \BrNPossible{} person-days (\BrRatedPct\%) and are always missing together.
+It also holds sleep, steps and resting heart rate.
+It has no medication, diagnosis or episode column.
+The file is read from a pinned commit of the public repository\footnote{\url{https://github.com/cochran4/digiBP}, MIT licence.} and checked against a checksum.
+No participant row is written to any result file.
+
+\subsection{Splits and scores}
+Cut points are set on days 1--14, and the shared parameters $\rho$, $\lambda$ and the spell settings are selected by next-day log loss on days 15--28.
+Cut points are then set again on days 1--28, and every model forecasts forward from day 28 without refitting.
+Forecasts start at day 28 for both horizons, so no forecast uses a rating after its origin.
+\BrPeople{} people contribute \BrPairs{} next-day pairs and \BrPairsThree{} three-day pairs.
+Three scores are reported: joint log loss in nats per person-day, root mean squared error as a share of each scale's range, and the error in units of each person's own spread.
+People are weighted equally, and intervals resample people with the fitted models held fixed.
+
+The statistical baselines are the personal mean, the last rating carried forward, regressions on a person's own last rating with and without cross-effects, a rank-one regression, and a running average whose weight is chosen on the fitting days.
+Several controls were added after the first fit and appear in the figures: a measurement shock shared by both scores on a day (shared shock), the cycle with links below 0.15 allowed, duration-aware spells that track a spell's age for 42 days instead of 14, recovery through the original circuit with full brakes, and a first-order chain on each person's observed scores (score-to-score chain).
+For alerts there are two more: a pooled logistic regression on current and smoothed ratings, and each person's own past crossing rate.
+
+\subsection{Alerts}
+A crossing is a score at or above one third of its range, \BrCutD{} of 42 for depression and \BrCutM{} of 30 for mania.
+These are analysis thresholds and have no clinical meaning.
+An alert fires when the predicted probability of being above the threshold tomorrow reaches 0.2.
+Two settings are separated.
+On at-risk days the score is below the threshold today, and an alert must predict a change.
+On all days, a high score today already predicts a high score tomorrow.
+
+\subsection{Calibration against simulated cohorts}
+An independent code review found that the cut points bias the comparison.
+They come from 28 days, less than one cycle, so they absorb part of the slow state and leave the filter less to explain.
+A slow model then loses held-out likelihood even when it is true.
+The estimator was not changed.
+Its effect was measured instead.
+A cohort of \BrNPeople{} people is simulated from a known model with the real people's score distributions and the real pattern of missed days, and the whole analysis is repeated on it.
+Each difference between models in the diaries is then compared with the same difference in \BrCalTrials{} simulated cohorts per generating model.
+
+\subsection{Long courses and scans}
+For episode statistics, \BrCoursePeople{} people were simulated for \BrCourseYears{} years from each model.
+Weekly means were thresholded, and spells were defined with a rule modelled on Solomon et al.~\cite{solomon2010longitudinal}: a spell ends at the first run of quiet weeks, spells under way at the start are dropped, spells that cannot be seen to end are censored, and each person's first five are analysed with the Kaplan--Meier estimator.
+For scans, the hidden Markov model (HMM) analysis of the earlier report~\cite{vidaurre2017brain} was repeated on courses of the original Model B that the tracker had never seen, with \BrTrTrain{} training and \BrTrTest{} test courses.

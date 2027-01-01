@@ -1,0 +1,70 @@
+% !TEX program = xelatex
+% English version of atrin-hojjat-bipolar-revised.tex (the Persian report). Same figures,
+% bibliography and numbers.
+% Build:  latexmk atrin-hojjat-bipolar-revised-en.tex   (.latexmkrc selects XeLaTeX; biber runs)
+% Numbers marked \Br... come from results/macros.tex, written by texmacros.py from results/*.json.
+\documentclass[a4paper,11pt]{article}
+
+% ------------------------------------------------------------------ packages
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Libertinus Serif}
+\setsansfont{Libertinus Sans}
+\setmathfont{Libertinus Math}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[backend=biber,style=numeric-comp,sorting=none,maxbibnames=6,minbibnames=3,
+            giveninits=true,doi=true,url=true,isbn=false,eprint=false]{biblatex}
+\addbibresource{references.bib}
+\appto{\bibsetup}{\sloppy}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,
+            urlcolor=blue!60!black]{hyperref}
+
+% ------------------------------------------------------------------ helpers
+\graphicspath{{figures/}}
+\input{results/macros.tex}
+% The Persian version needs \num and \en for direction; here they print their argument.
+\newcommand{\num}[1]{#1}
+\newcommand{\en}[1]{#1}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\emergencystretch}{1.5em}
+
+\title{\textbf{Bipolar Model B, Revised}\\[4pt]
+  \large Two symptom outputs, simpler slow processes and a test on daily diaries}
+\author{Atrin Hojjat}
+\date{January 2027}
+
+\begin{document}
+\maketitle
+
+\input{sections-en/00-abstract.tex}
+
+\tableofcontents
+\newpage
+
+\input{sections-en/01-intro.tex}
+\input{sections-en/02-background.tex}
+\input{sections-en/03-model.tex}
+\input{sections-en/04-design.tex}
+\input{sections-en/05-results.tex}
+\input{sections-en/06-conclusion.tex}
+
+% ====================================================================
+\newpage
+\printbibliography[heading=bibintoc,title={References}]
+
+% ====================================================================
+\appendix
+\input{sections-en/07-appendix.tex}
+
+\end{document}
