@@ -1,0 +1,365 @@
+{
+ "regions": [
+  "ACC",
+  "AMY",
+  "AI",
+  "dlPFC",
+  "mPFC",
+  "HPC",
+  "MDT",
+  "VS"
+ ],
+ "lambda_050": {
+  "rk4_dt_0.0005": {
+   "peak_to_peak": [
+    0.0155,
+    0.03427,
+    0.00244,
+    0.00523,
+    0.36079,
+    0.00233,
+    0.04309,
+    0.07803
+   ],
+   "mean_E": [
+    0.4584,
+    0.4323,
+    0.4121,
+    0.41108,
+    0.16382,
+    0.02415,
+    0.28957,
+    0.20942
+   ],
+   "frequency_hz": 5.79121431500017
+  },
+  "rk4_dt_0.00025": {
+   "peak_to_peak": [
+    0.0155,
+    0.03427,
+    0.00244,
+    0.00523,
+    0.36079,
+    0.00233,
+    0.04309,
+    0.07803
+   ],
+   "mean_E": [
+    0.4584,
+    0.4323,
+    0.4121,
+    0.41108,
+    0.16383,
+    0.02415,
+    0.28957,
+    0.20942
+   ],
+   "frequency_hz": 5.791215871529106
+  },
+  "original_euler_after_28s": {
+   "peak_to_peak": [
+    0.01593,
+    0.03662,
+    0.00273,
+    0.00576,
+    0.36878,
+    0.00239,
+    0.04558,
+    0.08055
+   ],
+   "mean_E": [
+    0.45804,
+    0.43294,
+    0.4121,
+    0.41104,
+    0.15522,
+    0.02408,
+    0.2889,
+    0.20729
+   ]
+  }
+ },
+ "sweep": [
+  {
+   "lam": 0.289668,
+   "peak_to_peak": 0.0,
+   "oscillating": false,
+   "collapses_to": "rest"
+  },
+  {
+   "lam": 0.290668,
+   "peak_to_peak": 0.3666192591748424,
+   "oscillating": true
+  },
+  {
+   "lam": 0.291668,
+   "peak_to_peak": 0.36485831667461954,
+   "oscillating": true
+  },
+  {
+   "lam": 0.292668,
+   "peak_to_peak": 0.3636915471014753,
+   "oscillating": true
+  },
+  {
+   "lam": 0.293668,
+   "peak_to_peak": 0.3629102604360531,
+   "oscillating": true
+  },
+  {
+   "lam": 0.294668,
+   "peak_to_peak": 0.3622371325429873,
+   "oscillating": true
+  },
+  {
+   "lam": 0.295668,
+   "peak_to_peak": 0.3618353509154386,
+   "oscillating": true
+  },
+  {
+   "lam": 0.296668,
+   "peak_to_peak": 0.3616308132564693,
+   "oscillating": true
+  },
+  {
+   "lam": 0.297668,
+   "peak_to_peak": 0.36138133858049293,
+   "oscillating": true
+  },
+  {
+   "lam": 0.298668,
+   "peak_to_peak": 0.36105418642538145,
+   "oscillating": true
+  },
+  {
+   "lam": 0.299668,
+   "peak_to_peak": 0.3610194947836496,
+   "oscillating": true
+  },
+  {
+   "lam": 0.309668,
+   "peak_to_peak": 0.36070748984587725,
+   "oscillating": true
+  },
+  {
+   "lam": 0.319668,
+   "peak_to_peak": 0.36095336188556726,
+   "oscillating": true
+  },
+  {
+   "lam": 0.329668,
+   "peak_to_peak": 0.36138115927499953,
+   "oscillating": true
+  },
+  {
+   "lam": 0.339668,
+   "peak_to_peak": 0.3616594635080456,
+   "oscillating": true
+  },
+  {
+   "lam": 0.349668,
+   "peak_to_peak": 0.3619965655190892,
+   "oscillating": true
+  },
+  {
+   "lam": 0.359668,
+   "peak_to_peak": 0.36225900337327777,
+   "oscillating": true
+  },
+  {
+   "lam": 0.369668,
+   "peak_to_peak": 0.362502451346416,
+   "oscillating": true
+  },
+  {
+   "lam": 0.379668,
+   "peak_to_peak": 0.36256262049591864,
+   "oscillating": true
+  },
+  {
+   "lam": 0.389668,
+   "peak_to_peak": 0.3627598675095337,
+   "oscillating": true
+  },
+  {
+   "lam": 0.399668,
+   "peak_to_peak": 0.36289451319943483,
+   "oscillating": true
+  },
+  {
+   "lam": 0.409668,
+   "peak_to_peak": 0.3628921299510454,
+   "oscillating": true
+  },
+  {
+   "lam": 0.419668,
+   "peak_to_peak": 0.362928472104956,
+   "oscillating": true
+  },
+  {
+   "lam": 0.429668,
+   "peak_to_peak": 0.3628712317775052,
+   "oscillating": true
+  },
+  {
+   "lam": 0.439668,
+   "peak_to_peak": 0.36275705824297605,
+   "oscillating": true
+  },
+  {
+   "lam": 0.449668,
+   "peak_to_peak": 0.36257399250189537,
+   "oscillating": true
+  },
+  {
+   "lam": 0.459668,
+   "peak_to_peak": 0.3623705366310107,
+   "oscillating": true
+  },
+  {
+   "lam": 0.469668,
+   "peak_to_peak": 0.3620716110013111,
+   "oscillating": true
+  },
+  {
+   "lam": 0.479668,
+   "peak_to_peak": 0.36171575812487355,
+   "oscillating": true
+  },
+  {
+   "lam": 0.489668,
+   "peak_to_peak": 0.3613052409777232,
+   "oscillating": true
+  },
+  {
+   "lam": 0.499668,
+   "peak_to_peak": 0.36078613615624827,
+   "oscillating": true
+  },
+  {
+   "lam": 0.509668,
+   "peak_to_peak": 0.3601800156882947,
+   "oscillating": true
+  },
+  {
+   "lam": 0.519668,
+   "peak_to_peak": 0.35952876605797335,
+   "oscillating": true
+  },
+  {
+   "lam": 0.529668,
+   "peak_to_peak": 0.3587557537795011,
+   "oscillating": true
+  },
+  {
+   "lam": 0.539668,
+   "peak_to_peak": 0.35785619131591484,
+   "oscillating": true
+  },
+  {
+   "lam": 0.549668,
+   "peak_to_peak": 0.35682056533137607,
+   "oscillating": true
+  },
+  {
+   "lam": 0.559668,
+   "peak_to_peak": 0.35562842950312357,
+   "oscillating": true
+  },
+  {
+   "lam": 0.569668,
+   "peak_to_peak": 0.3542499449966677,
+   "oscillating": true
+  },
+  {
+   "lam": 0.579668,
+   "peak_to_peak": 0.35264972515609216,
+   "oscillating": true
+  },
+  {
+   "lam": 0.589668,
+   "peak_to_peak": 0.35081288947676337,
+   "oscillating": true
+  },
+  {
+   "lam": 0.599668,
+   "peak_to_peak": 0.3487108437680872,
+   "oscillating": true
+  },
+  {
+   "lam": 0.609668,
+   "peak_to_peak": 0.34618145763162667,
+   "oscillating": true
+  },
+  {
+   "lam": 0.619668,
+   "peak_to_peak": 0.3431725070922791,
+   "oscillating": true
+  },
+  {
+   "lam": 0.629668,
+   "peak_to_peak": 0.33953169469804567,
+   "oscillating": true
+  },
+  {
+   "lam": 0.639668,
+   "peak_to_peak": 0.3350434823136839,
+   "oscillating": true
+  },
+  {
+   "lam": 0.649668,
+   "peak_to_peak": 0.32937274971561453,
+   "oscillating": true
+  },
+  {
+   "lam": 0.659668,
+   "peak_to_peak": 0.3219546583709565,
+   "oscillating": true
+  },
+  {
+   "lam": 0.679668,
+   "peak_to_peak": 0.29642987587303443,
+   "oscillating": true
+  },
+  {
+   "lam": 0.689668,
+   "peak_to_peak": 0.2685818455220921,
+   "oscillating": true
+  },
+  {
+   "lam": 0.699668,
+   "peak_to_peak": 0.09157825736119707,
+   "oscillating": true
+  },
+  {
+   "lam": 0.700668,
+   "peak_to_peak": 0.0003047296317493786,
+   "oscillating": false,
+   "collapses_to": "ACC+AMY+AI+dlPFC+mPFC"
+  },
+  {
+   "lam": 0.709668,
+   "peak_to_peak": 0.0019293869254084495,
+   "oscillating": false,
+   "collapses_to": "ACC+AMY+AI+dlPFC+mPFC"
+  }
+ ],
+ "state_lambda_050": [
+  0.4582323605106022,
+  0.4358565146691722,
+  0.4123070116986427,
+  0.4111481210418413,
+  0.15734734146624507,
+  0.02380708961249435,
+  0.2899179093025751,
+  0.20443671009942704,
+  0.2259825607310195,
+  0.18675781801147678,
+  0.13961032968945014,
+  0.13832959700947658,
+  0.013380354183875995,
+  0.0014435651679038978,
+  0.04271919058151114,
+  0.012921752266904443
+ ]
+}

@@ -1,0 +1,1465 @@
+{
+ "schema": "negative-recovery-targets/1",
+ "generated_by": "digitize_siegle.py",
+ "sources": {
+  "siegle2002": {
+   "pdf_url": "https://sites.pitt.edu/~gsiegle/siegle-fMRI-interf-inpress.pdf",
+   "pdf_sha256": "5cb077a8037c9c15d408d49306f594c0a13efdf8cc7f33f60f8cd1b284edded2",
+   "figure": "Figure 2 (traced amygdala ROIs, valence identification then Sternberg)"
+  },
+  "siegle2007": {
+   "pdf_url": "https://www.psychiatry.wisc.edu/courses/Nitschke/seminar/Siegle%20GJ,%20et%20al,%20Thase%20ME,%20Biol%20Psychiatry,%202007.pdf",
+   "pdf_sha256": "95f0411263e90bdd9cea10ec659c7a895aa8d393a4c5562aee4c186dec3bc2ac",
+   "figure": "Figure 1B (traced amygdala, negative words only, PRRT)"
+  }
+ },
+ "design": {
+  "siegle2007": {
+   "citation": "Siegle GJ, Thompson W, Carter CS, Steinhauer SR, Thase ME. Biol Psychiatry 2007;61:198-209. doi:10.1016/j.biopsych.2006.05.048",
+   "sample": "Figure 1 subsample scanned with 34 slices: 19 unmedicated DSM-IV unipolar MDD, 21 never-depressed controls (full study 27 + 25)",
+   "scanner": "3T GE, reverse spiral, TR 1.5 s, TE 25 ms",
+   "task": "Personal relevance rating task (PRRT), 60 slow event-related trials, positive/negative/neutral words",
+   "trial_s": 12.0,
+   "scans_per_trial": 8,
+   "scan_duration_s": 1.5,
+   "events_s": [
+    {
+     "t": 0.0,
+     "dur": 1.0,
+     "event": "fixation cue"
+    },
+    {
+     "t": 1.0,
+     "dur": 0.2,
+     "event": "word"
+    },
+    {
+     "t": 1.2,
+     "dur": 10.8,
+     "event": "mask (row of Xs); button response for relevance"
+    }
+   ],
+   "inter_trial_gap_s": 0.0,
+   "baseline": "scan 1 of each trial set to 0 (percent change from scan 1)",
+   "preprocessing": "linear detrend, outliers Winsorized at median +- 2.2 IQR, temporal smoothing with a five-point middle-peaked filter (weights not given; [1,2,3,2,1]/9 is an assumption), 6 mm spatial smoothing",
+   "time_axis_note": "Figure 1A labels scans 0-10.5 s (scan start), 1B labels 1.5-12 s (scan end). Table 2 windows use the 1B convention."
+  },
+  "siegle2002": {
+   "citation": "Siegle GJ, Steinhauer SR, Thase ME, Stenger VA, Carter CS. Biol Psychiatry 2002;51:693-707. doi:10.1016/S0006-3223(02)01314-8 (digitized from the author's in-press manuscript)",
+   "sample": "7 depressed (DSM-IV unipolar MDD; BDI 21.6 +- 9.9), 10 never-depressed controls (BDI 2.4 +- 1.8)",
+   "scanner": "1.5T GE, 2-interleave spiral, TR 2 s per shot, one whole-brain image every 4 s, TE 35 ms",
+   "task": "Valence identification trial (16 s) followed by a Sternberg memory trial (16 s); 60 words: positive, negative, neutral; half normed, half personally relevant",
+   "trial_s": 32.0,
+   "scans_per_trial": 8,
+   "scan_duration_s": 4.0,
+   "events_s": [
+    {
+     "t": 0.0,
+     "dur": 1.0,
+     "event": "cue 'What's the emotion'"
+    },
+    {
+     "t": 1.0,
+     "dur": 2.0,
+     "event": "fixation mask"
+    },
+    {
+     "t": 3.0,
+     "dur": 0.15,
+     "event": "emotional word"
+    },
+    {
+     "t": 3.15,
+     "dur": 9.0,
+     "event": "mask; valence button response (mean RT 1.1-1.3 s)"
+    },
+    {
+     "t": 16.0,
+     "dur": 1.0,
+     "event": "cue 'Did you see it'"
+    },
+    {
+     "t": 17.0,
+     "dur": 1.0,
+     "event": "fixation mask"
+    },
+    {
+     "t": 18.0,
+     "dur": 3.0,
+     "event": "three two-digit numbers, 1 s each"
+    },
+    {
+     "t": 21.0,
+     "dur": 1.0,
+     "event": "mask"
+    },
+    {
+     "t": 22.0,
+     "dur": 9.0,
+     "event": "Sternberg target; yes/no response"
+    }
+   ],
+   "event_timing_note": "Listed durations sum to 12.15 s and 15 s; the paper only states 16 s per trial (4 scans), so the remainder is assumed to be unfilled. Onsets within the Sternberg half are inferred from listed durations.",
+   "baseline": "scan 1 of each trial pair set to 0 (percent change from scan 1); scan 1 already contains the cue and the first second after word onset",
+   "preprocessing": "ROI traced on each participant's structural image; activity averaged within ROI per scan. No temporal smoothing is described."
+  }
+ },
+ "series": [
+  {
+   "id": "siegle2007_amygdala_left_depressed_negative",
+   "role": "calibration",
+   "study": "siegle2007",
+   "region": "left amygdala (traced)",
+   "group": "depressed",
+   "n": 19,
+   "condition": "negative words",
+   "units": "% BOLD change from scan 1 of the trial",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    1.5,
+    3.0,
+    4.5,
+    6.0,
+    7.5,
+    9.0,
+    10.5
+   ],
+   "scan_end_s": [
+    1.5,
+    3.0,
+    4.5,
+    6.0,
+    7.5,
+    9.0,
+    10.5,
+    12.0
+   ],
+   "stimulus_onset_s": 1.0,
+   "value": [
+    -0.0002,
+    -0.0233,
+    -0.0143,
+    0.0265,
+    0.0586,
+    0.0609,
+    0.0446,
+    0.017
+   ],
+   "digitization_sd": [
+    0.0018,
+    0.0022,
+    0.0019,
+    0.0022,
+    0.0034,
+    0.0035,
+    0.0029,
+    0.002
+   ],
+   "sem_window_mean": 0.0199,
+   "sem_source": "pooled SD = |D/d| = 0.087 from Table 2 ([6.0, 9.0] s window); lower bound for single scans"
+  },
+  {
+   "id": "siegle2007_amygdala_left_control_negative",
+   "role": "calibration",
+   "study": "siegle2007",
+   "region": "left amygdala (traced)",
+   "group": "control",
+   "n": 21,
+   "condition": "negative words",
+   "units": "% BOLD change from scan 1 of the trial",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    1.5,
+    3.0,
+    4.5,
+    6.0,
+    7.5,
+    9.0,
+    10.5
+   ],
+   "scan_end_s": [
+    1.5,
+    3.0,
+    4.5,
+    6.0,
+    7.5,
+    9.0,
+    10.5,
+    12.0
+   ],
+   "stimulus_onset_s": 1.0,
+   "value": [
+    -0.0002,
+    -0.0222,
+    -0.038,
+    -0.0369,
+    -0.021,
+    0.0061,
+    0.0129,
+    0.005
+   ],
+   "digitization_sd": [
+    0.0018,
+    0.0021,
+    0.0026,
+    0.0026,
+    0.0021,
+    0.0018,
+    0.0019,
+    0.0018
+   ],
+   "sem_window_mean": 0.019,
+   "sem_source": "pooled SD = |D/d| = 0.087 from Table 2 ([6.0, 9.0] s window); lower bound for single scans"
+  },
+  {
+   "id": "siegle2007_amygdala_right_depressed_negative",
+   "role": "calibration",
+   "study": "siegle2007",
+   "region": "right amygdala (traced)",
+   "group": "depressed",
+   "n": 19,
+   "condition": "negative words",
+   "units": "% BOLD change from scan 1 of the trial",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    1.5,
+    3.0,
+    4.5,
+    6.0,
+    7.5,
+    9.0,
+    10.5
+   ],
+   "scan_end_s": [
+    1.5,
+    3.0,
+    4.5,
+    6.0,
+    7.5,
+    9.0,
+    10.5,
+    12.0
+   ],
+   "stimulus_onset_s": 1.0,
+   "value": [
+    0.0,
+    -0.0142,
+    0.0095,
+    0.0567,
+    0.0822,
+    0.0851,
+    0.0785,
+    0.0658
+   ],
+   "digitization_sd": [
+    0.0029,
+    0.003,
+    0.0029,
+    0.0041,
+    0.005,
+    0.0052,
+    0.0049,
+    0.0044
+   ],
+   "sem_window_mean": 0.0267,
+   "sem_source": "pooled SD = |D/d| = 0.116 from Table 2 ([4.5, 10.5] s window); lower bound for single scans"
+  },
+  {
+   "id": "siegle2007_amygdala_right_control_negative",
+   "role": "calibration",
+   "study": "siegle2007",
+   "region": "right amygdala (traced)",
+   "group": "control",
+   "n": 21,
+   "condition": "negative words",
+   "units": "% BOLD change from scan 1 of the trial",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    1.5,
+    3.0,
+    4.5,
+    6.0,
+    7.5,
+    9.0,
+    10.5
+   ],
+   "scan_end_s": [
+    1.5,
+    3.0,
+    4.5,
+    6.0,
+    7.5,
+    9.0,
+    10.5,
+    12.0
+   ],
+   "stimulus_onset_s": 1.0,
+   "value": [
+    0.0,
+    -0.0305,
+    -0.056,
+    -0.0742,
+    -0.0531,
+    -0.0124,
+    0.0149,
+    0.0149
+   ],
+   "digitization_sd": [
+    0.0029,
+    0.0033,
+    0.004,
+    0.0047,
+    0.0039,
+    0.003,
+    0.003,
+    0.003
+   ],
+   "sem_window_mean": 0.0254,
+   "sem_source": "pooled SD = |D/d| = 0.116 from Table 2 ([4.5, 10.5] s window); lower bound for single scans"
+  },
+  {
+   "id": "siegle2002_amygdala_left_depressed_negative",
+   "role": "heldout_delayed_test",
+   "study": "siegle2002",
+   "region": "left amygdala (traced)",
+   "group": "depressed",
+   "n": 7,
+   "condition": "negative words",
+   "units": "% MR signal change from scan 1 of the trial pair",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0
+   ],
+   "scan_end_s": [
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0,
+    32.0
+   ],
+   "stimulus_onset_s": 3.0,
+   "value": [
+    0.0144,
+    0.125,
+    0.1646,
+    0.1093,
+    0.1484,
+    0.2577,
+    0.3749,
+    0.1869
+   ],
+   "digitization_sd": [
+    0.0069,
+    0.0054,
+    0.0058,
+    0.0053,
+    0.0056,
+    0.007,
+    0.0093,
+    0.0079
+   ],
+   "sem_window_mean": null,
+   "noise_sd_heuristic": 0.058,
+   "sem_source": "no error bars or SDs published; noise_sd_heuristic = rms second difference / sqrt(6)"
+  },
+  {
+   "id": "siegle2002_amygdala_left_depressed_positive",
+   "role": "heldout_delayed_test",
+   "study": "siegle2002",
+   "region": "left amygdala (traced)",
+   "group": "depressed",
+   "n": 7,
+   "condition": "positive words",
+   "units": "% MR signal change from scan 1 of the trial pair",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0
+   ],
+   "scan_end_s": [
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0,
+    32.0
+   ],
+   "stimulus_onset_s": 3.0,
+   "value": [
+    0.0009,
+    0.0288,
+    0.2492,
+    -0.0213,
+    0.0931,
+    0.0655,
+    0.1674,
+    0.1901
+   ],
+   "digitization_sd": [
+    0.0069,
+    0.0052,
+    0.0146,
+    0.0072,
+    0.0052,
+    0.005,
+    0.0059,
+    0.0079
+   ],
+   "sem_window_mean": null,
+   "noise_sd_heuristic": 0.1142,
+   "sem_source": "no error bars or SDs published; noise_sd_heuristic = rms second difference / sqrt(6)"
+  },
+  {
+   "id": "siegle2002_amygdala_left_depressed_neutral",
+   "role": "heldout_delayed_test",
+   "study": "siegle2002",
+   "region": "left amygdala (traced)",
+   "group": "depressed",
+   "n": 7,
+   "condition": "neutral words",
+   "units": "% MR signal change from scan 1 of the trial pair",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0
+   ],
+   "scan_end_s": [
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0,
+    32.0
+   ],
+   "stimulus_onset_s": 3.0,
+   "value": [
+    0.0189,
+    0.0957,
+    0.2078,
+    0.1388,
+    0.1967,
+    -0.0096,
+    0.1521,
+    0.1906
+   ],
+   "digitization_sd": [
+    0.0069,
+    0.0061,
+    0.0119,
+    0.0056,
+    0.0106,
+    0.0119,
+    0.0057,
+    0.0079
+   ],
+   "sem_window_mean": null,
+   "noise_sd_heuristic": 0.0867,
+   "sem_source": "no error bars or SDs published; noise_sd_heuristic = rms second difference / sqrt(6)"
+  },
+  {
+   "id": "siegle2002_amygdala_left_control_negative",
+   "role": "heldout_delayed_test",
+   "study": "siegle2002",
+   "region": "left amygdala (traced)",
+   "group": "control",
+   "n": 10,
+   "condition": "negative words",
+   "units": "% MR signal change from scan 1 of the trial pair",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0
+   ],
+   "scan_end_s": [
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0,
+    32.0
+   ],
+   "stimulus_onset_s": 3.0,
+   "value": [
+    0.0019,
+    0.207,
+    0.0925,
+    0.1275,
+    0.055,
+    0.1138,
+    0.0856,
+    0.0329
+   ],
+   "digitization_sd": [
+    0.0063,
+    0.006,
+    0.0048,
+    0.0053,
+    0.0083,
+    0.0055,
+    0.0047,
+    0.0064
+   ],
+   "sem_window_mean": null,
+   "noise_sd_heuristic": 0.067,
+   "sem_source": "no error bars or SDs published; noise_sd_heuristic = rms second difference / sqrt(6)"
+  },
+  {
+   "id": "siegle2002_amygdala_left_control_positive",
+   "role": "heldout_delayed_test",
+   "study": "siegle2002",
+   "region": "left amygdala (traced)",
+   "group": "control",
+   "n": 10,
+   "condition": "positive words",
+   "units": "% MR signal change from scan 1 of the trial pair",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0
+   ],
+   "scan_end_s": [
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0,
+    32.0
+   ],
+   "stimulus_onset_s": 3.0,
+   "value": [
+    0.0012,
+    0.0251,
+    0.1551,
+    0.097,
+    0.0785,
+    0.063,
+    0.0382,
+    -0.0229
+   ],
+   "digitization_sd": [
+    0.0063,
+    0.0044,
+    0.0054,
+    0.0048,
+    0.0047,
+    0.0046,
+    0.0045,
+    0.0063
+   ],
+   "sem_window_mean": null,
+   "noise_sd_heuristic": 0.0371,
+   "sem_source": "no error bars or SDs published; noise_sd_heuristic = rms second difference / sqrt(6)"
+  },
+  {
+   "id": "siegle2002_amygdala_left_control_neutral",
+   "role": "heldout_delayed_test",
+   "study": "siegle2002",
+   "region": "left amygdala (traced)",
+   "group": "control",
+   "n": 10,
+   "condition": "neutral words",
+   "units": "% MR signal change from scan 1 of the trial pair",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0
+   ],
+   "scan_end_s": [
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0,
+    32.0
+   ],
+   "stimulus_onset_s": 3.0,
+   "value": [
+    -0.0023,
+    -0.0311,
+    0.1483,
+    0.2307,
+    0.2104,
+    0.2178,
+    0.1969,
+    0.2334
+   ],
+   "digitization_sd": [
+    0.0063,
+    0.0044,
+    0.0053,
+    0.0064,
+    0.0061,
+    0.0064,
+    0.0059,
+    0.0079
+   ],
+   "sem_window_mean": null,
+   "noise_sd_heuristic": 0.0435,
+   "sem_source": "no error bars or SDs published; noise_sd_heuristic = rms second difference / sqrt(6)"
+  },
+  {
+   "id": "siegle2002_amygdala_right_depressed_negative",
+   "role": "heldout_delayed_test",
+   "study": "siegle2002",
+   "region": "right amygdala (traced)",
+   "group": "depressed",
+   "n": 7,
+   "condition": "negative words",
+   "units": "% MR signal change from scan 1 of the trial pair",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0
+   ],
+   "scan_end_s": [
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0,
+    32.0
+   ],
+   "stimulus_onset_s": 3.0,
+   "value": [
+    0.0014,
+    0.2547,
+    0.3701,
+    0.3763,
+    0.2728,
+    0.4079,
+    0.5812,
+    0.2858
+   ],
+   "digitization_sd": [
+    0.0132,
+    0.0105,
+    0.0118,
+    0.0118,
+    0.0106,
+    0.0123,
+    0.0162,
+    0.0144
+   ],
+   "sem_window_mean": null,
+   "noise_sd_heuristic": 0.0945,
+   "sem_source": "no error bars or SDs published; noise_sd_heuristic = rms second difference / sqrt(6)"
+  },
+  {
+   "id": "siegle2002_amygdala_right_depressed_positive",
+   "role": "heldout_delayed_test",
+   "study": "siegle2002",
+   "region": "right amygdala (traced)",
+   "group": "depressed",
+   "n": 7,
+   "condition": "positive words",
+   "units": "% MR signal change from scan 1 of the trial pair",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0
+   ],
+   "scan_end_s": [
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0,
+    32.0
+   ],
+   "stimulus_onset_s": 3.0,
+   "value": [
+    -0.0,
+    0.0561,
+    0.2927,
+    0.1195,
+    0.0862,
+    -0.0433,
+    0.1171,
+    0.2052
+   ],
+   "digitization_sd": [
+    0.0132,
+    0.0092,
+    0.0109,
+    0.0095,
+    0.0093,
+    0.0092,
+    0.0094,
+    0.0138
+   ],
+   "sem_window_mean": null,
+   "noise_sd_heuristic": 0.0941,
+   "sem_source": "no error bars or SDs published; noise_sd_heuristic = rms second difference / sqrt(6)"
+  },
+  {
+   "id": "siegle2002_amygdala_right_depressed_neutral",
+   "role": "heldout_delayed_test",
+   "study": "siegle2002",
+   "region": "right amygdala (traced)",
+   "group": "depressed",
+   "n": 7,
+   "condition": "neutral words",
+   "units": "% MR signal change from scan 1 of the trial pair",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0
+   ],
+   "scan_end_s": [
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0,
+    32.0
+   ],
+   "stimulus_onset_s": 3.0,
+   "value": [
+    0.0053,
+    0.0775,
+    0.2297,
+    0.1748,
+    0.1888,
+    -0.0506,
+    0.1214,
+    0.0451
+   ],
+   "digitization_sd": [
+    0.0132,
+    0.0133,
+    0.014,
+    0.0098,
+    0.0106,
+    0.0155,
+    0.0095,
+    0.0132
+   ],
+   "sem_window_mean": null,
+   "noise_sd_heuristic": 0.0985,
+   "sem_source": "no error bars or SDs published; noise_sd_heuristic = rms second difference / sqrt(6)"
+  },
+  {
+   "id": "siegle2002_amygdala_right_control_negative",
+   "role": "heldout_delayed_test",
+   "study": "siegle2002",
+   "region": "right amygdala (traced)",
+   "group": "control",
+   "n": 10,
+   "condition": "negative words",
+   "units": "% MR signal change from scan 1 of the trial pair",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0
+   ],
+   "scan_end_s": [
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0,
+    32.0
+   ],
+   "stimulus_onset_s": 3.0,
+   "value": [
+    -0.0143,
+    0.3051,
+    0.1938,
+    0.2462,
+    0.0704,
+    0.0522,
+    0.197,
+    0.0844
+   ],
+   "digitization_sd": [
+    0.0132,
+    0.011,
+    0.0099,
+    0.0113,
+    0.0093,
+    0.0092,
+    0.01,
+    0.0133
+   ],
+   "sem_window_mean": null,
+   "noise_sd_heuristic": 0.103,
+   "sem_source": "no error bars or SDs published; noise_sd_heuristic = rms second difference / sqrt(6)"
+  },
+  {
+   "id": "siegle2002_amygdala_right_control_positive",
+   "role": "heldout_delayed_test",
+   "study": "siegle2002",
+   "region": "right amygdala (traced)",
+   "group": "control",
+   "n": 10,
+   "condition": "positive words",
+   "units": "% MR signal change from scan 1 of the trial pair",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0
+   ],
+   "scan_end_s": [
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0,
+    32.0
+   ],
+   "stimulus_onset_s": 3.0,
+   "value": [
+    -0.0076,
+    -0.1252,
+    0.0048,
+    -0.0091,
+    0.0778,
+    0.0165,
+    -0.1258,
+    -0.1889
+   ],
+   "digitization_sd": [
+    0.0132,
+    0.0095,
+    0.0091,
+    0.0091,
+    0.0093,
+    0.0092,
+    0.0095,
+    0.0137
+   ],
+   "sem_window_mean": null,
+   "noise_sd_heuristic": 0.0594,
+   "sem_source": "no error bars or SDs published; noise_sd_heuristic = rms second difference / sqrt(6)"
+  },
+  {
+   "id": "siegle2002_amygdala_right_control_neutral",
+   "role": "heldout_delayed_test",
+   "study": "siegle2002",
+   "region": "right amygdala (traced)",
+   "group": "control",
+   "n": 10,
+   "condition": "neutral words",
+   "units": "% MR signal change from scan 1 of the trial pair",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0
+   ],
+   "scan_end_s": [
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0,
+    32.0
+   ],
+   "stimulus_onset_s": 3.0,
+   "value": [
+    -0.0008,
+    0.0269,
+    0.2694,
+    0.2468,
+    0.1241,
+    0.0205,
+    0.0396,
+    0.101
+   ],
+   "digitization_sd": [
+    0.0132,
+    0.01,
+    0.0106,
+    0.0104,
+    0.0095,
+    0.0092,
+    0.0092,
+    0.0133
+   ],
+   "sem_window_mean": null,
+   "noise_sd_heuristic": 0.0632,
+   "sem_source": "no error bars or SDs published; noise_sd_heuristic = rms second difference / sqrt(6)"
+  },
+  {
+   "id": "siegle2002_amygdala_left_depressed_overall",
+   "role": "heldout_delayed_test",
+   "study": "siegle2002",
+   "region": "left amygdala (traced)",
+   "group": "depressed",
+   "n": 7,
+   "condition": "all valences (overall mean)",
+   "units": "% MR signal change from scan 1 of the trial pair",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0
+   ],
+   "scan_end_s": [
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0,
+    32.0
+   ],
+   "stimulus_onset_s": 3.0,
+   "value": [
+    0.013,
+    0.0873,
+    0.2036,
+    0.0768,
+    0.151,
+    0.1041,
+    0.2327,
+    0.193
+   ],
+   "digitization_sd": [
+    0.0079,
+    0.007,
+    0.0121,
+    0.0098,
+    0.0101,
+    0.0076,
+    0.0131,
+    0.0125
+   ],
+   "sem_window_mean": null,
+   "noise_sd_heuristic": 0.0698,
+   "sem_source": "no error bars or SDs published; noise_sd_heuristic = rms second difference / sqrt(6)"
+  },
+  {
+   "id": "siegle2002_amygdala_left_control_overall",
+   "role": "heldout_delayed_test",
+   "study": "siegle2002",
+   "region": "left amygdala (traced)",
+   "group": "control",
+   "n": 10,
+   "condition": "all valences (overall mean)",
+   "units": "% MR signal change from scan 1 of the trial pair",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0
+   ],
+   "scan_end_s": [
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0,
+    32.0
+   ],
+   "stimulus_onset_s": 3.0,
+   "value": [
+    0.0,
+    0.0683,
+    0.1363,
+    0.1568,
+    0.1123,
+    0.1302,
+    0.1103,
+    0.0817
+   ],
+   "digitization_sd": [
+    0.0139,
+    0.0086,
+    0.0087,
+    0.0096,
+    0.0078,
+    0.0085,
+    0.0078,
+    0.0089
+   ],
+   "sem_window_mean": null,
+   "noise_sd_heuristic": 0.0182,
+   "sem_source": "no error bars or SDs published; noise_sd_heuristic = rms second difference / sqrt(6)"
+  },
+  {
+   "id": "siegle2002_amygdala_right_depressed_overall",
+   "role": "heldout_delayed_test",
+   "study": "siegle2002",
+   "region": "right amygdala (traced)",
+   "group": "depressed",
+   "n": 7,
+   "condition": "all valences (overall mean)",
+   "units": "% MR signal change from scan 1 of the trial pair",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0
+   ],
+   "scan_end_s": [
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0,
+    32.0
+   ],
+   "stimulus_onset_s": 3.0,
+   "value": [
+    0.0096,
+    0.105,
+    0.2269,
+    0.132,
+    0.1284,
+    0.1153,
+    0.2065,
+    0.1232
+   ],
+   "digitization_sd": [
+    0.0073,
+    0.0073,
+    0.016,
+    0.0091,
+    0.0082,
+    0.0088,
+    0.0115,
+    0.0096
+   ],
+   "sem_window_mean": null,
+   "noise_sd_heuristic": 0.0521,
+   "sem_source": "no error bars or SDs published; noise_sd_heuristic = rms second difference / sqrt(6)"
+  },
+  {
+   "id": "siegle2002_amygdala_right_control_overall",
+   "role": "heldout_delayed_test",
+   "study": "siegle2002",
+   "region": "right amygdala (traced)",
+   "group": "control",
+   "n": 10,
+   "condition": "all valences (overall mean)",
+   "units": "% MR signal change from scan 1 of the trial pair",
+   "scan_index": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "scan_start_s": [
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0
+   ],
+   "scan_end_s": [
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    20.0,
+    24.0,
+    28.0,
+    32.0
+   ],
+   "stimulus_onset_s": 3.0,
+   "value": [
+    0.0016,
+    0.0292,
+    0.0796,
+    0.1178,
+    0.06,
+    0.0182,
+    0.0518,
+    0.013
+   ],
+   "digitization_sd": [
+    0.0073,
+    0.0075,
+    0.0083,
+    0.0093,
+    0.0062,
+    0.0051,
+    0.0057,
+    0.0073
+   ],
+   "sem_window_mean": null,
+   "noise_sd_heuristic": 0.0242,
+   "sem_source": "no error bars or SDs published; noise_sd_heuristic = rms second difference / sqrt(6)"
+  }
+ ],
+ "summary_targets_2002": [
+  {
+   "study": "siegle2002",
+   "region": "left amygdala",
+   "group": "depressed",
+   "early_mean_scans_2_4_negative": 0.133,
+   "late_mean_scans_6_8_negative": 0.2732,
+   "late_minus_early_negative": 0.1402,
+   "late_negative_minus_positive": 0.1322,
+   "late_negative_minus_neutral": 0.1622,
+   "peak_scan_negative": 7
+  },
+  {
+   "study": "siegle2002",
+   "region": "left amygdala",
+   "group": "control",
+   "early_mean_scans_2_4_negative": 0.1423,
+   "late_mean_scans_6_8_negative": 0.0774,
+   "late_minus_early_negative": -0.0649,
+   "late_negative_minus_positive": 0.0513,
+   "late_negative_minus_neutral": -0.1386,
+   "peak_scan_negative": 2
+  },
+  {
+   "study": "siegle2002",
+   "region": "right amygdala",
+   "group": "depressed",
+   "early_mean_scans_2_4_negative": 0.3337,
+   "late_mean_scans_6_8_negative": 0.425,
+   "late_minus_early_negative": 0.0913,
+   "late_negative_minus_positive": 0.332,
+   "late_negative_minus_neutral": 0.3864,
+   "peak_scan_negative": 7
+  },
+  {
+   "study": "siegle2002",
+   "region": "right amygdala",
+   "group": "control",
+   "early_mean_scans_2_4_negative": 0.2484,
+   "late_mean_scans_6_8_negative": 0.1112,
+   "late_minus_early_negative": -0.1372,
+   "late_negative_minus_positive": 0.2106,
+   "late_negative_minus_neutral": 0.0575,
+   "peak_scan_negative": 2
+  }
+ ],
+ "checks": [
+  {
+   "check": "2007 left: digitized control-minus-depressed mean over [6.0, 9.0] s vs reported D",
+   "digitized": -0.066,
+   "reported": -0.06,
+   "se_reported": 0.028
+  },
+  {
+   "check": "2007 right: digitized control-minus-depressed mean over [4.5, 10.5] s vs reported D",
+   "digitized": -0.099,
+   "reported": -0.1,
+   "se_reported": 0.037
+  },
+  {
+   "check": "2002 left depressed: mean of three valence curves vs 'overall mean' panel",
+   "rms_difference": 0.0031,
+   "max_abs_difference": 0.0049
+  },
+  {
+   "check": "2002 left control: mean of three valence curves vs 'overall mean' panel",
+   "rms_difference": 0.0029,
+   "max_abs_difference": 0.0051
+  },
+  {
+   "check": "2002 right depressed: mean of three valence curves vs 'overall mean' panel",
+   "rms_difference": 0.0555,
+   "max_abs_difference": 0.0915
+  },
+  {
+   "check": "2002 right control: mean of three valence curves vs 'overall mean' panel",
+   "rms_difference": 0.0369,
+   "max_abs_difference": 0.0764
+  }
+ ]
+}

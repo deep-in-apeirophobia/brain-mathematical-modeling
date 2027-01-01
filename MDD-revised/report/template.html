@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDD-revised: access, stability and recovery in the eight-region model</title>
+<style>
+/*THEME*/
+</style>
+<style>
+main{max-width:960px}
+h1{font-size:24px;line-height:1.25;margin:8px 0 6px}
+h2{font-size:18px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--border)}
+h3{font-size:14px;margin:22px 0 6px}
+p,li{max-width:74ch}
+.sub{color:var(--muted-foreground);margin:0 0 16px}
+.muted{color:var(--muted-foreground)}
+.small{font-size:12px}
+.tag{display:inline-block;font-size:11px;line-height:1;padding:3px 6px;border-radius:999px;border:1px solid var(--border);color:var(--muted-foreground);white-space:nowrap;vertical-align:1px}
+.tag.ok{color:var(--success-foreground);border-color:var(--success)}
+.tag.bad{color:var(--destructive-foreground);border-color:var(--destructive);background:var(--destructive-surface)}
+.tag.warn{color:var(--warning-foreground);border-color:var(--warning);background:var(--warning-surface)}
+.tag.info{color:var(--info-foreground);border-color:var(--info)}
+.findings{display:grid;gap:10px;padding:0;margin:14px 0;list-style:none}
+.findings li{max-width:none;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card)}
+.findings b.t{display:block;margin-bottom:2px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+.grid3 .card{padding:12px 14px}
+.card h4{margin:0 0 6px;font-size:12px;font-weight:500;color:var(--muted-foreground)}
+.big{font-size:20px;font-weight:600;line-height:1.2}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:10px 0}
+.controls label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted-foreground);min-width:120px;flex:1 1 130px;max-width:230px}
+.controls label.wide{max-width:none;flex-basis:100%}
+.controls output{color:var(--foreground);font-family:var(--font-mono)}
+input[type=range]{width:100%;accent-color:var(--primary);margin:0}
+select,button{font:inherit;color:var(--foreground);background:var(--card);border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);padding:5px 8px}
+button{cursor:pointer}
+button:hover,select:hover{border-color:var(--ring)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;padding:5px 10px}
+.seg button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}
+.chart{margin:6px 0 2px;min-height:40px}
+.chart svg{display:block;max-width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted-foreground);margin:2px 0 2px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.lg i{display:inline-block;width:14px;height:3px;border-radius:2px}
+svg .grid{stroke:var(--border);stroke-width:1}
+svg .axis{stroke:var(--muted-foreground);stroke-width:1}
+svg .tick{fill:var(--muted-foreground);font-size:11px;font-family:var(--font-sans)}
+svg .lab{fill:var(--muted-foreground);font-size:12px;font-family:var(--font-sans)}
+svg .rowlab{fill:var(--foreground);font-size:12px;font-family:var(--font-sans)}
+svg .rowlab.strong{font-weight:600}
+svg .cell{fill:var(--foreground);font-size:11px;font-family:var(--font-mono)}
+#tip{display:none;position:fixed;z-index:10;pointer-events:none;max-width:280px;padding:8px 10px;border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);background:var(--popover);color:var(--popover-foreground);font-size:12px;box-shadow:0 4px 14px color-mix(in srgb,var(--foreground) 14%,transparent)}
+#tip .th{color:var(--muted-foreground);margin-bottom:2px}
+#tip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.scroll{overflow-x:auto;margin:8px 0}
+.scroll table{min-width:560px}
+table{width:100%;font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--accent-surface)}
+.cap{font-size:12px;color:var(--muted-foreground);margin:4px 0 14px;max-width:80ch}
+.eq{font-family:var(--font-mono);font-size:13px;line-height:1.9;overflow-x:auto;white-space:nowrap;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--code-background);color:var(--code-foreground)}
+details{border:1px solid var(--border);border-radius:var(--radius);padding:8px 14px;margin:10px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:600}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:10px 0 0}
+code{font-size:12px}
+pre{font-size:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>MDD-revised: access, stability and recovery in the eight-region model</h1>
+<p class="sub">A revision of the Wilson–Cowan depression circuit in <code>mdd/</code>, built in <code>MDD-revised/</code> on 1 January 2027. Numbers come from saved result files. This is a modeling exercise and says nothing about how to treat anyone.</p>
+
+<p>The original model read one number, λ ≈ .74, as the point where the circuit becomes able to hold a depressive state. That number is the answer to a narrower question. It marks where one particular pulse, with no noise, leaves the amygdala active. The joint high state that the earlier review examined is stable from λ ≈ .25. With the model's own noise, half of trials still have ACC high after 8 to 9 s near λ ≈ .85, and the amygdala near .91, and that transition is gradual. These are three separate things, and the revision starts from keeping them apart.</p>
+<p>The second half is less flattering. I added one recovery variable so that the circuit returns to rest after a negative event, and tested it against published amygdala time courses and against mood ratings from 51 participants. Under the default assumptions a brief response with no circuit at all fits the published curve better, and a second study contradicts the revised model outright.</p>
+
+<p class="small muted">Labels used below:
+<span class="tag info">simulation</span> model output only,
+<span class="tag warn">hand-set</span> a parameter chosen by hand,
+<span class="tag">digitized</span> group means read off a published figure,
+<span class="tag ok">participant data</span> analysis of open participant-level records.</p>
+
+<nav class="toc">
+<a href="#s1">1 Three boundaries</a><a href="#s2">2 Stronger pulse, weaker effect</a><a href="#s3">3 Stable is not lasting</a><a href="#s4">4 Drive, recurrence, reward</a><a href="#s5">5 Revised model</a><a href="#s6">6 Predictions</a><a href="#s7">7 Amygdala time courses</a><a href="#s8">8 Mood recovery data</a><a href="#s9">9 Slow loop and reward</a><a href="#s10">10 Provenance and limits</a><a href="#s11">11 Sources and code</a>
+</nav>
+
+<ul class="findings">
+<li><b class="t">The .74 threshold is a pulse-access boundary. <span class="tag info">simulation</span></b>
+It is where a 3.0 amygdala pulse, without noise and at the original 0.5 ms step, leaves the amygdala above .15. An adaptive solver puts it at .7342. The standard 1.5 pulse crosses earlier, at .7142. The joint state with ACC, amygdala, insula and mPFC high is locally stable from λ = .2543.</li>
+<li><b class="t">A stable state can be short-lived. <span class="tag info">simulation</span></b>
+At λ = .50 the joint state is stable, with a leading eigenvalue of −30.5 per second. Started on it with the model's own noise, all 192 trials reached a quiet bin within 9 s and the mean joint spell was 0.18 s. Late ACC activity after a pulse passes 50% of trials near λ = .85 and amygdala near .91, in a gradual transition.</li>
+<li><b class="t">Recurrence makes persistence, tonic drive decides whether it needs an event. <span class="tag info">simulation</span></b>
+With recurrence at 16 and the drive at −.05, a pulse produces late four-region activity in 90% of trials and no pulse produces none. With the drive at .4 it is there without any pulse. Reward gain changes the striatal response and leaves persistence untouched, which the model's wiring guarantees.</li>
+<li><b class="t">One recovery variable shortens the noisy dwell and predicts a refractory second response. <span class="tag warn">hand-set</span> <span class="tag info">simulation</span></b>
+With gain 2 and a 5 s time constant, time spent high after a pulse falls from 9.0 s to 2.7 s. Six seconds after a first pulse, both signals are quiet and the second response is still about half size. At λ = 1 it does not remove the stable high states. <span id="sumBranches"></span></li>
+<li><b class="t">The published amygdala curves do not support it. <span class="tag">digitized</span> <span class="tag bad">negative result</span></b>
+On Siegle et al. 2007, a 200 ms response passed through a standard haemodynamic model misses the late scans by .006 percentage points, the revised circuit by .042 and the original by .195, assuming no amygdala input on other words. The gap between the first two is about one sampling error<span id="sumTiming"></span>. On Siegle et al. 2002 the depressed-minus-control difference grows late in the trial, to +.196. The revised model predicts a difference of −.008.</li>
+<li><b class="t">One time constant forecasts mood recovery about as well as two. Whether it is longer in depression is unresolved. <span class="tag ok">participant data</span></b>
+In 51 adolescents, a single leaky integrator of outcomes forecasts each person's held-out recovery block better than either constant baseline. A second, slower time constant changes the error by −.004. Held-out error does not differ by group. Group-level fits put the time constant 1.6 to 2.6 times longer in the depressed group, and two of the four intervals exclude 1, but the task gave the two groups different outcomes.</li>
+<li><b class="t">The open reward dataset cannot separate reward sensitivity from learning. <span class="tag ok">participant data</span> <span class="tag bad">negative result</span></b>
+OpenNeuro ds005356 records wins and losses but not which item was chosen. No striatal parameter was set from it.</li>
+</ul>
+
+<h2 id="s1">1. Three boundaries on one axis</h2>
+<p>λ moves every parameter linearly from the healthy setting (0) to the full depression setting (1). The bars show where each locally stable equilibrium exists, grouped by which of ACC and amygdala exceed .15. These come from a continuation of the noise-free equations, checked by two independent searches. At λ = .50 there are 319 equilibria, 10 of them stable, plus a stable 5.8 Hz oscillation.</p>
+<div class="controls"><label class="wide"><span>λ <output id="lamOut">.50</output></span><input id="lam" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="lambda"></label></div>
+<div id="segChart" class="chart"></div>
+<p class="cap">Bars: stable range of each equilibrium, hover for its boundary. Dashed lines: the λ above which a 0.5 s amygdala pulse of size 1.5 or 3.0 leaves the amygdala high without noise. Solid line: the λ selected above. <span class="tag info">simulation</span></p>
+<div class="grid3" id="lamCards"></div>
+<div class="controls">
+<label>Pulse size for the noisy trials<select id="ampSel"><option value="0">no pulse</option><option value="0.75">0.75</option><option value="1.0">1.0</option><option value="1.5" selected>1.5 (standard)</option><option value="3.0">3.0 (strong)</option></select></label>
+</div>
+<div id="gridChart" class="chart"></div>
+<p class="cap">192 noisy trials per point, 0.25 ms step. "Late" is the mean over 8 to 9 s after the pulse ends. Bands are 95% Wilson intervals. The late-occupancy curves rise to the right of both boundaries. Entry into the joint state rises earlier. <span class="tag info">simulation</span></p>
+
+<h3>What the original code measured</h3>
+<div class="scroll"><table>
+<tr><th>Readout in <code>mdd/simulations</code></th><th>What it tests</th><th class="n">Original</th><th class="n">Rechecked</th></tr>
+<tr><td>Bisection for "λ critical"</td><td>Amygdala above .15 at 8 s after a 3.0 pulse, no noise, 0.5 ms Euler</td><td class="n">.7402</td><td class="n">.7342 adaptive solver, .7349 at 62.5 µs</td></tr>
+<tr><td>Same test, standard pulse</td><td>Amygdala after a 1.5 pulse</td><td class="n">not run</td><td class="n">.7142 adaptive, .7195 at 0.5 ms</td></tr>
+<tr><td>"Persistence" after an event</td><td>ACC above .15 late in 40 noisy trials at λ = 1</td><td class="n">97.5%</td><td class="n">reproduced exactly with the same random numbers</td></tr>
+<tr><td>Spontaneous entry</td><td>The larger of ACC and amygdala, no pulse</td><td class="n"></td><td class="n">2% of trials late-high at λ = 1 (192 trials)</td></tr>
+<tr><td>Local stability of the joint state</td><td>Eigenvalues of the 16-variable Jacobian</td><td class="n">not run</td><td class="n">ACC, amygdala, insula, mPFC state: stable from .2543 (Hopf point, 15.2 Hz)</td></tr>
+</table></div>
+<p>The three readouts use different regions. An amygdala test can pass while ACC is quiet, and the reverse. The revised analysis scores ACC-only, amygdala-only and joint states separately throughout.</p>
+<details><summary>Time step</summary>
+<p>The original 0.5 ms Euler step shifts results in two ways. The access boundary moves by about .005 as the step shrinks (.7397, .7369, .7356, .7349 for the 3.0 pulse). The Euler map also destabilises weakly damped oscillatory modes, so in the original simulator the joint state is stable from .2695 instead of .2543, and the amygdala-only state from .4987 instead of .4885. Near the noisy transition the numbers have not converged: at λ = .86, late ACC occupancy is .62, .65, .68, .69 at steps of 0.5, 0.25, 0.125 and 0.0625 ms on the same noise. Clipping noisy activity at zero also raises the quiet mean slightly at every halving. Read probabilities near the transition to one decimal.</p>
+</details>
+
+<h2 id="s2">2. A stronger pulse can do less</h2>
+<p>The access boundary moves to higher λ as the pulse grows. Between the two dashed lines above, the standard pulse leaves the amygdala high and the strong pulse returns it to rest. Pulses below 1.0 never succeed in this range.</p>
+<div id="sweepChart" class="chart"></div>
+<p class="cap">Final state after a 0.5 s amygdala pulse, no noise. Filled cells: amygdala high at 8 s. <span class="tag info">simulation</span></p>
+<p>The cause is local inhibition at the moment the pulse ends. At λ = .72 the strong pulse leaves the amygdala's inhibitory population at .237 and the standard pulse leaves it at .229. Copying only that one value from one run into the other reverses both outcomes, while copying the excitatory value changes nothing. The effect needs low noise. At a quarter of the model's noise the two pulses differ by 22 percentage points, and at the full noise neither leaves the amygdala high.</p>
+<div class="scroll"><table id="swapTable"></table></div>
+<h3>Reaching the joint state at λ = .50 depends on how the input ends</h3>
+<p>From rest at λ = .50, a square pulse to ACC, amygdala and insula leaves only ACC high. The same input with a linear taper at the end reaches the joint state. The time-reversed pulse, with the taper at the start and an abrupt end, does not. All three have the same onset, duration and integral, so the shape of the offset is what matters. Without insula input no shape reaches it.</p>
+<div class="scroll"><table id="shapeTable"></table></div>
+
+<h2 id="s3">3. Stable is not the same as lasting</h2>
+<p>To separate staying from getting in, these trials start exactly on the joint equilibrium and receive no pulse. The only question is how long noise takes to knock the circuit out.</p>
+<div id="highChart" class="chart"></div>
+<p class="cap">192 trials per λ started on the joint equilibrium, 9 s follow-up, 62.5 µs step. The spell length is capped at 9 s. <span class="tag info">simulation</span></p>
+<p>Up to λ ≈ .7 the mean joint spell is under a second, although one of the two signals can stay high for about two. The joint state there is an attractor in the mathematical sense, and the noise the model already has empties it almost at once. This is why a stability boundary cannot stand in for the persistence the original report described.</p>
+
+<h2 id="s4">4. Tonic drive, recurrence and reward are different handles</h2>
+<p>The depression setting changes two things in ACC and amygdala at once: local recurrent excitation rises from 12 to 16, and tonic drive falls from .4 to −.05. Crossing them separates their roles. The other eight depression changes stay on in every row, so the first row is not the healthy circuit.</p>
+<div class="scroll"><table id="facTable"></table></div>
+<p class="cap">256 paired trials per row, same noise with and without the pulse. "Late four-region" means ACC, amygdala, insula and mPFC all above .15 at 8 to 9 s. <span class="tag info">simulation</span></p>
+<p>Doubling the reward gain raises the striatal response to a reward two- to threefold, depending on striatal drive, and changes nothing in the persistence columns. That is a property of the wiring, since the negative event never passes through the reward input, so it shows the two can be set independently and does not show that they are independent in people.</p>
+<h3>A rival explanation: weaker local inhibition</h3>
+<p>The earlier review named reduced local inhibition, after the fitted resting-fMRI model of Li et al., as a competing explanation for an excitable amygdala. I asked whether it can imitate stronger recurrence here. Both circuits include the recovery variable at g = 2. A circuit with recurrence back at 12, local inhibition cut from 10 to 4 and drive at .4 was selected to match the recurrent version on five training signatures. The table shows a fresh replication, where four of the five stay within tolerance and joint entry just misses (.109 against a tolerance of .10). Two withheld perturbations then separate them only in part.</p>
+<div class="scroll"><table id="rivalTable"></table></div>
+<p class="cap">192 trials. The repeat pulse does not tell the two apart. Distraction does: it shortens the high spell by 0.78 s under recurrence and 0.46 s under weak inhibition. <span class="tag info">simulation</span></p>
+
+<h2 id="s5">5. The revised model</h2>
+<p>The change is one extra variable <i>a</i>, driven by whichever of ACC and amygdala is more active and subtracted from the input to both. It is a phenomenological recovery process with no assigned anatomy. Setting <i>g</i> = 0 gives back the original circuit exactly.</p>
+<div class="eq">
+τ<sub>E</sub> dE<sub>j</sub>/dt = −E<sub>j</sub> + (1 − E<sub>j</sub>) S<sub>E</sub>(h<sub>j</sub>) + τ<sub>E</sub> σ ξ<sub>j</sub>(t)<br>
+h<sub>j</sub> = c<sub>j</sub>E<sub>j</sub> − 10 I<sub>j</sub> + P<sub>j</sub> + Σ<sub>k</sub> W<sub>jk</sub>E<sub>k</sub> + u<sub>j</sub>(t) − g·a·[j ∈ {ACC, AMY}]<br>
+τ<sub>I</sub> dI<sub>j</sub>/dt = −I<sub>j</sub> + (1 − I<sub>j</sub>) S<sub>I</sub>(8E<sub>j</sub> − 3I<sub>j</sub> + Σ<sub>k</sub> V<sub>jk</sub>E<sub>k</sub>)<br>
+τ<sub>a</sub> da/dt = [max(E<sub>ACC</sub>, E<sub>AMY</sub>) − 0.05]<sub>+</sub> − a<br>
+S<sub>E</sub>(x) = 1/(1 + e<sup>−1.3(x − 4)</sup>), &nbsp; S<sub>I</sub>(x) = 1/(1 + e<sup>−2(x − 3.7)</sup>), &nbsp; τ<sub>E</sub> = 10 ms, τ<sub>I</sub> = 20 ms, &nbsp; E and I clipped to [0, 1]
+</div>
+<p class="cap">Inherited from the original: all weights W and V, c, P, σ = .012 per √ms, and their λ path. <span class="tag warn">hand-set</span> here: g = 2, τ<sub>a</sub> = 5 s, and the .05 dead zone. I chose g = 2 after looking at coarse trajectories for g from 0 to 6, to put recovery inside a 10 s window. The dead zone sits above the noise-free resting rate (.008) but the noisy resting mean is about .025, and in the reviewer's spot check the larger of the two signals exceeded .05 in roughly a fifth of quiet 10 ms bins, so <i>a</i> idles near .004.</p>
+<h3>Observation model</h3>
+<div class="eq">
+B(s) = β Σ<sub>k=−2..2</sub> w<sub>k</sub> ∫ h(t<sub>s+k</sub> − t′) E<sub>AMY</sub>(t′) dt′, &nbsp; w = [1,2,3,2,1]/9<br>
+h(t) = 1.2 [Γ(t; 6) − Γ(t; 16)/6], &nbsp; t<sub>s</sub> = scan midpoint, &nbsp; reported value = B(s) − B(first scan of the trial)
+</div>
+<p class="cap">One non-negative scale β converts activity to percent signal change. The kernel is the standard double gamma. The five-point filter approximates the temporal smoothing described in the 2007 paper, whose weights are not given. Each trial is referenced to its own first scan, as in both papers.</p>
+
+<h3>Try the circuit</h3>
+<p>This runs the same equations in your browser at a 0.5 ms step, which is coarser than the saved results. Its readout counts 10 ms bins, and the saved table below counts 100 ms bins. Set g to 0 for the original circuit.</p>
+<div class="controls">
+<label><span>λ <output id="oLam"></output></span><input id="sLam" type="range" min="0" max="1" step="0.01" value="1"></label>
+<label><span>Recovery gain g <output id="oG"></output></span><input id="sG" type="range" min="0" max="6" step="0.25" value="2"></label>
+<label><span>Recovery time τ<sub>a</sub> (s) <output id="oTau"></output></span><input id="sTau" type="range" min="1" max="15" step="0.5" value="5"></label>
+<label><span>Noise (× original) <output id="oNoise"></output></span><input id="sNoise" type="range" min="0" max="1.5" step="0.05" value="1"></label>
+<label><span>Pulse size <output id="oAmp"></output></span><input id="sAmp" type="range" min="0" max="3" step="0.1" value="1.5"></label>
+<label>Pulse goes to<select id="sTarget"><option value="amy">amygdala</option><option value="three">ACC, amygdala, insula</option></select></label>
+<label>Second pulse<select id="sSecond"><option value="0">none</option><option value="1">1 s later</option><option value="3">3 s later</option><option value="6">6 s later</option><option value="12">12 s later</option></select></label>
+<label>Distraction (dlPFC input)<select id="sDis"><option value="0">off</option><option value="1">2 s, starting 0.5 s after the pulse</option></select></label>
+<label>Trials<select id="sPaths"><option value="1">1</option><option value="16" selected>16, averaged</option></select></label>
+<label>&nbsp;<button id="sSeed" type="button">New noise</button></label>
+</div>
+<div id="simChart" class="chart"></div>
+<p class="cap" id="simOut"></p>
+
+<h3>Saved single-pulse results</h3>
+<div class="controls"><label>Signal<select id="sigSel"><option value="0">ACC</option><option value="1">amygdala</option><option value="3">recovery variable a</option></select></label></div>
+<div id="singleChart" class="chart"></div>
+<div class="scroll"><table id="singleTable"></table></div>
+<p class="cap">Mean of 192 noisy trials at λ = 1, 0.25 ms step, pulse from 1.0 to 1.5 s. "Time high" counts 100 ms bins with ACC or amygdala above .15 in the 9 s after the pulse. <span class="tag info">simulation</span></p>
+
+<h3>What the recovery variable does not do</h3>
+<p id="branchText"></p>
+<div id="branchChart" class="chart"></div>
+<p class="cap">Largest recovery gain g at which a stable high equilibrium of each type still exists, from continuation of the 17-variable system. Below a line that type of state is available. Dashed: the default g = 2. <span class="tag info">simulation</span></p>
+<div class="scroll"><table id="escapeTable"></table></div>
+<p class="cap">128 trials started on the joint equilibrium at λ = 1, 9 s follow-up. At g = 2 the recovery variable works with the noise. It does not produce an exit by itself. <span class="tag info">simulation</span></p>
+
+<h2 id="s6">6. Predictions for a repeat pulse and for distraction</h2>
+<p>These are forecasts for experiments that have not been run. They are where the revised model, the original and a plain ceiling account disagree.</p>
+<div class="controls">
+<label>Circuit<select id="pModel"><option value="2">revised, g = 2</option><option value="0">original, g = 0</option></select></label>
+<label>Gap between pulse onsets<select id="pDelay"><option>1</option><option>3</option><option selected>6</option><option>12</option></select></label>
+</div>
+<div id="pairChart" class="chart"></div>
+<p class="cap">Amygdala response to the second pulse, mean of 192 trials at λ = 1, with the no-second-pulse run on the same noise subtracted. "Ceiling account" adds the two single-pulse responses and clips the sum at .5, so it allows for saturation and nothing else. <span class="tag info">simulation</span></p>
+<div id="pairDots" class="chart"></div>
+<p class="cap">Second response minus the ceiling account, mean amygdala activity over the 2 s from the second onset, with 95% intervals. In the original circuit the second pulse adds little because the first response is still at ceiling, and the ceiling account explains it. In the revised circuit at 6 s both signals are quiet in every trial and the deficit remains. Resetting <i>a</i> to zero just before the second pulse raises the second response by .19 activity units. Halving the time step on the same noise changes these values by less than .003. <span class="tag info">simulation</span></p>
+<h3>Distraction</h3>
+<div class="scroll"><table id="disTable"></table></div>
+<p class="cap">A 2 s dlPFC input of .65 after the pulse, 192 paired trials at λ = 1. In the original circuit distraction has a small effect, 0.1 to 0.2 s less time high, with an interval that excludes zero only for the later start. In the revised circuit it shortens the high spell by 0.6 to 0.9 s, mostly through ACC. <span class="tag info">simulation</span></p>
+
+<h2 id="s7">7. Test against published amygdala time courses</h2>
+<p>Siegle et al. 2007 plot the amygdala response to negative words in 19 unmedicated depressed and 21 control participants. No participant-level data are public, so the targets are group means read from Figure 1B. The read values reproduce the paper's Table 2 differences (.061 and .093 against .06 and .10 reported).</p>
+<p>Trials in that study ran back to back every 12 s with no gap, and each trial is referenced to its own first scan. So every candidate is simulated as a train of 18 words, a third of them negative, and scored on negative-word trials only. One scale β is fitted to scans 2 to 5 and the last three scans are then extrapolated. The curve was temporally smoothed over ±3 s, so those last scans share raw data with the fitted ones. They are an extrapolation within one smoothed curve, not an independent holdout.</p>
+<div class="controls">
+<label>Amygdala input on positive and neutral words<select id="owSel"><option value="0">none</option><option value="0.75">half the negative-word input</option></select></label>
+<label>Hemisphere<select id="hemiSel"><option value="bilateral">mean of both</option><option value="left">left</option><option value="right">right</option></select></label>
+</div>
+<div id="s07Chart" class="chart"></div>
+<p class="cap">Depressed minus control, percent signal change. Points: digitized group difference with ±.03, a rough guide based on the paper's window-mean standard errors of .028 and .037. No per-scan error is published. Shaded: scans used to fit β. <span class="tag">digitized</span> <span class="tag info">simulation</span></p>
+<div class="scroll"><table id="s07Table"></table></div>
+<p id="s07Text"></p>
+<div class="two">
+<div><h3>Signed group curves</h3><div id="grpChart" class="chart"></div>
+<p class="cap">The control response dips below baseline for the first 7 s. The model's control curve is positive throughout, so part of the fitted "depressed minus control" signal is the model crediting a control undershoot to the patients' amygdala. <span class="tag">digitized</span></p></div>
+<div><h3>Noise and recovery gain</h3><div id="ngHeat" class="chart"></div>
+<p class="cap">Late-scan error of the circuit as noise and g vary. More noise and more gain both shorten the neural response, and the error falls toward the brief-response value. Noise was inherited and never calibrated, and it moves the score as much as g does. <span class="tag info">simulation</span></p></div>
+</div>
+<details open><summary>How much the ranking depends on the haemodynamic model and on scan timing</summary>
+<div class="scroll"><table id="hrfTable"></table></div>
+<p class="cap">Late-scan error under three kernel peak times, with and without the temporal filter. Smallest value in each row in bold. With the filter, the revised circuit fits best at a 5 s peak and the brief response at 6 and 7 s. Without it, the decay response fits best at 5 and 6 s and the brief response at 7 s.</p>
+<div class="scroll"><table id="timingTable"></table></div>
+<p class="cap" id="timingText"></p>
+</details>
+
+<h3>Cross-study challenge: Siegle et al. 2002</h3>
+<p>The 2002 study followed the response for 25 s, through a memory task that served as a distraction. Nothing was refitted: the scales and the decay time come from the trial-train fit to the 2007 curve above.</p>
+<div id="s02Chart" class="chart"></div>
+<p class="cap">Left amygdala, depressed minus control, negative words, 7 depressed and 10 control participants. Shaded: the memory task. The original circuit's curve leaves the top of the plot and peaks at 1.15. The right amygdala panels of the published figure disagree with each other, so they are left out. <span class="tag">digitized</span> <span class="tag info">simulation</span></p>
+<p id="s02Text"></p>
+
+<h2 id="s8">8. Test on participant-level mood recovery</h2>
+<p>The closest open participant-level data are from Keren et al. 2021 (OpenNeuro ds003709). In that task a controller steers gambling outcomes to push mood up, then down, then up again, with a mood rating about every 37 s. 31 adolescents with current or past depression and 20 healthy volunteers took part. The event is a run of monetary losses and the readout is self-rated mood over minutes. It cannot test a 5 s recovery variable, but it can test whether recovery is slower in depression and whether a slow second process is needed.</p>
+<div id="moodChart" class="chart"></div>
+<p class="cap">Mood deficit relative to each person's own baseline during the recovery block, with 95% bootstrap intervals. Mood is scaled 0 to 1. About a quarter of the drop is still missing after 8 to 9 minutes overall (30% in the depressed group, 16% in controls). Group difference in the late deficit: .02, interval −.04 to .09. <span class="tag ok">participant data</span></p>
+<h3>Held-out forecast of each person's recovery block</h3>
+<p>Each model was fitted to the first two blocks, per participant or with a time constant shared across participants, and then predicted the 13 ratings of each person's third block from the real outcome times, with no refitting.</p>
+<div class="controls"><label>Group<select id="moodGrp"><option value="ALL">all 51</option><option value="MDD">depressed, 31</option><option value="HV">healthy, 20</option></select></label></div>
+<div id="heldChart" class="chart"></div>
+<p class="cap">Held-out error on the 0 to 1 mood scale, mean over participants with 95% bootstrap intervals. <span class="tag ok">participant data</span></p>
+<div class="scroll"><table id="heldTable"></table></div>
+<p class="cap" id="tauText"></p>
+<ul>
+<li>One integrator beats carrying the last rating forward by .083 and the block-1 mean by .034. It beats carry-forward in 33 of 51 participants.</li>
+<li>A second, slower time constant adds nothing that can be measured. Per participant it is not identifiable: 35% of fits collapse to one component.</li>
+<li>Separate weights for gains and losses give no reliable held-out gain.</li>
+<li>Held-out error does not differ between groups.</li>
+<li>Mood ends about .05 below the one-integrator forecast overall. The shortfall is clear in the depressed group (−.062, interval −.098 to −.026) and uncertain in controls (−.037, interval −.083 to .015). A linear drift term over-corrects it.</li>
+<li>The group-level time constant comes out longer in the depressed group. Four fits give ratios from 1.6 to 2.6, and two of the four intervals exclude 1. The controller gave that group milder losses and smaller wins, so input and group are confounded, and using group-specific values does not improve the forecast.</li>
+<li>The input matters. With the dataset's own prediction-error column in place of the raw amount won or lost, the integrator no longer beats the block-1 mean (+.002, interval −.008 to .013). I settled on the raw amount after seeing both.</li>
+</ul>
+<p>So the simple recovery account holds at this timescale. Per-participant time constants are loose (the profile interval spans a factor of about 4), the group-level one is recoverable in simulation, and anything slower than the 16 minutes of training data could not be seen.</p>
+
+<h2 id="s9">9. Slow vulnerability loop and the reward data</h2>
+<h3>A session-to-session loop tips only if the coupling is strong enough</h3>
+<p>The earlier review proposed a slow variable z that rises with time spent in the high state and feeds back into tonic ACC drive: z<sub>d+1</sub> = ρ z<sub>d</sub> + α (B(z<sub>d</sub>) − B(0)). The loop runs away only if ρ + α·dB/dz exceeds 1. The revised circuit gives the slope dB/dz directly.</p>
+<div id="slowChart" class="chart"></div>
+<p class="cap">B is the share of the 9 s after a pulse spent high, from 192 trials at each of 17 drive offsets. The measured slope is .89 (±.27) per unit of drive. With ρ = .7 the loop reaches 1 at α = .34, interval .26 to .48. <span class="tag info">simulation</span></p>
+<p>Neither ρ nor α is constrained by any data here, so this only states a condition: the coupling has to be about three times the value I first tried before the loop becomes self-sustaining. I did not build a clinical layer on it and did not convert seconds of circuit time into days or episodes. The mood data above give no sign of a second slow process within 16 minutes, which is the only timescale tested.</p>
+<h3>Reward data</h3>
+<p>For reward I looked at OpenNeuro ds005356, a probabilistic selection task with 47 depressed and 36 control participants. The public files give the cue pair and the win or loss on each trial but not the choice. Treating the choice as hidden and inferring it from the reward schedule gives very little:</p>
+<div class="scroll"><table>
+<tr><th>Held-out comparison, 83 people, 18,885 trials</th><th class="n">Gain in log loss per trial</th></tr>
+<tr><td>Reinforcement learning against constant accuracy</td><td class="n">.0016 [.0005, .0028]</td></tr>
+<tr><td>Reinforcement learning against a practice curve that ignores feedback</td><td class="n">.0001 [−.0008, .0011]</td></tr>
+<tr><td>Adding choice perseveration</td><td class="n">.0005 [−.0002, .0016]</td></tr>
+</table></div>
+<p class="cap">In simulations with known answers, hiding the choices cut the recovery of perseveration from r = .89 to .25, so these nulls are weak. Reward sensitivity and choice consistency cannot be separated in this task even with choices. No depression effect survived correction over 18 tests. <span class="tag ok">participant data</span></p>
+<p>The circuit therefore keeps reward gain and striatal drive as two separate hand-set parameters with no empirical values.</p>
+
+<h2 id="s10">10. Provenance and limits</h2>
+<div class="scroll"><table>
+<tr><th>Item</th><th>Status</th><th>Where it comes from</th></tr>
+<tr><td>Weights, drives, noise and the λ path</td><td><span class="tag warn">hand-set</span></td><td>Inherited unchanged from <code>mdd/simulations/wc_mdd.py</code></td></tr>
+<tr><td>Recovery gain 2, time constant 5 s, dead zone .05</td><td><span class="tag warn">hand-set</span></td><td>Chosen after looking at coarse trajectories, then varied in sensitivity runs</td></tr>
+<tr><td>Readout scale β</td><td>calibrated</td><td>One number, least squares on scans 2 to 5 of the 2007 curve</td></tr>
+<tr><td>Decay time of the exponential baseline</td><td>calibrated</td><td>Chosen on the same early scans</td></tr>
+<tr><td>Haemodynamic kernel and temporal filter</td><td>assumed</td><td>Standard double gamma, [1,2,3,2,1]/9; varied in the sensitivity table</td></tr>
+<tr><td>Equilibria, boundaries, entry, dwell, repeat pulse, distraction</td><td><span class="tag info">simulation</span></td><td><code>stability/</code>, <code>results/</code></td></tr>
+<tr><td>Amygdala time courses</td><td><span class="tag">digitized</span></td><td>Siegle 2007 Fig. 1B and Siegle 2002 Fig. 2, group means only</td></tr>
+<tr><td>Mood recovery and reward task</td><td><span class="tag ok">participant data</span></td><td>OpenNeuro ds003709 and ds005356, CC0; only aggregates are stored</td></tr>
+</table></div>
+<ul>
+<li>Nothing here is a prospective test. The published figures and the original results were visible when the design choices were made.</li>
+<li>The amygdala targets are two group-mean curves with no per-scan error bars. The sampling error per scan is roughly .03, judged from the paper's window means, which is the size of the gap between the revised model and the brief response.</li>
+<li>Threshold labels such as "above .15" classify model output. They do not identify basins and do not label people.</li>
+<li>The equilibrium count at λ = .50 is strong numerical evidence from two independent searches, and no proof. Periodic orbits were not enumerated.</li>
+<li>The factorial, rival and prediction runs all sit at λ = 1 with the other depression changes switched on.</li>
+<li>The 2007 comparison leaves out the paper's linear detrending and outlier trimming, and the 2002 comparison simulates one isolated trial pair.</li>
+<li>The mood sample is adolescent, the depressed group includes past depression, and the task controller confounds input with group.</li>
+<li>Circuit time is in seconds. No result here says anything about how long a depressive episode lasts.</li>
+</ul>
+
+<h2 id="s11">11. Sources and code</h2>
+<ul>
+<li><a href="https://doi.org/10.1016/j.biopsych.2006.05.048">Siegle, Thompson, Carter, Steinhauer, Thase. Increased amygdala and decreased dorsolateral prefrontal BOLD responses in unipolar depression. Biol Psychiatry 2007.</a></li>
+<li><a href="https://doi.org/10.1016/S0006-3223(02)01314-8">Siegle, Steinhauer, Thase, Stenger, Carter. Can't shake that feeling. Biol Psychiatry 2002.</a></li>
+<li><a href="https://doi.org/10.7554/eLife.62051">Keren et al. The temporal representation of experience in subjective mood. eLife 2021.</a> Data: <a href="https://openneuro.org/datasets/ds003709">OpenNeuro ds003709</a>.</li>
+<li><a href="https://openneuro.org/datasets/ds005356">OpenNeuro ds005356</a>, a probabilistic selection task recorded with MEG in depressed and control participants, used here for behaviour only. Reward schedule from the <a href="https://www.biorxiv.org/content/10.1101/2024.04.18.590159v1.full">preprint</a>.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/34284335/">Li et al. Multiscale modeling of resting fMRI in depression, 2021</a>, the source of the weak-inhibition rival.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/23782813/">Huys et al. Mapping anhedonia onto reinforcement learning, 2013</a>, for the distinction between reward sensitivity and learning.</li>
+</ul>
+<details><summary>Files and how to rerun</summary>
+<pre>cd MDD-revised
+./run -m unittest test_circuit test_rescore        # circuit, scoring and saved-result checks
+./run mapping.py        # access, entry, dwell, factorial, convergence
+./run deterministic.py  # adaptive access boundary and pulse sweep
+./run swap.py; ./run offset.py; ./run extras.py    # mechanism and shape controls
+./run paired.py; ./run rivals.py; ./run slow.py    # predictions, rival, slow loop
+./run rescore.py; ./run timing.py   # 2007 curves under the trial train, and the scan-timing check
+./run transfer.py       # 2002 cross-study challenge
+./run stability/run_stability.py                   # equilibria of the original circuit
+./run revised_branches/run_branches.py             # equilibria of the revised circuit
+./run report/build.py   # this page</pre>
+<p><code>./run</code> is <code>uv run --no-project --with numpy==2.6.0 --with scipy==1.18.1 python</code>. The participant-data analyses in <code>recovery_data/</code> and <code>reward/</code> download event files to a temporary directory outside the repository and store aggregates only. Their READMEs give the commands. <code>empirical.py</code> holds the first, isolated-trial version of the 2007 comparison, kept for the record and superseded by <code>rescore.py</code>.</p>
+</details>
+<p class="small muted">Built by Claude Fable 5.2 as lead after the first lead (GPT-6.3 Astra) ran out of quota 20 minutes in. Delegates: Claude Opus 5.6 for the two equilibrium analyses and the reward benchmark, Claude Fable 5.2 for the figure digitization and the mood data. Two independent reviews, one by each model, found errors in the first scoring and in the first draft of this page, and their corrections are applied here.</p>
+</main>
+<script>
+const D = /*DATA*/;
+/*LIB*/
+/*APP*/
+</script>
+</body>
+</html>

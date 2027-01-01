@@ -1,0 +1,110 @@
+[
+ {
+  "lam": 0.05,
+  "trajectories": 1000,
+  "duration_s": 8.0,
+  "n_stable_equilibria": 2,
+  "ends_at_equilibrium": {
+   "rest": 992,
+   "dlPFC": 8
+  },
+  "not_settled_after_8s": 0
+ },
+ {
+  "lam": 0.25,
+  "trajectories": 1000,
+  "duration_s": 8.0,
+  "n_stable_equilibria": 2,
+  "ends_at_equilibrium": {
+   "rest": 960,
+   "ACC+mPFC": 40
+  },
+  "not_settled_after_8s": 0
+ },
+ {
+  "lam": 0.5,
+  "trajectories": 1000,
+  "duration_s": 8.0,
+  "n_stable_equilibria": 10,
+  "ends_at_equilibrium": {
+   "rest": 778,
+   "ACC": 80,
+   "ACC+mPFC": 49,
+   "AMY": 14,
+   "ACC+AMY+mPFC": 36,
+   "ACC+AMY+AI+mPFC": 25,
+   "AMY+AI": 3,
+   "AMY+AI+dlPFC": 1
+  },
+  "not_settled_after_8s": 14,
+  "later_settled": {},
+  "sustained_oscillation": 14,
+  "oscillation_peak_to_peak": [
+   0.361
+  ]
+ },
+ {
+  "lam": 0.6,
+  "trajectories": 1000,
+  "duration_s": 8.0,
+  "n_stable_equilibria": 12,
+  "ends_at_equilibrium": {
+   "rest": 628,
+   "ACC": 145,
+   "ACC+mPFC": 35,
+   "AMY": 81,
+   "ACC+AMY+mPFC": 61,
+   "ACC+AMY+AI+mPFC": 36,
+   "AMY+AI": 5,
+   "AMY+AI+dlPFC": 1
+  },
+  "not_settled_after_8s": 8,
+  "later_settled": {},
+  "sustained_oscillation": 8,
+  "oscillation_peak_to_peak": [
+   0.349
+  ]
+ },
+ {
+  "lam": 0.7,
+  "trajectories": 1000,
+  "duration_s": 8.0,
+  "n_stable_equilibria": 16,
+  "ends_at_equilibrium": {
+   "rest": 534,
+   "ACC": 178,
+   "ACC+mPFC": 39,
+   "AMY": 120,
+   "ACC+AMY+mPFC": 71,
+   "ACC+AMY+AI+mPFC": 44,
+   "ACC+AMY+AI+dlPFC+mPFC": 2,
+   "AMY+AI": 8,
+   "ACC+AMY+mPFC+HPC": 2,
+   "ACC+AI": 1,
+   "AMY+AI+dlPFC": 1
+  },
+  "not_settled_after_8s": 0
+ },
+ {
+  "lam": 1.0,
+  "trajectories": 1000,
+  "duration_s": 8.0,
+  "n_stable_equilibria": 15,
+  "ends_at_equilibrium": {
+   "rest": 451,
+   "ACC": 181,
+   "ACC+mPFC": 56,
+   "AMY": 132,
+   "AMY+mPFC": 8,
+   "AMY+AI": 20,
+   "ACC+AMY+mPFC": 82,
+   "ACC+AMY+AI+mPFC": 54,
+   "ACC+AMY+AI+dlPFC+mPFC": 3,
+   "ACC+AI": 9,
+   "ACC+AMY+AI+mPFC+HPC": 1,
+   "ACC+AI+mPFC": 2,
+   "ACC+AMY+mPFC+HPC": 1
+  },
+  "not_settled_after_8s": 0
+ }
+]

@@ -1,0 +1,787 @@
+{
+ "dataset": {
+  "id": "OpenNeuro ds005356",
+  "doi": "10.18112/openneuro.ds005356.v1.5.0",
+  "license": "CC0",
+  "subject_folders": 85,
+  "event_files": 84,
+  "manifest_sha256": "c4efe4b63ec68dbd9d214a451ed7dafd1c9b7162325424909707a42159a813bd",
+  "retrieved": "2027-01-01"
+ },
+ "sources": {
+  "dataset": "https://openneuro.org/datasets/ds005356",
+  "paper": "https://doi.org/10.1016/j.bpsc.2024.11.002",
+  "task_schedule_read_from_preprint": "https://www.biorxiv.org/content/10.1101/2024.04.18.590159v1.full"
+ },
+ "methods": {
+  "seed": 20270101,
+  "folds": 10,
+  "bootstrap": 5000,
+  "particles": 128,
+  "min_trials": 120,
+  "intervals": "estimate, 2.5%, 97.5%; participants resampled; models not refitted",
+  "gain": "baseline minus model loss; positive favours the first-named model",
+  "detail": "README.md"
+ },
+ "feedback": {
+  "audit": {
+   "event_files": 84,
+   "split_trigger_win_to_loss": 13,
+   "response_side_events": 0,
+   "cue_without_usable_feedback": 940,
+   "no_response": 79,
+   "feedback_without_cue": 77,
+   "cues": 19908,
+   "usable_feedback_trials": 18889,
+   "excluded_fewer_than_120_trials": 1,
+   "workbook_rows": 90,
+   "workbook_rows_without_events": 6,
+   "analysed": {
+    "n": 83,
+    "MDD": 47,
+    "CTL": 36,
+    "feedback_trials": 18885
+   }
+  },
+  "win_rate_by_pair": {
+   "AB": {
+    "MDD": [
+     0.61154,
+     0.57451,
+     0.64775
+    ],
+    "CTL": [
+     0.66046,
+     0.61795,
+     0.7005
+    ]
+   },
+   "CD": {
+    "MDD": [
+     0.55408,
+     0.52993,
+     0.57778
+    ],
+    "CTL": [
+     0.5797,
+     0.55601,
+     0.60354
+    ]
+   },
+   "EF": {
+    "MDD": [
+     0.51727,
+     0.4993,
+     0.53511
+    ],
+    "CTL": [
+     0.51635,
+     0.5011,
+     0.53112
+    ]
+   }
+  },
+  "fisher_information_kept_without_choices": {
+   "AB": 0.321,
+   "CD": 0.138,
+   "EF": 0.034
+  },
+  "held_out_log_loss": {
+   "static_accuracy": [
+    0.67354,
+    0.66779,
+    0.67899
+   ],
+   "practice_curve": [
+    0.67207,
+    0.66591,
+    0.6778
+   ],
+   "perseveration_only": [
+    0.6797,
+    0.67523,
+    0.68392
+   ],
+   "rl": [
+    0.67197,
+    0.6664,
+    0.67731
+   ],
+   "rl_plus_perseveration": [
+    0.67148,
+    0.66562,
+    0.67705
+   ],
+   "rl_win_loss_rates": [
+    0.67071,
+    0.66467,
+    0.6764
+   ],
+   "pair_win_rate": [
+    0.67887,
+    0.67343,
+    0.68472
+   ]
+  },
+  "comparisons": {
+   "static_accuracy_vs_pair_win_rate": {
+    "gain_nats_per_trial": [
+     0.00533,
+     0.00302,
+     0.00778
+    ],
+    "last_third_gain": [
+     0.00779,
+     0.00387,
+     0.01187
+    ],
+    "people_improved": 48
+   },
+   "practice_curve_vs_static_accuracy": {
+    "gain_nats_per_trial": [
+     0.00147,
+     0.00076,
+     0.00225
+    ],
+    "last_third_gain": [
+     0.00152,
+     0.0004,
+     0.00264
+    ],
+    "people_improved": 50
+   },
+   "rl_vs_static_accuracy": {
+    "gain_nats_per_trial": [
+     0.00157,
+     0.00047,
+     0.00281
+    ],
+    "last_third_gain": [
+     0.0023,
+     0.00056,
+     0.00416
+    ],
+    "people_improved": 48
+   },
+   "rl_vs_practice_curve": {
+    "gain_nats_per_trial": [
+     0.0001,
+     -0.00077,
+     0.00106
+    ],
+    "last_third_gain": [
+     0.00077,
+     -0.0006,
+     0.00229
+    ],
+    "people_improved": 42
+   },
+   "rl_vs_perseveration_only": {
+    "gain_nats_per_trial": [
+     0.00773,
+     0.00491,
+     0.0103
+    ],
+    "last_third_gain": [
+     0.00855,
+     0.00459,
+     0.01244
+    ],
+    "people_improved": 65
+   },
+   "rl_plus_perseveration_vs_rl": {
+    "gain_nats_per_trial": [
+     0.00049,
+     -0.00024,
+     0.00161
+    ],
+    "last_third_gain": [
+     0.00117,
+     -0.00019,
+     0.00308
+    ],
+    "people_improved": 29
+   },
+   "rl_win_loss_rates_vs_rl": {
+    "gain_nats_per_trial": [
+     0.00127,
+     0.00011,
+     0.00285
+    ],
+    "last_third_gain": [
+     0.00216,
+     -0.00012,
+     0.00518
+    ],
+    "people_improved": 45
+   }
+  },
+  "monte_carlo_check_512_particles": {
+   "rl_vs_practice_curve": 0.00013,
+   "rl_plus_perseveration_vs_rl": 0.00042
+  },
+  "population_weights_rl_plus_perseveration": {
+   "alpha": {
+    "0.01": 0.077,
+    "0.03": 0.132,
+    "0.08": 0.08,
+    "0.2": 0.107,
+    "0.4": 0.237,
+    "0.7": 0.121
+   },
+   "beta": {
+    "0.5": 0.014,
+    "1.0": 0.106,
+    "2.0": 0.17,
+    "4.0": 0.148,
+    "8.0": 0.083,
+    "16.0": 0.231
+   },
+   "kappa": {
+    "-1.5": 0.007,
+    "-0.75": 0.134,
+    "0.0": 0.528,
+    "0.75": 0.194,
+    "1.5": 0.009,
+    "3.0": 0.129
+   }
+  },
+  "symptoms": {
+   "table": [
+    {
+     "behaviour": "win_rate",
+     "symptom": "MDD_vs_CTL",
+     "beta": -0.404,
+     "ci95": [
+      -0.87,
+      0.062
+     ],
+     "p": 0.0896,
+     "p_holm": 1.0
+    },
+    {
+     "behaviour": "win_rate",
+     "symptom": "BDI",
+     "beta": -0.179,
+     "ci95": [
+      -0.415,
+      0.057
+     ],
+     "p": 0.1366,
+     "p_holm": 1.0
+    },
+    {
+     "behaviour": "win_rate",
+     "symptom": "PC1_anhedonia",
+     "beta": -0.113,
+     "ci95": [
+      -0.336,
+      0.111
+     ],
+     "p": 0.3223,
+     "p_holm": 1.0
+    },
+    {
+     "behaviour": "implied_accuracy",
+     "symptom": "MDD_vs_CTL",
+     "beta": -0.459,
+     "ci95": [
+      -0.914,
+      -0.004
+     ],
+     "p": 0.0479,
+     "p_holm": 0.767
+    },
+    {
+     "behaviour": "implied_accuracy",
+     "symptom": "BDI",
+     "beta": -0.234,
+     "ci95": [
+      -0.473,
+      0.005
+     ],
+     "p": 0.0546,
+     "p_holm": 0.767
+    },
+    {
+     "behaviour": "implied_accuracy",
+     "symptom": "PC1_anhedonia",
+     "beta": -0.171,
+     "ci95": [
+      -0.394,
+      0.051
+     ],
+     "p": 0.1312,
+     "p_holm": 1.0
+    },
+    {
+     "behaviour": "late_implied_accuracy",
+     "symptom": "MDD_vs_CTL",
+     "beta": -0.461,
+     "ci95": [
+      -0.922,
+      -0.001
+     ],
+     "p": 0.0497,
+     "p_holm": 0.767
+    },
+    {
+     "behaviour": "late_implied_accuracy",
+     "symptom": "BDI",
+     "beta": -0.253,
+     "ci95": [
+      -0.487,
+      -0.019
+     ],
+     "p": 0.0344,
+     "p_holm": 0.6197
+    },
+    {
+     "behaviour": "late_implied_accuracy",
+     "symptom": "PC1_anhedonia",
+     "beta": -0.152,
+     "ci95": [
+      -0.373,
+      0.069
+     ],
+     "p": 0.178,
+     "p_holm": 1.0
+    },
+    {
+     "behaviour": "log_learning_rate",
+     "symptom": "MDD_vs_CTL",
+     "beta": 0.488,
+     "ci95": [
+      0.025,
+      0.95
+     ],
+     "p": 0.0387,
+     "p_holm": 0.6579
+    },
+    {
+     "behaviour": "log_learning_rate",
+     "symptom": "BDI",
+     "beta": 0.208,
+     "ci95": [
+      -0.01,
+      0.426
+     ],
+     "p": 0.0611,
+     "p_holm": 0.7947
+    },
+    {
+     "behaviour": "log_learning_rate",
+     "symptom": "PC1_anhedonia",
+     "beta": 0.114,
+     "ci95": [
+      -0.113,
+      0.342
+     ],
+     "p": 0.3252,
+     "p_holm": 1.0
+    },
+    {
+     "behaviour": "log_choice_consistency",
+     "symptom": "MDD_vs_CTL",
+     "beta": -0.32,
+     "ci95": [
+      -0.782,
+      0.142
+     ],
+     "p": 0.1741,
+     "p_holm": 1.0
+    },
+    {
+     "behaviour": "log_choice_consistency",
+     "symptom": "BDI",
+     "beta": -0.191,
+     "ci95": [
+      -0.429,
+      0.048
+     ],
+     "p": 0.1171,
+     "p_holm": 1.0
+    },
+    {
+     "behaviour": "log_choice_consistency",
+     "symptom": "PC1_anhedonia",
+     "beta": -0.138,
+     "ci95": [
+      -0.355,
+      0.078
+     ],
+     "p": 0.2109,
+     "p_holm": 1.0
+    },
+    {
+     "behaviour": "perseveration",
+     "symptom": "MDD_vs_CTL",
+     "beta": -0.11,
+     "ci95": [
+      -0.578,
+      0.358
+     ],
+     "p": 0.6455,
+     "p_holm": 1.0
+    },
+    {
+     "behaviour": "perseveration",
+     "symptom": "BDI",
+     "beta": -0.085,
+     "ci95": [
+      -0.305,
+      0.134
+     ],
+     "p": 0.4464,
+     "p_holm": 1.0
+    },
+    {
+     "behaviour": "perseveration",
+     "symptom": "PC1_anhedonia",
+     "beta": -0.068,
+     "ci95": [
+      -0.26,
+      0.123
+     ],
+     "p": 0.4839,
+     "p_holm": 1.0
+    }
+   ],
+   "bdi_prediction": {
+    "rmse_mean_only": 13.88,
+    "rmse_demographics": 14.06,
+    "rmse_demographics_plus_behaviour": 13.83,
+    "mse_gain_from_behaviour": [
+     6.36386,
+     -19.5447,
+     29.93727
+    ]
+   }
+  },
+  "sensitivity_220_plus_trials": {
+   "n": 72,
+   "rl_vs_practice_curve": [
+    0.00022,
+    -0.00075,
+    0.00132
+   ],
+   "rl_plus_perseveration_vs_rl": [
+    0.00055,
+    -0.00027,
+    0.00175
+   ]
+  }
+ },
+ "latency": {
+  "scored_trials": 17559,
+  "people": 83,
+  "held_out_mse_log_latency": {
+   "baseline": [
+    0.06588,
+    0.05931,
+    0.07294
+   ],
+   "plus_cue_repetition": [
+    0.06574,
+    0.05904,
+    0.07269
+   ],
+   "plus_last_outcome": [
+    0.06517,
+    0.05837,
+    0.07215
+   ],
+   "plus_outcome_history": [
+    0.06491,
+    0.05831,
+    0.07168
+   ]
+  },
+  "mse_gain_over_previous_model": {
+   "plus_cue_repetition": [
+    0.00014,
+    3e-05,
+    0.00025
+   ],
+   "plus_last_outcome": [
+    0.00058,
+    0.00027,
+    0.0009
+   ],
+   "plus_outcome_history": [
+    0.00026,
+    -0.0,
+    0.00051
+   ]
+  },
+  "log_latency_coefficients": {
+   "person_mean": [
+    0.6988,
+    0.6423,
+    0.7616
+   ],
+   "previous_latency": [
+    0.2668,
+    0.2207,
+    0.3135
+   ],
+   "log_practice": [
+    -0.0208,
+    -0.0329,
+    -0.0081
+   ],
+   "CD": [
+    0.016,
+    -0.0047,
+    0.0363
+   ],
+   "EF": [
+    0.0138,
+    -0.0076,
+    0.0342
+   ],
+   "same_cue": [
+    -0.0518,
+    -0.0734,
+    -0.0312
+   ],
+   "swapped_cue": [
+    -0.0093,
+    -0.0276,
+    0.0084
+   ],
+   "previous_loss": [
+    -0.0506,
+    -0.0632,
+    -0.0375
+   ],
+   "previous_loss_same_pair": [
+    -0.004,
+    -0.0121,
+    0.0043
+   ],
+   "recent_win_rate": [
+    -0.1552,
+    -0.2135,
+    -0.0935
+   ]
+  },
+  "coefficient_difference_MDD_minus_CTL": {
+   "same_cue": [
+    -0.0091,
+    -0.0521,
+    0.0359
+   ],
+   "swapped_cue": [
+    0.0191,
+    -0.0146,
+    0.0561
+   ],
+   "previous_loss": [
+    -0.0036,
+    -0.0309,
+    0.0225
+   ],
+   "previous_loss_same_pair": [
+    -0.002,
+    -0.0183,
+    0.0148
+   ],
+   "recent_win_rate": [
+    0.0867,
+    -0.0302,
+    0.2189
+   ]
+  }
+ },
+ "recovery": {
+  "runs": 8,
+  "people_per_run": 83,
+  "rl": {
+   "choices_hidden": {
+    "gain": {
+     "rl_plus_perseveration_vs_rl": {
+      "mean_gain": -0.00012,
+      "share_of_runs_z_above_1.96": 0.0
+     },
+     "rl_vs_practice_curve": {
+      "mean_gain": 0.00068,
+      "share_of_runs_z_above_1.96": 0.38
+     }
+    },
+    "recovery_r": {
+     "log_alpha": {
+      "mean": 0.281,
+      "min": -0.031,
+      "max": 0.418
+     },
+     "log_beta": {
+      "mean": 0.611,
+      "min": 0.43,
+      "max": 0.702
+     }
+    }
+   },
+   "choices_visible": {
+    "gain": {
+     "rl_plus_perseveration_vs_rl": {
+      "mean_gain": -0.00037,
+      "share_of_runs_z_above_1.96": 0.0
+     }
+    },
+    "recovery_r": {
+     "log_alpha": {
+      "mean": 0.775,
+      "min": 0.712,
+      "max": 0.838
+     },
+     "log_beta": {
+      "mean": 0.899,
+      "min": 0.868,
+      "max": 0.94
+     }
+    }
+   },
+   "win_rate": [
+    0.681,
+    0.592,
+    0.527
+   ]
+  },
+  "rl_plus_perseveration": {
+   "choices_hidden": {
+    "gain": {
+     "rl_plus_perseveration_vs_rl": {
+      "mean_gain": 0.00041,
+      "share_of_runs_z_above_1.96": 0.25
+     },
+     "rl_vs_practice_curve": {
+      "mean_gain": 0.00212,
+      "share_of_runs_z_above_1.96": 1.0
+     }
+    },
+    "recovery_r": {
+     "log_alpha": {
+      "mean": 0.302,
+      "min": 0.103,
+      "max": 0.565
+     },
+     "log_beta": {
+      "mean": 0.619,
+      "min": 0.542,
+      "max": 0.678
+     },
+     "kappa": {
+      "mean": 0.251,
+      "min": 0.146,
+      "max": 0.407
+     }
+    }
+   },
+   "choices_visible": {
+    "gain": {
+     "rl_plus_perseveration_vs_rl": {
+      "mean_gain": 0.04679,
+      "share_of_runs_z_above_1.96": 1.0
+     }
+    },
+    "recovery_r": {
+     "log_alpha": {
+      "mean": 0.701,
+      "min": 0.588,
+      "max": 0.774
+     },
+     "log_beta": {
+      "mean": 0.843,
+      "min": 0.782,
+      "max": 0.879
+     },
+     "kappa": {
+      "mean": 0.887,
+      "min": 0.831,
+      "max": 0.921
+     }
+    }
+   },
+   "win_rate": [
+    0.698,
+    0.606,
+    0.533
+   ]
+  },
+  "practice": {
+   "choices_hidden": {
+    "gain": {
+     "rl_plus_perseveration_vs_rl": {
+      "mean_gain": -0.00015,
+      "share_of_runs_z_above_1.96": 0.0
+     },
+     "rl_vs_practice_curve": {
+      "mean_gain": -0.00067,
+      "share_of_runs_z_above_1.96": 0.0
+     }
+    }
+   },
+   "choices_visible": {
+    "gain": {
+     "rl_plus_perseveration_vs_rl": {
+      "mean_gain": 0.00112,
+      "share_of_runs_z_above_1.96": 0.25
+     }
+    }
+   },
+   "win_rate": [
+    0.678,
+    0.591,
+    0.523
+   ]
+  }
+ },
+ "win_loss_rate_check": {
+  "real": {
+   "gain_512_particles_20_fold_splits": [
+    0.00121,
+    3e-05,
+    0.00299
+   ],
+   "median_gain": 0.00036,
+   "share_of_total_gain_from_top_3_people": 0.94,
+   "people_with_AB_win_rate_below_0.4": 2,
+   "gain_among_them": 0.02474,
+   "gain_without_them": [
+    0.00063,
+    -7e-05,
+    0.00165
+   ],
+   "mean_log_win_over_loss_rate": [
+    -0.35233,
+    -0.85567,
+    0.12529
+   ]
+  },
+  "simulated_runs": 12,
+  "equal_rates": {
+   "gain": {
+    "mean_gain": -8e-05,
+    "share_of_runs_z_above_1.96": 0.08
+   },
+   "mean_log_win_over_loss_rate": {
+    "mean": 0.06,
+    "min": -0.291,
+    "max": 0.523
+   }
+  },
+  "win_rate_6x_loss_rate": {
+   "gain": {
+    "mean_gain": 0.00017,
+    "share_of_runs_z_above_1.96": 0.08
+   },
+   "mean_log_win_over_loss_rate": {
+    "mean": 0.808,
+    "min": -0.118,
+    "max": 1.528
+   }
+  },
+  "largest_equal_rates_gain": 0.00017
+ }
+}

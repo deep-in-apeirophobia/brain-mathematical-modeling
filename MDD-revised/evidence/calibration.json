@@ -1,0 +1,33 @@
+{
+  "_doc": "Pixel calibration for figure digitization. Coordinates are pixels in the embedded figure image as extracted from the PDF (x right, y down).",
+  "siegle2002": {
+    "pdf_url": "https://sites.pitt.edu/~gsiegle/siegle-fMRI-interf-inpress.pdf",
+    "pdf_sha256": "5cb077a8037c9c15d408d49306f594c0a13efdf8cc7f33f60f8cd1b284edded2",
+    "image_size": [575, 489],
+    "figure": "Figure 2 (traced amygdala ROIs, valence identification then Sternberg)",
+    "x_rule": "scan s (1..8) at x0 + (x1-x0)*(s-1)/7 (axes are tight; checked against tick labels and the overall-mean panel ticks)",
+    "panels": {
+      "left_depressed":  {"box": [96, 207, 32, 138],  "y0_px": 130.0, "px_per_unit": 260.0,  "y_cal": "ticks", "curves": {"negative": "green", "positive": "blue", "neutral": "red"}},
+      "left_control":    {"box": [94, 207, 201, 316], "y0_px": 307.0, "px_per_unit": 285.0,  "y_cal": "ticks", "curves": {"negative": "green", "positive": "blue", "neutral": "red"}},
+      "right_depressed": {"box": [418, 557, 29, 133], "y0_px": 109.0, "px_per_unit": 136.7,  "y_cal": "ticks", "curves": {"negative": "green", "positive": "blue", "neutral": "red"}},
+      "right_control":   {"box": [427, 565, 209, 313],"y0_px": 288.0, "px_per_unit": 136.7,  "y_cal": "ticks", "curves": {"negative": "green", "positive": "blue", "neutral": "red"}},
+      "left_overall":    {"box": [90, 204, 397, 450], "y0_px": 450.0, "px_per_unit": 228.0,  "y_cal": "labels", "curves": {"depressed": "blue", "control": "green"}},
+      "right_overall":   {"box": [426, 539, 391, 447],"y0_px": 447.0, "px_per_unit": 246.7,  "y_cal": "labels", "curves": {"depressed": "blue", "control": "green"}}
+    }
+  },
+  "siegle2007": {
+    "pdf_url": "https://www.psychiatry.wisc.edu/courses/Nitschke/seminar/Siegle%20GJ,%20et%20al,%20Thase%20ME,%20Biol%20Psychiatry,%202007.pdf",
+    "pdf_sha256": "95f0411263e90bdd9cea10ec659c7a895aa8d393a4c5562aee4c186dec3bc2ac",
+    "image_size": [917, 462],
+    "figure": "Figure 1B (traced amygdala, negative words only, PRRT)",
+    "method": "Greyscale solid/dotted curves were read by eye at the 8 scan positions on a 4x enlargement; the script checks that ink exists at every recorded vertex.",
+    "panels": {
+      "left":  {"y0_px": 311.75, "px_per_unit": 1105.0, "x_first_px": 141.0, "px_per_scan": 23.44,
+                "vertices_px": {"depressed": [[141.25,312.0],[164.5,337.5],[188.0,327.5],[211.25,282.5],[235.0,247.0],[257.5,244.5],[281.25,262.5],[305.0,293.0]],
+                                "control":   [[141.25,312.0],[164.5,336.25],[188.0,353.75],[211.25,352.5],[235.0,335.0],[257.5,305.0],[281.25,297.5],[305.0,306.25]]}},
+      "right": {"y0_px": 294.0, "px_per_unit": 687.5, "x_first_px": 551.25, "px_per_scan": 23.55,
+                "vertices_px": {"depressed": [[551.25,294.0],[573.0,303.75],[597.5,287.5],[620.0,255.0],[645.0,237.5],[666.25,235.5],[691.25,240.0],[715.0,248.75]],
+                                "control":   [[551.25,294.0],[574.75,315.0],[597.5,332.5],[621.75,345.0],[645.5,330.5],[669.0,302.5],[692.5,283.75],[715.0,283.75]]}}
+    }
+  }
+}

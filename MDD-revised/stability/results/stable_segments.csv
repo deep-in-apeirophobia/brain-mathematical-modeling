@@ -1,0 +1,20 @@
+segment,limbic,core_label,lambda_min,lower_boundary,lambda_max,upper_boundary,euler_lambda_min,euler_lambda_max,lower_hopf_hz,exists_unstable_down_to_fold,stable_at_050
+S01,neither,dlPFC,0.0,"edge of [0,1]",0.166328386,hopf,0.0,0.113512,,,0
+S02,neither,rest,0.0,"edge of [0,1]",1.0,"edge of [0,1]",0.0,1.0,,,1
+S03,AMY-only,AMY,0.488490338,hopf,1.0,"edge of [0,1]",0.498726,1.0,13.649,0.335136838,1
+S04,AMY-only,AMY+AI,0.340468079,hopf,1.0,"edge of [0,1]",0.369058,1.0,13.559,0.122647574,1
+S05,AMY-only,AMY+AI+dlPFC,0.401061992,hopf,1.0,"edge of [0,1]",0.417272,1.0,13.881,0.210728197,1
+S06,AMY-only,AMY+mPFC,0.680634031,hopf,1.0,"edge of [0,1]",0.690141,1.0,14.512,0.523852315,0
+S07,ACC-only,ACC,0.379352492,hopf,1.0,"edge of [0,1]",0.389791,1.0,13.547,0.232179445,1
+S08,ACC-only,ACC+AI,0.644248168,hopf,1.0,"edge of [0,1]",0.714416,1.0,13.576,0.062652882,0
+S09,ACC-only,ACC+AI+dlPFC,0.619932262,hopf,1.0,"edge of [0,1]",0.674196,1.0,13.578,0.280853178,0
+S10,ACC-only,ACC+AI+mPFC,0.503998691,hopf,1.0,"edge of [0,1]",0.576219,1.0,13.624,,0
+S11,ACC-only,ACC+mPFC,0.086778838,hopf,1.0,"edge of [0,1]",0.099664,1.0,13.518,,1
+S12,joint,ACC+AMY+AI,0.053728685,hopf,0.089538283,fold,0.070352,0.089538,13.906,,0
+S13,joint,ACC+AMY+AI+dlPFC,0.196918751,hopf,0.249784379,fold,0.210816,0.249784,14.491,,0
+S14,joint,ACC+AMY+AI+dlPFC+mPFC,0.679667694,hopf,1.0,"edge of [0,1]",0.745408,1.0,17.175,0.082565471,0
+S15,joint,ACC+AMY+AI+mPFC,0.254304453,hopf,1.0,"edge of [0,1]",0.269486,1.0,15.247,0.027607435,1
+S16,joint,ACC+AMY+AI+mPFC+HPC,0.286568023,hopf,1.0,"edge of [0,1]",0.4037,1.0,13.87,,1
+S17,joint,ACC+AMY+dlPFC+mPFC,0.528977233,hopf,0.749879164,hopf,0.541,0.683012,15.409,0.333589957,0
+S18,joint,ACC+AMY+mPFC,0.458827259,hopf,1.0,"edge of [0,1]",0.471105,1.0,15.016,0.261695077,1
+S19,joint,ACC+AMY+mPFC+HPC,0.395970008,hopf,1.0,"edge of [0,1]",0.455082,1.0,13.99,0.158291589,1
